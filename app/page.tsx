@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/hero";
+import { BrandsMarquee } from "@/components/sections/brands-marquee";
 import { WhatWeDo } from "@/components/sections/what-we-do";
 import { Audiences } from "@/components/sections/audiences";
 import { HowItWorks } from "@/components/sections/how-it-works";
@@ -10,6 +11,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <BrandsMarquee />
       <WhatWeDo />
       <Audiences />
       <HowItWorks />

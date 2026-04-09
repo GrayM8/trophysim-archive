@@ -20,6 +20,18 @@
   /* Tracking */
   --tracking-spaced: 0.2em;
 
+  /* Animations */
+  --animate-marquee: marquee 42s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
   /* shadcn surface tokens */
   --color-background: var(--background);
   --color-foreground: var(--foreground);

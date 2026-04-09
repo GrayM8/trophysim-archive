@@ -3,6 +3,7 @@ import { Barlow, Barlow_Condensed } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { Grain } from "@/components/effects/grain";
 import {
   jsonLdScript,
   organizationJsonLd,
@@ -78,6 +79,7 @@ export default function RootLayout({
       )}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
+        <Grain />
         <Nav />
         <div className="flex-1 flex flex-col">{children}</div>
         <Footer />
