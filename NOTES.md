@@ -40,6 +40,24 @@ or left for Mark/Gray to revisit. Trim entries as they're resolved.
   (`mark@trophysim.com`, `gray@trophysim.com`). Update if different.
 - **Vercel** project + DNS cutover deferred until you're ready to ship.
 
+## Brand logos in the marquee
+
+- The home-page marquee (`components/sections/brands-marquee.tsx`) renders
+  brand logos from `public/brands/*.svg` and **falls back to a Barlow
+  wordmark when the SVG is missing.** Today the directory is empty, so
+  every brand renders as a wordmark — drop SVGs in to swap them in one at a
+  time. See `public/brands/README.md` for filenames + sources.
+- Trademark posture: nominative fair use. Today the marquee renders only
+  brand *names* in our own typeface (wordmarks), which is unambiguously fair
+  use. The previous "no formal partnerships implied" caption has been
+  removed at Gray's request. **Before dropping real SVG logos into
+  `public/brands/`,** revisit this — consider adding a line to the footer
+  fine print (or somewhere off the marquee itself) so the disclaimer isn't
+  load-bearing on the section that displays the marks.
+- If a vendor ever objects, delete the SVG and the wordmark returns.
+- All logos render in `currentColor` (titanium by default, gold on hover),
+  so prefer monochrome SVGs without baked fills.
+
 ## Stack notes
 
 - shadcn was initialized with the `base-nova` preset (the new shadcn default
