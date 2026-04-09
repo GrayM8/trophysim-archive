@@ -3,6 +3,13 @@ import { Barlow, Barlow_Condensed } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import {
+  jsonLdScript,
+  organizationJsonLd,
+  siteUrl,
+  websiteJsonLd,
+} from "@/lib/seo";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const barlow = Barlow({
@@ -20,12 +27,40 @@ const barlowCondensed = Barlow_Condensed({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "TrophySim — Championship standard, delivered.",
-    template: "%s · TrophySim",
+    default: `${site.name} — ${site.tagline}`,
+    template: `%s · ${site.name}`,
   },
-  description:
-    "TrophySim designs, sources, installs, and calibrates professional sim racing systems for motorsport teams, training facilities, and enterprise clients.",
+  description: site.description,
+  applicationName: site.name,
+  keywords: [
+    "sim racing",
+    "sim racing installation",
+    "sim racing setup",
+    "racing simulator",
+    "direct drive wheelbase",
+    "racing rig builder",
+    "Texas sim racing",
+    "enterprise sim racing",
+  ],
+  authors: [{ name: site.legalName }],
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: siteUrl,
+    siteName: site.name,
+    title: `${site.name} — ${site.tagline}`,
+    description: site.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} — ${site.tagline}`,
+    description: site.description,
+  },
+  alternates: {
+    canonical: siteUrl,
+  },
 };
 
 export default function RootLayout({
@@ -46,6 +81,16 @@ export default function RootLayout({
         <Nav />
         <div className="flex-1 flex flex-col">{children}</div>
         <Footer />
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={jsonLdScript(organizationJsonLd())}
+        />
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={jsonLdScript(websiteJsonLd())}
+        />
       </body>
     </html>
   );
