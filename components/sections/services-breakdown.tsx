@@ -46,7 +46,7 @@ export function ServicesBreakdown() {
     <section className="border-b border-border/60">
       <div className="mx-auto max-w-6xl px-6 py-24">
         <Reveal className="max-w-2xl">
-          <span className="label-spaced text-gold">What's included</span>
+          <span className="label-spaced text-gold">What&rsquo;s included</span>
           <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl">
             Six steps. One signature.
           </h2>

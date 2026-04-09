@@ -12,7 +12,7 @@ export function CustomBuilds() {
           <div className="rounded-3xl border border-border/70 bg-card p-10 md:p-14">
             <span className="label-spaced text-gold">Custom & enterprise</span>
             <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl">
-              When the package isn't the point.
+              When the package isn&rsquo;t the point.
             </h2>
             <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
               Multi-rig training facilities. Hospitality experiences.

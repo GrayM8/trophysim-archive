@@ -34,8 +34,8 @@ export default function ContactPage() {
                   Skip the form.
                 </h2>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  If you'd rather just write us, we read everything that lands
-                  in the inbox.
+                  If you&rsquo;d rather just write us, we read everything that
+                  lands in the inbox.
                 </p>
               </div>
 

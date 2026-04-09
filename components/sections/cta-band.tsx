@@ -15,7 +15,8 @@ export function CtaBand() {
           </h2>
           <p className="mt-4 text-lg text-white/70">
             Quotes typically land within 24 hours. No commitment, no pressure
-            — just a clear recommendation from people who've built their share.
+            — just a clear recommendation from people who&rsquo;ve built their
+            share.
           </p>
         </Reveal>
         <Reveal delay={0.1}>

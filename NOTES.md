@@ -8,10 +8,12 @@ or left for Mark/Gray to revisit. Trim entries as they're resolved.
 - **Logo SVG is missing.** I'm rendering the logo as a pure-type wordmark
   (`components/brand/logo.tsx`) until a vector lands. When the SVG is ready,
   drop it at `public/logo.svg` and swap the wordmark internals to render it.
-- **Favicon** is currently the Next.js default. We'll replace it during the
-  SEO/infra milestone (derive from logo mark per Notion spec).
-- **OG image** placeholder will be generated in the SEO milestone — uses brand
-  type until the real logo art is in.
+  Same for the nav and footer.
+- **Favicon** is generated dynamically by `app/icon.tsx` — a simple gold "T"
+  on carbon. Replace with a real mark from the SVG when available (drop a
+  static `app/icon.png` or update `icon.tsx` to render the mark).
+- **OG image** is generated dynamically by `app/opengraph-image.tsx` from
+  type only — no logo art yet. Refresh once the SVG lands.
 
 ## Copy
 
@@ -41,7 +43,27 @@ or left for Mark/Gray to revisit. Trim entries as they're resolved.
 ## Stack notes
 
 - shadcn was initialized with the `base-nova` preset (the new shadcn default
-  for v4 / Tailwind v4). All `components/ui/*` files are vanilla shadcn — feel
-  free to override directly.
+  for v4 / Tailwind v4). The base-nova components use **base-ui** primitives,
+  not radix — props differ in places. Notably:
+  - `Button` does **not** support `asChild`. Use `buttonVariants()` with a
+    plain `<Link>` when you need a styled link (see `components/nav.tsx`).
+  - `Accordion` does **not** take `type="single" collapsible`; single mode is
+    the default. See `components/sections/faq.tsx`.
+- The contact form uses **native** `<select>` and `<input type="radio">`
+  elements rather than the shadcn `Select`. That keeps the form data
+  posting cleanly to the server action without extra client wiring.
 - No dark-mode toggle yet — currently keyed off `prefers-color-scheme`. Add a
   toggle later if desired.
+- `next/font` loads Barlow and Barlow Condensed at the layout level and
+  exposes them as `--font-sans` and `--font-display`. Heading elements pick
+  up the display font globally via `app/globals.css`.
+
+## Verification snapshot (last green build)
+
+- `npx next build` → clean, all routes static.
+- `npx eslint .` → 0 errors, 0 warnings.
+- All seven routes return 200 from `next dev`:
+  `/`, `/services`, `/contact`, `/sitemap.xml`, `/robots.txt`, `/icon`,
+  `/opengraph-image`.
+- Homepage HTML contains `application/ld+json`, `og:title`, `og:image`,
+  `og:description`, `twitter:card`.

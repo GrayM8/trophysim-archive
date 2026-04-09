@@ -64,7 +64,7 @@ export function ContactForm() {
 
       <fieldset className="space-y-3">
         <legend className="label-spaced text-muted-foreground">
-          You're inquiring as
+          You&rsquo;re inquiring as
         </legend>
         <div className="grid gap-3 md:grid-cols-2">
           {audienceValues.map((v) => (
@@ -135,7 +135,7 @@ export function ContactForm() {
       </button>
 
       <p className="text-xs text-muted-foreground">
-        We'll get back to you within 24 hours. Prefer email?{" "}
+        We&rsquo;ll get back to you within 24 hours. Prefer email?{" "}
         <a
           href="mailto:hello@trophysim.com"
           className="font-medium text-gold underline underline-offset-4 hover:text-gold-soft"
