@@ -1,0 +1,106 @@
+"use server";
+
+import { Resend } from "resend";
+import { contactSchema, budgetLabels } from "@/lib/schemas";
+import { site } from "@/lib/site";
+
+export type ContactState = {
+  status: "idle" | "success" | "error";
+  message?: string;
+  fieldErrors?: Record<string, string>;
+};
+
+export async function submitContact(
+  _prev: ContactState,
+  formData: FormData,
+): Promise<ContactState> {
+  const raw = {
+    name: formData.get("name"),
+    email: formData.get("email"),
+    phone: formData.get("phone"),
+    audience: formData.get("audience"),
+    budget: formData.get("budget"),
+    message: formData.get("message"),
+  };
+
+  const parsed = contactSchema.safeParse(raw);
+  if (!parsed.success) {
+    const fieldErrors: Record<string, string> = {};
+    for (const issue of parsed.error.issues) {
+      const key = issue.path[0]?.toString() ?? "form";
+      if (!fieldErrors[key]) fieldErrors[key] = issue.message;
+    }
+    return {
+      status: "error",
+      message: "Please fix the highlighted fields.",
+      fieldErrors,
+    };
+  }
+
+  const data = parsed.data;
+  const apiKey = process.env.RESEND_API_KEY;
+
+  // Resend not provisioned yet — log and confirm. See NOTES.md.
+  if (!apiKey) {
+    console.info("[contact] (resend disabled) submission received:", data);
+    return {
+      status: "success",
+      message:
+        "Got it. We'll be in touch within 24 hours.",
+    };
+  }
+
+  try {
+    const resend = new Resend(apiKey);
+    const fromAddress = `${site.name} <hello@${site.domains.primary}>`;
+    const subject = `New ${data.audience} inquiry — ${data.name}`;
+
+    const internalBody = [
+      `Name: ${data.name}`,
+      `Email: ${data.email}`,
+      `Phone: ${data.phone || "(not provided)"}`,
+      `Audience: ${data.audience}`,
+      `Budget: ${budgetLabels[data.budget]}`,
+      "",
+      "Message:",
+      data.message,
+    ].join("\n");
+
+    await resend.emails.send({
+      from: fromAddress,
+      to: site.email.founders as unknown as string[],
+      replyTo: data.email,
+      subject,
+      text: internalBody,
+    });
+
+    await resend.emails.send({
+      from: fromAddress,
+      to: data.email,
+      subject: `Thanks — we got your message, ${data.name.split(" ")[0]}`,
+      text: [
+        `Thanks for reaching out to TrophySim.`,
+        ``,
+        `We got your inquiry and will be in touch within 24 hours.`,
+        `In the meantime, here's what you sent us:`,
+        ``,
+        internalBody,
+        ``,
+        `— ${site.name}`,
+        site.tagline,
+      ].join("\n"),
+    });
+
+    return {
+      status: "success",
+      message: "Got it. We'll be in touch within 24 hours.",
+    };
+  } catch (err) {
+    console.error("[contact] resend failure:", err);
+    return {
+      status: "error",
+      message:
+        "Something went wrong sending your message. Please email us directly.",
+    };
+  }
+}

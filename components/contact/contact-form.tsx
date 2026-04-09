@@ -1,0 +1,174 @@
+"use client";
+
+import { useActionState } from "react";
+import { CheckCircle2, AlertCircle } from "lucide-react";
+import { submitContact, type ContactState } from "@/app/contact/actions";
+import { budgetLabels, audienceValues, budgetValues } from "@/lib/schemas";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+const initialState: ContactState = { status: "idle" };
+
+const audienceLabels: Record<(typeof audienceValues)[number], string> = {
+  individual: "Individual",
+  enterprise: "Team / enterprise",
+};
+
+export function ContactForm() {
+  const [state, formAction, pending] = useActionState(
+    submitContact,
+    initialState,
+  );
+
+  if (state.status === "success") {
+    return (
+      <div className="rounded-2xl border border-gold/40 bg-gold/5 p-10 text-center">
+        <CheckCircle2 className="mx-auto size-10 text-gold" />
+        <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight">
+          Message received.
+        </h2>
+        <p className="mt-3 text-muted-foreground">{state.message}</p>
+      </div>
+    );
+  }
+
+  const err = state.fieldErrors ?? {};
+
+  return (
+    <form action={formAction} className="space-y-6" noValidate>
+      <div className="grid gap-5 md:grid-cols-2">
+        <Field label="Name" htmlFor="name" error={err.name}>
+          <Input id="name" name="name" required autoComplete="name" />
+        </Field>
+        <Field label="Email" htmlFor="email" error={err.email}>
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+          />
+        </Field>
+      </div>
+
+      <Field
+        label="Phone (optional)"
+        htmlFor="phone"
+        error={err.phone}
+      >
+        <Input id="phone" name="phone" type="tel" autoComplete="tel" />
+      </Field>
+
+      <fieldset className="space-y-3">
+        <legend className="label-spaced text-muted-foreground">
+          You're inquiring as
+        </legend>
+        <div className="grid gap-3 md:grid-cols-2">
+          {audienceValues.map((v) => (
+            <label
+              key={v}
+              className="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 transition-colors hover:border-gold/60 has-[input:checked]:border-gold has-[input:checked]:bg-gold/5"
+            >
+              <input
+                type="radio"
+                name="audience"
+                value={v}
+                required
+                className="size-4 accent-gold"
+                defaultChecked={v === "individual"}
+              />
+              <span className="text-sm font-medium">{audienceLabels[v]}</span>
+            </label>
+          ))}
+        </div>
+        {err.audience && <FieldError>{err.audience}</FieldError>}
+      </fieldset>
+
+      <Field label="Rough budget" htmlFor="budget" error={err.budget}>
+        <select
+          id="budget"
+          name="budget"
+          defaultValue=""
+          required
+          className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
+        >
+          <option value="" disabled>
+            Pick a range
+          </option>
+          {budgetValues.map((v) => (
+            <option key={v} value={v}>
+              {budgetLabels[v]}
+            </option>
+          ))}
+        </select>
+      </Field>
+
+      <Field label="Tell us about the build" htmlFor="message" error={err.message}>
+        <Textarea
+          id="message"
+          name="message"
+          required
+          rows={6}
+          placeholder="Goals, space, what you've already got, what you've been driving — anything that helps us scope a good answer."
+        />
+      </Field>
+
+      {state.status === "error" && state.message && (
+        <div className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+          <AlertCircle className="mt-0.5 size-4 shrink-0" />
+          <span>{state.message}</span>
+        </div>
+      )}
+
+      <button
+        type="submit"
+        disabled={pending}
+        className={cn(
+          buttonVariants({ size: "lg" }),
+          "h-12 w-full bg-gold px-6 text-base text-white hover:bg-gold-soft md:w-auto",
+        )}
+      >
+        {pending ? "Sending…" : "Send inquiry"}
+      </button>
+
+      <p className="text-xs text-muted-foreground">
+        We'll get back to you within 24 hours. Prefer email?{" "}
+        <a
+          href="mailto:hello@trophysim.com"
+          className="font-medium text-gold underline underline-offset-4 hover:text-gold-soft"
+        >
+          hello@trophysim.com
+        </a>
+      </p>
+    </form>
+  );
+}
+
+function Field({
+  label,
+  htmlFor,
+  error,
+  children,
+}: {
+  label: string;
+  htmlFor: string;
+  error?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={htmlFor} className="label-spaced text-muted-foreground">
+        {label}
+      </Label>
+      {children}
+      {error && <FieldError>{error}</FieldError>}
+    </div>
+  );
+}
+
+function FieldError({ children }: { children: React.ReactNode }) {
+  return <p className="text-xs text-destructive">{children}</p>;
+}
