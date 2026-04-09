@@ -1,0 +1,74 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { Logo } from "@/components/brand/logo";
+import { buttonVariants } from "@/components/ui/button";
+import { site } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+export function Nav() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+        <Link href="/" className="flex items-center" aria-label="TrophySim — home">
+          <Logo />
+        </Link>
+
+        <nav className="hidden items-center gap-8 md:flex">
+          {site.nav.slice(0, -1).map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="label-spaced text-foreground/80 transition-colors hover:text-foreground"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Link
+            href="/contact"
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "bg-gold text-white hover:bg-gold-soft px-4",
+            )}
+          >
+            Get a quote
+          </Link>
+        </nav>
+
+        <button
+          type="button"
+          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-md border border-border"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? <X className="size-5" /> : <Menu className="size-5" />}
+        </button>
+      </div>
+
+      <div
+        className={cn(
+          "md:hidden border-t border-border/60 bg-background overflow-hidden transition-[max-height,opacity] duration-300",
+          open ? "max-h-80 opacity-100" : "max-h-0 opacity-0",
+        )}
+      >
+        <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-4">
+          {site.nav.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="label-spaced rounded-md px-3 py-3 text-foreground/80 hover:bg-muted hover:text-foreground"
+              onClick={() => setOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
+}
