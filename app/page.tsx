@@ -11,13 +11,13 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <BrandsMarquee />
       <WhatWeDo />
       <Audiences />
       <HowItWorks />
       <PackageTeaser />
       <Differentiators />
       <CtaBand />
+      <BrandsMarquee />
     </>
   );
 }
