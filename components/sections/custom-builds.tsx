@@ -1,0 +1,40 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Reveal } from "@/components/motion/reveal";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+export function CustomBuilds() {
+  return (
+    <section className="border-b border-border/60">
+      <div className="mx-auto max-w-6xl px-6 py-24">
+        <Reveal>
+          <div className="rounded-3xl border border-border/70 bg-card p-10 md:p-14">
+            <span className="label-spaced text-gold">Custom & enterprise</span>
+            <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl">
+              When the package isn't the point.
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
+              Multi-rig training facilities. Hospitality experiences.
+              Race-school fleets. Bespoke cockpits with motion. We scope each
+              engagement from scratch, deliver it as a single project, and
+              maintain it on a schedule that fits your operation.
+            </p>
+            <div className="mt-8">
+              <Link
+                href="/contact"
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "h-12 bg-gold px-6 text-base text-white hover:bg-gold-soft",
+                )}
+              >
+                Start a custom quote
+                <ArrowRight className="ml-1 size-4" />
+              </Link>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
