@@ -1,0 +1,53 @@
+import { Trophy, Building2 } from "lucide-react";
+import { Reveal } from "@/components/motion/reveal";
+
+const audiences = [
+  {
+    icon: Trophy,
+    label: "Individual enthusiasts",
+    title: "For drivers chasing their personal best.",
+    body: "Whether you're stepping up from a console wheel or building the dream cockpit you've sketched for years, we'll help you spend smart and skip the trial-and-error. You drive. We engineer.",
+  },
+  {
+    icon: Building2,
+    label: "Teams & enterprise",
+    title: "For motorsport programs, training facilities, and operators.",
+    body: "Multi-rig installs, fleet calibration, race-school deployments, hospitality experiences — we deliver consistent, professional builds at any scale, and we maintain them long after launch day.",
+  },
+];
+
+export function Audiences() {
+  return (
+    <section className="border-b border-border/60 bg-secondary/30">
+      <div className="mx-auto max-w-6xl px-6 py-24">
+        <Reveal className="max-w-2xl">
+          <span className="label-spaced text-gold">Who we serve</span>
+          <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl">
+            Two audiences. One standard.
+          </h2>
+        </Reveal>
+
+        <div className="mt-14 grid gap-6 md:grid-cols-2">
+          {audiences.map((a, i) => (
+            <Reveal key={a.label} delay={i * 0.08}>
+              <article className="group relative h-full rounded-2xl border border-border/70 bg-card p-8 transition-colors hover:border-gold/60">
+                <div className="mb-6 inline-flex size-12 items-center justify-center rounded-full bg-gold/10 text-gold">
+                  <a.icon className="size-6" />
+                </div>
+                <span className="label-spaced text-muted-foreground">
+                  {a.label}
+                </span>
+                <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight">
+                  {a.title}
+                </h3>
+                <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                  {a.body}
+                </p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
