@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
@@ -12,42 +11,25 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function Hero() {
   return (
     <section className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col justify-center overflow-hidden bg-carbon text-white">
-      {/* Atmospheric gold glow — drifts upper-left, like a low sun */}
+      {/* Lower-left glow — warm wash behind the CTA area */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 -left-40 -z-10 h-[820px] w-[820px] rounded-full bg-[radial-gradient(circle_at_center,rgba(186,117,23,0.26)_0%,rgba(186,117,23,0)_60%)]"
-      />
-      {/* Counter-glow — bottom-right, dimmer, balances the diagonal */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-60 -right-40 -z-10 h-[760px] w-[760px] rounded-full bg-[radial-gradient(circle_at_center,rgba(186,117,23,0.14)_0%,rgba(186,117,23,0)_60%)]"
+        className="pointer-events-none absolute -bottom-[900px] -left-[900px] -z-10 h-[1800px] w-[1800px] rounded-full bg-[radial-gradient(circle_at_center,rgba(186,117,23,0.22)_0%,rgba(186,117,23,0)_60%)]"
       />
 
       {/* Hero rig photo — black bg vanishes via mix-blend-mode: lighten */}
-      <motion.div
+      <div
         aria-hidden
-        initial={{ opacity: 0, scale: 1.04 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.4, delay: 0.4, ease }}
-        className="pointer-events-none absolute bottom-0 right-0 hidden w-[52%] max-w-[680px] md:block"
+        className="pointer-events-none absolute bottom-12 right-8 hidden aspect-[3/2] w-[52%] max-w-[680px] animate-fade-in [animation-delay:0.4s] [animation-fill-mode:backwards] md:block"
         style={{
-          maskImage:
-            "linear-gradient(to right, transparent 0%, black 25%), linear-gradient(to top, black 20%, transparent 92%)",
-          WebkitMaskImage:
-            "linear-gradient(to right, transparent 0%, black 25%), linear-gradient(to top, black 20%, transparent 92%)",
-          maskComposite: "intersect",
-          WebkitMaskComposite: "source-in",
+          backgroundImage: "url(/hero-rig.png)",
+          backgroundColor: "#111111",
+          backgroundBlendMode: "lighten",
+          backgroundSize: "contain",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
         }}
-      >
-        <Image
-          src="/hero-rig.png"
-          alt=""
-          width={900}
-          height={600}
-          className="h-auto w-full mix-blend-lighten opacity-75"
-          priority
-        />
-      </motion.div>
+      />
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-10 px-6 py-24 md:py-32">
         <motion.span
