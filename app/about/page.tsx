@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Cog, Cpu, Globe } from "lucide-react";
 import { LinkedInIcon } from "@/components/icons/social";
-import { canonical } from "@/lib/seo";
+import { founders } from "@/lib/founders";
+import { canonical, jsonLdScript, personJsonLd } from "@/lib/seo";
 import { PageHeader } from "@/components/sections/page-header";
 import { Reveal } from "@/components/motion/reveal";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -28,6 +29,13 @@ export default function AboutPage() {
       <BackedByLSR />
       <Philosophy />
       <CtaBand />
+      {founders.map((founder) => (
+        <script
+          key={founder.id}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={jsonLdScript(personJsonLd(founder))}
+        />
+      ))}
     </>
   );
 }

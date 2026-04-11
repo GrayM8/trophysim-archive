@@ -1,4 +1,5 @@
 import type { FaqEntry } from "@/lib/faq";
+import type { Founder } from "@/lib/founders";
 import type { Tier } from "@/lib/tiers";
 import { site } from "@/lib/site";
 
@@ -48,6 +49,32 @@ export function websiteJsonLd() {
     name: site.name,
     url: siteUrl,
     description: site.description,
+  };
+}
+
+/**
+ * Person schema — one per founder. Each Person worksFor the Organization
+ * (linked via @id) and references LinkedIn + personal site via sameAs,
+ * which strengthens E-E-A-T signals for the business as a whole.
+ */
+export function personJsonLd(founder: Founder) {
+  const sameAs = [founder.linkedin];
+  if (founder.website) sameAs.push(founder.website);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${siteUrl}/about#${founder.id}`,
+    name: founder.name,
+    jobTitle: founder.jobTitle,
+    url: founder.website ?? founder.linkedin,
+    image: `${siteUrl}/icon`,
+    worksFor: { "@id": `${siteUrl}/#business` },
+    sameAs,
+    alumniOf: founder.alumniOf.map((org) => ({
+      "@type": "Organization",
+      name: org,
+    })),
   };
 }
 

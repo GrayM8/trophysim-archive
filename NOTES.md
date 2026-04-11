@@ -22,6 +22,16 @@ or left for Mark/Gray to revisit. Trim entries as they're resolved.
   unlocks Google Business Profile and substantially boosts local SEO.
 - **Business phone.** No phone yet. Add `telephone` field to the same schema
   once provisioned. Could be a Google Voice number to start.
+- **Founder headshots.** Person schema `image` field currently uses the
+  TrophySim favicon as a placeholder. When real headshots exist, drop them at
+  `public/founders/mark.jpg` and `public/founders/gray.jpg` and update the
+  `image` field in `lib/seo.ts` → `personJsonLd()`. Real face photos are a
+  significant E-E-A-T trust signal.
+- **Person `knowsAbout`.** Could enrich each founder schema with topical
+  expertise tags (sim racing, force-feedback calibration, telemetry, etc.)
+  in `lib/founders.ts`. Helps niche topical relevance.
+- **Person `hasOccupation`.** More granular than `jobTitle`. Worth adding
+  alongside any future expansion of the About page.
 
 ## URGENT — TrophySim company LinkedIn page
 
