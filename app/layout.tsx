@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { Grain } from "@/components/effects/grain";
+import { Analytics } from "@vercel/analytics/next";
 import {
   jsonLdScript,
   organizationJsonLd,
@@ -83,6 +84,7 @@ export default function RootLayout({
         <Nav />
         <div className="flex-1 flex flex-col">{children}</div>
         <Footer />
+        <Analytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={jsonLdScript(organizationJsonLd())}
