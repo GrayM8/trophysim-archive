@@ -33,9 +33,24 @@ export function organizationJsonLd() {
       addressRegion: "TX",
       addressCountry: "US",
     },
-    areaServed: {
-      "@type": "State",
-      name: "Texas",
+    areaServed: [
+      { "@type": "State", name: "Texas" },
+      { "@type": "City", name: "Austin", containedInPlace: { "@type": "State", name: "Texas" } },
+      { "@type": "City", name: "Houston", containedInPlace: { "@type": "State", name: "Texas" } },
+      { "@type": "City", name: "Dallas", containedInPlace: { "@type": "State", name: "Texas" } },
+      { "@type": "City", name: "Fort Worth", containedInPlace: { "@type": "State", name: "Texas" } },
+      { "@type": "City", name: "San Antonio", containedInPlace: { "@type": "State", name: "Texas" } },
+    ],
+    serviceArea: {
+      "@type": "GeoCircle",
+      geoMidpoint: {
+        "@type": "GeoCoordinates",
+        latitude: 30.2672,
+        longitude: -97.7431,
+      },
+      geoRadius: 400000,
+      description:
+        "Direct service across Texas. Travel-on-request for commercial multi-rig and enterprise installs nationwide.",
     },
     sameAs: site.social.map((s) => s.href),
     priceRange: "$$$",
