@@ -5,13 +5,12 @@ import { useTheme } from "@/components/theme-provider";
 
 export function ThemeToggle() {
   const { resolved, setTheme, theme } = useTheme();
+  const isDark = resolved === "dark";
 
   function cycle() {
     if (theme === "system") {
-      // First click: lock to the opposite of current system pref
-      setTheme(resolved === "dark" ? "light" : "dark");
+      setTheme(isDark ? "light" : "dark");
     } else {
-      // Already locked: go back to system
       setTheme("system");
     }
   }
@@ -19,15 +18,17 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
+      role="switch"
+      aria-checked={isDark}
+      aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
       onClick={cycle}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border/60 text-foreground/70 transition-colors hover:bg-muted hover:text-foreground"
-      aria-label={`Switch to ${resolved === "dark" ? "light" : "dark"} mode`}
+      className="relative inline-flex h-9 w-14 shrink-0 items-center rounded-sm border border-border/60 bg-muted transition-colors duration-300 hover:border-gold/60"
     >
-      {resolved === "dark" ? (
-        <Sun className="size-4" />
-      ) : (
-        <Moon className="size-4" />
-      )}
+      <span
+        className={`absolute left-0.5 flex size-7 items-center justify-center rounded-sm border border-border/60 bg-background text-foreground/70 shadow-sm transition-transform duration-300 ${isDark ? "translate-x-[1.375rem]" : "translate-x-0"}`}
+      >
+        {isDark ? <Moon className="size-3" /> : <Sun className="size-3" />}
+      </span>
     </button>
   );
 }

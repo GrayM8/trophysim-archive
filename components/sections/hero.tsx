@@ -69,22 +69,17 @@ export function Hero() {
         >
           <Link
             href="/contact"
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "h-12 bg-gold px-6 text-base text-white hover:bg-gold-soft",
-            )}
+            className="group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-sm border border-gold bg-gold px-8 text-base font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold"
           >
             Get a quote
-            <ArrowRight className="ml-1 size-4" />
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </Link>
           <Link
             href="/services"
-            className={cn(
-              buttonVariants({ variant: "outline", size: "lg" }),
-              "h-12 px-6 text-base",
-            )}
+            className="group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-sm border border-border px-8 text-base font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground"
           >
-            See what we build
+            <span className="absolute inset-y-0 left-0 w-0 bg-gold/10 transition-all group-hover:w-full" />
+            <span className="relative">See what we build</span>
           </Link>
         </motion.div>
       </div>

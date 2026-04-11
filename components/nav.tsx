@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
@@ -32,12 +32,10 @@ export function Nav() {
           <ThemeToggle />
           <Link
             href="/contact"
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "bg-gold text-white hover:bg-gold-soft px-4",
-            )}
+            className="group inline-flex h-9 items-center gap-2 rounded-sm border border-gold bg-gold px-5 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold"
           >
             Get a quote
+            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
           </Link>
         </nav>
 
