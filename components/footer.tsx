@@ -1,6 +1,34 @@
 import Link from "next/link";
+import { Mail } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
+import { InstagramIcon, LinkedInIcon } from "@/components/icons/social";
 import { site } from "@/lib/site";
+
+function USFlag({ className }: { className?: string }) {
+  // 13 stripes (7 red, 6 white) + blue canton over top 7 stripes (~46% width)
+  const stripeH = 100 / 13;
+  return (
+    <svg
+      viewBox="0 0 190 100"
+      aria-label="United States"
+      className={className}
+      shapeRendering="crispEdges"
+    >
+      <rect width="190" height="100" fill="#b22234" />
+      {[1, 3, 5, 7, 9, 11].map((i) => (
+        <rect
+          key={i}
+          x="0"
+          y={i * stripeH}
+          width="190"
+          height={stripeH}
+          fill="#ffffff"
+        />
+      ))}
+      <rect width="76" height={stripeH * 7} fill="#3c3b6e" />
+    </svg>
+  );
+}
 
 export function Footer() {
   return (
@@ -30,11 +58,31 @@ export function Footer() {
           <span className="label-spaced text-muted-foreground">Contact</span>
           <a
             href={`mailto:${site.email.contact}`}
-            className="text-sm text-foreground/80 hover:text-foreground"
+            className="inline-flex items-center gap-2 text-sm text-foreground/80 hover:text-foreground"
           >
+            <Mail className="size-4" />
             {site.email.contact}
           </a>
-          <span className="text-sm text-muted-foreground">{site.domains.primary}</span>
+          {site.social.length > 0 && (
+            <div className="mt-2 flex items-center gap-3">
+              {site.social.map((s) => (
+                <a
+                  key={s.href}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className="inline-flex size-9 items-center justify-center rounded-sm border border-border/60 text-foreground/70 transition-colors hover:border-gold hover:text-gold"
+                >
+                  {s.icon === "instagram" ? (
+                    <InstagramIcon className="size-4" />
+                  ) : (
+                    <LinkedInIcon className="size-4" />
+                  )}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -43,7 +91,10 @@ export function Footer() {
           <span>
             © {new Date().getFullYear()} {site.legalName}. All rights reserved.
           </span>
-          <span className="label-spaced">Texas · USA</span>
+          <span className="label-spaced inline-flex items-center gap-2">
+            Austin, Texas
+            <USFlag className="h-4 w-auto" />
+          </span>
         </div>
       </div>
     </footer>

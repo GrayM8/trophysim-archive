@@ -13,6 +13,13 @@ or left for Mark/Gray to revisit. Trim entries as they're resolved.
 - Price ranges from Mark's spec sheet are **NOT** shown on the site (per the
   Website Vision exclusion of pricing) — internal only.
 
+## URGENT — TrophySim company LinkedIn page
+
+The footer LinkedIn icon currently links to **Mark's personal profile** as a
+placeholder. We need to create the TrophySim company LinkedIn page ASAP and
+swap the URL in `lib/site.ts` (`social` array). Look for the TODO comment
+next to the LinkedIn entry.
+
 ## Brand assets
 
 - **Logo SVG is missing.** I'm rendering the logo as a pure-type wordmark
