@@ -7,6 +7,12 @@ export function CtaBand() {
     <section className="relative isolate overflow-hidden bg-carbon text-white">
       <div
         aria-hidden
+        className="absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-25 blur-[0.5px]"
+        style={{ backgroundImage: "url(/gal_04.jpeg)" }}
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-carbon via-carbon/85 to-carbon/60" />
+      <div
+        aria-hidden
         className="pointer-events-none absolute -bottom-[900px] -right-[900px] -z-10 h-[1800px] w-[1800px] rounded-full bg-[radial-gradient(circle_at_center,rgba(186,117,23,0.14)_0%,rgba(186,117,23,0)_60%)]"
       />
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-start gap-8 px-6 py-20 md:flex-row md:items-center md:justify-between md:py-24">
