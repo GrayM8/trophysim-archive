@@ -9,7 +9,7 @@ const steps = [
   {
     n: "02",
     title: "Source & build",
-    body: "We procure every component, manage the lead times, and assemble the rig to spec. You don't chase invoices, ship returns, or wonder which firmware version to flash.",
+    body: "We procure every component, manage the lead times, and assemble the rig to spec. You don\u2019t chase invoices, ship returns, or wonder which firmware version to flash.",
   },
   {
     n: "03",
@@ -29,22 +29,39 @@ export function HowItWorks() {
           </h2>
         </Reveal>
 
-        <ol className="mt-14 grid gap-6 md:grid-cols-3">
-          {steps.map((s, i) => (
-            <Reveal key={s.n} delay={i * 0.08}>
-              <li className="relative h-full rounded-2xl border border-border/70 bg-card p-8">
-                <span className="font-display text-5xl font-semibold text-gold/80">
-                  {s.n}
-                </span>
-                <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight">
-                  {s.title}
-                </h3>
-                <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-                  {s.body}
-                </p>
-              </li>
-            </Reveal>
-          ))}
+        <ol className="relative mt-14">
+          {/* Vertical timeline rail — visible on md+ */}
+          {/* Timeline rail — stops at the last node's center */}
+          <div
+            aria-hidden
+            className="absolute left-[1.65rem] top-2 hidden w-px bg-border/80 md:block"
+            style={{ height: "calc(100% - 5rem)" }}
+          />
+
+          <div className="space-y-10 md:space-y-12">
+            {steps.map((s, i) => (
+              <Reveal key={s.n} delay={i * 0.1}>
+                <li className="relative flex gap-6 md:gap-10">
+                  {/* Timeline node */}
+                  <div className="relative z-10 flex shrink-0 flex-col items-center">
+                    <div className="flex size-[3.3rem] items-center justify-center rounded-full border-2 border-gold/60 bg-background font-display text-lg font-semibold text-gold">
+                      {s.n}
+                    </div>
+                  </div>
+
+                  {/* Content */}
+                  <div className="flex-1 pb-2">
+                    <h3 className="font-display text-2xl font-semibold tracking-tight">
+                      {s.title}
+                    </h3>
+                    <p className="mt-2 max-w-xl text-base leading-relaxed text-muted-foreground">
+                      {s.body}
+                    </p>
+                  </div>
+                </li>
+              </Reveal>
+            ))}
+          </div>
         </ol>
       </div>
     </section>
