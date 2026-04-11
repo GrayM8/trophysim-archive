@@ -34,6 +34,7 @@ export function organizationJsonLd() {
       "@type": "State",
       name: "Texas",
     },
+    sameAs: site.social.map((s) => s.href),
     priceRange: "$$$",
   };
 }
