@@ -8,6 +8,7 @@ export type ContactState = {
   status: "idle" | "success" | "error";
   message?: string;
   fieldErrors?: Record<string, string>;
+  values?: Record<string, string>;
 };
 
 export async function submitContact(
@@ -34,6 +35,14 @@ export async function submitContact(
       status: "error",
       message: "Please fix the highlighted fields.",
       fieldErrors,
+      values: {
+        name: String(raw.name ?? ""),
+        email: String(raw.email ?? ""),
+        phone: String(raw.phone ?? ""),
+        audience: String(raw.audience ?? ""),
+        budget: String(raw.budget ?? ""),
+        message: String(raw.message ?? ""),
+      },
     };
   }
 

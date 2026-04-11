@@ -34,12 +34,13 @@ export function ContactForm() {
   }
 
   const err = state.fieldErrors ?? {};
+  const val = state.values ?? {};
 
   return (
-    <form action={formAction} className="space-y-6" noValidate>
+    <form key={state.status === "error" ? JSON.stringify(val) : "idle"} action={formAction} className="space-y-6" noValidate>
       <div className="grid gap-5 md:grid-cols-2">
         <Field label="Name" htmlFor="name" error={err.name}>
-          <Input id="name" name="name" required autoComplete="name" />
+          <Input id="name" name="name" required autoComplete="name" defaultValue={val.name} placeholder="John Smith" />
         </Field>
         <Field label="Email" htmlFor="email" error={err.email}>
           <Input
@@ -48,6 +49,8 @@ export function ContactForm() {
             type="email"
             required
             autoComplete="email"
+            defaultValue={val.email}
+            placeholder="john@company.com"
           />
         </Field>
       </div>
@@ -57,7 +60,7 @@ export function ContactForm() {
         htmlFor="phone"
         error={err.phone}
       >
-        <Input id="phone" name="phone" type="tel" autoComplete="tel" />
+        <Input id="phone" name="phone" type="tel" autoComplete="tel" defaultValue={val.phone} placeholder="(512) 555-0100" />
       </Field>
 
       <fieldset className="space-y-3">
@@ -76,7 +79,7 @@ export function ContactForm() {
                 value={v}
                 required
                 className="size-4 accent-gold"
-                defaultChecked={v === "individual"}
+                defaultChecked={val.audience ? val.audience === v : v === "individual"}
               />
               <span className="text-sm font-medium">{audienceLabels[v]}</span>
             </label>
@@ -87,9 +90,10 @@ export function ContactForm() {
 
       <Field label="Rough budget" htmlFor="budget" error={err.budget}>
         <select
+          key={val.budget ?? "empty"}
           id="budget"
           name="budget"
-          defaultValue=""
+          defaultValue={val.budget ?? ""}
           required
           className="h-10 w-full rounded-sm border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
         >
@@ -109,6 +113,7 @@ export function ContactForm() {
           id="message"
           name="message"
           required
+          defaultValue={val.message}
           rows={6}
           placeholder="Goals, space, what you've already got, what you've been driving — anything that helps us scope a good answer."
         />
