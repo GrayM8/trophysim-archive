@@ -17,14 +17,12 @@ export function Hero() {
         className="pointer-events-none absolute -bottom-[900px] -left-[900px] -z-10 h-[1800px] w-[1800px] rounded-full bg-[radial-gradient(circle_at_center,rgba(186,117,23,0.22)_0%,rgba(186,117,23,0)_60%)]"
       />
 
-      {/* Hero rig photo — blend mode adapts to theme */}
+      {/* Hero rig photo — transparent PNG, works in both themes */}
       <div
         aria-hidden
         className="pointer-events-none absolute bottom-12 right-8 hidden aspect-[3/2] w-[52%] max-w-[680px] animate-fade-in [animation-delay:0.4s] [animation-fill-mode:backwards] md:block"
         style={{
           backgroundImage: "url(/hero-rig.png)",
-          backgroundColor: "var(--background)",
-          backgroundBlendMode: "lighten",
           backgroundSize: "contain",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
