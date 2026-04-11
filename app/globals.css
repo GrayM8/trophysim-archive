@@ -201,4 +201,24 @@
     letter-spacing: 0.2em;
     font-size: 0.75rem;
   }
+
+  /* Scrollbar — thin, gold accent on carbon */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--brand-titanium);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--brand-gold);
+  }
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--brand-titanium) transparent;
+  }
 }
