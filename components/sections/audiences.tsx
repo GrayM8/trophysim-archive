@@ -18,7 +18,11 @@ const audiences = [
 
 export function Audiences() {
   return (
-    <section className="border-b border-border/60 bg-secondary/30">
+    <section className="relative overflow-hidden border-b border-border/60 bg-secondary/30">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -bottom-[900px] -right-[900px] -z-10 h-[1800px] w-[1800px] rounded-full bg-[radial-gradient(circle_at_center,rgba(186,117,23,0.12)_0%,rgba(186,117,23,0)_60%)]"
+      />
       <div className="mx-auto max-w-6xl px-6 py-24">
         <Reveal className="max-w-2xl">
           <span className="label-spaced text-gold">Who we serve</span>
