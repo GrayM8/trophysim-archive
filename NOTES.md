@@ -13,6 +13,16 @@ or left for Mark/Gray to revisit. Trim entries as they're resolved.
 - Price ranges from Mark's spec sheet are **NOT** shown on the site (per the
   Website Vision exclusion of pricing) — internal only.
 
+## SEO follow-ups (need from Mark/Gray)
+
+- **Real street address.** LocalBusiness schema currently uses Austin city only
+  (no street). Once we have a real address (a virtual mailbox like Earth Class
+  Mail / Anytime Mailbox at ~$20/mo, or a real office) update
+  `lib/seo.ts` → `organizationJsonLd()` → `address.streetAddress`. This
+  unlocks Google Business Profile and substantially boosts local SEO.
+- **Business phone.** No phone yet. Add `telephone` field to the same schema
+  once provisioned. Could be a Google Voice number to start.
+
 ## URGENT — TrophySim company LinkedIn page
 
 The footer LinkedIn icon currently links to **Mark's personal profile** as a

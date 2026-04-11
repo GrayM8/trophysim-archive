@@ -6,19 +6,27 @@ export const siteUrl =
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "ProfessionalService",
+    "@id": `${siteUrl}/#business`,
     name: site.name,
     legalName: site.legalName,
     url: siteUrl,
     logo: `${siteUrl}/icon`,
+    image: `${siteUrl}/opengraph-image`,
     slogan: site.tagline,
     description: site.description,
     email: site.email.contact,
     address: {
       "@type": "PostalAddress",
+      addressLocality: "Austin",
       addressRegion: "TX",
       addressCountry: "US",
     },
+    areaServed: {
+      "@type": "State",
+      name: "Texas",
+    },
+    priceRange: "$$$",
   };
 }
 
