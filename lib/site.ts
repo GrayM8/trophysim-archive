@@ -4,10 +4,11 @@ export const site = {
   tagline: "Championship standard, delivered.",
   description:
     "TrophySim designs, sources, installs, and calibrates professional sim racing systems for motorsport teams, training facilities, and enterprise clients.",
-  url: "https://trophysim.com",
+  url: "https://www.trophysim.com",
   domains: {
     primary: "trophysim.com",
     feeder: "trophysimsolutions.com",
+    sending: "notify.trophysim.com",
   },
   email: {
     contact: "hello@trophysim.com",

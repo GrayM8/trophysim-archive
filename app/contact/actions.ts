@@ -61,7 +61,7 @@ export async function submitContact(
 
   try {
     const resend = new Resend(apiKey);
-    const fromAddress = `${site.name} <hello@${site.domains.primary}>`;
+    const fromAddress = `${site.name} <noreply@${site.domains.sending}>`;
     const subject = `New ${data.audience} inquiry — ${data.name}`;
 
     const internalBody = [

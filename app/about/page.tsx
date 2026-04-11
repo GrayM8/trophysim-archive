@@ -235,23 +235,42 @@ function BackedByLSR() {
     <section className="border-b border-border/60">
       <div className="mx-auto max-w-6xl px-6 py-24">
         <Reveal>
-          <div className="rounded-sm border border-border/70 border-l-2 border-l-gold bg-card p-10 md:p-14">
-            <span className="label-spaced text-gold">The bench</span>
-            <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl">
-              Backed by the Longhorn Sim Racing team.
-            </h2>
-            <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
-              TrophySim isn&rsquo;t just two people. For multi-rig installs
-              and larger jobs, we draw on the trusted bench of officers and
-              members at{" "}
-              <BodyLink href="https://www.longhornsimracing.org/">
-                Longhorn Sim Racing
-              </BodyLink>{" "}
-              — engineers, drivers, and builders who already know the
-              hardware, the software, and what a rig is supposed to feel
-              like. Every TrophySim install is staffed by people we&rsquo;d
-              put in our own seat.
-            </p>
+          <div className="rounded-sm border border-border/70 border-b-2 border-b-gold bg-card p-10 md:p-14">
+            <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
+              <div>
+                <span className="label-spaced text-gold">The bench</span>
+                <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl">
+                  Backed by the Longhorn Sim Racing team.
+                </h2>
+                <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
+                  TrophySim isn&rsquo;t just two people. For multi-rig
+                  installs and larger jobs, we draw on the trusted bench of
+                  officers and members at{" "}
+                  <BodyLink href="https://www.longhornsimracing.org/">
+                    Longhorn Sim Racing
+                  </BodyLink>{" "}
+                  — engineers, drivers, and builders who already know the
+                  hardware, the software, and what a rig is supposed to feel
+                  like. Every TrophySim install is staffed by people
+                  we&rsquo;d put in our own seat.
+                </p>
+              </div>
+              <a
+                href="https://www.longhornsimracing.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Longhorn Sim Racing"
+                className="hidden shrink-0 transition-transform hover:scale-105 md:block"
+              >
+                <img
+                  src="/lsr-logo.png"
+                  alt="Longhorn Sim Racing"
+                  width={566}
+                  height={566}
+                  className="size-40 invert dark:invert-0 lg:size-48"
+                />
+              </a>
+            </div>
           </div>
         </Reveal>
       </div>
