@@ -4,15 +4,34 @@ export function PageHeader({
   eyebrow,
   title,
   intro,
+  backgroundImage,
 }: {
   eyebrow: string;
   title: string;
   intro?: string;
+  backgroundImage?: string;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-border/60 bg-gradient-to-b from-background via-background to-secondary/40">
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-[radial-gradient(ellipse_at_top,_var(--color-gold)/12%_0%,_transparent_60%)]" />
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-20 md:py-28">
+    <section
+      className={
+        backgroundImage
+          ? "relative isolate overflow-hidden border-b border-border/60 bg-carbon text-white"
+          : "relative overflow-hidden border-b border-border/60 bg-gradient-to-b from-background via-background to-secondary/40"
+      }
+    >
+      {backgroundImage ? (
+        <>
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-30 blur-[2px]"
+            style={{ backgroundImage: `url(${backgroundImage})` }}
+          />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-carbon via-carbon/80 to-carbon/40" />
+        </>
+      ) : (
+        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-[radial-gradient(ellipse_at_top,_var(--color-gold)/12%_0%,_transparent_60%)]" />
+      )}
+      <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-6 py-20 md:py-28">
         <Reveal>
           <span className="label-spaced text-gold">{eyebrow}</span>
         </Reveal>

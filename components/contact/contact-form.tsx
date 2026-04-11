@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { CheckCircle2, AlertCircle } from "lucide-react";
+import { CheckCircle2, AlertCircle, Mail } from "lucide-react";
 import { submitContact, type ContactState } from "@/app/contact/actions";
 import { budgetLabels, audienceValues, budgetValues } from "@/lib/schemas";
 import { Input } from "@/components/ui/input";
@@ -68,7 +68,7 @@ export function ContactForm() {
           {audienceValues.map((v) => (
             <label
               key={v}
-              className="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 transition-colors hover:border-gold/60 has-[input:checked]:border-gold has-[input:checked]:bg-gold/5"
+              className="flex cursor-pointer items-center gap-3 rounded-sm border border-border bg-card px-4 py-3 transition-colors hover:border-gold/60 has-[input:checked]:border-gold has-[input:checked]:bg-gold/5"
             >
               <input
                 type="radio"
@@ -91,7 +91,7 @@ export function ContactForm() {
           name="budget"
           defaultValue=""
           required
-          className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
+          className="h-10 w-full rounded-sm border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
         >
           <option value="" disabled>
             Pick a range
@@ -115,7 +115,7 @@ export function ContactForm() {
       </Field>
 
       {state.status === "error" && state.message && (
-        <div className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+        <div className="flex items-start gap-2 rounded-sm border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm text-destructive">
           <AlertCircle className="mt-0.5 size-4 shrink-0" />
           <span>{state.message}</span>
         </div>
@@ -127,6 +127,7 @@ export function ContactForm() {
         className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-sm border border-gold bg-gold px-8 text-base font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold disabled:opacity-50 md:w-auto"
       >
         {pending ? "Sending…" : "Send inquiry"}
+        <Mail className="size-4" />
       </button>
 
       <p className="text-xs text-muted-foreground">

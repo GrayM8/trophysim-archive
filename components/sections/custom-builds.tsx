@@ -7,7 +7,7 @@ export function CustomBuilds() {
     <section className="border-b border-border/60">
       <div className="mx-auto max-w-6xl px-6 py-24">
         <Reveal>
-          <div className="rounded-sm border border-border/70 bg-card p-10 md:p-14">
+          <div className="rounded-sm border border-border/70 border-b-gold border-b-2 bg-card p-10 md:p-14">
             <span className="label-spaced text-gold">Custom & enterprise</span>
             <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl">
               When the package isn&rsquo;t the point.

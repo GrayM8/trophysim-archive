@@ -18,6 +18,7 @@ export default function ContactPage() {
         eyebrow="Get a quote"
         title="Tell us what you want to drive."
         intro="Share a few details and we'll come back with a clear recommendation — typically within 24 hours."
+        backgroundImage="/lsr-hero2.webp"
       />
 
       <section className="border-b border-border/60">
@@ -27,7 +28,7 @@ export default function ContactPage() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <aside className="space-y-8 rounded-2xl border border-border/70 bg-card p-8">
+            <aside className="space-y-8 rounded-sm border border-border/70 bg-card p-8">
               <div>
                 <span className="label-spaced text-gold">Direct contact</span>
                 <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight">

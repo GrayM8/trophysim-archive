@@ -19,6 +19,7 @@ export default function ServicesPage() {
       <PageHeader
         eyebrow="Services"
         title="Everything between the idea and the apex."
+        backgroundImage="/lsr-hero.webp"
         intro="We design, source, install, and calibrate professional sim racing systems for individual drivers and enterprise clients. One contact, one quote, one rig dialed in to spec."
       />
       <ServicesBreakdown />
