@@ -3,6 +3,7 @@ import { Barlow, Barlow_Condensed } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { BrandsMarquee } from "@/components/sections/brands-marquee";
 import { Grain } from "@/components/effects/grain";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Analytics } from "@vercel/analytics/next";
@@ -85,6 +86,7 @@ export default function RootLayout({
           <Grain />
           <Nav />
           <div className="flex-1 flex flex-col">{children}</div>
+          <BrandsMarquee />
           <Footer />
         </ThemeProvider>
         <Analytics />

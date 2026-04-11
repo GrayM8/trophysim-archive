@@ -21,7 +21,7 @@
   --tracking-spaced: 0.2em;
 
   /* Animations */
-  --animate-marquee: marquee 42s linear infinite;
+  --animate-marquee: marquee 70s linear infinite;
 
   --animate-fade-in: fade-in 1.4s ease-out;
 
