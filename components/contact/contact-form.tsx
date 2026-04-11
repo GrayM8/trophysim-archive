@@ -7,8 +7,6 @@ import { budgetLabels, audienceValues, budgetValues } from "@/lib/schemas";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 const initialState: ContactState = { status: "idle" };
 
@@ -126,10 +124,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={pending}
-        className={cn(
-          buttonVariants({ size: "lg" }),
-          "h-12 w-full bg-gold px-6 text-base text-white hover:bg-gold-soft md:w-auto",
-        )}
+        className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-sm border border-gold bg-gold px-8 text-base font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold disabled:opacity-50 md:w-auto"
       >
         {pending ? "Sending…" : "Send inquiry"}
       </button>

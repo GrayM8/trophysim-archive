@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 export function CtaBand() {
   return (
@@ -26,13 +24,10 @@ export function CtaBand() {
         <Reveal delay={0.1}>
           <Link
             href="/contact"
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "h-12 bg-gold px-6 text-base text-white hover:bg-gold-soft",
-            )}
+            className="group inline-flex h-12 items-center gap-2 rounded-sm border border-gold bg-gold px-8 text-base font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold"
           >
             Get a quote
-            <ArrowRight className="ml-1 size-4" />
+            <ArrowRight className="ml-1 size-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </Reveal>
       </div>
