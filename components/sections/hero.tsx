@@ -10,20 +10,20 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col justify-center overflow-hidden bg-carbon text-white">
+    <section className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col justify-center overflow-hidden bg-background text-foreground">
       {/* Lower-left glow — warm wash behind the CTA area */}
       <div
         aria-hidden
         className="pointer-events-none absolute -bottom-[900px] -left-[900px] -z-10 h-[1800px] w-[1800px] rounded-full bg-[radial-gradient(circle_at_center,rgba(186,117,23,0.22)_0%,rgba(186,117,23,0)_60%)]"
       />
 
-      {/* Hero rig photo — black bg vanishes via mix-blend-mode: lighten */}
+      {/* Hero rig photo — blend mode adapts to theme */}
       <div
         aria-hidden
         className="pointer-events-none absolute bottom-12 right-8 hidden aspect-[3/2] w-[52%] max-w-[680px] animate-fade-in [animation-delay:0.4s] [animation-fill-mode:backwards] md:block"
         style={{
           backgroundImage: "url(/hero-rig.png)",
-          backgroundColor: "#111111",
+          backgroundColor: "var(--background)",
           backgroundBlendMode: "lighten",
           backgroundSize: "contain",
           backgroundPosition: "center",
@@ -56,7 +56,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2, ease }}
-          className="max-w-2xl text-lg text-white/70 md:text-xl"
+          className="max-w-2xl text-lg text-muted-foreground md:text-xl"
         >
           We design, source, install, and calibrate professional sim racing
           systems for enthusiasts and enterprise clients. One call. One team.
@@ -83,7 +83,7 @@ export function Hero() {
             href="/services"
             className={cn(
               buttonVariants({ variant: "outline", size: "lg" }),
-              "h-12 border-white/20 bg-transparent px-6 text-base text-white hover:bg-white/10 hover:text-white",
+              "h-12 px-6 text-base",
             )}
           >
             See what we build
@@ -97,7 +97,7 @@ export function Hero() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 1.1, ease }}
-        className="pointer-events-none absolute inset-x-0 bottom-8 flex flex-col items-center gap-2 text-white/40"
+        className="pointer-events-none absolute inset-x-0 bottom-8 flex flex-col items-center gap-2 text-muted-foreground/50"
       >
         <span className="label-spaced text-[10px]">Scroll</span>
         <motion.span
@@ -117,8 +117,7 @@ export function Hero() {
 
 /**
  * "delivered" — the gold accent word with a hand-drawn SVG underline that
- * draws in after the headline lands. Uses a slightly wavy quadratic bezier
- * so it reads as gestural, not a hairline rule.
+ * draws in after the headline lands. Uses a single bowed quadratic bezier.
  */
 function DeliveredWord() {
   return (

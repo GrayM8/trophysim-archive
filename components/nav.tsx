@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -28,6 +29,7 @@ export function Nav() {
               {item.label}
             </Link>
           ))}
+          <ThemeToggle />
           <Link
             href="/contact"
             className={cn(

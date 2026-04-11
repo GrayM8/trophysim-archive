@@ -158,8 +158,11 @@
   --sidebar-ring: #ba7517;
 }
 
+/* System-preference fallback — applies dark when no .dark class is set
+   AND the user's OS prefers dark. Once the theme provider hydrates, it
+   manages the .dark class directly and this becomes a no-op. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(.light) {
     --background: #0b0b0b;
     --foreground: #f5f4ef;
     --card: #141413;
