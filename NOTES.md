@@ -27,6 +27,11 @@ or left for Mark/Gray to revisit. Trim entries as they're resolved.
   `public/founders/mark.jpg` and `public/founders/gray.jpg` and update the
   `image` field in `lib/seo.ts` → `personJsonLd()`. Real face photos are a
   significant E-E-A-T trust signal.
+- **OG images need a visual upgrade.** Current per-page OG cards in
+  `lib/og.tsx` use the simple gradient + type template (no photo). When real
+  install photography or rig screenshots exist, revisit `lib/og.tsx` to
+  layer them in so the social previews match the rest of the site
+  aesthetic.
 - **Person `knowsAbout`.** Could enrich each founder schema with topical
   expertise tags (sim racing, force-feedback calibration, telemetry, etc.)
   in `lib/founders.ts`. Helps niche topical relevance.
