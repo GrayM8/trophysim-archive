@@ -23,10 +23,10 @@ export function PageHeader({
         <>
           <div
             aria-hidden
-            className="absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-30 blur-[2px]"
+            className="absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-45 blur-[0.25px]"
             style={{ backgroundImage: `url(${backgroundImage})` }}
           />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-carbon via-carbon/80 to-carbon/40" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-carbon/90 via-carbon/65 to-carbon/30" />
         </>
       ) : (
         <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-[radial-gradient(ellipse_at_top,_var(--color-gold)/12%_0%,_transparent_60%)]" />
