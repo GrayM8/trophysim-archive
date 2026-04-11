@@ -23,7 +23,8 @@ export function CustomBuilds() {
                 href="/contact"
                 className="group inline-flex h-12 items-center gap-2 rounded-sm border border-gold bg-gold px-8 text-base font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold"
               >
-                Start a custom quote
+                <span className="md:hidden">Custom Quote</span>
+                <span className="hidden md:inline">Start a custom quote</span>
                 <ArrowRight className="ml-1 size-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>

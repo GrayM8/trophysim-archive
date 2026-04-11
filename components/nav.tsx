@@ -38,15 +38,18 @@ export function Nav() {
           </Link>
         </nav>
 
-        <button
-          type="button"
-          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-md border border-border"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+        <div className="flex items-center gap-3 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-border"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
       </div>
 
       <div
@@ -60,7 +63,7 @@ export function Nav() {
             <Link
               key={item.href}
               href={item.href}
-              className="label-spaced rounded-md px-3 py-3 text-foreground/80 hover:bg-muted hover:text-foreground"
+              className="label-spaced rounded-sm px-3 py-3 text-foreground/80 hover:bg-muted hover:text-foreground"
               onClick={() => setOpen(false)}
             >
               {item.label}
