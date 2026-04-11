@@ -1,3 +1,4 @@
+import type { FaqEntry } from "@/lib/faq";
 import { site } from "@/lib/site";
 
 export const siteUrl =
@@ -46,6 +47,25 @@ export function websiteJsonLd() {
     name: site.name,
     url: siteUrl,
     description: site.description,
+  };
+}
+
+/**
+ * FAQPage schema — emit alongside an FAQ section to make answers eligible
+ * for rich-snippet display directly in Google search results.
+ */
+export function faqJsonLd(entries: FaqEntry[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: entries.map((entry) => ({
+      "@type": "Question",
+      name: entry.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: entry.answer,
+      },
+    })),
   };
 }
 

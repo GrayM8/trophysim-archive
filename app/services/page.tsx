@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { canonical } from "@/lib/seo";
+import { faqs } from "@/lib/faq";
+import { canonical, faqJsonLd, jsonLdScript } from "@/lib/seo";
 import { PageHeader } from "@/components/sections/page-header";
 import { ServicesBreakdown } from "@/components/sections/services-breakdown";
 import { PackageTiers } from "@/components/sections/package-tiers";
@@ -30,6 +31,10 @@ export default function ServicesPage() {
       <ProcessDetail />
       <Faq />
       <CtaBand />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLdScript(faqJsonLd(faqs))}
+      />
     </>
   );
 }
