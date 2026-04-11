@@ -4,31 +4,31 @@ import { Reveal } from "@/components/motion/reveal";
 
 const tiers = [
   {
-    name: "Contender",
-    summary: "Your first serious rig.",
+    name: "Trophy Premium",
+    summary: "Entry-level commercial install.",
     bullets: [
-      "Direct-drive wheelbase",
+      "5Nm direct-drive wheelbase",
       "Load-cell pedals",
-      "Single-screen install",
+      "Single ultrawide display",
     ],
   },
   {
-    name: "Podium",
-    summary: "Race-school grade.",
+    name: "Trophy Max",
+    summary: "The commercial standard.",
     bullets: [
       "High-torque DD wheelbase",
-      "Hydraulic pedal upgrade",
-      "Triple-screen geometry",
+      "Triple-screen or ultrawide",
+      "Premium pedal set",
     ],
     featured: true,
   },
   {
-    name: "Championship",
-    summary: "Pro paddock spec.",
+    name: "Trophy Ultra",
+    summary: "Flagship spec.",
     bullets: [
-      "Top-tier DD + sequential",
-      "Motion platform ready",
-      "Full enterprise calibration",
+      "Top-tier DD + premium wheel",
+      "Triple 32\u2033 1440p matched set",
+      "Heusinkveld pedals + full calibration",
     ],
   },
 ];

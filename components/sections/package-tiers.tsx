@@ -3,43 +3,43 @@ import { Reveal } from "@/components/motion/reveal";
 
 const tiers = [
   {
-    name: "Contender",
-    summary: "Your first serious rig.",
+    name: "Trophy Premium",
+    summary: "Entry-level commercial install.",
     description:
-      "A real entry into sim racing. Direct-drive feel, accurate pedals, and a clean install on a single high-quality screen — sized to win you back the hours you'd spend researching this yourself.",
+      "Recognizable brands, reliable hardware, clean look. Ideal for gyms, offices, and casual venues that want a quality sim experience without a flagship price point.",
     bullets: [
-      "Direct-drive wheelbase (entry tier)",
+      "Fanatec CSL DD 5Nm wheelbase",
       "Load-cell pedal set",
-      "Aluminum profile rig & seat",
-      "Single ultrawide or 32\" panel",
+      "Single 34\u2033 curved ultrawide",
+      "Playseat Formula cockpit frame",
       "Pre-tuned software profile per title",
     ],
   },
   {
-    name: "Podium",
-    summary: "Race-school grade.",
+    name: "Trophy Max",
+    summary: "The commercial standard.",
     description:
-      "The configuration we'd build for ourselves. High-torque DD, premium pedals, and triple-screen geometry calibrated to driver eye position. Strong enough for daily training, polished enough for hospitality.",
+      "Strong hardware across the board. Looks and feels premium to anyone who sits in it. Triple-screen geometry calibrated to driver eye position \u2014 built for corporate rec spaces, entertainment venues, and training facilities.",
     bullets: [
-      "Mid-range DD wheelbase + premium wheel",
-      "Hydraulic or high-spec load-cell pedals",
-      "Sequential or H-pattern shifter & handbrake",
-      "Triple 32\"–34\" screens, geometry-correct",
+      "Fanatec DD+ / Moza R9 / Simagic Alpha Mini",
+      "Clubsport V3 or equivalent pedals",
+      "32\u2033 triple screens, geometry-correct",
+      "Sim-Lab GT1 EVO or F-GT Elite frame",
       "Custom-tuned FFB curves per title",
     ],
     featured: true,
   },
   {
-    name: "Championship",
-    summary: "Pro paddock spec.",
+    name: "Trophy Ultra",
+    summary: "Flagship spec.",
     description:
-      "What enterprise programs and serious drivers expect. Top-tier DD, motion-ready cockpit, professional calibration, and an SLA for ongoing maintenance.",
+      "Best-in-class hardware in every slot. For high-end venues, automotive showrooms, and flagship installs where the rig is a centrepiece \u2014 not an afterthought.",
     bullets: [
-      "Top-tier direct-drive wheelbase",
-      "Professional pedal set + accessories",
-      "Motion platform ready (optional install)",
-      "Triple-screen or curved hi-res setup",
-      "Enterprise calibration & maintenance plan",
+      "Simagic Alpha U / Fanatec DD+ high torque",
+      "Heusinkveld Sprint or Ultimate+ pedals",
+      "Triple 32\u2033 1440p 165Hz matched set",
+      "Sim-Lab P1-X aluminium profile cockpit",
+      "Enterprise calibration + maintenance plan",
     ],
   },
 ];

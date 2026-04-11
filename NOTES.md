@@ -3,6 +3,16 @@
 A working scratchpad. Each item is something I (Claude) made an assumption about
 or left for Mark/Gray to revisit. Trim entries as they're resolved.
 
+## Mark's confirmed product specs (April 2026)
+
+- **Tier names are now confirmed:** Trophy Premium / Trophy Max / Trophy Ultra.
+- The "Most popular" badge is on Trophy Max (was on Podium, same slot).
+- Mark's docs position primarily B2B but we're keeping dual audience on the
+  site for now — confirm with Mark later.
+- Mark mentioned an Instagram page is live and a logo redesign is in progress.
+- Price ranges from Mark's spec sheet are **NOT** shown on the site (per the
+  Website Vision exclusion of pricing) — internal only.
+
 ## Brand assets
 
 - **Logo SVG is missing.** I'm rendering the logo as a pure-type wordmark

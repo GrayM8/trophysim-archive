@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     q: "Where do you offer service?",
-    a: "TrophySim is based in Texas and serves Texas markets directly. For enterprise and multi-rig work, we travel — get in touch with your location and we'll scope it.",
+    a: "TrophySim is based in Texas and serves Texas markets directly. For commercial multi-rig and enterprise work, we travel — get in touch with your location and we'll scope it.",
   },
   {
     q: "How do payments work?",

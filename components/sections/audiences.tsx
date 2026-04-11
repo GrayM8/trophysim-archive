@@ -10,9 +10,9 @@ const audiences = [
   },
   {
     icon: Building2,
-    label: "Teams & enterprise",
-    title: "For motorsport programs, training facilities, and operators.",
-    body: "Multi-rig installs, fleet calibration, race-school deployments, hospitality experiences — we deliver consistent, professional builds at any scale, and we maintain them long after launch day.",
+    label: "Commercial & enterprise",
+    title: "For gyms, venues, corporate spaces, and operators.",
+    body: "Multi-rig installs for gyms, corporate rec rooms, entertainment venues, and hospitality spaces. We deliver consistent, professional builds at any scale, and we maintain them long after launch day.",
   },
 ];
 
