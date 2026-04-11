@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
 import { PageHeader } from "@/components/sections/page-header";
 import { ServicesBreakdown } from "@/components/sections/services-breakdown";
 import { PackageTiers } from "@/components/sections/package-tiers";
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
   title: "Services",
   description:
     "Turnkey sim racing builds — consultation, sourcing, delivery, installation, calibration, and post-install support.",
+  alternates: { canonical: canonical("/services") },
 };
 
 export default function ServicesPage() {

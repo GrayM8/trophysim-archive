@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cog, Cpu, Globe } from "lucide-react";
 import { LinkedInIcon } from "@/components/icons/social";
+import { canonical } from "@/lib/seo";
 import { PageHeader } from "@/components/sections/page-header";
 import { Reveal } from "@/components/motion/reveal";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "TrophySim is built by engineers who race. Mark Yuan and Gray Marshall founded TrophySim to bring real motorsport rigor to sim racing installation.",
+  alternates: { canonical: canonical("/about") },
 };
 
 export default function AboutPage() {

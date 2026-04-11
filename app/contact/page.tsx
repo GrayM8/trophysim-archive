@@ -3,12 +3,14 @@ import { Mail, Clock, MapPin } from "lucide-react";
 import { PageHeader } from "@/components/sections/page-header";
 import { ContactForm } from "@/components/contact/contact-form";
 import { Reveal } from "@/components/motion/reveal";
+import { canonical } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Get a quote",
   description:
     "Tell us about the build. We'll come back with a clear recommendation within 24 hours.",
+  alternates: { canonical: canonical("/contact") },
 };
 
 export default function ContactPage() {

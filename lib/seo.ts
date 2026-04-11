@@ -3,6 +3,14 @@ import { site } from "@/lib/site";
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || site.url;
 
+/**
+ * Build a canonical URL for a given route. Pass paths starting with `/`.
+ * Use in page metadata: `alternates: { canonical: canonical("/services") }`.
+ */
+export function canonical(path: string): string {
+  return `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
