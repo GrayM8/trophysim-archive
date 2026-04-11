@@ -47,7 +47,7 @@ export function ProcessDetail() {
         <ol className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {steps.map((s, i) => (
             <Reveal key={s.n} delay={(i % 3) * 0.06}>
-              <li className="h-full rounded-2xl border border-border/70 bg-card p-7">
+              <li className="h-full rounded-sm border border-border/70 bg-card p-7">
                 <span className="font-display text-4xl font-semibold text-gold/80">
                   {s.n}
                 </span>

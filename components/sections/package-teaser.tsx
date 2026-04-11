@@ -59,8 +59,8 @@ export function PackageTeaser() {
               <article
                 className={
                   t.featured
-                    ? "relative h-full rounded-2xl border-2 border-gold bg-card p-8 shadow-[0_0_0_4px_rgba(186,117,23,0.08)]"
-                    : "relative h-full rounded-2xl border border-border/70 bg-card p-8"
+                    ? "relative h-full rounded-sm border-2 border-gold bg-card p-8 shadow-[0_0_0_4px_rgba(186,117,23,0.08)]"
+                    : "relative h-full rounded-sm border border-border/70 bg-card p-8"
                 }
               >
                 {t.featured && (

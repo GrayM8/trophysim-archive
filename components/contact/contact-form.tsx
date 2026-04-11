@@ -23,7 +23,7 @@ export function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <div className="rounded-2xl border border-gold/40 bg-gold/5 p-10 text-center">
+      <div className="rounded-sm border border-gold/40 bg-gold/5 p-10 text-center">
         <CheckCircle2 className="mx-auto size-10 text-gold" />
         <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight">
           Message received.

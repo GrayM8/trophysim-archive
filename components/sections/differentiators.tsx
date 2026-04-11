@@ -38,7 +38,7 @@ export function Differentiators() {
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {items.map((it, i) => (
             <Reveal key={it.title} delay={i * 0.06}>
-              <div className="flex h-full gap-5 rounded-2xl border border-border/70 bg-card p-7">
+              <div className="flex h-full gap-5 rounded-sm border border-border/70 bg-card p-7">
                 <div className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-gold/10 text-gold">
                   <it.icon className="size-6" />
                 </div>

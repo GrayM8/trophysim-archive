@@ -59,7 +59,7 @@ export function ServicesBreakdown() {
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {items.map((it, i) => (
             <Reveal key={it.title} delay={(i % 3) * 0.06}>
-              <div className="h-full rounded-2xl border border-border/70 bg-card p-7">
+              <div className="h-full rounded-sm border border-border/70 bg-card p-7">
                 <div className="inline-flex size-12 items-center justify-center rounded-full bg-gold/10 text-gold">
                   <it.icon className="size-6" />
                 </div>

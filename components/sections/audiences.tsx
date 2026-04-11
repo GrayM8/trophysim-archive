@@ -34,7 +34,7 @@ export function Audiences() {
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {audiences.map((a, i) => (
             <Reveal key={a.label} delay={i * 0.08}>
-              <article className="group relative h-full rounded-2xl border border-border/70 bg-card p-8 transition-colors hover:border-gold/60">
+              <article className="group relative h-full rounded-sm border border-border/70 bg-card p-8 transition-colors hover:border-gold/60">
                 <div className="mb-5 flex size-12 items-center justify-center rounded-full bg-gold/10 text-gold">
                   <a.icon className="size-6" />
                 </div>
