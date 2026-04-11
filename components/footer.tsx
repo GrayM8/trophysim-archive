@@ -87,14 +87,22 @@ export function Footer() {
       </div>
 
       <div className="border-t border-border/60">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-6 py-6 text-xs text-muted-foreground md:flex-row md:items-center">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-6 py-6 text-xs text-muted-foreground md:flex-row md:items-center">
           <span>
             © {new Date().getFullYear()} {site.legalName}. All rights reserved.
           </span>
-          <span className="label-spaced inline-flex items-center gap-2">
-            Austin, Texas
-            <USFlag className="h-4 w-auto" />
-          </span>
+          <div className="flex items-center gap-5">
+            <Link
+              href="/privacy"
+              className="text-[11px] text-muted-foreground/60 transition-colors hover:text-foreground"
+            >
+              Privacy
+            </Link>
+            <span className="label-spaced inline-flex items-center gap-2">
+              Austin, Texas
+              <USFlag className="h-4 w-auto" />
+            </span>
+          </div>
         </div>
       </div>
     </footer>

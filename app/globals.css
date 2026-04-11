@@ -218,6 +218,20 @@
     font-size: 0.75rem;
   }
 
+  /* Inline link style for prose-style pages (privacy, etc.) */
+  .link {
+    @apply font-medium text-foreground underline decoration-gold/50 underline-offset-4 transition-colors hover:text-gold hover:decoration-gold;
+  }
+  .prose-trophysim h3 {
+    @apply mt-6 font-display text-lg font-semibold tracking-tight text-foreground;
+  }
+  .prose-trophysim ul {
+    @apply mt-2 list-disc space-y-2 pl-6;
+  }
+  .prose-trophysim code {
+    @apply rounded-sm bg-muted px-1.5 py-0.5 text-sm;
+  }
+
   /* Scrollbar — thin, gold accent on carbon */
   ::-webkit-scrollbar {
     width: 6px;
