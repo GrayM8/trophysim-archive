@@ -1,4 +1,5 @@
 import type { FaqEntry } from "@/lib/faq";
+import type { Tier } from "@/lib/tiers";
 import { site } from "@/lib/site";
 
 export const siteUrl =
@@ -47,6 +48,30 @@ export function websiteJsonLd() {
     name: site.name,
     url: siteUrl,
     description: site.description,
+  };
+}
+
+/**
+ * Service schema — one per offering tier. Each service references the
+ * Organization via @id so Google links them all back to the same business.
+ */
+export function serviceJsonLd(tier: Tier) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: tier.name,
+    description: tier.description,
+    serviceType: "Sim racing installation",
+    category: "Professional installation services",
+    provider: { "@id": `${siteUrl}/#business` },
+    areaServed: {
+      "@type": "State",
+      name: "Texas",
+    },
+    audience: {
+      "@type": "BusinessAudience",
+      audienceType: "Commercial venues, training facilities, hospitality",
+    },
   };
 }
 

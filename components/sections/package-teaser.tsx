@@ -1,37 +1,7 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
-
-const tiers = [
-  {
-    name: "Trophy Premium",
-    summary: "Entry-level commercial install.",
-    bullets: [
-      "5Nm direct-drive wheelbase",
-      "Load-cell pedals",
-      "Single ultrawide display",
-    ],
-  },
-  {
-    name: "Trophy Max",
-    summary: "The commercial standard.",
-    bullets: [
-      "High-torque DD wheelbase",
-      "Triple-screen or ultrawide",
-      "Premium pedal set",
-    ],
-    featured: true,
-  },
-  {
-    name: "Trophy Ultra",
-    summary: "Flagship spec.",
-    bullets: [
-      "Top-tier DD + premium wheel",
-      "Triple 32\u2033 1440p matched set",
-      "Heusinkveld pedals + full calibration",
-    ],
-  },
-];
+import { tiers } from "@/lib/tiers";
 
 export function PackageTeaser() {
   return (
@@ -58,12 +28,12 @@ export function PackageTeaser() {
             <Reveal key={t.name} delay={i * 0.08}>
               <article
                 className={
-                  t.featured
+                  t.popular
                     ? "relative h-full rounded-sm border-2 border-gold bg-card p-8 shadow-[0_0_0_4px_rgba(186,117,23,0.08)]"
                     : "relative h-full rounded-sm border border-border/70 bg-card p-8"
                 }
               >
-                {t.featured && (
+                {t.popular && (
                   <span className="absolute -top-3 left-8 rounded-full bg-gold px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-white">
                     Most popular
                   </span>
@@ -75,7 +45,7 @@ export function PackageTeaser() {
                   {t.summary}
                 </p>
                 <ul className="mt-6 space-y-3 text-sm">
-                  {t.bullets.map((b) => (
+                  {t.shortBullets.map((b) => (
                     <li key={b} className="flex items-start gap-2">
                       <Check className="mt-0.5 size-4 shrink-0 text-gold" />
                       <span>{b}</span>

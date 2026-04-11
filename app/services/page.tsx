@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { faqs } from "@/lib/faq";
-import { canonical, faqJsonLd, jsonLdScript } from "@/lib/seo";
+import { canonical, faqJsonLd, jsonLdScript, serviceJsonLd } from "@/lib/seo";
+import { tiers } from "@/lib/tiers";
 import { PageHeader } from "@/components/sections/page-header";
 import { ServicesBreakdown } from "@/components/sections/services-breakdown";
 import { PackageTiers } from "@/components/sections/package-tiers";
@@ -35,6 +36,13 @@ export default function ServicesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLdScript(faqJsonLd(faqs))}
       />
+      {tiers.map((tier) => (
+        <script
+          key={tier.name}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={jsonLdScript(serviceJsonLd(tier))}
+        />
+      ))}
     </>
   );
 }
