@@ -5,14 +5,14 @@ const audiences = [
   {
     icon: Trophy,
     label: "Individual enthusiasts",
-    title: "For drivers chasing their personal best.",
-    body: "Whether you're stepping up from a console wheel or building the dream cockpit you've sketched for years, we'll help you spend smart and skip the trial-and-error. You drive. We engineer.",
+    title: "Why drivers choose us.",
+    body: "Whether you\u2019re stepping up from a console wheel or building the dream cockpit you\u2019ve sketched for years, we\u2019ll help you spend smart and skip the trial-and-error. You drive. We engineer.",
   },
   {
     icon: Building2,
     label: "Commercial & enterprise",
-    title: "For gyms, venues, corporate spaces, and operators.",
-    body: "Multi-rig installs for gyms, corporate rec rooms, entertainment venues, and hospitality spaces. We deliver consistent, professional builds at any scale, and we maintain them long after launch day.",
+    title: "Why your space needs one.",
+    body: "Stand out from every other break room and rec space. Give members, employees, or guests something they actually talk about. A sim rig is a centrepiece that looks as good as it performs \u2014 and we handle everything so you don\u2019t need to become a sim racing expert.",
   },
 ];
 
