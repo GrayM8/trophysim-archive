@@ -11,6 +11,7 @@
   --color-amber: var(--brand-amber);
   --color-carbon: var(--brand-carbon);
   --color-titanium: var(--brand-titanium);
+  --color-ivory: var(--brand-ivory);
 
   /* Fonts */
   --font-sans: var(--font-sans);
@@ -93,6 +94,7 @@
   --brand-amber: #ef9f27;
   --brand-carbon: #111111;
   --brand-titanium: #888780;
+  --brand-ivory: #faf7ef;
 
   /* Light surface — paper white over carbon accents */
   --background: #fafaf7;

@@ -13,7 +13,7 @@ export function CtaBand() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-carbon/90 via-carbon/65 to-carbon/30" />
       <div
         aria-hidden
-        className="pointer-events-none absolute -bottom-[900px] -right-[900px] -z-10 h-[1800px] w-[1800px] rounded-full bg-[radial-gradient(circle_at_center,rgba(186,117,23,0.14)_0%,rgba(186,117,23,0)_60%)]"
+        className="pointer-events-none absolute -bottom-[900px] -right-[900px] -z-10 hidden h-[1800px] w-[1800px] rounded-full dark:block dark:bg-[radial-gradient(circle_at_center,rgba(250,247,239,0.16)_0%,rgba(250,247,239,0)_60%)]"
       />
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-start gap-8 px-6 py-20 md:flex-row md:items-center md:justify-between md:py-24">
         <Reveal className="max-w-2xl">

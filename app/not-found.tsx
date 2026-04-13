@@ -14,7 +14,7 @@ export default function NotFound() {
     <section className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col justify-center overflow-hidden bg-background text-foreground">
       <div
         aria-hidden
-        className="pointer-events-none absolute -bottom-[900px] -left-[900px] -z-10 h-[1800px] w-[1800px] rounded-full bg-[radial-gradient(circle_at_center,rgba(186,117,23,0.22)_0%,rgba(186,117,23,0)_60%)]"
+        className="pointer-events-none absolute -bottom-[900px] -left-[900px] -z-10 hidden h-[1800px] w-[1800px] rounded-full dark:block dark:bg-[radial-gradient(circle_at_center,rgba(250,247,239,0.20)_0%,rgba(250,247,239,0)_60%)]"
       />
 
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-6 py-24 text-center md:py-32">

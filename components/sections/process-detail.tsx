@@ -35,7 +35,7 @@ const steps = [
 
 export function ProcessDetail() {
   return (
-    <section className="border-b border-border/60 bg-secondary/30">
+    <section className="border-b border-border/60 bg-ivory dark:bg-secondary/30">
       <div className="mx-auto max-w-6xl px-6 py-24">
         <Reveal className="max-w-2xl">
           <span className="label-spaced text-gold">Process</span>

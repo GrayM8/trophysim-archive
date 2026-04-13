@@ -12,7 +12,7 @@ export function Hero() {
       {/* Lower-left glow — warm wash behind the CTA area */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -bottom-[900px] -left-[900px] -z-10 h-[1800px] w-[1800px] rounded-full bg-[radial-gradient(circle_at_center,rgba(186,117,23,0.22)_0%,rgba(186,117,23,0)_60%)]"
+        className="pointer-events-none absolute -bottom-[900px] -left-[900px] -z-10 h-[1800px] w-[1800px] rounded-full bg-[radial-gradient(circle_at_center,rgba(250,247,239,0.85)_0%,rgba(250,247,239,0)_60%)] dark:bg-[radial-gradient(circle_at_center,rgba(250,247,239,0.20)_0%,rgba(250,247,239,0)_60%)]"
       />
 
       {/* Hero rig photo — transparent PNG, works in both themes */}
