@@ -1,4 +1,5 @@
-import { Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { tiers } from "@/lib/tiers";
 
@@ -28,8 +29,10 @@ export function PackageTiers() {
                 }
               >
                 {t.popular && (
-                  <span className="absolute -top-3 left-8 rounded-full bg-gold px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-white">
-                    Most popular
+                  <span className="absolute -top-3 left-8 inline-block -skew-x-12 bg-gold px-4 py-1">
+                    <span className="block skew-x-12 text-xs font-semibold uppercase tracking-[0.18em] text-white">
+                      Most popular
+                    </span>
                   </span>
                 )}
                 <h3 className="font-display text-3xl font-semibold tracking-tight">
@@ -49,6 +52,15 @@ export function PackageTiers() {
                     </li>
                   ))}
                 </ul>
+                <div className="mt-6 flex justify-end">
+                  <Link
+                    href="/contact"
+                    className="group inline-flex items-center gap-1.5 text-sm font-medium text-gold underline decoration-gold/50 underline-offset-4 transition-colors hover:decoration-gold"
+                  >
+                    Build this
+                    <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                </div>
               </article>
             </Reveal>
           ))}
