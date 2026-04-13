@@ -29,6 +29,24 @@ export function ContactForm() {
           Message received.
         </h2>
         <p className="mt-3 text-muted-foreground">{state.message}</p>
+
+        <div className="mx-auto mt-8 max-w-sm space-y-3 text-left text-sm text-muted-foreground">
+          <p className="label-spaced text-gold">What happens next</p>
+          <ol className="list-decimal space-y-2 pl-5">
+            <li>We review your inquiry and put together a recommendation.</li>
+            <li>You hear back within 24 hours with a clear next step.</li>
+            <li>If it&rsquo;s a fit, we schedule a discovery call.</li>
+          </ol>
+        </div>
+
+        <div className="mt-8">
+          <a
+            href="/"
+            className="group inline-flex h-10 items-center gap-2 rounded-sm border border-border px-6 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground"
+          >
+            Back to home
+          </a>
+        </div>
       </div>
     );
   }
