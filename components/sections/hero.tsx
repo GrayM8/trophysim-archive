@@ -15,10 +15,21 @@ export function Hero() {
         className="pointer-events-none absolute -bottom-[900px] -left-[900px] -z-10 h-[1800px] w-[1800px] rounded-full bg-[radial-gradient(circle_at_center,rgba(250,247,239,0.85)_0%,rgba(250,247,239,0)_60%)] dark:bg-[radial-gradient(circle_at_center,rgba(250,247,239,0.20)_0%,rgba(250,247,239,0)_60%)]"
       />
 
-      {/* Hero rig photo — transparent PNG, works in both themes */}
+      {/* Hero rig — light mode (white bg WebP) */}
       <div
         aria-hidden
-        className="pointer-events-none absolute bottom-12 right-8 hidden aspect-[3/2] w-[52%] max-w-[680px] animate-fade-in [animation-delay:0.4s] [animation-fill-mode:backwards] md:block"
+        className="pointer-events-none absolute bottom-12 right-8 hidden aspect-[3/2] w-[52%] max-w-[680px] animate-fade-in [animation-delay:0.4s] [animation-fill-mode:backwards] md:block dark:hidden"
+        style={{
+          backgroundImage: "url(/hero-rig-white-bg.webp)",
+          backgroundSize: "contain",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      />
+      {/* Hero rig — dark mode (transparent PNG) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute bottom-12 right-8 hidden aspect-[3/2] w-[52%] max-w-[680px] animate-fade-in [animation-delay:0.4s] [animation-fill-mode:backwards] dark:md:block"
         style={{
           backgroundImage: "url(/hero-rig.png)",
           backgroundSize: "contain",
