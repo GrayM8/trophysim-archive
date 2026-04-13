@@ -65,9 +65,8 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.2, ease }}
           className="max-w-2xl text-lg text-muted-foreground md:text-xl"
         >
-          We design, source, install, and calibrate professional sim racing
-          systems for enthusiasts and enterprise clients. One call. One team.
-          One rig built to spec — and dialed in before we leave.
+          One call. One team. One rig built to spec — and dialed in before
+          we leave.
         </motion.p>
 
         <motion.div
