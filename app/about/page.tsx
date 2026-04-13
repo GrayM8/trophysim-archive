@@ -277,6 +277,7 @@ function BackedByLSR() {
                   alt="Longhorn Sim Racing"
                   width={566}
                   height={566}
+                  loading="lazy"
                   className="size-40 invert dark:invert-0 lg:size-48"
                 />
               </a>

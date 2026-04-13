@@ -30,7 +30,7 @@ export function HowItWorks() {
             </h2>
           </Reveal>
 
-          <ol className="relative mt-14">
+          <div className="relative mt-14">
             {/* Timeline rail — stops at the last node's center */}
             <div
               aria-hidden
@@ -38,10 +38,10 @@ export function HowItWorks() {
               style={{ height: "calc(100% - 5rem)" }}
             />
 
-            <div className="space-y-10 md:space-y-12">
+            <ol className="space-y-10 md:space-y-12">
               {steps.map((s, i) => (
-                <Reveal key={s.n} delay={i * 0.1}>
-                  <li className="relative flex gap-6 md:gap-10">
+                <Reveal key={s.n} delay={i * 0.1} as="li">
+                  <div className="relative flex gap-6 md:gap-10">
                     {/* Timeline node */}
                     <div className="relative z-10 flex shrink-0 flex-col items-center">
                       <div className="flex size-[3.3rem] items-center justify-center rounded-full border-2 border-gold/60 bg-card font-display text-lg font-semibold text-gold">
@@ -58,11 +58,11 @@ export function HowItWorks() {
                         {s.body}
                       </p>
                     </div>
-                  </li>
+                  </div>
                 </Reveal>
               ))}
-            </div>
-          </ol>
+            </ol>
+          </div>
         </div>
       </div>
     </section>

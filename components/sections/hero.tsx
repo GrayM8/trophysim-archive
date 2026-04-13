@@ -19,24 +19,28 @@ export function Hero() {
       <div
         aria-hidden
         className="pointer-events-none absolute bottom-12 right-8 hidden aspect-[3/2] w-[52%] max-w-[680px] animate-fade-in [animation-delay:0.4s] [animation-fill-mode:backwards] md:block dark:hidden"
-        style={{
-          backgroundImage: "url(/hero-rig-white-bg.webp)",
-          backgroundSize: "contain",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-        }}
-      />
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/hero-rig-white-bg.webp"
+          alt=""
+          fetchPriority="high"
+          className="h-full w-full object-contain"
+        />
+      </div>
       {/* Hero rig — dark mode (transparent PNG) */}
       <div
         aria-hidden
         className="pointer-events-none absolute bottom-12 right-8 hidden aspect-[3/2] w-[52%] max-w-[680px] animate-fade-in [animation-delay:0.4s] [animation-fill-mode:backwards] dark:md:block"
-        style={{
-          backgroundImage: "url(/hero-rig.png)",
-          backgroundSize: "contain",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-        }}
-      />
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/hero-rig.png"
+          alt=""
+          fetchPriority="high"
+          className="h-full w-full object-contain"
+        />
+      </div>
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-10 px-6 py-24 md:py-32">
         <motion.span

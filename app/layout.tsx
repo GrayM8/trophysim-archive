@@ -75,6 +75,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={cn(
         "h-full antialiased",
         barlow.variable,
@@ -82,6 +83,11 @@ export default function RootLayout({
       )}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme:dark)").matches;var c=t==="dark"||(t!=="light"&&d)?"dark":"light";document.documentElement.classList.add(c)}catch(e){}})()`,
+          }}
+        />
         <ThemeProvider>
           <Grain />
           <Nav />
