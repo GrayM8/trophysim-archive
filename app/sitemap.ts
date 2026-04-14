@@ -3,7 +3,7 @@ import { siteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const routes = ["", "/services", "/contact"];
+  const routes = ["", "/services", "/about", "/contact"];
   return routes.map((path) => ({
     url: `${siteUrl}${path}`,
     lastModified: now,
