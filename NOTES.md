@@ -75,11 +75,15 @@ next to the LinkedIn entry.
 - **Resend** is not yet provisioned. The contact server action is wired but
   short-circuits to a "logged locally" success path when `RESEND_API_KEY` is
   unset. Drop the key in `.env.local` to turn on real delivery.
-- **Zoho** is configured for `@trophysim.com` per Gray. The "from" address in
-  the Resend payload assumes `hello@trophysim.com`. Confirm the actual sending
-  address before flipping the key on.
-- **Founder emails** in `lib/site.ts` are placeholders
-  (`mark@trophysim.com`, `gray@trophysim.com`). Update if different.
+- **Zoho** is configured for `@trophysim.com` per Gray. Resend sends via the
+  `notify.trophysim.com` subdomain with `noreply@notify.trophysim.com` as
+  the from address.
+- **Email routing** in `lib/site.ts`:
+  - `email.contact` (`mark@trophysim.com`) is the public-facing address shown in
+    the footer, contact sidebar, privacy policy, and mailto links.
+  - `email.notifyTo` is the primary form recipient (Mark).
+  - `email.notifyCc` includes Gray and Dylan Foley (`dylan@trophysim.com`,
+    business side, joined April 2026).
 - **Vercel** project + DNS cutover deferred until you're ready to ship.
 
 ## Brand logos in the marquee

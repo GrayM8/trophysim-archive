@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { CheckCircle2, AlertCircle, Mail } from "lucide-react";
 import { submitContact, type ContactState } from "@/app/contact/actions";
 import { budgetLabels, audienceValues, budgetValues } from "@/lib/schemas";
+import { site } from "@/lib/site";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -156,10 +157,10 @@ export function ContactForm() {
       <p className="text-xs text-muted-foreground">
         We&rsquo;ll get back to you within 24 hours. Prefer email?{" "}
         <a
-          href="mailto:hello@trophysim.com"
+          href={`mailto:${site.email.contact}`}
           className="font-medium text-gold underline underline-offset-4 hover:text-gold-soft"
         >
-          hello@trophysim.com
+          {site.email.contact}
         </a>
       </p>
     </form>

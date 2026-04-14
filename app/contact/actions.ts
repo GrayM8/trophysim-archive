@@ -77,7 +77,8 @@ export async function submitContact(
 
     await resend.emails.send({
       from: fromAddress,
-      to: site.email.founders as unknown as string[],
+      to: site.email.notifyTo,
+      cc: site.email.notifyCc as unknown as string[],
       replyTo: data.email,
       subject,
       text: internalBody,

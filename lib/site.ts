@@ -11,8 +11,11 @@ export const site = {
     sending: "notify.trophysim.com",
   },
   email: {
-    contact: "hello@trophysim.com",
-    founders: ["mark@trophysim.com", "gray@trophysim.com"],
+    // Public-facing contact address (footer, contact sidebar, privacy policy, mailto links).
+    contact: "mark@trophysim.com",
+    // Contact form notifications: TO Mark, CC Gray and Dylan.
+    notifyTo: "mark@trophysim.com",
+    notifyCc: ["gray@trophysim.com", "dylan@trophysim.com"],
   },
   nav: [
     { href: "/", label: "Home" },
