@@ -65,6 +65,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: siteUrl,
   },
+  other: {
+    "og:logo": `${siteUrl}/logo_ch.png`,
+  },
 };
 
 export default function RootLayout({
