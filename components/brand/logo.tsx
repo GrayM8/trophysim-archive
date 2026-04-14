@@ -1,25 +1,9 @@
 import { cn } from "@/lib/utils";
-import {
-  TrophyAngular,
-  TrophyChalice,
-  TrophyClassic,
-  TrophyPodium,
-  TrophyStar,
-  TrophyWinged,
-} from "@/components/brand/mark";
 
 /**
- * Logo lockup: trophy icon on the left + "TrophySim" wordmark on the right.
- *
- * Swap the `Mark` constant below to preview different trophy variants.
- * When the real logo lands, replace the `<Mark />` call entirely.
+ * Logo lockup: trophy mark on the left + "TrophySim" wordmark on the right.
+ * Temporary raster mark — swap to SVG once the final artwork lands.
  */
-
-// Change this to preview a different trophy:
-//   TrophyClassic | TrophyAngular | TrophyChalice
-//   TrophyStar    | TrophyPodium  | TrophyWinged
-const Mark = TrophyClassic;
-
 export function Logo({ className }: { className?: string }) {
   return (
     <span
@@ -29,7 +13,14 @@ export function Logo({ className }: { className?: string }) {
       )}
       aria-label="TrophySim"
     >
-      <Mark className="size-9 shrink-0 text-gold" />
+      {/* Swap between /logo_gem.png and /logo_ch.png to preview. */}
+      <img
+        src="/logo_ch.png"
+        alt=""
+        width={600}
+        height={600}
+        className="h-9 w-auto shrink-0"
+      />
       <span className="-translate-y-1 flex flex-col leading-none">
         <span className="font-display text-2xl font-semibold tracking-tight">
           Trophy<span className="text-gold">Sim</span>
