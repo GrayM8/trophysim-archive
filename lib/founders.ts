@@ -7,7 +7,7 @@
  */
 export type Founder = {
   /** Stable id used in schema @id and React keys. */
-  id: "mark" | "gray";
+  id: "mark" | "gray" | "dylan";
   /** Full name. */
   name: string;
   /** TrophySim job title (matches Schema.org Person.jobTitle). */
@@ -41,6 +41,18 @@ export const founders: Founder[] = [
       "Longhorn Racing",
       "Longhorn Sim Racing",
       "PitLane Systems",
+      "The University of Texas at Austin",
+    ],
+  },
+  {
+    id: "dylan",
+    name: "Dylan Foley",
+    // TODO: title is a placeholder — Mark to confirm Dylan's actual title.
+    jobTitle: "Co-founder & CDO, Trophy Sim Solutions",
+    linkedin: "https://www.linkedin.com/in/dylanwfoley/",
+    alumniOf: [
+      "Longhorn Sim Racing",
+      "Sandia National Laboratories",
       "The University of Texas at Austin",
     ],
   },

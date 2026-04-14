@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cog, Cpu, Globe } from "lucide-react";
+import { Cog, Cpu, Globe, Handshake } from "lucide-react";
 import { LinkedInIcon } from "@/components/icons/social";
 import { founders } from "@/lib/founders";
 import { canonical, jsonLdScript, personJsonLd } from "@/lib/seo";
@@ -50,10 +50,12 @@ function OurStory() {
         <Reveal delay={0.1}>
           <div className="space-y-6 text-lg leading-relaxed text-foreground/90 md:text-xl">
             <p>
-              We met through Texas&rsquo; collegiate motorsport scene. One of us
-              was building off-road race vehicles for the SAE Baja program;
-              the other was writing telemetry pipelines for the Formula SAE
-              team and running the tech side of Longhorn Sim Racing.
+              We all came up through Texas&rsquo; collegiate motorsport
+              scene. One of us was engineering off-road race vehicles for
+              the SAE Baja program. The other two crossed paths at Longhorn
+              Sim Racing — one running the tech side while writing
+              telemetry pipelines for Formula SAE, the other leading the
+              program as president.
             </p>
             <p className="text-muted-foreground">
               Different programs, same problem: every time a friend wanted to
@@ -77,16 +79,16 @@ function OurStory() {
 
 function Founders() {
   return (
-    <section className="border-b border-border/60 bg-secondary/30">
-      <div className="mx-auto max-w-6xl px-6 py-24">
+    <section className="border-b border-border/60 bg-ivory dark:bg-secondary/30">
+      <div className="mx-auto max-w-[84rem] px-6 py-24">
         <Reveal className="max-w-2xl">
           <span className="label-spaced text-gold">The founders</span>
           <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl">
-            Two engineers. One garage.
+            Three founders. One garage.
           </h2>
         </Reveal>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
           <Reveal>
             <FounderCard
               icon={Cog}
@@ -101,10 +103,7 @@ function Founders() {
                   </BodyLink>{" "}
                   program at UT Austin, where he spends his weekends turning
                   wrenches on the off-road race vehicles the team competes
-                  with at the SAE Baja Collegiate Design Series. He brings
-                  the project-management discipline of a competitive race
-                  team into every TrophySim install — every component
-                  sourced, every timeline tracked, every handoff documented.
+                  with at the SAE Baja Collegiate Design Series.
                 </>
               }
               linkedin="https://www.linkedin.com/in/mark-yuan-6a2310385/"
@@ -115,7 +114,7 @@ function Founders() {
               icon={Cpu}
               name="Gray Marshall"
               role="Co-founder · CTO"
-              tags={["Software & calibration", "Infrastructure", "PitLane Systems"]}
+              tags={["Software", "Infrastructure", "Calibration"]}
               body={
                 <>
                   Gray writes telemetry software for the{" "}
@@ -132,12 +131,35 @@ function Founders() {
                   </BodyLink>
                   . He owns TrophySim&rsquo;s technical infrastructure end to
                   end — the calibration pipelines, the install tooling, the
-                  website you&rsquo;re reading. Has spent more hours staring
-                  at force-feedback curves than is probably healthy.
+                  website you&rsquo;re reading.
                 </>
               }
               linkedin="https://www.linkedin.com/in/graymarshall/"
               website="https://www.graymarshall.dev/"
+            />
+          </Reveal>
+          <Reveal delay={0.2}>
+            <FounderCard
+              icon={Handshake}
+              name="Dylan Foley"
+              role="Co-founder · CDO"
+              tags={["Business development", "Partnerships", "Strategy"]}
+              body={
+                <>
+                  Dylan is the president of{" "}
+                  <BodyLink href="https://www.longhornsimracing.org/">
+                    Longhorn Sim Racing
+                  </BodyLink>{" "}
+                  and a former Pulsed Power Systems R&D intern at{" "}
+                  <BodyLink href="https://www.sandia.gov/">
+                    Sandia National Laboratories
+                  </BodyLink>
+                  . As CDO he runs business development at TrophySim —
+                  cultivating partnerships, shaping commercial strategy, and
+                  driving the company&rsquo;s growth into new markets.
+                </>
+              }
+              linkedin="https://www.linkedin.com/in/dylanwfoley/"
             />
           </Reveal>
         </div>
@@ -253,7 +275,7 @@ function BackedByLSR() {
                   Backed by the Longhorn Sim Racing team.
                 </h2>
                 <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
-                  TrophySim isn&rsquo;t just two people. For multi-rig
+                  TrophySim isn&rsquo;t just three people. For multi-rig
                   installs and larger jobs, we draw on the trusted bench of
                   officers and members at{" "}
                   <BodyLink href="https://www.longhornsimracing.org/">

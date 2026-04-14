@@ -1,32 +1,43 @@
 import { cn } from "@/lib/utils";
+import {
+  TrophyAngular,
+  TrophyChalice,
+  TrophyClassic,
+  TrophyPodium,
+  TrophyStar,
+  TrophyWinged,
+} from "@/components/brand/mark";
 
 /**
- * Wordmark logo. Pure type until the SVG mark lands — see NOTES.md.
- * Uses Barlow Condensed for the wordmark and Barlow for the spaced lockup.
+ * Logo lockup: trophy icon on the left + "TrophySim" wordmark on the right.
+ *
+ * Swap the `Mark` constant below to preview different trophy variants.
+ * When the real logo lands, replace the `<Mark />` call entirely.
  */
-export function Logo({
-  className,
-  variant = "default",
-}: {
-  className?: string;
-  variant?: "default" | "compact";
-}) {
+
+// Change this to preview a different trophy:
+//   TrophyClassic | TrophyAngular | TrophyChalice
+//   TrophyStar    | TrophyPodium  | TrophyWinged
+const Mark = TrophyClassic;
+
+export function Logo({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex flex-col leading-none select-none",
+        "inline-flex items-center gap-1 leading-none select-none",
         className,
       )}
       aria-label="TrophySim"
     >
-      <span className="font-display text-2xl font-semibold tracking-tight">
-        Trophy<span className="text-gold">Sim</span>
-      </span>
-      {variant === "default" && (
-        <span className="label-spaced mt-1 text-[0.55rem] text-muted-foreground">
-          Sim Solutions
+      <Mark className="size-9 shrink-0 text-gold" />
+      <span className="-translate-y-1 flex flex-col leading-none">
+        <span className="font-display text-2xl font-semibold tracking-tight">
+          Trophy<span className="text-gold">Sim</span>
         </span>
-      )}
+        <span className="-mt-[3px] text-[0.5rem] font-medium uppercase tracking-[0.28em] text-muted-foreground/50">
+          Solutions LLC
+        </span>
+      </span>
     </span>
   );
 }

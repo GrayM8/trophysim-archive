@@ -38,6 +38,12 @@ or left for Mark/Gray to revisit. Trim entries as they're resolved.
 - **Person `hasOccupation`.** More granular than `jobTitle`. Worth adding
   alongside any future expansion of the About page.
 
+## Dylan Foley — remaining follow-ups
+
+- **Title**: currently set to "Co-founder & CDO" — Mark to confirm.
+- **Photo**: Person schema `image` field defaults to the favicon until
+  headshots exist (applies to all founders).
+
 ## URGENT — TrophySim company LinkedIn page
 
 The footer LinkedIn icon currently links to **Mark's personal profile** as a
