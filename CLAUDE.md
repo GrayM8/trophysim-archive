@@ -73,8 +73,10 @@ Radial gradient glow divs for atmospheric warmth. In **light mode** they're hidd
 ## Environment
 
 ```
-RESEND_API_KEY         — Resend API key. Unset = form degrades gracefully.
-NEXT_PUBLIC_SITE_URL   — Absolute URL. Defaults to https://www.trophysim.com
+RESEND_API_KEY                  — Resend API key. Unset = form degrades gracefully.
+NEXT_PUBLIC_SITE_URL            — Absolute URL. Defaults to https://www.trophysim.com
+NEXT_PUBLIC_TURNSTILE_SITE_KEY  — Cloudflare Turnstile site key (public). Unset = widget hidden.
+TURNSTILE_SECRET_KEY            — Cloudflare Turnstile secret. Unset = verification skipped.
 ```
 
 Production env vars live in Vercel project settings, not in the repo.

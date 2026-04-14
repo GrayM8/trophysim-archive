@@ -24,6 +24,27 @@ export async function submitContact(
     message: formData.get("message"),
   };
 
+  const turnstileToken = String(formData.get("cf-turnstile-response") ?? "");
+  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+  if (turnstileSecret) {
+    const ok = await verifyTurnstile(turnstileToken, turnstileSecret);
+    if (!ok) {
+      return {
+        status: "error",
+        message:
+          "We couldn't verify you aren't a bot. Please refresh and try again.",
+        values: {
+          name: String(raw.name ?? ""),
+          email: String(raw.email ?? ""),
+          phone: String(raw.phone ?? ""),
+          audience: String(raw.audience ?? ""),
+          budget: String(raw.budget ?? ""),
+          message: String(raw.message ?? ""),
+        },
+      };
+    }
+  }
+
   const parsed = contactSchema.safeParse(raw);
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {};
@@ -112,5 +133,24 @@ export async function submitContact(
       message:
         "Something went wrong sending your message. Please email us directly.",
     };
+  }
+}
+
+async function verifyTurnstile(token: string, secret: string): Promise<boolean> {
+  if (!token) return false;
+  try {
+    const res = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ secret, response: token }),
+      },
+    );
+    const json = (await res.json()) as { success: boolean };
+    return json.success === true;
+  } catch (err) {
+    console.error("[contact] turnstile verify failed:", err);
+    return false;
   }
 }

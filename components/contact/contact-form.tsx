@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import Script from "next/script";
 import { CheckCircle2, AlertCircle, Mail } from "lucide-react";
 import { submitContact, type ContactState } from "@/app/contact/actions";
 import { budgetLabels, audienceValues, budgetValues } from "@/lib/schemas";
@@ -8,6 +9,8 @@ import { site } from "@/lib/site";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+
+const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 const initialState: ContactState = { status: "idle" };
 
@@ -137,6 +140,22 @@ export function ContactForm() {
           placeholder="Goals, space, what you've already got, what you've been driving — anything that helps us scope a good answer."
         />
       </Field>
+
+      {turnstileSiteKey && (
+        <>
+          <Script
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+            strategy="afterInteractive"
+            async
+            defer
+          />
+          <div
+            className="cf-turnstile"
+            data-sitekey={turnstileSiteKey}
+            data-theme="auto"
+          />
+        </>
+      )}
 
       {state.status === "error" && state.message && (
         <div className="flex items-start gap-2 rounded-sm border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm text-destructive">
