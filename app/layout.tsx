@@ -56,11 +56,25 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} | ${site.tagline}`,
     description: site.description,
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 600,
+        alt: "TrophySim homepage — Championship standard, delivered. Custom sim racing rig with triple monitor setup.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} | ${site.tagline}`,
     description: site.description,
+    images: [
+      {
+        url: "/opengraph-image.png",
+        alt: "TrophySim homepage — Championship standard, delivered. Custom sim racing rig with triple monitor setup.",
+      },
+    ],
   },
   alternates: {
     canonical: siteUrl,
