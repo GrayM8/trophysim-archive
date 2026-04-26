@@ -24,7 +24,17 @@ export default async function ShowcasePage() {
   });
 
   return (
-    <main className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col bg-background text-foreground lg:h-[calc(100svh-4rem)]">
+    <main className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden bg-background text-foreground lg:h-[calc(100svh-4rem)]">
+      {/* Atmospheric backdrop — race-car photo with heavy fade so copy stays readable */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-20 scale-[1.15] bg-cover bg-center"
+        style={{ backgroundImage: "url(/gal_05.JPG)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-background/85 dark:bg-background/80"
+      />
       <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-6 px-6 py-6 md:px-10 md:py-8 lg:gap-8">
         {/* MAIN — headline left, QR right */}
         <div className="grid flex-1 gap-10 lg:grid-cols-[1.55fr_1fr] lg:gap-16">
