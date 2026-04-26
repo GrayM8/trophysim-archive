@@ -5,7 +5,9 @@ import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { BrandsMarquee } from "@/components/sections/brands-marquee";
 import { Grain } from "@/components/effects/grain";
+import { LayoutChrome } from "@/components/layout-chrome";
 import { ThemeProvider } from "@/components/theme-provider";
+import { PostHogProvider } from "@/components/analytics/posthog-provider";
 import { Analytics } from "@vercel/analytics/next";
 import {
   jsonLdScript,
@@ -26,6 +28,7 @@ const barlow = Barlow({
 const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });
@@ -106,11 +109,20 @@ export default function RootLayout({
           }}
         />
         <ThemeProvider>
-          <Grain />
-          <Nav />
-          <div className="flex-1 flex flex-col">{children}</div>
-          <BrandsMarquee />
-          <Footer />
+          <PostHogProvider>
+            <LayoutChrome
+              grain={<Grain />}
+              header={<Nav />}
+              footer={
+                <>
+                  <BrandsMarquee />
+                  <Footer />
+                </>
+              }
+            >
+              {children}
+            </LayoutChrome>
+          </PostHogProvider>
         </ThemeProvider>
         <Analytics />
         <script

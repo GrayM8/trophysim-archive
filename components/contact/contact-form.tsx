@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
+import { Suspense, useActionState } from "react";
 import Script from "next/script";
+import { useSearchParams } from "next/navigation";
 import { CheckCircle2, AlertCircle, Mail } from "lucide-react";
 import { submitContact, type ContactState } from "@/app/contact/actions";
 import { budgetLabels, audienceValues, budgetValues } from "@/lib/schemas";
@@ -20,6 +21,20 @@ const audienceLabels: Record<(typeof audienceValues)[number], string> = {
 };
 
 export function ContactForm() {
+  return (
+    <Suspense fallback={<ContactFormInner source="" />}>
+      <ContactFormWithSource />
+    </Suspense>
+  );
+}
+
+function ContactFormWithSource() {
+  const searchParams = useSearchParams();
+  const source = searchParams.get("source") ?? "";
+  return <ContactFormInner source={source} />;
+}
+
+function ContactFormInner({ source }: { source: string }) {
   const [state, formAction, pending] = useActionState(
     submitContact,
     initialState,
@@ -60,6 +75,7 @@ export function ContactForm() {
 
   return (
     <form key={state.status === "error" ? JSON.stringify(val) : "idle"} action={formAction} className="space-y-6" noValidate>
+      <input type="hidden" name="source" value={source} />
       <div className="grid gap-5 md:grid-cols-2">
         <Field label="Name" htmlFor="name" error={err.name}>
           <Input id="name" name="name" required autoComplete="name" defaultValue={val.name} placeholder="John Smith" />

@@ -4,28 +4,29 @@ import { Logo } from "@/components/brand/logo";
 import { InstagramIcon, LinkedInIcon } from "@/components/icons/social";
 import { site } from "@/lib/site";
 
-function USFlag({ className }: { className?: string }) {
-  // 13 stripes (7 red, 6 white) + blue canton over top 7 stripes (~46% width)
-  const stripeH = 100 / 13;
+export function USFlag({ className }: { className?: string }) {
+  // 13 stripes (7 red, 6 white) + blue canton over top 7 stripes (40% width).
+  // viewBox uses integer-multiple stripe heights so rasterizing at any size
+  // produces uniform stripes without crispEdges artifacts.
   return (
     <svg
-      viewBox="0 0 190 100"
+      viewBox="0 0 247 130"
       aria-label="United States"
       className={className}
-      shapeRendering="crispEdges"
+      preserveAspectRatio="xMidYMid meet"
     >
-      <rect width="190" height="100" fill="#b22234" />
+      <rect width="247" height="130" fill="#b22234" />
       {[1, 3, 5, 7, 9, 11].map((i) => (
         <rect
           key={i}
           x="0"
-          y={i * stripeH}
-          width="190"
-          height={stripeH}
+          y={i * 10}
+          width="247"
+          height="10"
           fill="#ffffff"
         />
       ))}
-      <rect width="76" height={stripeH * 7} fill="#3c3b6e" />
+      <rect width="98.8" height="70" fill="#3c3b6e" />
     </svg>
   );
 }

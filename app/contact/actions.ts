@@ -23,6 +23,9 @@ export async function submitContact(
     budget: formData.get("budget"),
     message: formData.get("message"),
   };
+  const source = String(formData.get("source") ?? "")
+    .trim()
+    .slice(0, 64);
 
   const turnstileToken = String(formData.get("cf-turnstile-response") ?? "");
   const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
@@ -83,9 +86,22 @@ export async function submitContact(
   try {
     const resend = new Resend(apiKey);
     const fromAddress = `${site.name} <noreply@${site.domains.sending}>`;
-    const subject = `New ${data.audience} inquiry — ${data.name}`;
+    const subjectTag = source ? `[${source}] ` : "";
+    const subject = `${subjectTag}New ${data.audience} inquiry — ${data.name}`;
 
     const internalBody = [
+      `Name: ${data.name}`,
+      `Email: ${data.email}`,
+      `Phone: ${data.phone || "(not provided)"}`,
+      `Audience: ${data.audience}`,
+      `Budget: ${budgetLabels[data.budget]}`,
+      ...(source ? [`Source: ${source}`] : []),
+      "",
+      "Message:",
+      data.message,
+    ].join("\n");
+
+    const leadBody = [
       `Name: ${data.name}`,
       `Email: ${data.email}`,
       `Phone: ${data.phone || "(not provided)"}`,
@@ -115,7 +131,7 @@ export async function submitContact(
         `We got your inquiry and will be in touch within 24 hours.`,
         `In the meantime, here's what you sent us:`,
         ``,
-        internalBody,
+        leadBody,
         ``,
         `— ${site.name}`,
         site.tagline,

@@ -77,9 +77,25 @@ RESEND_API_KEY                  — Resend API key. Unset = form degrades gracef
 NEXT_PUBLIC_SITE_URL            — Absolute URL. Defaults to https://www.trophysim.com
 NEXT_PUBLIC_TURNSTILE_SITE_KEY  — Cloudflare Turnstile site key (public). Unset = widget hidden.
 TURNSTILE_SECRET_KEY            — Cloudflare Turnstile secret. Unset = verification skipped.
+NEXT_PUBLIC_POSTHOG_KEY         — PostHog project key. Unset = analytics fully disabled.
+NEXT_PUBLIC_POSTHOG_HOST        — PostHog host. Defaults to https://us.i.posthog.com
 ```
 
 Production env vars live in Vercel project settings, not in the repo.
+
+## Event / Campaign Routes
+
+- **`/showcase`** — Editorial single-viewport page designed to be displayed on a screen at events (e.g. GT World Challenge COTA). Light-mode-first with big "Championship standard, delivered." headline, three numbered differentiator cards, and a server-rendered QR card on the right. Sized to fit a 1080p+ desktop viewport on `lg+`, scrolls naturally on mobile. `noindex`.
+
+The nav is hidden on `/showcase` via `components/layout-chrome.tsx` (prefix list). Footer and brands marquee remain in flow but render below the fold.
+
+QR encodes `https://www.trophysim.com/?utm_source=cota&utm_medium=qr&utm_campaign=gtwc-2026`. PostHog auto-captures the UTMs as the visitor lands on home.
+
+The contact form reads `?source=` from the URL (any campaign — not just COTA) and surfaces it in the internal email subject (`[cota] New ...`) and body (`Source: cota`). The lead's confirmation email omits the source.
+
+## Analytics
+
+PostHog wired in `components/analytics/posthog-provider.tsx` with cookieless persistence (`memory`), no consent banner. Pageviews captured manually on App Router route changes. Ingestion proxied through `/ingest/*` rewrites in `next.config.ts` to dodge ad blockers. UTM params are auto-captured by the SDK on every pageview.
 
 ## Notion Integration
 
