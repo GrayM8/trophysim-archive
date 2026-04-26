@@ -25,9 +25,7 @@ export const site = {
   ] as const,
   social: [
     { label: "Instagram", href: "https://www.instagram.com/trophysim", icon: "instagram" },
-    // TODO: replace with TrophySim company LinkedIn page once created.
-    // Currently points to Mark's personal profile as a placeholder.
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/mark-yuan-6a2310385/", icon: "linkedin" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/trophy-sim-solutions/", icon: "linkedin" },
   ] as { label: string; href: string; icon: "instagram" | "linkedin" }[],
 } as const;
 
