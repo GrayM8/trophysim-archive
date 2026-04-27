@@ -1,8 +1,9 @@
 "use client";
 
-import { Suspense, useActionState } from "react";
+import { Suspense, useActionState, useEffect, useRef } from "react";
 import Script from "next/script";
 import { useSearchParams } from "next/navigation";
+import { usePostHog } from "posthog-js/react";
 import { CheckCircle2, AlertCircle, Mail } from "lucide-react";
 import { submitContact, type ContactState } from "@/app/contact/actions";
 import { budgetLabels, audienceValues, budgetValues } from "@/lib/schemas";
@@ -39,6 +40,30 @@ function ContactFormInner({ source }: { source: string }) {
     submitContact,
     initialState,
   );
+  const ph = usePostHog();
+  const captured = useRef(false);
+
+  useEffect(() => {
+    if (!ph) return;
+    if (state.status === "success" && state.event && !captured.current) {
+      const { email, name, phone, audience, budget, source: src } = state.event;
+      ph.identify(email, {
+        name,
+        ...(phone ? { phone } : {}),
+        audience,
+        budget,
+      });
+      ph.capture("lead_submitted", {
+        audience,
+        budget,
+        source: src,
+        has_phone: Boolean(phone),
+      });
+      captured.current = true;
+    } else if (state.status === "error" && state.failureReason) {
+      ph.capture("lead_failed", { reason: state.failureReason });
+    }
+  }, [state, ph]);
 
   if (state.status === "success") {
     return (

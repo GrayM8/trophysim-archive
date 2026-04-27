@@ -1,14 +1,31 @@
 "use server";
 
 import { Resend } from "resend";
-import { contactSchema, budgetLabels } from "@/lib/schemas";
+import {
+  contactSchema,
+  budgetLabels,
+  type ContactInput,
+} from "@/lib/schemas";
 import { site } from "@/lib/site";
+
+export type ContactFailureReason = "turnstile" | "validation" | "resend";
+
+export type ContactSuccessEvent = {
+  email: string;
+  name: string;
+  phone?: string;
+  audience: ContactInput["audience"];
+  budget: ContactInput["budget"];
+  source: string;
+};
 
 export type ContactState = {
   status: "idle" | "success" | "error";
   message?: string;
   fieldErrors?: Record<string, string>;
   values?: Record<string, string>;
+  event?: ContactSuccessEvent;
+  failureReason?: ContactFailureReason;
 };
 
 export async function submitContact(
@@ -36,6 +53,7 @@ export async function submitContact(
         status: "error",
         message:
           "We couldn't verify you aren't a bot. Please refresh and try again.",
+        failureReason: "turnstile",
         values: {
           name: String(raw.name ?? ""),
           email: String(raw.email ?? ""),
@@ -58,6 +76,7 @@ export async function submitContact(
     return {
       status: "error",
       message: "Please fix the highlighted fields.",
+      failureReason: "validation",
       fieldErrors,
       values: {
         name: String(raw.name ?? ""),
@@ -71,6 +90,14 @@ export async function submitContact(
   }
 
   const data = parsed.data;
+  const successEvent: ContactSuccessEvent = {
+    email: data.email,
+    name: data.name,
+    ...(data.phone ? { phone: data.phone } : {}),
+    audience: data.audience,
+    budget: data.budget,
+    source,
+  };
   const apiKey = process.env.RESEND_API_KEY;
 
   // Resend not provisioned yet — log and confirm. See NOTES.md.
@@ -80,6 +107,7 @@ export async function submitContact(
       status: "success",
       message:
         "Got it. We'll be in touch within 24 hours.",
+      event: successEvent,
     };
   }
 
@@ -141,6 +169,7 @@ export async function submitContact(
     return {
       status: "success",
       message: "Got it. We'll be in touch within 24 hours.",
+      event: successEvent,
     };
   } catch (err) {
     console.error("[contact] resend failure:", err);
@@ -148,6 +177,7 @@ export async function submitContact(
       status: "error",
       message:
         "Something went wrong sending your message. Please email us directly.",
+      failureReason: "resend",
     };
   }
 }
