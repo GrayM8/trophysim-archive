@@ -30,10 +30,11 @@ All content lives in plain TypeScript modules under `lib/`, consumed by **both**
 | `lib/faq.ts` | FAQ entries as `{ question, answer }` (plain text, no HTML) | `faq.tsx` accordion, `faqJsonLd()` |
 | `lib/founders.ts` | Mark + Gray identity (name, jobTitle, linkedin, alumniOf) | About page founder cards, `personJsonLd()` |
 | `lib/seo.ts` | Schema generators + `canonical()` URL helper | Layout (Org + WebSite), services page (FAQ + Service ×3), about page (Person ×2) |
-| `lib/og.tsx` | Shared OG image template (`ogTemplate()`) | Per-route `opengraph-image.tsx` files |
 | `lib/schemas.ts` | Zod contact form schema + budget/audience enums | `actions.ts` (validation), `contact-form.tsx` (field rendering) |
 
 **When updating content (tier names, FAQ answers, founder details), edit the `lib/` module — not the component.** The component and the schema both import from the same source.
+
+OG images are static per-route screenshots (`app/**/opengraph-image.png`), not generated at build time — re-screenshot them when the hero design changes materially.
 
 ## Schema Cross-Linking
 
@@ -79,6 +80,10 @@ NEXT_PUBLIC_TURNSTILE_SITE_KEY  — Cloudflare Turnstile site key (public). Unse
 TURNSTILE_SECRET_KEY            — Cloudflare Turnstile secret. Unset = verification skipped.
 NEXT_PUBLIC_POSTHOG_KEY         — PostHog project key. Unset = analytics fully disabled.
 NEXT_PUBLIC_POSTHOG_HOST        — PostHog host. Defaults to https://us.i.posthog.com
+DATABASE_URL                    — Neon Postgres (pooled). From the Vercel Neon integration.
+DATABASE_URL_UNPOOLED           — Neon direct connection. Used by drizzle-kit only.
+BETTER_AUTH_SECRET              — Session signing secret for configurator admin auth.
+BETTER_AUTH_URL                 — Auth base URL (http://localhost:3000 locally, site URL in prod).
 ```
 
 Production env vars live in Vercel project settings, not in the repo.
@@ -97,12 +102,25 @@ The contact form reads `?source=` from the URL (any campaign — not just COTA) 
 
 PostHog wired in `components/analytics/posthog-provider.tsx` with cookieless persistence (`memory`), no consent banner. Pageviews captured manually on App Router route changes. Ingestion proxied through `/ingest/*` rewrites in `next.config.ts` to dodge ad blockers. UTM params are auto-captured by the SDK on every pageview.
 
-## Notion Integration
+## Parts Configurator
 
-The Notion MCP connector is enabled for searching, fetching, and updating the TrophySim workspace. The **Website Task Board** (database ID `daf5d91c24c742debe15ec3a15da17c8`, data source `collection://ed1bca90-61ec-455d-b327-72b76425bdcc`) is the source of truth for what's done and what's pending. Check it before suggesting work.
+PC-Part-Picker for sim racing gear at `/configurator`. Working spec: `CONFIGURATOR.md`.
+
+- **Data:** Neon Postgres (Vercel integration `neon-aqua-jacket`) + Drizzle. Schema in `lib/db/schema.ts`; client in `lib/db/index.ts` (node-postgres pool + `attachDatabasePool`). `npm run db:push` applies schema (uses `DATABASE_URL_UNPOOLED`), `npm run db:seed` upserts the catalog idempotently.
+- **Categories carry their spec-field definitions** (`specFields` jsonb) — the admin form and product filters are generated from them. Canonical defs live in `lib/configurator/specs.ts`; spec KEYS are load-bearing (the rules engine reads them) — renaming one is a breaking change.
+- **Compatibility engine:** `lib/configurator/rules.ts`, pure TS, runs client-side in the builder and server-side on build pages. Verdict levels: incompatible / warning / note. Console support = base + wheel licensing intersection.
+- **Auth:** better-auth (`lib/auth.ts`), email/password with **signup disabled**; admin accounts via `npm run admin:create -- <email> <password>`. Admin UI at `/configurator/admin`, login at `/configurator/login`. Server actions must re-check `role === "admin"` themselves.
+- **Builds** are anonymous with short-slug permalinks (`/configurator/build/[slug]`, noindex). "Get this built" routes to `/contact?source=configurator&build=<slug>`; the contact action appends the build URL to the internal email.
+- **Analytics funnel** (PostHog via `lib/analytics.ts` `track()`): `part_added`, `part_removed`, `incompatibility_hit`, `build_completed`, `build_saved`, `quote_requested`, `affiliate_clicked`.
+- **Affiliate:** offer URLs are affiliate-tagged in the DB when programs exist; outbound links use `rel="sponsored nofollow"` + an FTC disclosure line near offers.
+
+## Task Tracking
+
+Notion is no longer used (workspace retired August 2026 — don't reach for the Notion MCP connector; it points at an unrelated workspace). `TODO.md` in the repo root is the source of truth for what's done and what's pending. Check it before suggesting work and keep it current as items land.
 
 ## Key Documentation
 
+- `TODO.md` — launch checklist + upcoming projects (the task board).
 - `NOTES.md` — open assumptions, follow-ups, items needed from Mark/Gray.
 - `IMPROVEMENTS.md` — design elevation ideas for future work.
 - `public/brands/README.md` — how to add hardware brand logos to the marquee.

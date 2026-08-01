@@ -18,6 +18,7 @@ Deployed at [www.trophysim.com](https://www.trophysim.com).
 - `/about` — Founders, the LSR bench, company philosophy
 - `/contact` — Quote form (Resend-backed) + contact sidebar
 - `/privacy` — Privacy policy
+- `/showcase` — Single-viewport event poster (QR + campaign UTMs), `noindex`
 - `/not-found` — Custom 404
 
 ## Local development
@@ -45,8 +46,13 @@ Copy `.env.example` to `.env.local` and fill in:
   founders and send a confirmation to the lead.
 - `NEXT_PUBLIC_SITE_URL` — used for absolute links in OG tags, JSON-LD,
   sitemap. Defaults to `https://www.trophysim.com`.
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` — Cloudflare
+  Turnstile. Without them the widget is hidden and verification is skipped.
+- `NEXT_PUBLIC_POSTHOG_KEY` / `NEXT_PUBLIC_POSTHOG_HOST` — PostHog analytics.
+  Without the key, analytics is fully disabled.
 
-In production, both are set in the Vercel project's environment variables.
+In production, all of these are set in the Vercel project's environment
+variables.
 
 ## Branch workflow
 
@@ -72,10 +78,10 @@ both visible components and SEO schemas:
 - `lib/site.ts` — site config (name, tagline, domains, social, nav)
 - `lib/tiers.ts` — Trophy Premium / Max / Ultra spec data
 - `lib/faq.ts` — FAQ entries
-- `lib/founders.ts` — Mark and Gray identity data
+- `lib/founders.ts` — Mark, Gray, and Dylan identity data
 - `lib/seo.ts` — schema generators (`ProfessionalService`, `Service`,
   `Person`, `FAQPage`) and the `canonical()` URL helper
-- `lib/og.tsx` — shared OG image template
+- `lib/schemas.ts` — Zod contact form schema + budget/audience enums
 
 This single-source-of-truth pattern keeps the schema and the visible page
 content from drifting out of sync — Google penalizes mismatches between
