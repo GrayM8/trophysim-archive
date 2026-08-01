@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Plus, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, Plus, Search, SlidersHorizontal } from "lucide-react";
 import type { Category } from "@/lib/db/schema";
 import type {
   ProductWithOffers,
@@ -64,6 +64,7 @@ export function ChooseClient({
   );
 
   /* Filters */
+  const [search, setSearch] = useState("");
   const [compatOnly, setCompatOnly] = useState(true);
   const [showFilters, setShowFilters] = useState(false);
   const [brandSel, setBrandSel] = useState<Set<string>>(new Set());
@@ -107,7 +108,14 @@ export function ChooseClient({
   const filtered = useMemo(() => {
     const min = priceMin ? Number(priceMin) * 100 : null;
     const max = priceMax ? Number(priceMax) * 100 : null;
+    const needle = search.trim().toLowerCase();
     const rows = products.filter((p) => {
+      if (
+        needle &&
+        !`${p.brand.name} ${p.name}`.toLowerCase().includes(needle)
+      ) {
+        return false;
+      }
       if (compatOnly && !compatibility.get(p.id)) return false;
       if (brandSel.size > 0 && !brandSel.has(p.brand.id)) return false;
       const price = displayPriceOf(p);
@@ -136,6 +144,7 @@ export function ChooseClient({
     });
   }, [
     products,
+    search,
     compatOnly,
     compatibility,
     brandSel,
@@ -205,7 +214,17 @@ export function ChooseClient({
             </p>
           )}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={`Search ${category.name.toLowerCase()}…`}
+              className="h-9 w-52 rounded-sm border border-input bg-background pl-9 pr-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 md:w-64"
+            />
+          </div>
           <button
             type="button"
             onClick={() => setShowFilters((v) => !v)}

@@ -8,6 +8,9 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
+  ChevronDown,
+  Copy,
+  Download,
   Info,
   Link2,
   OctagonX,
@@ -51,16 +54,33 @@ export function Builder({
     [products],
   );
 
+  const categoryById = useMemo(
+    () => new Map(categories.map((c) => [c.id, c])),
+    [categories],
+  );
+
   const [ids, setIds] = useState<string[]>(() => initialProductIds ?? []);
   const [hydrated, setHydrated] = useState(false);
   const [savedSlug, setSavedSlug] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [copied, setCopied] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [exportOpen, setExportOpen] = useState(false);
+  const [exportFeedback, setExportFeedback] = useState<string | null>(null);
+  const exportRef = useRef<HTMLDivElement>(null);
 
   const completedFired = useRef(false);
   const seenIncompat = useRef<Set<string>>(new Set());
   const addHandled = useRef(false);
+
+  useEffect(() => {
+    if (!exportOpen) return;
+    function onClick(e: MouseEvent) {
+      if (!exportRef.current?.contains(e.target as Node)) setExportOpen(false);
+    }
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, [exportOpen]);
 
   /* Restore from localStorage (unless a shared build was loaded). */
   useEffect(() => {
@@ -223,11 +243,146 @@ export function Builder({
     router.push(`/contact?${params.toString()}`);
   }
 
+  async function handleExport(format: "text" | "markdown" | "csv") {
+    setExportOpen(false);
+    if (selected.length === 0) return;
+    const slug = await ensureSaved();
+    const link = slug ? `${window.location.origin}/builds/${slug}` : "";
+    const rows = selected.map((p) => ({
+      component: categoryById.get(p.categoryId)?.singular ?? p.categoryId,
+      name: p.name,
+      price: displayPriceOf(p),
+      vendor: p.bestOffer?.vendor ?? "",
+      url: p.bestOffer?.url ?? "",
+    }));
+    track("build_exported", { format, item_count: rows.length, slug });
+
+    if (format === "csv") {
+      const esc = (s: string) => `"${s.replace(/"/g, '""')}"`;
+      const csv = [
+        ["Component", "Product", "Price (USD)", "Vendor", "Vendor URL"].join(","),
+        ...rows.map((r) =>
+          [
+            esc(r.component),
+            esc(r.name),
+            r.price !== null ? (r.price / 100).toFixed(2) : "",
+            esc(r.vendor),
+            esc(r.url),
+          ].join(","),
+        ),
+        ["Total", "", (totalCents / 100).toFixed(2), "", esc(link)].join(","),
+      ].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `trophysim-build-${slug ?? "draft"}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      setExportFeedback("CSV downloaded");
+    } else if (format === "markdown") {
+      const md = [
+        "# TrophySim rig build",
+        "",
+        "| Component | Product | Price |",
+        "| --- | --- | --- |",
+        ...rows.map(
+          (r) => `| ${r.component} | ${r.name} | ${formatPrice(r.price)} |`,
+        ),
+        `| **Total** |  | **${formatPrice(totalCents)}** |`,
+        "",
+        ...(link ? [`[View this build](${link})`] : []),
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(md);
+        setExportFeedback("Markdown copied");
+      } catch {
+        setExportFeedback("Copy blocked by browser");
+      }
+    } else {
+      const text = [
+        "TrophySim rig build",
+        "",
+        ...rows.map((r) => `${r.component}: ${r.name} — ${formatPrice(r.price)}`),
+        "",
+        `Total: ${formatPrice(totalCents)}`,
+        ...(link ? [link] : []),
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        setExportFeedback("Copied as text");
+      } catch {
+        setExportFeedback("Copy blocked by browser");
+      }
+    }
+    setTimeout(() => setExportFeedback(null), 2500);
+  }
+
   const issueCount = verdicts.filter((v) => v.level === "incompatible").length;
   const warningCount = verdicts.filter((v) => v.level === "warning").length;
 
   return (
     <div className="space-y-6">
+      {/* Actions */}
+      <div className="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onClick={handleQuote}
+          disabled={selected.length === 0 || saving}
+          className="group inline-flex h-11 items-center gap-2 rounded-sm border border-gold bg-gold px-6 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold disabled:opacity-50"
+        >
+          Get this built
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+        </button>
+        <button
+          type="button"
+          onClick={handleShare}
+          disabled={selected.length === 0 || saving}
+          className="inline-flex h-11 items-center gap-2 rounded-sm border border-border px-6 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground disabled:opacity-50"
+        >
+          {copied ? <Check className="size-4 text-gold" /> : <Link2 className="size-4" />}
+          {saving ? "Saving…" : copied ? "Link copied" : "Save & share"}
+        </button>
+        <div ref={exportRef} className="relative">
+          <button
+            type="button"
+            onClick={() => setExportOpen((v) => !v)}
+            disabled={selected.length === 0 || saving}
+            aria-expanded={exportOpen}
+            className="inline-flex h-11 items-center gap-2 rounded-sm border border-border px-5 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground disabled:opacity-50"
+          >
+            Export
+            <ChevronDown
+              className={`size-4 transition-transform ${exportOpen ? "rotate-180" : ""}`}
+            />
+          </button>
+          {exportOpen && (
+            <div className="absolute left-0 top-full z-40 mt-1 w-48 rounded-sm border border-border bg-popover py-1 shadow-lg">
+              <ExportItem onClick={() => handleExport("text")} icon={Copy}>
+                Copy as text
+              </ExportItem>
+              <ExportItem onClick={() => handleExport("markdown")} icon={Copy}>
+                Copy as Markdown
+              </ExportItem>
+              <ExportItem onClick={() => handleExport("csv")} icon={Download}>
+                Download CSV
+              </ExportItem>
+            </div>
+          )}
+        </div>
+        {exportFeedback && (
+          <span className="text-xs text-gold">{exportFeedback}</span>
+        )}
+        {savedSlug && (
+          <Link
+            href={`/builds/${savedSlug}`}
+            className="text-xs text-gold underline underline-offset-4"
+          >
+            /builds/{savedSlug}
+          </Link>
+        )}
+        {saveError && <p className="text-xs text-destructive">{saveError}</p>}
+      </div>
+
       {/* Compatibility banner */}
       {selected.length > 0 && (
         <div
@@ -337,43 +492,33 @@ export function Builder({
         </table>
       </div>
 
-      {/* Actions */}
-      <div className="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={handleQuote}
-          disabled={selected.length === 0 || saving}
-          className="group inline-flex h-12 items-center gap-2 rounded-sm border border-gold bg-gold px-8 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold disabled:opacity-50"
-        >
-          Get this built
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-        </button>
-        <button
-          type="button"
-          onClick={handleShare}
-          disabled={selected.length === 0 || saving}
-          className="inline-flex h-12 items-center gap-2 rounded-sm border border-border px-8 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground disabled:opacity-50"
-        >
-          {copied ? <Check className="size-4 text-gold" /> : <Link2 className="size-4" />}
-          {saving ? "Saving…" : copied ? "Link copied" : "Save & share"}
-        </button>
-        {savedSlug && (
-          <Link
-            href={`/builds/${savedSlug}`}
-            className="text-xs text-gold underline underline-offset-4"
-          >
-            /builds/{savedSlug}
-          </Link>
-        )}
-        {saveError && <p className="text-xs text-destructive">{saveError}</p>}
-      </div>
-
       <p className="text-xs text-muted-foreground/70">
         Prices show the best listed vendor price, falling back to manufacturer
         MSRP. Some vendor links may be affiliate links — TrophySim may earn a
         commission. Installation is quoted separately.
       </p>
     </div>
+  );
+}
+
+function ExportItem({
+  onClick,
+  icon: Icon,
+  children,
+}: {
+  onClick: () => void;
+  icon: React.ComponentType<{ className?: string }>;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm text-foreground/90 transition-colors hover:bg-gold/10 hover:text-gold"
+    >
+      <Icon className="size-4" />
+      {children}
+    </button>
   );
 }
 
