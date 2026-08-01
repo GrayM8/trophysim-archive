@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Package } from "lucide-react";
 import type { Category } from "@/lib/db/schema";
 import { CATEGORY_ICONS } from "@/components/configurator/product-thumb";
@@ -71,9 +72,16 @@ export function ConfiguratorSubnav({
         </button>
       </div>
 
-      {open && (
-        <div className="absolute inset-x-0 top-full border-b border-border bg-popover shadow-lg">
-          <div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-2 px-6 py-4 sm:grid-cols-3 lg:grid-cols-5">
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-x-0 top-full overflow-hidden border-b border-border bg-popover shadow-lg"
+          >
+            <div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-2 px-6 py-4 sm:grid-cols-3 lg:grid-cols-5">
             {categories.map((category) => {
               const Icon = CATEGORY_ICONS[category.id] ?? Package;
               return (
@@ -105,9 +113,10 @@ export function ConfiguratorSubnav({
                 </Link>
               );
             })}
-          </div>
-        </div>
-      )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
