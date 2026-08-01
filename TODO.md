@@ -24,6 +24,14 @@ truth for what's done and what's pending. Check items off as they land.
 
 ## Projects
 
+- [ ] **Price history tracking** — phase 1: `price_points` snapshot table
+      written on every offer create/update (history starts when recording
+      starts — do this early). Phase 2: nightly Vercel Cron pulling
+      sanctioned price data (affiliate network feeds first, PA-API/retailer
+      APIs second; avoid scraping). Phase 3: product-page price chart +
+      "lowest in 90 days" badges. Phase 4: price-drop email alerts (lead
+      capture / future accounts driver).
+
 - [ ] **Parts Configurator** — PC Part Picker, but for sim rig equipment.
       Scoped and greenlit — see `CONFIGURATOR.md` for the working spec,
       decisions, and phasing. Blocked on: Vercel CLI + Neon provisioning
