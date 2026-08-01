@@ -16,6 +16,12 @@ import { OfferLink } from "@/components/configurator/offer-link";
 
 export const revalidate = 300;
 
+export async function generateStaticParams() {
+  const { getActiveProducts } = await import("@/lib/configurator/queries");
+  const products = await getActiveProducts();
+  return products.map((p) => ({ category: p.categoryId, slug: p.slug }));
+}
+
 export async function generateMetadata({
   params,
 }: {

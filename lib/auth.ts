@@ -12,6 +12,9 @@ import { db, schema } from "@/lib/db";
 export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: "pg", schema }),
   secret: process.env.BETTER_AUTH_SECRET,
+  // Local dev sets this in .env.local; production sets it in Vercel env
+  // (https://www.trophysim.com). Falls back to request-derived origin.
+  baseURL: process.env.BETTER_AUTH_URL,
   emailAndPassword: {
     enabled: true,
     disableSignUp: true,

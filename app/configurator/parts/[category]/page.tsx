@@ -12,6 +12,12 @@ import type { ProductWithRefs } from "@/lib/configurator/queries";
 
 export const revalidate = 300;
 
+export async function generateStaticParams() {
+  const { getCategories } = await import("@/lib/configurator/queries");
+  const categories = await getCategories();
+  return categories.map((c) => ({ category: c.id }));
+}
+
 export async function generateMetadata({
   params,
 }: {
