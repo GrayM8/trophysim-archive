@@ -45,3 +45,7 @@ next-env.d.ts
 .claude/
 .idea/
 .env.local
+
+.vercel
+.env*
+!.env.example

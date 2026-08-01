@@ -1,0 +1,177 @@
+import {
+  boolean,
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  text,
+  timestamp,
+  uniqueIndex,
+} from "drizzle-orm/pg-core";
+import type { BuildItem, Platform, SpecField, SpecValues } from "@/lib/configurator/types";
+
+/* ------------------------------------------------------------------ */
+/* Catalog                                                            */
+/* ------------------------------------------------------------------ */
+
+export const categories = pgTable("categories", {
+  /** Slug primary key, e.g. "wheelbase". */
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  singular: text("singular").notNull(),
+  description: text("description"),
+  sortOrder: integer("sort_order").notNull().default(0),
+  /** Whether the builder treats this slot as part of a "complete" build. */
+  required: boolean("required").notNull().default(false),
+  /** Whether a build may contain multiple items from this category. */
+  multi: boolean("multi").notNull().default(false),
+  /** Drives the admin spec form and product filters for this category. */
+  specFields: jsonb("spec_fields").$type<SpecField[]>().notNull().default([]),
+});
+
+export const brands = pgTable("brands", {
+  /** Slug primary key, e.g. "moza". */
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  websiteUrl: text("website_url"),
+});
+
+export const products = pgTable(
+  "products",
+  {
+    id: text("id").primaryKey(),
+    slug: text("slug").notNull(),
+    categoryId: text("category_id")
+      .notNull()
+      .references(() => categories.id),
+    brandId: text("brand_id")
+      .notNull()
+      .references(() => brands.id),
+    name: text("name").notNull(),
+    status: text("status", { enum: ["draft", "active", "discontinued"] })
+      .notNull()
+      .default("draft"),
+    msrpCents: integer("msrp_cents"),
+    imageUrl: text("image_url"),
+    description: text("description"),
+    /**
+     * Baseline platform support. Conditional support (e.g. PlayStation only
+     * with a licensed wheel on the base) is resolved by the rules engine
+     * using specs on top of this list.
+     */
+    platforms: jsonb("platforms").$type<Platform[]>().notNull().default(["pc"]),
+    specs: jsonb("specs").$type<SpecValues>().notNull().default({}),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("products_slug_idx").on(t.slug),
+    index("products_category_idx").on(t.categoryId),
+    index("products_brand_idx").on(t.brandId),
+  ],
+);
+
+export const offers = pgTable(
+  "offers",
+  {
+    id: text("id").primaryKey(),
+    productId: text("product_id")
+      .notNull()
+      .references(() => products.id, { onDelete: "cascade" }),
+    vendor: text("vendor").notNull(),
+    /** Outbound link — affiliate-tagged once the program for that vendor exists. */
+    url: text("url").notNull(),
+    priceCents: integer("price_cents").notNull(),
+    inStock: boolean("in_stock").notNull().default(true),
+    lastCheckedAt: timestamp("last_checked_at").notNull().defaultNow(),
+  },
+  (t) => [index("offers_product_idx").on(t.productId)],
+);
+
+/* ------------------------------------------------------------------ */
+/* Builds (anonymous, shareable permalinks)                           */
+/* ------------------------------------------------------------------ */
+
+export const builds = pgTable(
+  "builds",
+  {
+    id: text("id").primaryKey(),
+    /** Short public slug for /configurator/build/[slug]. */
+    slug: text("slug").notNull(),
+    name: text("name"),
+    items: jsonb("items").$type<BuildItem[]>().notNull(),
+    /** Attribution, e.g. "configurator" or a campaign source. */
+    source: text("source"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("builds_slug_idx").on(t.slug)],
+);
+
+/* ------------------------------------------------------------------ */
+/* better-auth (admin logins only in v1)                              */
+/* ------------------------------------------------------------------ */
+
+export const user = pgTable("user", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull().unique(),
+  emailVerified: boolean("email_verified").notNull().default(false),
+  image: text("image"),
+  role: text("role"),
+  banned: boolean("banned").default(false),
+  banReason: text("ban_reason"),
+  banExpires: timestamp("ban_expires"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+export const session = pgTable("session", {
+  id: text("id").primaryKey(),
+  expiresAt: timestamp("expires_at").notNull(),
+  token: text("token").notNull().unique(),
+  ipAddress: text("ip_address"),
+  userAgent: text("user_agent"),
+  userId: text("user_id")
+    .notNull()
+    .references(() => user.id, { onDelete: "cascade" }),
+  impersonatedBy: text("impersonated_by"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+export const account = pgTable("account", {
+  id: text("id").primaryKey(),
+  accountId: text("account_id").notNull(),
+  providerId: text("provider_id").notNull(),
+  userId: text("user_id")
+    .notNull()
+    .references(() => user.id, { onDelete: "cascade" }),
+  accessToken: text("access_token"),
+  refreshToken: text("refresh_token"),
+  idToken: text("id_token"),
+  accessTokenExpiresAt: timestamp("access_token_expires_at"),
+  refreshTokenExpiresAt: timestamp("refresh_token_expires_at"),
+  scope: text("scope"),
+  password: text("password"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+export const verification = pgTable("verification", {
+  id: text("id").primaryKey(),
+  identifier: text("identifier").notNull(),
+  value: text("value").notNull(),
+  expiresAt: timestamp("expires_at").notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+/* ------------------------------------------------------------------ */
+/* Row types                                                          */
+/* ------------------------------------------------------------------ */
+
+export type Category = typeof categories.$inferSelect;
+export type Brand = typeof brands.$inferSelect;
+export type Product = typeof products.$inferSelect;
+export type Offer = typeof offers.$inferSelect;
+export type Build = typeof builds.$inferSelect;
