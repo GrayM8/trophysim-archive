@@ -1,0 +1,70 @@
+import type { Metadata } from "next";
+import {
+  breadcrumbJsonLd,
+  canonical,
+  jsonLdScript,
+} from "@/lib/seo";
+import {
+  getActiveProducts,
+  getBuildBySlug,
+  getCategories,
+} from "@/lib/configurator/queries";
+import { Builder } from "@/components/configurator/builder";
+
+export const metadata: Metadata = {
+  title: "Rig Configurator — Build Your Sim Racing Setup | TrophySim",
+  description:
+    "Pick a wheelbase, wheel, pedals, and cockpit — we check compatibility (including PlayStation and Xbox support) and price it live. Then have TrophySim build it for you.",
+  alternates: { canonical: canonical("/configurator") },
+};
+
+export default async function ConfiguratorPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ add?: string; load?: string }>;
+}) {
+  const { add, load } = await searchParams;
+  const [categories, products] = await Promise.all([
+    getCategories(),
+    getActiveProducts(),
+  ]);
+
+  let initialProductIds: string[] | undefined;
+  if (load) {
+    const shared = await getBuildBySlug(load);
+    if (shared) {
+      initialProductIds = shared.build.items.map((i) => i.productId);
+    }
+  }
+
+  return (
+    <main className="mx-auto w-full max-w-6xl px-6 py-16 md:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLdScript(
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Rig Configurator", path: "/configurator" },
+          ]),
+        )}
+      />
+      <header className="mb-10 max-w-2xl">
+        <span className="label-spaced text-gold">Rig configurator</span>
+        <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight md:text-6xl">
+          Spec your rig, part by part.
+        </h1>
+        <p className="mt-4 text-lg text-muted-foreground">
+          Pick components and we&rsquo;ll flag what doesn&rsquo;t fit —
+          ecosystems, mounting, console licensing, torque. When it looks
+          right, we&rsquo;ll build it for you.
+        </p>
+      </header>
+      <Builder
+        categories={categories}
+        products={products}
+        initialProductIds={initialProductIds}
+        addProductId={add}
+      />
+    </main>
+  );
+}

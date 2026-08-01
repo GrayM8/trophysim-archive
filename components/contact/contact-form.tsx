@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useActionState, useEffect, useRef } from "react";
+import Link from "next/link";
 import Script from "next/script";
 import { useSearchParams } from "next/navigation";
 import { usePostHog } from "posthog-js/react";
@@ -32,10 +33,17 @@ export function ContactForm() {
 function ContactFormWithSource() {
   const searchParams = useSearchParams();
   const source = searchParams.get("source") ?? "";
-  return <ContactFormInner source={source} />;
+  const build = searchParams.get("build") ?? "";
+  return <ContactFormInner source={source} build={build} />;
 }
 
-function ContactFormInner({ source }: { source: string }) {
+function ContactFormInner({
+  source,
+  build = "",
+}: {
+  source: string;
+  build?: string;
+}) {
   const [state, formAction, pending] = useActionState(
     submitContact,
     initialState,
@@ -84,12 +92,12 @@ function ContactFormInner({ source }: { source: string }) {
         </div>
 
         <div className="mt-8">
-          <a
+          <Link
             href="/"
             className="group inline-flex h-10 items-center gap-2 rounded-sm border border-border px-6 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground"
           >
             Back to home
-          </a>
+          </Link>
         </div>
       </div>
     );
@@ -101,6 +109,20 @@ function ContactFormInner({ source }: { source: string }) {
   return (
     <form key={state.status === "error" ? JSON.stringify(val) : "idle"} action={formAction} className="space-y-6" noValidate>
       <input type="hidden" name="source" value={source} />
+      <input type="hidden" name="build" value={build} />
+      {build && (
+        <p className="rounded-sm border border-gold/40 bg-gold/5 px-4 py-3 text-sm text-muted-foreground">
+          Your configurator build{" "}
+          <Link
+            href={`/configurator/build/${build}`}
+            target="_blank"
+            className="font-medium text-gold underline underline-offset-4"
+          >
+            #{build}
+          </Link>{" "}
+          will be attached to this inquiry.
+        </p>
+      )}
       <div className="grid gap-5 md:grid-cols-2">
         <Field label="Name" htmlFor="name" error={err.name}>
           <Input id="name" name="name" required autoComplete="name" defaultValue={val.name} placeholder="John Smith" />

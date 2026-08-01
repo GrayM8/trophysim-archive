@@ -1,6 +1,8 @@
 import type { FaqEntry } from "@/lib/faq";
 import type { Founder } from "@/lib/founders";
 import type { Tier } from "@/lib/tiers";
+import type { ProductWithRefs } from "@/lib/configurator/queries";
+import type { Offer } from "@/lib/db/schema";
 import { site } from "@/lib/site";
 
 export const siteUrl =
@@ -132,6 +134,66 @@ export function faqJsonLd(entries: FaqEntry[]) {
         "@type": "Answer",
         text: entry.answer,
       },
+    })),
+  };
+}
+
+/**
+ * Product schema for configurator catalog pages. Offers come from vendor
+ * links when present, else the MSRP as a single manufacturer offer.
+ */
+export function productJsonLd(
+  product: ProductWithRefs,
+  offers: Offer[],
+): object {
+  const url = canonical(
+    `/configurator/parts/${product.categoryId}/${product.slug}`,
+  );
+  const offerList = offers.length
+    ? offers.map((o) => ({
+        "@type": "Offer",
+        price: (o.priceCents / 100).toFixed(2),
+        priceCurrency: "USD",
+        availability: o.inStock
+          ? "https://schema.org/InStock"
+          : "https://schema.org/OutOfStock",
+        url: o.url,
+        seller: { "@type": "Organization", name: o.vendor },
+      }))
+    : product.msrpCents
+      ? [
+          {
+            "@type": "Offer",
+            price: (product.msrpCents / 100).toFixed(2),
+            priceCurrency: "USD",
+            availability: "https://schema.org/InStock",
+            url,
+          },
+        ]
+      : [];
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    ...(product.description ? { description: product.description } : {}),
+    ...(product.imageUrl ? { image: product.imageUrl } : {}),
+    brand: { "@type": "Brand", name: product.brand.name },
+    category: product.category.name,
+    url,
+    ...(offerList.length ? { offers: offerList } : {}),
+  };
+}
+
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: canonical(item.path),
     })),
   };
 }

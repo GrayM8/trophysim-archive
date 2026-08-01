@@ -7,6 +7,7 @@ import {
   type ContactInput,
 } from "@/lib/schemas";
 import { site } from "@/lib/site";
+import { siteUrl } from "@/lib/seo";
 
 export type ContactFailureReason = "turnstile" | "validation" | "resend";
 
@@ -43,6 +44,8 @@ export async function submitContact(
   const source = String(formData.get("source") ?? "")
     .trim()
     .slice(0, 64);
+  const buildRaw = String(formData.get("build") ?? "").trim();
+  const buildSlug = /^[a-z0-9]{4,20}$/.test(buildRaw) ? buildRaw : "";
 
   const turnstileToken = String(formData.get("cf-turnstile-response") ?? "");
   const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
@@ -124,6 +127,9 @@ export async function submitContact(
       `Audience: ${data.audience}`,
       `Budget: ${budgetLabels[data.budget]}`,
       ...(source ? [`Source: ${source}`] : []),
+      ...(buildSlug
+        ? [`Build: ${siteUrl}/configurator/build/${buildSlug}`]
+        : []),
       "",
       "Message:",
       data.message,
