@@ -36,7 +36,7 @@ export default async function ChoosePage({
   ]);
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-6 py-10 md:py-12">
+    <main className="mx-auto w-full max-w-7xl px-6 py-10 md:py-12">
       <ChooseClient
         category={category}
         products={products}
