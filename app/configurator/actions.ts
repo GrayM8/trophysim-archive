@@ -1,7 +1,25 @@
 "use server";
 
 import { z } from "zod";
-import { createBuild, getProductsByIds } from "@/lib/configurator/queries";
+import {
+  createBuild,
+  getProductsByIds,
+  type ProductWithRefs,
+} from "@/lib/configurator/queries";
+
+const idListSchema = z.array(z.string().max(64)).max(40);
+
+/**
+ * Resolve build ids (from the client's localStorage) to full products so
+ * client widgets can run the compatibility engine against static pages.
+ */
+export async function fetchBuildProducts(
+  ids: string[],
+): Promise<ProductWithRefs[]> {
+  const parsed = idListSchema.safeParse(ids);
+  if (!parsed.success) return [];
+  return getProductsByIds(parsed.data);
+}
 
 const saveBuildSchema = z.object({
   productIds: z.array(z.string().max(64)).min(1).max(40),

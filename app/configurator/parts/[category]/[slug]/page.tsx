@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Plus } from "lucide-react";
 import {
   breadcrumbJsonLd,
   canonical,
@@ -13,10 +12,17 @@ import {
   formatSpecValue,
   productDisplayName,
 } from "@/lib/configurator/format";
-import { getOffers, getProductBySlug } from "@/lib/configurator/queries";
+import {
+  getActiveProductsWithOffers,
+  getOffers,
+  getProductBySlug,
+} from "@/lib/configurator/queries";
+import type { Offer } from "@/lib/db/schema";
 import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import type { Platform } from "@/lib/configurator/types";
 import { OfferLink } from "@/components/configurator/offer-link";
+import { ProductThumb } from "@/components/configurator/product-thumb";
+import { BuildFit } from "@/components/configurator/build-fit";
 
 export const revalidate = 300;
 
@@ -45,6 +51,13 @@ export async function generateMetadata({
   };
 }
 
+function bestOfferOf(offers: Offer[]): Offer | undefined {
+  const pool = offers.some((o) => o.inStock)
+    ? offers.filter((o) => o.inStock)
+    : offers;
+  return [...pool].sort((a, b) => a.priceCents - b.priceCents)[0];
+}
+
 export default async function ProductPage({
   params,
 }: {
@@ -55,8 +68,21 @@ export default async function ProductPage({
   if (!product || product.categoryId !== categoryId || product.status !== "active") {
     notFound();
   }
-  const offers = await getOffers(product.id);
+  const [offers, categoryProducts] = await Promise.all([
+    getOffers(product.id),
+    getActiveProductsWithOffers(categoryId),
+  ]);
   const category = product.category;
+  const best = bestOfferOf(offers);
+
+  const related = categoryProducts
+    .filter((p) => p.id !== product.id)
+    .sort((a, b) => {
+      if (a.brandId === product.brandId && b.brandId !== product.brandId) return -1;
+      if (b.brandId === product.brandId && a.brandId !== product.brandId) return 1;
+      return a.name.localeCompare(b.name);
+    })
+    .slice(0, 4);
 
   const specRows = category.specFields
     .map((field) => {
@@ -66,7 +92,7 @@ export default async function ProductPage({
     .filter((row): row is { label: string; display: string } => row !== null);
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-6 py-16 md:py-20">
+    <main className="mx-auto w-full max-w-6xl px-6 py-12 md:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLdScript(productJsonLd(product, offers))}
@@ -94,25 +120,46 @@ export default async function ProductPage({
         <Link href={`/configurator/parts/${category.id}`} className="hover:text-gold">
           {category.name}
         </Link>{" "}
-        / {product.name}
+        / {productDisplayName(product.name, product.brand.name)}
       </nav>
 
-      <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_360px]">
-        <div>
-          <p className="text-sm uppercase tracking-[0.16em] text-muted-foreground">
-            {product.brand.name}
-          </p>
-          <h1 className="mt-1 font-display text-4xl font-semibold tracking-tight md:text-5xl">
-            {productDisplayName(product.name, product.brand.name)}
-          </h1>
-          {product.description && (
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              {product.description}
-            </p>
-          )}
+      <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_380px]">
+        {/* Left: identity + specs */}
+        <div className="min-w-0">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
+            <ProductThumb
+              imageUrl={product.imageUrl}
+              categoryId={product.categoryId}
+              name={product.name}
+              size={160}
+            />
+            <div className="min-w-0">
+              <p className="text-sm uppercase tracking-[0.16em] text-muted-foreground">
+                {product.brand.name} · {category.singular}
+              </p>
+              <h1 className="mt-1 font-display text-4xl font-semibold tracking-tight md:text-5xl">
+                {productDisplayName(product.name, product.brand.name)}
+              </h1>
+              {product.description && (
+                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+                  {product.description}
+                </p>
+              )}
+              <div className="mt-4 flex items-center gap-2">
+                {(product.platforms as Platform[]).map((platform) => (
+                  <span
+                    key={platform}
+                    className="rounded-sm border border-gold/60 bg-gold/10 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-gold"
+                  >
+                    {PLATFORM_LABELS[platform]}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
 
           {specRows.length > 0 && (
-            <section className="mt-8">
+            <section className="mt-10">
               <h2 className="label-spaced text-gold">Specifications</h2>
               <dl className="mt-3 divide-y divide-border/40 rounded-sm border border-border/70 bg-card">
                 {specRows.map((row) => (
@@ -129,65 +176,124 @@ export default async function ProductPage({
           )}
         </div>
 
-        <aside className="h-fit space-y-4 lg:sticky lg:top-24">
+        {/* Right: buy card */}
+        <aside className="h-fit space-y-4 lg:sticky lg:top-32">
           <div className="rounded-sm border border-border/70 bg-card p-5">
-            <div className="flex items-baseline justify-between">
-              <span className="label-spaced text-muted-foreground">MSRP</span>
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="label-spaced text-muted-foreground">
+                {best ? "Best price" : "MSRP"}
+              </span>
               <span className="font-display text-3xl font-semibold tracking-tight">
-                {formatPrice(product.msrpCents)}
+                {formatPrice(best ? best.priceCents : product.msrpCents)}
               </span>
             </div>
+            {best && (
+              <p className="mt-1 text-right text-xs text-muted-foreground">
+                at {best.vendor}
+                {product.msrpCents !== null && best.priceCents < product.msrpCents
+                  ? ` · ${formatPrice(product.msrpCents)} MSRP`
+                  : ""}
+              </p>
+            )}
 
-            <div className="mt-3 flex items-center gap-2">
-              {(product.platforms as Platform[]).map((platform) => (
-                <span
-                  key={platform}
-                  className="rounded-sm border border-gold/60 bg-gold/10 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-gold"
-                >
-                  {PLATFORM_LABELS[platform]}
-                </span>
-              ))}
+            <div className="mt-5">
+              <BuildFit product={product} multi={category.multi} />
             </div>
-
-            <Link
-              href={`/configurator?add=${product.id}`}
-              className="group mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-sm border border-gold bg-gold px-6 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold"
-            >
-              <Plus className="size-4" />
-              Add to build
-            </Link>
           </div>
 
-          {offers.length > 0 && (
-            <div className="rounded-sm border border-border/70 bg-card p-5">
-              <span className="label-spaced text-muted-foreground">Where to buy</span>
-              <ul className="mt-3 space-y-3">
-                {offers.map((offer) => (
-                  <li
-                    key={offer.id}
-                    className="flex items-center justify-between gap-3 text-sm"
-                  >
-                    <OfferLink
-                      href={offer.url}
-                      vendor={offer.vendor}
-                      productSlug={product.slug}
-                    >
-                      {offer.vendor}
-                    </OfferLink>
-                    <span className={offer.inStock ? "font-medium" : "text-muted-foreground line-through"}>
-                      {formatPrice(offer.priceCents)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-xs text-muted-foreground/70">
-                Some links may be affiliate links — TrophySim may earn a
-                commission at no cost to you.
+          <div className="rounded-sm border border-border/70 bg-card p-5">
+            <span className="label-spaced text-muted-foreground">Where to buy</span>
+            {offers.length === 0 ? (
+              <p className="mt-3 text-sm text-muted-foreground">
+                No vendor listings yet — price shown is manufacturer MSRP.
               </p>
-            </div>
-          )}
+            ) : (
+              <table className="mt-3 w-full text-sm">
+                <thead>
+                  <tr className="border-b border-border/50 text-left">
+                    <th className="py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                      Vendor
+                    </th>
+                    <th className="py-2 text-right text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                      Price
+                    </th>
+                    <th className="w-16 py-2"> </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border/40">
+                  {offers.map((offer) => (
+                    <tr key={offer.id}>
+                      <td className="py-2.5">
+                        <span className="font-medium">{offer.vendor}</span>
+                        <span className="block text-xs text-muted-foreground">
+                          {offer.inStock ? "In stock" : "Out of stock"}
+                        </span>
+                      </td>
+                      <td className="py-2.5 text-right font-medium">
+                        {formatPrice(offer.priceCents)}
+                      </td>
+                      <td className="py-2.5 text-right">
+                        <OfferLink
+                          href={offer.url}
+                          vendor={offer.vendor}
+                          productSlug={product.slug}
+                        >
+                          Buy
+                        </OfferLink>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+            <p className="mt-4 text-xs text-muted-foreground/70">
+              Some links may be affiliate links — TrophySim may earn a
+              commission at no cost to you.
+            </p>
+          </div>
         </aside>
       </div>
+
+      {/* Related */}
+      {related.length > 0 && (
+        <section className="mt-16">
+          <div className="flex items-baseline justify-between">
+            <h2 className="font-display text-2xl font-semibold tracking-tight">
+              More {category.name.toLowerCase()}
+            </h2>
+            <Link
+              href={`/configurator/parts/${category.id}`}
+              className="text-xs uppercase tracking-[0.12em] text-gold underline-offset-4 hover:underline"
+            >
+              View all
+            </Link>
+          </div>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {related.map((p) => (
+              <Link
+                key={p.id}
+                href={`/configurator/parts/${p.categoryId}/${p.slug}`}
+                className="group flex items-center gap-3 rounded-sm border border-border/70 bg-card p-4 transition-colors hover:border-gold/60"
+              >
+                <ProductThumb
+                  imageUrl={p.imageUrl}
+                  categoryId={p.categoryId}
+                  name={p.name}
+                  size={48}
+                />
+                <span className="min-w-0">
+                  <span className="block truncate text-sm font-medium group-hover:text-gold">
+                    {p.name}
+                  </span>
+                  <span className="block text-xs text-muted-foreground">
+                    {formatPrice(p.bestOffer?.priceCents ?? p.msrpCents)}
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   );
 }
