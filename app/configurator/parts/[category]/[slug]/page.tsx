@@ -8,7 +8,11 @@ import {
   jsonLdScript,
   productJsonLd,
 } from "@/lib/seo";
-import { formatPrice, productDisplayName } from "@/lib/configurator/format";
+import {
+  formatPrice,
+  formatSpecValue,
+  productDisplayName,
+} from "@/lib/configurator/format";
 import { getOffers, getProductBySlug } from "@/lib/configurator/queries";
 import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import type { Platform } from "@/lib/configurator/types";
@@ -56,14 +60,8 @@ export default async function ProductPage({
 
   const specRows = category.specFields
     .map((field) => {
-      const value = product.specs[field.key];
-      if (value === undefined || value === null || value === "") return null;
-      let display: string;
-      if (value === true) display = "Yes";
-      else if (value === false) display = "No";
-      else if (Array.isArray(value)) display = value.join(", ");
-      else display = `${value}${field.unit ? ` ${field.unit}` : ""}`;
-      return { label: field.label, display };
+      const display = formatSpecValue(field, product.specs);
+      return display ? { label: field.label, display } : null;
     })
     .filter((row): row is { label: string; display: string } => row !== null);
 

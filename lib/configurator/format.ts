@@ -13,13 +13,39 @@ export function productDisplayName(name: string, brandName: string): string {
 
 import type { SpecField, SpecValues } from "./types";
 
+/**
+ * Spec option values are stored as lowercase slugs ("direct-drive",
+ * "fanatec"). Humanize for display: known tokens get proper casing, the
+ * rest get hyphens → spaces + a leading capital.
+ */
+const SPECIAL_TOKENS: Record<string, string> = {
+  moza: "MOZA",
+  gt: "GT",
+  usb: "USB",
+  tv: "TV",
+  vr: "VR",
+  ps5: "PS5",
+  "gaming-pc": "Gaming PC",
+  "xbox-series-x": "Xbox Series X",
+  "h-pattern": "H-pattern",
+  "d-shape": "D-shape",
+};
+
+export function humanizeSpecValue(raw: string): string {
+  const special = SPECIAL_TOKENS[raw.toLowerCase()];
+  if (special) return special;
+  const text = raw.replace(/-/g, " ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 /** Human-readable value for one spec field ("" when unset). */
 export function formatSpecValue(field: SpecField, specs: SpecValues): string {
   const value = specs[field.key];
   if (value === undefined || value === null || value === "") return "";
   if (value === true) return "Yes";
   if (value === false) return "No";
-  if (Array.isArray(value)) return value.join(", ");
+  if (Array.isArray(value)) return value.map(humanizeSpecValue).join(", ");
+  if (field.type === "select") return humanizeSpecValue(String(value));
   return `${value}${field.unit ? ` ${field.unit}` : ""}`;
 }
 

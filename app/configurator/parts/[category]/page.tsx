@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { breadcrumbJsonLd, canonical, jsonLdScript } from "@/lib/seo";
-import { formatPrice, productDisplayName } from "@/lib/configurator/format";
+import {
+  formatPrice,
+  humanizeSpecValue,
+  productDisplayName,
+} from "@/lib/configurator/format";
 import { ProductThumb } from "@/components/configurator/product-thumb";
 import {
   getActiveProducts,
@@ -98,7 +102,8 @@ function ProductCard({
     const value = product.specs[field.key];
     if (value === undefined || value === null || value === "" || value === false) continue;
     if (value === true) chips.push(field.label);
-    else if (Array.isArray(value)) chips.push(value.join("/"));
+    else if (Array.isArray(value)) chips.push(value.map(humanizeSpecValue).join("/"));
+    else if (field.type === "select") chips.push(humanizeSpecValue(String(value)));
     else chips.push(`${value}${field.unit ?? ""}`);
   }
 

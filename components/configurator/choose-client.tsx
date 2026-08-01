@@ -15,6 +15,7 @@ import {
   columnSpecFields,
   formatPrice,
   formatSpecValue,
+  humanizeSpecValue,
 } from "@/lib/configurator/format";
 import { track } from "@/lib/analytics";
 import {
@@ -290,7 +291,7 @@ export function ChooseClient({
               {field.options!.map((option) => (
                 <FilterCheckbox
                   key={option}
-                  label={option}
+                  label={humanizeSpecValue(option)}
                   checked={specSel[field.key]?.has(option) ?? false}
                   onChange={() =>
                     setSpecSel((prev) => ({
