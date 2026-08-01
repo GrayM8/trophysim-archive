@@ -5,7 +5,7 @@ import {
   jsonLdScript,
 } from "@/lib/seo";
 import {
-  getActiveProducts,
+  getActiveProductsWithOffers,
   getBuildBySlug,
   getCategories,
 } from "@/lib/configurator/queries";
@@ -26,7 +26,7 @@ export default async function ConfiguratorPage({
   const { add, load } = await searchParams;
   const [categories, products] = await Promise.all([
     getCategories(),
-    getActiveProducts(),
+    getActiveProductsWithOffers(),
   ]);
 
   let initialProductIds: string[] | undefined;

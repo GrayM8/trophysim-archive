@@ -1,0 +1,476 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, Plus, SlidersHorizontal } from "lucide-react";
+import type { Category } from "@/lib/db/schema";
+import type {
+  ProductWithOffers,
+  ProductWithRefs,
+} from "@/lib/configurator/queries";
+import type { SpecField } from "@/lib/configurator/types";
+import { evaluateBuild } from "@/lib/configurator/rules";
+import {
+  columnSpecFields,
+  formatPrice,
+  formatSpecValue,
+} from "@/lib/configurator/format";
+import { track } from "@/lib/analytics";
+import {
+  readBuildIds,
+  useBuildIds,
+  withProductAdded,
+  writeBuildIds,
+} from "@/components/configurator/use-build";
+import { ProductThumb } from "@/components/configurator/product-thumb";
+
+function displayPriceOf(p: ProductWithOffers): number | null {
+  return p.bestOffer?.priceCents ?? p.msrpCents;
+}
+
+type Sort = "price-asc" | "price-desc" | "name";
+
+export function ChooseClient({
+  category,
+  products,
+  allProducts,
+}: {
+  category: Category;
+  products: ProductWithOffers[];
+  allProducts: ProductWithRefs[];
+}) {
+  const router = useRouter();
+
+  /* Current build (SSR-safe reactive read from localStorage). */
+  const buildIds = useBuildIds();
+
+  const allById = useMemo(
+    () => new Map(allProducts.map((p) => [p.id, p])),
+    [allProducts],
+  );
+
+  /** The rest of the build, excluding items from this category (they'd be replaced). */
+  const buildOthers = useMemo(
+    () =>
+      buildIds
+        .map((id) => allById.get(id))
+        .filter(
+          (p): p is ProductWithRefs =>
+            Boolean(p) && p!.categoryId !== category.id,
+        ),
+    [buildIds, allById, category.id],
+  );
+
+  /* Filters */
+  const [compatOnly, setCompatOnly] = useState(true);
+  const [showFilters, setShowFilters] = useState(false);
+  const [brandSel, setBrandSel] = useState<Set<string>>(new Set());
+  const [specSel, setSpecSel] = useState<Record<string, Set<string>>>({});
+  const [boolSel, setBoolSel] = useState<Set<string>>(new Set());
+  const [priceMin, setPriceMin] = useState("");
+  const [priceMax, setPriceMax] = useState("");
+  const [sort, setSort] = useState<Sort>("price-asc");
+
+  const brands = useMemo(
+    () =>
+      [...new Map(products.map((p) => [p.brand.id, p.brand])).values()].sort(
+        (a, b) => a.name.localeCompare(b.name),
+      ),
+    [products],
+  );
+
+  const optionFields = useMemo(
+    () =>
+      category.specFields.filter(
+        (f) =>
+          (f.type === "select" || f.type === "multiselect") &&
+          (f.options?.length ?? 0) > 0,
+      ),
+    [category.specFields],
+  );
+  const boolFields = useMemo(
+    () => category.specFields.filter((f) => f.type === "boolean"),
+    [category.specFields],
+  );
+
+  const compatibility = useMemo(() => {
+    const map = new Map<string, boolean>();
+    for (const p of products) {
+      const { verdicts } = evaluateBuild([...buildOthers, p]);
+      map.set(p.id, verdicts.every((v) => v.level !== "incompatible"));
+    }
+    return map;
+  }, [products, buildOthers]);
+
+  const filtered = useMemo(() => {
+    const min = priceMin ? Number(priceMin) * 100 : null;
+    const max = priceMax ? Number(priceMax) * 100 : null;
+    const rows = products.filter((p) => {
+      if (compatOnly && !compatibility.get(p.id)) return false;
+      if (brandSel.size > 0 && !brandSel.has(p.brand.id)) return false;
+      const price = displayPriceOf(p);
+      if (min !== null && (price === null || price < min)) return false;
+      if (max !== null && (price === null || price > max)) return false;
+      for (const [key, sel] of Object.entries(specSel)) {
+        if (sel.size === 0) continue;
+        const value = p.specs[key];
+        const values = Array.isArray(value)
+          ? value.map(String)
+          : value === undefined || value === null
+            ? []
+            : [String(value)];
+        if (!values.some((v) => sel.has(v))) return false;
+      }
+      for (const key of boolSel) {
+        if (p.specs[key] !== true) return false;
+      }
+      return true;
+    });
+    return rows.sort((a, b) => {
+      if (sort === "name") return a.name.localeCompare(b.name);
+      const pa = displayPriceOf(a) ?? Number.MAX_SAFE_INTEGER;
+      const pb = displayPriceOf(b) ?? Number.MAX_SAFE_INTEGER;
+      return sort === "price-asc" ? pa - pb : pb - pa;
+    });
+  }, [
+    products,
+    compatOnly,
+    compatibility,
+    brandSel,
+    specSel,
+    boolSel,
+    priceMin,
+    priceMax,
+    sort,
+  ]);
+
+  const hiddenByCompat = useMemo(
+    () => products.filter((p) => !compatibility.get(p.id)).length,
+    [products, compatibility],
+  );
+
+  const columns = columnSpecFields(category.specFields, 4);
+
+  function toggleSet<T>(set: Set<T>, value: T): Set<T> {
+    const next = new Set(set);
+    if (next.has(value)) next.delete(value);
+    else next.add(value);
+    return next;
+  }
+
+  function resetFilters() {
+    setBrandSel(new Set());
+    setSpecSel({});
+    setBoolSel(new Set());
+    setPriceMin("");
+    setPriceMax("");
+  }
+
+  function handleAdd(product: ProductWithOffers) {
+    const next = withProductAdded(
+      readBuildIds(),
+      product,
+      category.multi,
+      (id) => allById.get(id)?.categoryId,
+    );
+    writeBuildIds(next);
+    track("part_added", {
+      category: product.categoryId,
+      product_slug: product.slug,
+      price_cents: product.msrpCents,
+      via: "choose",
+    });
+    router.push("/configurator");
+  }
+
+  return (
+    <div>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <Link
+            href="/configurator"
+            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-gold"
+          >
+            <ArrowLeft className="size-3.5" />
+            Back to builder
+          </Link>
+          <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight md:text-4xl">
+            Choose a {category.singular.toLowerCase()}
+          </h1>
+        </div>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setShowFilters((v) => !v)}
+            className="inline-flex h-9 items-center gap-2 rounded-sm border border-border px-3 text-xs font-medium uppercase tracking-[0.12em] text-foreground/80 lg:hidden"
+          >
+            <SlidersHorizontal className="size-3.5" />
+            Filters
+          </button>
+          <label className="text-xs text-muted-foreground" htmlFor="sort">
+            Sort
+          </label>
+          <select
+            id="sort"
+            value={sort}
+            onChange={(e) => setSort(e.target.value as Sort)}
+            className="h-9 rounded-sm border border-input bg-background px-2 text-sm outline-none focus-visible:border-ring"
+          >
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name</option>
+          </select>
+        </div>
+      </div>
+
+      <div className="grid gap-8 lg:grid-cols-[240px_1fr]">
+        {/* Filter sidebar */}
+        <aside
+          className={`${showFilters ? "block" : "hidden"} h-fit space-y-6 rounded-sm border border-border/70 bg-card p-5 lg:block`}
+        >
+          <div>
+            <label className="flex cursor-pointer items-start gap-2.5">
+              <input
+                type="checkbox"
+                checked={compatOnly}
+                onChange={(e) => setCompatOnly(e.target.checked)}
+                className="mt-0.5 size-4 accent-gold"
+              />
+              <span>
+                <span className="block text-sm font-medium">
+                  Compatibility filter
+                </span>
+                <span className="block text-xs text-muted-foreground">
+                  {buildOthers.length === 0
+                    ? "Nothing in your build to check against yet."
+                    : hiddenByCompat > 0
+                      ? `Hiding ${hiddenByCompat} incompatible part${hiddenByCompat > 1 ? "s" : ""}.`
+                      : "All parts fit your current build."}
+                </span>
+              </span>
+            </label>
+          </div>
+
+          <FilterGroup label="Price">
+            <div className="flex items-center gap-2">
+              <input
+                type="number"
+                inputMode="numeric"
+                placeholder="Min"
+                value={priceMin}
+                onChange={(e) => setPriceMin(e.target.value)}
+                className="h-9 w-full rounded-sm border border-input bg-background px-2 text-sm outline-none focus-visible:border-ring"
+              />
+              <span className="text-muted-foreground">–</span>
+              <input
+                type="number"
+                inputMode="numeric"
+                placeholder="Max"
+                value={priceMax}
+                onChange={(e) => setPriceMax(e.target.value)}
+                className="h-9 w-full rounded-sm border border-input bg-background px-2 text-sm outline-none focus-visible:border-ring"
+              />
+            </div>
+          </FilterGroup>
+
+          <FilterGroup label="Brand">
+            {brands.map((brand) => (
+              <FilterCheckbox
+                key={brand.id}
+                label={brand.name}
+                checked={brandSel.has(brand.id)}
+                onChange={() => setBrandSel((s) => toggleSet(s, brand.id))}
+              />
+            ))}
+          </FilterGroup>
+
+          {optionFields.map((field) => (
+            <FilterGroup key={field.key} label={field.label}>
+              {field.options!.map((option) => (
+                <FilterCheckbox
+                  key={option}
+                  label={option}
+                  checked={specSel[field.key]?.has(option) ?? false}
+                  onChange={() =>
+                    setSpecSel((prev) => ({
+                      ...prev,
+                      [field.key]: toggleSet(
+                        prev[field.key] ?? new Set<string>(),
+                        option,
+                      ),
+                    }))
+                  }
+                />
+              ))}
+            </FilterGroup>
+          ))}
+
+          {boolFields.length > 0 && (
+            <FilterGroup label="Features">
+              {boolFields.map((field) => (
+                <FilterCheckbox
+                  key={field.key}
+                  label={field.label}
+                  checked={boolSel.has(field.key)}
+                  onChange={() => setBoolSel((s) => toggleSet(s, field.key))}
+                />
+              ))}
+            </FilterGroup>
+          )}
+
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-gold"
+          >
+            Reset filters
+          </button>
+        </aside>
+
+        {/* Product table */}
+        <div className="min-w-0">
+          <p className="mb-2 text-xs text-muted-foreground">
+            Showing {filtered.length} of {products.length}{" "}
+            {category.name.toLowerCase()}
+          </p>
+          <div className="overflow-x-auto rounded-sm border border-border/70 bg-card">
+            <table className="w-full min-w-[720px] text-sm">
+              <thead>
+                <tr className="border-b border-border/60 text-left">
+                  <Th>Product</Th>
+                  {columns.map((field) => (
+                    <Th key={field.key}>{field.label}</Th>
+                  ))}
+                  <Th>Availability</Th>
+                  <Th className="text-right">Price</Th>
+                  <Th className="w-24"> </Th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/40">
+                {filtered.map((p) => (
+                  <tr key={p.id} className="transition-colors hover:bg-gold/5">
+                    <td className="px-4 py-2.5">
+                      <span className="flex items-center gap-3">
+                        <ProductThumb
+                          imageUrl={p.imageUrl}
+                          categoryId={p.categoryId}
+                          name={p.name}
+                          size={44}
+                        />
+                        <Link
+                          href={`/configurator/parts/${p.categoryId}/${p.slug}`}
+                          className="font-medium hover:text-gold"
+                        >
+                          {p.name}
+                        </Link>
+                      </span>
+                    </td>
+                    {columns.map((field: SpecField) => (
+                      <td key={field.key} className="px-4 py-3 text-muted-foreground">
+                        {formatSpecValue(field, p.specs) || "—"}
+                      </td>
+                    ))}
+                    <td className="px-4 py-3">
+                      {p.bestOffer ? (
+                        p.bestOffer.inStock ? (
+                          <span className="text-foreground/90">In stock</span>
+                        ) : (
+                          <span className="text-muted-foreground">
+                            Out of stock
+                          </span>
+                        )
+                      ) : (
+                        <span className="text-muted-foreground/60">—</span>
+                      )}
+                    </td>
+                    <td className="px-4 py-3 text-right font-medium">
+                      {formatPrice(displayPriceOf(p))}
+                    </td>
+                    <td className="px-4 py-3">
+                      <button
+                        type="button"
+                        onClick={() => handleAdd(p)}
+                        className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-gold bg-gold px-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all hover:bg-transparent hover:text-gold"
+                      >
+                        <Plus className="size-3.5" />
+                        Add
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+                {filtered.length === 0 && (
+                  <tr>
+                    <td
+                      colSpan={columns.length + 4}
+                      className="px-4 py-10 text-center text-muted-foreground"
+                    >
+                      Nothing matches these filters
+                      {compatOnly && hiddenByCompat > 0
+                        ? " — try turning off the compatibility filter to see incompatible parts"
+                        : ""}
+                      .
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Th({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <th
+      className={`px-4 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground ${className}`}
+    >
+      {children}
+    </th>
+  );
+}
+
+function FilterGroup({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <p className="label-spaced mb-2 text-muted-foreground">{label}</p>
+      <div className="space-y-1.5">{children}</div>
+    </div>
+  );
+}
+
+function FilterCheckbox({
+  label,
+  checked,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: () => void;
+}) {
+  return (
+    <label className="flex cursor-pointer items-center gap-2.5 text-sm">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={onChange}
+        className="size-4 accent-gold"
+      />
+      <span className="text-foreground/90">{label}</span>
+    </label>
+  );
+}

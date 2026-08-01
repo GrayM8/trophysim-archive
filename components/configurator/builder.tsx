@@ -7,32 +7,37 @@ import {
   AlertTriangle,
   ArrowRight,
   Check,
+  CheckCircle2,
   Info,
   Link2,
   OctagonX,
   Plus,
-  Search,
   X,
 } from "lucide-react";
 import type { Category } from "@/lib/db/schema";
-import type { ProductWithRefs } from "@/lib/configurator/queries";
+import type { ProductWithOffers } from "@/lib/configurator/queries";
 import type { Platform, Verdict } from "@/lib/configurator/types";
 import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import { evaluateBuild } from "@/lib/configurator/rules";
 import { formatPrice } from "@/lib/configurator/format";
 import { saveBuild } from "@/app/configurator/actions";
 import { track } from "@/lib/analytics";
-
-const STORAGE_KEY = "trophysim-build-v1";
+import { readBuildIds, writeBuildIds } from "@/components/configurator/use-build";
+import { ProductThumb } from "@/components/configurator/product-thumb";
+import { OfferLink } from "@/components/configurator/offer-link";
 
 type Props = {
   categories: Category[];
-  products: ProductWithRefs[];
+  products: ProductWithOffers[];
   /** From a shared-build "customize" link (?load=slug) — overrides localStorage. */
   initialProductIds?: string[];
   /** From a product page "add to build" link (?add=id). */
   addProductId?: string;
 };
+
+function displayPriceOf(p: ProductWithOffers): number | null {
+  return p.bestOffer?.priceCents ?? p.msrpCents;
+}
 
 export function Builder({
   categories,
@@ -48,8 +53,6 @@ export function Builder({
 
   const [ids, setIds] = useState<string[]>(() => initialProductIds ?? []);
   const [hydrated, setHydrated] = useState(false);
-  const [openCategory, setOpenCategory] = useState<string | null>(null);
-  const [query, setQuery] = useState("");
   const [savedSlug, setSavedSlug] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -62,17 +65,8 @@ export function Builder({
   /* Restore from localStorage (unless a shared build was loaded). */
   useEffect(() => {
     if (!initialProductIds) {
-      try {
-        const raw = window.localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const stored = (JSON.parse(raw) as string[]).filter((id) =>
-            productById.has(id),
-          );
-          if (stored.length) setIds(stored);
-        }
-      } catch {
-        // Corrupt storage — start fresh.
-      }
+      const stored = readBuildIds().filter((id) => productById.has(id));
+      if (stored.length) setIds(stored);
     }
     setHydrated(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -81,20 +75,19 @@ export function Builder({
   /* Persist. */
   useEffect(() => {
     if (!hydrated) return;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
-    } catch {
-      // Storage full/blocked — non-fatal.
-    }
+    writeBuildIds(ids);
   }, [ids, hydrated]);
 
   const selected = useMemo(
-    () => ids.map((id) => productById.get(id)).filter((p): p is ProductWithRefs => Boolean(p)),
+    () =>
+      ids
+        .map((id) => productById.get(id))
+        .filter((p): p is ProductWithOffers => Boolean(p)),
     [ids, productById],
   );
 
   const selectedByCategory = useMemo(() => {
-    const map = new Map<string, ProductWithRefs[]>();
+    const map = new Map<string, ProductWithOffers[]>();
     for (const p of selected) {
       const list = map.get(p.categoryId) ?? [];
       list.push(p);
@@ -102,28 +95,6 @@ export function Builder({
     }
     return map;
   }, [selected]);
-
-  const addProduct = useCallback(
-    (product: ProductWithRefs) => {
-      setIds((prev) => {
-        if (prev.includes(product.id)) return prev;
-        const category = categories.find((c) => c.id === product.categoryId);
-        const next = category?.multi
-          ? prev
-          : prev.filter((id) => productById.get(id)?.categoryId !== product.categoryId);
-        return [...next, product.id];
-      });
-      setSavedSlug(null);
-      setOpenCategory(null);
-      setQuery("");
-      track("part_added", {
-        category: product.categoryId,
-        product_slug: product.slug,
-        price_cents: product.msrpCents,
-      });
-    },
-    [categories, productById],
-  );
 
   const removeProduct = useCallback(
     (id: string) => {
@@ -145,9 +116,24 @@ export function Builder({
     if (!addProductId || addHandled.current) return;
     addHandled.current = true;
     const product = productById.get(addProductId);
-    if (product) addProduct(product);
+    if (product) {
+      setIds((prev) => {
+        if (prev.includes(product.id)) return prev;
+        const category = categories.find((c) => c.id === product.categoryId);
+        const kept = category?.multi
+          ? prev
+          : prev.filter((id) => productById.get(id)?.categoryId !== product.categoryId);
+        return [...kept, product.id];
+      });
+      setSavedSlug(null);
+      track("part_added", {
+        category: product.categoryId,
+        product_slug: product.slug,
+        price_cents: product.msrpCents,
+      });
+    }
     window.history.replaceState(null, "", "/configurator");
-  }, [addProductId, productById, addProduct]);
+  }, [addProductId, productById, categories]);
 
   const { verdicts, platforms } = useMemo(
     () => evaluateBuild(selected),
@@ -182,8 +168,11 @@ export function Builder({
     requiredCategories.length > 0 &&
     filledRequired.length === requiredCategories.length;
 
-  const totalCents = selected.reduce((sum, p) => sum + (p.msrpCents ?? 0), 0);
-  const unpriced = selected.filter((p) => p.msrpCents === null).length;
+  const totalCents = selected.reduce(
+    (sum, p) => sum + (displayPriceOf(p) ?? 0),
+    0,
+  );
+  const unpriced = selected.filter((p) => displayPriceOf(p) === null).length;
 
   useEffect(() => {
     if (complete && !completedFired.current) {
@@ -234,243 +223,53 @@ export function Builder({
     router.push(`/contact?${params.toString()}`);
   }
 
+  const issueCount = verdicts.filter((v) => v.level === "incompatible").length;
+  const warningCount = verdicts.filter((v) => v.level === "warning").length;
+
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
-      {/* Slots */}
-      <div className="space-y-4">
-        {categories.map((category) => {
-          const items = selectedByCategory.get(category.id) ?? [];
-          const showChoose = category.multi || items.length === 0;
-          const options = products.filter((p) => p.categoryId === category.id);
-          const isOpen = openCategory === category.id;
-          const filtered = query
-            ? options.filter((p) =>
-                `${p.brand.name} ${p.name}`.toLowerCase().includes(query.toLowerCase()),
-              )
-            : options;
-
-          return (
-            <section
-              key={category.id}
-              className="rounded-sm border border-border/70 bg-card"
-            >
-              <header className="flex items-center justify-between gap-3 border-b border-border/50 px-5 py-3">
-                <div className="flex items-baseline gap-2">
-                  <h2 className="font-display text-lg font-semibold tracking-tight">
-                    {category.singular}
-                  </h2>
-                  {category.required && (
-                    <span className="text-[10px] uppercase tracking-[0.16em] text-gold">
-                      Core
-                    </span>
-                  )}
-                </div>
-                <Link
-                  href={`/configurator/parts/${category.id}`}
-                  className="text-xs text-muted-foreground underline-offset-4 hover:text-gold hover:underline"
-                >
-                  Browse all
-                </Link>
-              </header>
-
-              <div className="divide-y divide-border/40">
-                {items.map((p) => (
-                  <div
-                    key={p.id}
-                    className={`flex items-center justify-between gap-3 px-5 py-3 ${
-                      incompatibleIds.has(p.id) ? "bg-destructive/5" : ""
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <Link
-                        href={`/configurator/parts/${p.categoryId}/${p.slug}`}
-                        className="block truncate text-sm font-medium hover:text-gold"
-                      >
-                        {p.name}
-                      </Link>
-                      <p className="truncate text-xs text-muted-foreground">
-                        {specSummary(p, category)}
-                      </p>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-3">
-                      <span className="text-sm font-medium">
-                        {formatPrice(p.msrpCents)}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => removeProduct(p.id)}
-                        aria-label={`Remove ${p.name}`}
-                        className="rounded-sm p-1 text-muted-foreground transition-colors hover:text-destructive"
-                      >
-                        <X className="size-4" />
-                      </button>
-                    </div>
-                  </div>
-                ))}
-
-                {showChoose && (
-                  <div className="px-5 py-3">
-                    {isOpen ? (
-                      <div className="space-y-3">
-                        <div className="relative">
-                          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                          <input
-                            autoFocus
-                            value={query}
-                            onChange={(e) => setQuery(e.target.value)}
-                            placeholder={`Search ${category.name.toLowerCase()}…`}
-                            className="h-10 w-full rounded-sm border border-input bg-background pl-9 pr-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
-                          />
-                        </div>
-                        <ul className="max-h-72 space-y-1 overflow-y-auto">
-                          {filtered.length === 0 && (
-                            <li className="px-2 py-3 text-sm text-muted-foreground">
-                              Nothing matches — try the full{" "}
-                              <Link
-                                href={`/configurator/parts/${category.id}`}
-                                className="text-gold underline underline-offset-4"
-                              >
-                                {category.name} listing
-                              </Link>
-                              .
-                            </li>
-                          )}
-                          {filtered.map((p) => (
-                            <li key={p.id}>
-                              <button
-                                type="button"
-                                onClick={() => addProduct(p)}
-                                className="flex w-full items-center justify-between gap-3 rounded-sm px-2 py-2 text-left transition-colors hover:bg-gold/10"
-                              >
-                                <span className="min-w-0">
-                                  <span className="block truncate text-sm font-medium">
-                                    {p.name}
-                                  </span>
-                                  <span className="block truncate text-xs text-muted-foreground">
-                                    {specSummary(p, category)}
-                                  </span>
-                                </span>
-                                <span className="shrink-0 text-sm">
-                                  {formatPrice(p.msrpCents)}
-                                </span>
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setOpenCategory(null);
-                            setQuery("");
-                          }}
-                          className="text-xs uppercase tracking-[0.12em] text-muted-foreground hover:text-foreground"
-                        >
-                          Cancel
-                        </button>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setOpenCategory(category.id);
-                          setQuery("");
-                        }}
-                        className="inline-flex items-center gap-2 text-sm font-medium text-gold transition-colors hover:text-gold-soft"
-                      >
-                        <Plus className="size-4" />
-                        {category.multi && items.length > 0
-                          ? `Add another ${category.singular.toLowerCase()}`
-                          : `Choose a ${category.singular.toLowerCase()}`}
-                      </button>
-                    )}
-                  </div>
-                )}
-              </div>
-            </section>
-          );
-        })}
-      </div>
-
-      {/* Summary */}
-      <aside className="h-fit space-y-4 lg:sticky lg:top-24">
-        <div className="rounded-sm border border-border/70 bg-card p-5">
-          <div className="flex items-baseline justify-between">
-            <span className="label-spaced text-muted-foreground">Build total</span>
-            <span className="font-display text-3xl font-semibold tracking-tight">
-              {formatPrice(totalCents)}
+    <div className="space-y-6">
+      {/* Compatibility banner */}
+      {selected.length > 0 && (
+        <div
+          className={`rounded-sm border px-4 py-3 text-sm ${
+            issueCount > 0
+              ? "border-destructive/40 bg-destructive/5"
+              : warningCount > 0
+                ? "border-amber/40 bg-amber/5"
+                : "border-gold/40 bg-gold/5"
+          }`}
+        >
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span className="inline-flex items-center gap-2 font-medium">
+              {issueCount > 0 ? (
+                <>
+                  <OctagonX className="size-4 text-destructive" />
+                  {issueCount} compatibility issue{issueCount > 1 ? "s" : ""}
+                </>
+              ) : warningCount > 0 ? (
+                <>
+                  <AlertTriangle className="size-4 text-amber" />
+                  Compatible, with {warningCount} warning{warningCount > 1 ? "s" : ""}
+                </>
+              ) : (
+                <>
+                  <CheckCircle2 className="size-4 text-gold" />
+                  No compatibility issues
+                </>
+              )}
+            </span>
+            <span className="text-muted-foreground">
+              Supports:{" "}
+              {platforms.map((p: Platform) => PLATFORM_LABELS[p]).join(" · ")}
+            </span>
+            <span className="text-muted-foreground">
+              {filledRequired.length}/{requiredCategories.length} core parts
             </span>
           </div>
-          <p className="mt-1 text-xs text-muted-foreground">
-            MSRP estimate{unpriced > 0 ? ` · ${unpriced} unpriced item${unpriced > 1 ? "s" : ""}` : ""} · installation quoted separately
-          </p>
-
-          <div className="mt-4 flex items-center gap-2">
-            {(["pc", "ps", "xbox"] as Platform[]).map((platform) => {
-              const active = platforms.includes(platform);
-              return (
-                <span
-                  key={platform}
-                  className={`rounded-sm border px-2 py-1 text-[10px] uppercase tracking-[0.16em] ${
-                    active
-                      ? "border-gold/60 bg-gold/10 text-gold"
-                      : "border-border/60 text-muted-foreground/50 line-through"
-                  }`}
-                >
-                  {PLATFORM_LABELS[platform]}
-                </span>
-              );
-            })}
-          </div>
-
-          <p className="mt-2 text-xs text-muted-foreground">
-            {filledRequired.length}/{requiredCategories.length} core parts chosen
-          </p>
-
-          <div className="mt-5 space-y-2">
-            <button
-              type="button"
-              onClick={handleQuote}
-              disabled={selected.length === 0 || saving}
-              className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-sm border border-gold bg-gold px-6 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold disabled:opacity-50"
-            >
-              Get this built
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-            </button>
-            <button
-              type="button"
-              onClick={handleShare}
-              disabled={selected.length === 0 || saving}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-sm border border-border px-6 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground disabled:opacity-50"
-            >
-              {copied ? <Check className="size-4 text-gold" /> : <Link2 className="size-4" />}
-              {saving ? "Saving…" : copied ? "Link copied" : "Save & share"}
-            </button>
-          </div>
-
-          {savedSlug && (
-            <p className="mt-3 break-all text-xs text-muted-foreground">
-              Permalink:{" "}
-              <Link
-                href={`/configurator/build/${savedSlug}`}
-                className="text-gold underline underline-offset-4"
-              >
-                /configurator/build/{savedSlug}
-              </Link>
-            </p>
-          )}
-          {saveError && (
-            <p className="mt-3 text-xs text-destructive">{saveError}</p>
-          )}
-        </div>
-
-        {verdicts.length > 0 && (
-          <div className="space-y-2 rounded-sm border border-border/70 bg-card p-5">
-            <span className="label-spaced text-muted-foreground">
-              Compatibility
-            </span>
-            <ul className="space-y-3 pt-1">
+          {verdicts.length > 0 && (
+            <ul className="mt-2 space-y-1.5 border-t border-border/40 pt-2">
               {verdicts.map((v, i) => (
-                <li key={`${v.rule}-${i}`} className="flex items-start gap-2 text-sm">
+                <li key={`${v.rule}-${i}`} className="flex items-start gap-2">
                   <VerdictIcon level={v.level} />
                   <span
                     className={
@@ -486,15 +285,214 @@ export function Builder({
                 </li>
               ))}
             </ul>
-          </div>
-        )}
+          )}
+        </div>
+      )}
 
-        <p className="px-1 text-xs text-muted-foreground/70">
-          Prices are manufacturer MSRPs for planning. Some outbound links on
-          part pages may be affiliate links — TrophySim may earn a commission.
-        </p>
-      </aside>
+      {/* Build table */}
+      <div className="overflow-x-auto rounded-sm border border-border/70 bg-card">
+        <table className="w-full min-w-[860px] text-sm">
+          <thead>
+            <tr className="border-b border-border/60 text-left">
+              <Th className="w-40">Component</Th>
+              <Th>Selection</Th>
+              <Th className="w-24 text-right">Base</Th>
+              <Th className="w-28">Availability</Th>
+              <Th className="w-24 text-right">Price</Th>
+              <Th className="w-32">Where</Th>
+              <Th className="w-10"> </Th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border/40">
+            {categories.map((category) => {
+              const items = selectedByCategory.get(category.id) ?? [];
+              const showChoose = category.multi || items.length === 0;
+              return (
+                <ComponentRows
+                  key={category.id}
+                  category={category}
+                  items={items}
+                  showChoose={showChoose}
+                  incompatibleIds={incompatibleIds}
+                  onRemove={removeProduct}
+                />
+              );
+            })}
+          </tbody>
+          <tfoot>
+            <tr className="border-t border-border/60">
+              <td colSpan={4} className="px-4 py-3 text-right font-medium">
+                Total:
+              </td>
+              <td className="px-4 py-3 text-right font-display text-lg font-semibold">
+                {formatPrice(totalCents)}
+              </td>
+              <td colSpan={2} className="px-4 py-3 text-xs text-muted-foreground">
+                {unpriced > 0
+                  ? `${unpriced} unpriced item${unpriced > 1 ? "s" : ""}`
+                  : ""}
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      {/* Actions */}
+      <div className="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onClick={handleQuote}
+          disabled={selected.length === 0 || saving}
+          className="group inline-flex h-12 items-center gap-2 rounded-sm border border-gold bg-gold px-8 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold disabled:opacity-50"
+        >
+          Get this built
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+        </button>
+        <button
+          type="button"
+          onClick={handleShare}
+          disabled={selected.length === 0 || saving}
+          className="inline-flex h-12 items-center gap-2 rounded-sm border border-border px-8 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground disabled:opacity-50"
+        >
+          {copied ? <Check className="size-4 text-gold" /> : <Link2 className="size-4" />}
+          {saving ? "Saving…" : copied ? "Link copied" : "Save & share"}
+        </button>
+        {savedSlug && (
+          <Link
+            href={`/configurator/build/${savedSlug}`}
+            className="text-xs text-gold underline underline-offset-4"
+          >
+            /configurator/build/{savedSlug}
+          </Link>
+        )}
+        {saveError && <p className="text-xs text-destructive">{saveError}</p>}
+      </div>
+
+      <p className="text-xs text-muted-foreground/70">
+        Prices show the best listed vendor price, falling back to manufacturer
+        MSRP. Some vendor links may be affiliate links — TrophySim may earn a
+        commission. Installation is quoted separately.
+      </p>
     </div>
+  );
+}
+
+function Th({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <th
+      className={`px-4 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground ${className}`}
+    >
+      {children}
+    </th>
+  );
+}
+
+function ComponentRows({
+  category,
+  items,
+  showChoose,
+  incompatibleIds,
+  onRemove,
+}: {
+  category: Category;
+  items: ProductWithOffers[];
+  showChoose: boolean;
+  incompatibleIds: Set<string>;
+  onRemove: (id: string) => void;
+}) {
+  return (
+    <>
+      {items.map((p, i) => (
+        <tr
+          key={p.id}
+          className={incompatibleIds.has(p.id) ? "bg-destructive/5" : undefined}
+        >
+          <td className="px-4 py-3 align-middle text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
+            {i === 0 ? category.singular : ""}
+          </td>
+          <td className="px-4 py-2.5">
+            <span className="flex items-center gap-3">
+              <ProductThumb
+                imageUrl={p.imageUrl}
+                categoryId={p.categoryId}
+                name={p.name}
+                size={40}
+              />
+              <Link
+                href={`/configurator/parts/${p.categoryId}/${p.slug}`}
+                className="font-medium hover:text-gold"
+              >
+                {p.name}
+              </Link>
+            </span>
+          </td>
+          <td className="px-4 py-3 text-right text-muted-foreground">
+            {formatPrice(p.msrpCents)}
+          </td>
+          <td className="px-4 py-3">
+            {p.bestOffer ? (
+              p.bestOffer.inStock ? (
+                <span className="text-foreground/90">In stock</span>
+              ) : (
+                <span className="text-muted-foreground">Out of stock</span>
+              )
+            ) : (
+              <span className="text-muted-foreground/60">—</span>
+            )}
+          </td>
+          <td className="px-4 py-3 text-right font-medium">
+            {formatPrice(displayPriceOf(p))}
+          </td>
+          <td className="px-4 py-3">
+            {p.bestOffer ? (
+              <OfferLink
+                href={p.bestOffer.url}
+                vendor={p.bestOffer.vendor}
+                productSlug={p.slug}
+              >
+                {p.bestOffer.vendor}
+              </OfferLink>
+            ) : (
+              <span className="text-muted-foreground/60">—</span>
+            )}
+          </td>
+          <td className="px-4 py-3">
+            <button
+              type="button"
+              onClick={() => onRemove(p.id)}
+              aria-label={`Remove ${p.name}`}
+              className="rounded-sm p-1 text-muted-foreground transition-colors hover:text-destructive"
+            >
+              <X className="size-4" />
+            </button>
+          </td>
+        </tr>
+      ))}
+      {showChoose && (
+        <tr>
+          <td className="px-4 py-3 align-middle text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
+            {items.length === 0 ? category.singular : ""}
+          </td>
+          <td colSpan={6} className="px-4 py-2.5">
+            <Link
+              href={`/configurator/choose/${category.id}`}
+              className="inline-flex h-9 items-center gap-2 rounded-sm border border-gold/50 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-gold transition-colors hover:bg-gold hover:text-white"
+            >
+              <Plus className="size-3.5" />
+              {items.length > 0
+                ? `Add another ${category.singular.toLowerCase()}`
+                : `Choose a ${category.singular.toLowerCase()}`}
+            </Link>
+          </td>
+        </tr>
+      )}
+    </>
   );
 }
 
@@ -506,22 +504,4 @@ function VerdictIcon({ level }: { level: Verdict["level"] }) {
     return <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber" />;
   }
   return <Info className="mt-0.5 size-4 shrink-0 text-muted-foreground" />;
-}
-
-/** Short spec line: first few meaningful spec values for this category. */
-function specSummary(product: ProductWithRefs, category: Category): string {
-  const parts: string[] = [];
-  for (const field of category.specFields) {
-    if (parts.length >= 3) break;
-    const value = product.specs[field.key];
-    if (value === undefined || value === null || value === "" || value === false) continue;
-    if (value === true) {
-      parts.push(field.label);
-    } else if (Array.isArray(value)) {
-      if (value.length) parts.push(value.join("/"));
-    } else {
-      parts.push(`${value}${field.unit ?? ""}`);
-    }
-  }
-  return parts.join(" · ");
 }

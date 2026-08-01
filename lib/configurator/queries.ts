@@ -44,6 +44,63 @@ export async function getActiveProducts(categoryId?: string): Promise<ProductWit
   return joinRefs(rows).filter((p) => p.status === "active");
 }
 
+export type BestOffer = {
+  vendor: string;
+  priceCents: number;
+  inStock: boolean;
+  url: string;
+};
+
+export type ProductWithOffers = ProductWithRefs & {
+  bestOffer: BestOffer | null;
+  offerCount: number;
+};
+
+/**
+ * Active products with their best offer attached (cheapest in-stock offer,
+ * else cheapest overall). Powers the builder table and choose screens.
+ */
+export async function getActiveProductsWithOffers(
+  categoryId?: string,
+): Promise<ProductWithOffers[]> {
+  const products = await getActiveProducts(categoryId);
+  if (products.length === 0) return [];
+  const offerRows = await db
+    .select()
+    .from(schema.offers)
+    .where(
+      inArray(
+        schema.offers.productId,
+        products.map((p) => p.id),
+      ),
+    );
+  const byProduct = new Map<string, Offer[]>();
+  for (const offer of offerRows) {
+    const list = byProduct.get(offer.productId) ?? [];
+    list.push(offer);
+    byProduct.set(offer.productId, list);
+  }
+  return products.map((p) => {
+    const offers = byProduct.get(p.id) ?? [];
+    const pool = offers.some((o) => o.inStock)
+      ? offers.filter((o) => o.inStock)
+      : offers;
+    const best = pool.sort((a, b) => a.priceCents - b.priceCents)[0];
+    return {
+      ...p,
+      offerCount: offers.length,
+      bestOffer: best
+        ? {
+            vendor: best.vendor,
+            priceCents: best.priceCents,
+            inStock: best.inStock,
+            url: best.url,
+          }
+        : null,
+    };
+  });
+}
+
 export async function getProductBySlug(slug: string): Promise<ProductWithRefs | undefined> {
   const rows = await db
     .select()

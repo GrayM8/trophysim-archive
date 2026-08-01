@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { breadcrumbJsonLd, canonical, jsonLdScript } from "@/lib/seo";
 import { formatPrice, productDisplayName } from "@/lib/configurator/format";
+import { ProductThumb } from "@/components/configurator/product-thumb";
 import {
   getActiveProducts,
   getCategory,
@@ -107,6 +108,14 @@ function ProductCard({
       className="group flex flex-col justify-between rounded-sm border border-border/70 bg-card p-6 transition-colors hover:border-gold/60"
     >
       <div>
+        <div className="mb-4 flex items-start justify-between gap-3">
+          <ProductThumb
+            imageUrl={product.imageUrl}
+            categoryId={product.categoryId}
+            name={product.name}
+            size={56}
+          />
+        </div>
         <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
           {product.brand.name}
         </p>

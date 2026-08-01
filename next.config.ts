@@ -9,6 +9,11 @@ const posthogAssetsEndpoint = posthogAssetHost.replace(
 );
 
 const nextConfig: NextConfig = {
+  images: {
+    // Product images are admin-entered URLs (manufacturer press shots, CDN
+    // uploads later) — allow any https host.
+    remotePatterns: [{ protocol: "https", hostname: "**" }],
+  },
   async rewrites() {
     return [
       { source: "/ingest/static/:path*", destination: `${posthogAssetsEndpoint}/static/:path*` },
