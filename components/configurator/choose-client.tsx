@@ -182,7 +182,7 @@ export function ChooseClient({
       price_cents: product.msrpCents,
       via: "choose",
     });
-    router.push("/configurator");
+    router.push("/builder");
   }
 
   return (
@@ -190,15 +190,20 @@ export function ChooseClient({
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <Link
-            href="/configurator"
+            href="/builder"
             className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-gold"
           >
             <ArrowLeft className="size-3.5" />
             Back to builder
           </Link>
           <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight md:text-4xl">
-            Choose a {category.singular.toLowerCase()}
+            {category.name}
           </h1>
+          {category.description && (
+            <p className="mt-2 max-w-xl text-sm text-muted-foreground">
+              {category.description}
+            </p>
+          )}
         </div>
         <div className="flex items-center gap-3">
           <button
@@ -360,7 +365,7 @@ export function ChooseClient({
                           size={44}
                         />
                         <Link
-                          href={`/configurator/parts/${p.categoryId}/${p.slug}`}
+                          href={`/parts/${p.categoryId}/${p.slug}`}
                           className="font-medium hover:text-gold"
                         >
                           {p.name}

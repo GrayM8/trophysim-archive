@@ -114,7 +114,7 @@ function ContactFormInner({
         <p className="rounded-sm border border-gold/40 bg-gold/5 px-4 py-3 text-sm text-muted-foreground">
           Your configurator build{" "}
           <Link
-            href={`/configurator/build/${build}`}
+            href={`/builds/${build}`}
             target="_blank"
             className="font-medium text-gold underline underline-offset-4"
           >

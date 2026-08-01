@@ -20,25 +20,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ]);
     const configuratorRoutes = [
       {
-        url: `${siteUrl}/configurator`,
+        url: `${siteUrl}/builder`,
         lastModified: now,
         changeFrequency: "weekly" as const,
         priority: 0.9,
       },
-      {
-        url: `${siteUrl}/configurator/parts`,
-        lastModified: now,
-        changeFrequency: "weekly" as const,
-        priority: 0.7,
-      },
       ...categories.map((c) => ({
-        url: `${siteUrl}/configurator/parts/${c.id}`,
+        url: `${siteUrl}/parts/${c.id}`,
         lastModified: now,
         changeFrequency: "weekly" as const,
         priority: 0.7,
       })),
       ...products.map((p) => ({
-        url: `${siteUrl}/configurator/parts/${p.categoryId}/${p.slug}`,
+        url: `${siteUrl}/parts/${p.categoryId}/${p.slug}`,
         lastModified: p.updatedAt,
         changeFrequency: "weekly" as const,
         priority: 0.6,

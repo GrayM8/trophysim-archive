@@ -1,4 +1,4 @@
-import { asc, eq, inArray } from "drizzle-orm";
+import { asc, eq, inArray, sql } from "drizzle-orm";
 import { customAlphabet } from "nanoid";
 import { db, schema } from "@/lib/db";
 import type { Brand, Build, Category, Offer, Product } from "@/lib/db/schema";
@@ -18,6 +18,19 @@ export async function getCategory(id: string): Promise<Category | undefined> {
   return db.query.categories.findFirst({
     where: eq(schema.categories.id, id),
   });
+}
+
+/** Active product counts per category (mega-menu tiles). */
+export async function getCategoryCounts(): Promise<Record<string, number>> {
+  const rows = await db
+    .select({
+      categoryId: schema.products.categoryId,
+      count: sql<number>`count(*)::int`,
+    })
+    .from(schema.products)
+    .where(eq(schema.products.status, "active"))
+    .groupBy(schema.products.categoryId);
+  return Object.fromEntries(rows.map((r) => [r.categoryId, r.count]));
 }
 
 export async function getBrands(): Promise<Brand[]> {

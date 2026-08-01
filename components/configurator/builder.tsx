@@ -20,7 +20,7 @@ import type { Platform, Verdict } from "@/lib/configurator/types";
 import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import { evaluateBuild } from "@/lib/configurator/rules";
 import { formatPrice } from "@/lib/configurator/format";
-import { saveBuild } from "@/app/configurator/actions";
+import { saveBuild } from "@/lib/configurator/actions";
 import { track } from "@/lib/analytics";
 import { readBuildIds, writeBuildIds } from "@/components/configurator/use-build";
 import { ProductThumb } from "@/components/configurator/product-thumb";
@@ -132,7 +132,7 @@ export function Builder({
         price_cents: product.msrpCents,
       });
     }
-    window.history.replaceState(null, "", "/configurator");
+    window.history.replaceState(null, "", "/builder");
   }, [addProductId, productById, categories]);
 
   const { verdicts, platforms } = useMemo(
@@ -206,7 +206,7 @@ export function Builder({
     track("build_saved", { slug, item_count: ids.length });
     try {
       await navigator.clipboard.writeText(
-        `${window.location.origin}/configurator/build/${slug}`,
+        `${window.location.origin}/builds/${slug}`,
       );
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -359,10 +359,10 @@ export function Builder({
         </button>
         {savedSlug && (
           <Link
-            href={`/configurator/build/${savedSlug}`}
+            href={`/builds/${savedSlug}`}
             className="text-xs text-gold underline underline-offset-4"
           >
-            /configurator/build/{savedSlug}
+            /builds/{savedSlug}
           </Link>
         )}
         {saveError && <p className="text-xs text-destructive">{saveError}</p>}
@@ -425,7 +425,7 @@ function ComponentRows({
                 size={40}
               />
               <Link
-                href={`/configurator/parts/${p.categoryId}/${p.slug}`}
+                href={`/parts/${p.categoryId}/${p.slug}`}
                 className="font-medium hover:text-gold"
               >
                 {p.name}
@@ -481,7 +481,7 @@ function ComponentRows({
           </td>
           <td colSpan={6} className="px-4 py-2.5">
             <Link
-              href={`/configurator/choose/${category.id}`}
+              href={`/parts/${category.id}`}
               className="inline-flex h-9 items-center gap-2 rounded-sm border border-gold/50 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-gold transition-colors hover:bg-gold hover:text-white"
             >
               <Plus className="size-3.5" />

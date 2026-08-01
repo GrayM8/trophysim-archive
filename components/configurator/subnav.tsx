@@ -2,46 +2,49 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Package } from "lucide-react";
 import type { Category } from "@/lib/db/schema";
+import { CATEGORY_ICONS } from "@/components/configurator/product-thumb";
 
 /**
- * Configurator section tabs, rendered just below the main nav on every
- * /configurator route except admin + login.
+ * Configurator section tabs below the main nav (builder, parts, and shared
+ * build routes — the (configurator) route group). "Products" opens a
+ * full-width mega-menu of category tiles.
  */
-export function ConfiguratorSubnav({ categories }: { categories: Category[] }) {
+export function ConfiguratorSubnav({
+  categories,
+  counts,
+}: {
+  categories: Category[];
+  counts: Record<string, number>;
+}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
     function onClick(e: MouseEvent) {
-      if (!menuRef.current?.contains(e.target as Node)) setOpen(false);
+      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
     }
     document.addEventListener("mousedown", onClick);
     return () => document.removeEventListener("mousedown", onClick);
   }, [open]);
 
-  if (
-    pathname.startsWith("/configurator/admin") ||
-    pathname.startsWith("/configurator/login")
-  ) {
-    return null;
-  }
-
   const builderActive =
-    pathname === "/configurator" ||
-    pathname.startsWith("/configurator/build") ||
-    pathname.startsWith("/configurator/choose");
-  const productsActive = pathname.startsWith("/configurator/parts");
+    pathname === "/builder" || pathname.startsWith("/builds");
+  const productsActive = pathname.startsWith("/parts");
 
   return (
-    <div className="sticky top-16 z-30 border-b border-border/60 bg-background/95 backdrop-blur">
+    <div
+      ref={wrapRef}
+      className="sticky top-16 z-30 border-b border-border/60 bg-background/95 backdrop-blur"
+    >
       <div className="mx-auto flex h-11 w-full max-w-6xl items-center gap-6 px-6">
         <Link
-          href="/configurator"
+          href="/builder"
           className={`inline-flex h-full items-center border-b-2 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
             builderActive
               ? "border-gold text-gold"
@@ -51,47 +54,60 @@ export function ConfiguratorSubnav({ categories }: { categories: Category[] }) {
           Builder
         </Link>
 
-        <div ref={menuRef} className="relative h-full">
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            className={`inline-flex h-full items-center gap-1 border-b-2 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
-              productsActive
-                ? "border-gold text-gold"
-                : "border-transparent text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            Products
-            <ChevronDown
-              className={`size-3.5 transition-transform ${open ? "rotate-180" : ""}`}
-            />
-          </button>
-
-          {open && (
-            <div className="absolute left-0 top-full z-40 mt-px w-56 rounded-sm border border-border bg-popover py-1 shadow-lg">
-              <Link
-                href="/configurator/parts"
-                onClick={() => setOpen(false)}
-                className="block px-4 py-2 text-sm text-foreground/90 transition-colors hover:bg-gold/10 hover:text-gold"
-              >
-                All parts
-              </Link>
-              <div className="my-1 border-t border-border/60" />
-              {categories.map((c) => (
-                <Link
-                  key={c.id}
-                  href={`/configurator/parts/${c.id}`}
-                  onClick={() => setOpen(false)}
-                  className="block px-4 py-2 text-sm text-foreground/90 transition-colors hover:bg-gold/10 hover:text-gold"
-                >
-                  {c.name}
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          className={`inline-flex h-full items-center gap-1 border-b-2 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
+            productsActive
+              ? "border-gold text-gold"
+              : "border-transparent text-muted-foreground hover:text-foreground"
+          }`}
+        >
+          Products
+          <ChevronDown
+            className={`size-3.5 transition-transform ${open ? "rotate-180" : ""}`}
+          />
+        </button>
       </div>
+
+      {open && (
+        <div className="absolute inset-x-0 top-full border-b border-border bg-popover shadow-lg">
+          <div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-2 px-6 py-4 sm:grid-cols-3 lg:grid-cols-5">
+            {categories.map((category) => {
+              const Icon = CATEGORY_ICONS[category.id] ?? Package;
+              return (
+                <Link
+                  key={category.id}
+                  href={`/parts/${category.id}`}
+                  onClick={() => setOpen(false)}
+                  className="group rounded-sm border border-border/60 bg-card p-3 transition-colors hover:border-gold/60"
+                >
+                  <span className="flex h-16 items-center justify-center overflow-hidden rounded-sm bg-muted/50 text-muted-foreground/50">
+                    {category.imageUrl ? (
+                      <Image
+                        src={category.imageUrl}
+                        alt=""
+                        width={180}
+                        height={64}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <Icon className="size-7" />
+                    )}
+                  </span>
+                  <span className="mt-2 block text-sm font-medium group-hover:text-gold">
+                    {category.name}
+                  </span>
+                  <span className="block text-xs text-muted-foreground">
+                    {counts[category.id] ?? 0} products
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

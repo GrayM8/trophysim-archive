@@ -1,0 +1,553 @@
+"use server";
+
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { eq } from "drizzle-orm";
+import { nanoid } from "nanoid";
+import { z } from "zod";
+import { auth } from "@/lib/auth";
+import { db, schema } from "@/lib/db";
+import type { Platform, SpecField, SpecValues } from "@/lib/configurator/types";
+
+/* ------------------------------------------------------------------ */
+/* Shared action state (house pattern — see app/contact/actions.ts)   */
+/* ------------------------------------------------------------------ */
+
+export type AdminActionState = {
+  ok: boolean;
+  error?: string;
+  fieldErrors?: Record<string, string>;
+  values?: Record<string, string | string[]>;
+};
+
+/* ------------------------------------------------------------------ */
+/* Auth — every action re-checks; actions are public endpoints        */
+/* ------------------------------------------------------------------ */
+
+async function isAdmin(): Promise<boolean> {
+  try {
+    const session = await auth.api.getSession({ headers: await headers() });
+    return Boolean(session && session.user.role === "admin");
+  } catch (err) {
+    console.error("[configurator-admin] session check failed:", err);
+    return false;
+  }
+}
+
+function notAuthorized(): AdminActionState {
+  return { ok: false, error: "Not authorized. Please sign in again." };
+}
+
+/* ------------------------------------------------------------------ */
+/* Helpers                                                            */
+/* ------------------------------------------------------------------ */
+
+const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const PLATFORM_VALUES = ["pc", "ps", "xbox"] as const;
+const STATUS_VALUES = ["draft", "active", "discontinued"] as const;
+
+function isUniqueViolation(err: unknown): boolean {
+  if (typeof err !== "object" || err === null) return false;
+  const e = err as { code?: unknown; cause?: { code?: unknown } };
+  return e.code === "23505" || e.cause?.code === "23505";
+}
+
+function fieldErrorsFromZod(issues: z.ZodError["issues"]): Record<string, string> {
+  const fieldErrors: Record<string, string> = {};
+  for (const issue of issues) {
+    const key = issue.path[0]?.toString() ?? "form";
+    if (!fieldErrors[key]) fieldErrors[key] = issue.message;
+  }
+  return fieldErrors;
+}
+
+/* ------------------------------------------------------------------ */
+/* Product parsing                                                    */
+/* ------------------------------------------------------------------ */
+
+const productSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, "Please enter a product name.")
+    .max(200, "Keep the name under 200 characters."),
+  slug: z
+    .string()
+    .trim()
+    .min(2, "Please enter a slug.")
+    .max(200, "Keep the slug under 200 characters.")
+    .regex(KEBAB, "Use kebab-case: lowercase letters, numbers, hyphens."),
+  brandId: z.string().trim().min(1, "Pick a brand."),
+  status: z.enum(STATUS_VALUES, { message: "Pick a status." }),
+  msrp: z
+    .string()
+    .trim()
+    .refine((v) => v === "" || (Number.isFinite(Number(v)) && Number(v) >= 0), {
+      message: "Enter the MSRP in dollars, e.g. 599.99.",
+    }),
+  imageUrl: z
+    .string()
+    .trim()
+    .refine((v) => v === "" || URL.canParse(v), {
+      message: "Enter a full URL (https://…).",
+    }),
+  description: z
+    .string()
+    .trim()
+    .max(4000, "Keep the description under 4,000 characters."),
+});
+
+type ParsedProduct = {
+  name: string;
+  slug: string;
+  brandId: string;
+  status: (typeof STATUS_VALUES)[number];
+  msrpCents: number | null;
+  imageUrl: string | null;
+  description: string | null;
+  platforms: Platform[];
+  specs: SpecValues;
+};
+
+/** Snapshot everything the form posted so the client can re-render it on error. */
+function collectProductValues(
+  formData: FormData,
+  specFields: SpecField[],
+): Record<string, string | string[]> {
+  const values: Record<string, string | string[]> = {};
+  for (const key of ["name", "slug", "brandId", "status", "msrp", "imageUrl", "description"]) {
+    values[key] = String(formData.get(key) ?? "");
+  }
+  values.platforms = formData.getAll("platforms").map(String);
+  for (const f of specFields) {
+    const name = `spec_${f.key}`;
+    values[name] =
+      f.type === "multiselect"
+        ? formData.getAll(name).map(String)
+        : String(formData.get(name) ?? "");
+  }
+  return values;
+}
+
+/** Parse spec inputs (named spec_<key>) according to the category's specFields. */
+function parseSpecs(
+  specFields: SpecField[],
+  formData: FormData,
+): { specs: SpecValues; errors: Record<string, string> } {
+  const specs: SpecValues = {};
+  const errors: Record<string, string> = {};
+  for (const f of specFields) {
+    const name = `spec_${f.key}`;
+    if (f.type === "multiselect") {
+      const allowed = f.options ?? [];
+      const vals = formData
+        .getAll(name)
+        .map(String)
+        .filter((v) => allowed.includes(v));
+      if (vals.length > 0) specs[f.key] = vals;
+      else if (f.required) errors[name] = `${f.label} is required.`;
+      continue;
+    }
+    const raw = String(formData.get(name) ?? "").trim();
+    if (raw === "") {
+      if (f.required) errors[name] = `${f.label} is required.`;
+      continue;
+    }
+    switch (f.type) {
+      case "number": {
+        const n = Number(raw);
+        if (!Number.isFinite(n)) {
+          errors[name] = `${f.label} must be a number.`;
+          continue;
+        }
+        specs[f.key] = n;
+        break;
+      }
+      case "boolean":
+        specs[f.key] = raw === "true";
+        break;
+      case "select": {
+        if (f.options && !f.options.includes(raw)) {
+          errors[name] = `${f.label}: pick one of the listed options.`;
+          continue;
+        }
+        specs[f.key] = raw;
+        break;
+      }
+      default:
+        specs[f.key] = raw.slice(0, 500);
+    }
+  }
+  return { specs, errors };
+}
+
+function parseProductForm(
+  formData: FormData,
+  specFields: SpecField[],
+):
+  | { ok: true; data: ParsedProduct; values: Record<string, string | string[]> }
+  | { ok: false; state: AdminActionState } {
+  const values = collectProductValues(formData, specFields);
+
+  const parsed = productSchema.safeParse({
+    name: String(formData.get("name") ?? ""),
+    slug: String(formData.get("slug") ?? ""),
+    brandId: String(formData.get("brandId") ?? ""),
+    status: String(formData.get("status") ?? ""),
+    msrp: String(formData.get("msrp") ?? ""),
+    imageUrl: String(formData.get("imageUrl") ?? ""),
+    description: String(formData.get("description") ?? ""),
+  });
+
+  const fieldErrors: Record<string, string> = parsed.success
+    ? {}
+    : fieldErrorsFromZod(parsed.error.issues);
+
+  const platforms = formData
+    .getAll("platforms")
+    .map(String)
+    .filter((p): p is Platform => (PLATFORM_VALUES as readonly string[]).includes(p));
+  if (platforms.length === 0 && !fieldErrors.platforms) {
+    fieldErrors.platforms = "Pick at least one platform.";
+  }
+
+  const { specs, errors: specErrors } = parseSpecs(specFields, formData);
+  for (const [k, v] of Object.entries(specErrors)) {
+    if (!fieldErrors[k]) fieldErrors[k] = v;
+  }
+
+  if (!parsed.success || Object.keys(fieldErrors).length > 0) {
+    return {
+      ok: false,
+      state: {
+        ok: false,
+        error: "Please fix the highlighted fields.",
+        fieldErrors,
+        values,
+      },
+    };
+  }
+
+  const d = parsed.data;
+  return {
+    ok: true,
+    values,
+    data: {
+      name: d.name,
+      slug: d.slug,
+      brandId: d.brandId,
+      status: d.status,
+      msrpCents: d.msrp === "" ? null : Math.round(Number(d.msrp) * 100),
+      imageUrl: d.imageUrl === "" ? null : d.imageUrl,
+      description: d.description === "" ? null : d.description,
+      platforms,
+      specs,
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Product actions                                                    */
+/* ------------------------------------------------------------------ */
+
+export async function createProduct(
+  _prev: AdminActionState,
+  formData: FormData,
+): Promise<AdminActionState> {
+  if (!(await isAdmin())) return notAuthorized();
+
+  const categoryId = String(formData.get("categoryId") ?? "").trim();
+  const category = await db.query.categories.findFirst({
+    where: eq(schema.categories.id, categoryId),
+  });
+  if (!category) {
+    return { ok: false, error: "Unknown category — go back and start from a New-product link." };
+  }
+
+  const result = parseProductForm(formData, category.specFields);
+  if (!result.ok) return result.state;
+
+  const id = `prod_${nanoid()}`;
+  try {
+    await db.insert(schema.products).values({
+      id,
+      slug: result.data.slug,
+      categoryId: category.id,
+      brandId: result.data.brandId,
+      name: result.data.name,
+      status: result.data.status,
+      msrpCents: result.data.msrpCents,
+      imageUrl: result.data.imageUrl,
+      description: result.data.description,
+      platforms: result.data.platforms,
+      specs: result.data.specs,
+    });
+  } catch (err) {
+    if (isUniqueViolation(err)) {
+      return {
+        ok: false,
+        error: "That slug is already in use — slugs must be unique.",
+        fieldErrors: { slug: "Already in use." },
+        values: result.values,
+      };
+    }
+    console.error("[configurator-admin] createProduct failed:", err);
+    return {
+      ok: false,
+      error: "Something went wrong saving the product. Please try again.",
+      values: result.values,
+    };
+  }
+
+  revalidatePath("/", "layout");
+  redirect(`/admin/products/${id}`);
+}
+
+export async function updateProduct(
+  _prev: AdminActionState,
+  formData: FormData,
+): Promise<AdminActionState> {
+  if (!(await isAdmin())) return notAuthorized();
+
+  const productId = String(formData.get("productId") ?? "");
+  const existing = await db.query.products.findFirst({
+    where: eq(schema.products.id, productId),
+  });
+  if (!existing) return { ok: false, error: "Product not found." };
+
+  // Category is immutable after creation — always parse against the stored one.
+  const category = await db.query.categories.findFirst({
+    where: eq(schema.categories.id, existing.categoryId),
+  });
+  if (!category) return { ok: false, error: "This product's category no longer exists." };
+
+  const result = parseProductForm(formData, category.specFields);
+  if (!result.ok) return result.state;
+
+  try {
+    await db
+      .update(schema.products)
+      .set({
+        slug: result.data.slug,
+        brandId: result.data.brandId,
+        name: result.data.name,
+        status: result.data.status,
+        msrpCents: result.data.msrpCents,
+        imageUrl: result.data.imageUrl,
+        description: result.data.description,
+        platforms: result.data.platforms,
+        specs: result.data.specs,
+        updatedAt: new Date(),
+      })
+      .where(eq(schema.products.id, productId));
+  } catch (err) {
+    if (isUniqueViolation(err)) {
+      return {
+        ok: false,
+        error: "That slug is already in use — slugs must be unique.",
+        fieldErrors: { slug: "Already in use." },
+        values: result.values,
+      };
+    }
+    console.error("[configurator-admin] updateProduct failed:", err);
+    return {
+      ok: false,
+      error: "Something went wrong saving the product. Please try again.",
+      values: result.values,
+    };
+  }
+
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function deleteProduct(
+  _prev: AdminActionState,
+  formData: FormData,
+): Promise<AdminActionState> {
+  if (!(await isAdmin())) return notAuthorized();
+
+  const productId = String(formData.get("productId") ?? "");
+  const confirm = String(formData.get("confirm") ?? "").trim();
+  if (confirm !== "DELETE") {
+    return { ok: false, error: "Type DELETE (all caps) to confirm." };
+  }
+
+  try {
+    // Offers cascade via the FK.
+    await db.delete(schema.products).where(eq(schema.products.id, productId));
+  } catch (err) {
+    console.error("[configurator-admin] deleteProduct failed:", err);
+    return { ok: false, error: "Something went wrong deleting the product." };
+  }
+
+  revalidatePath("/", "layout");
+  redirect("/admin");
+}
+
+/* ------------------------------------------------------------------ */
+/* Offer actions                                                      */
+/* ------------------------------------------------------------------ */
+
+const offerSchema = z.object({
+  vendor: z
+    .string()
+    .trim()
+    .min(2, "Enter the vendor name.")
+    .max(120, "Keep the vendor name under 120 characters."),
+  url: z
+    .string()
+    .trim()
+    .refine((v) => URL.canParse(v), {
+      message: "Enter the full product URL (https://…).",
+    }),
+  price: z
+    .string()
+    .trim()
+    .refine((v) => v !== "" && Number.isFinite(Number(v)) && Number(v) >= 0, {
+      message: "Enter the price in dollars, e.g. 599.99.",
+    }),
+});
+
+export async function createOffer(
+  _prev: AdminActionState,
+  formData: FormData,
+): Promise<AdminActionState> {
+  if (!(await isAdmin())) return notAuthorized();
+
+  const productId = String(formData.get("productId") ?? "");
+  const values: Record<string, string | string[]> = {
+    vendor: String(formData.get("vendor") ?? ""),
+    url: String(formData.get("url") ?? ""),
+    price: String(formData.get("price") ?? ""),
+    inStock: formData.get("inStock") != null ? "on" : "",
+  };
+
+  const parsed = offerSchema.safeParse({
+    vendor: values.vendor,
+    url: values.url,
+    price: values.price,
+  });
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: "Please fix the highlighted fields.",
+      fieldErrors: fieldErrorsFromZod(parsed.error.issues),
+      values,
+    };
+  }
+
+  const product = await db.query.products.findFirst({
+    where: eq(schema.products.id, productId),
+  });
+  if (!product) return { ok: false, error: "Product not found." };
+
+  try {
+    await db.insert(schema.offers).values({
+      id: `offer_${nanoid()}`,
+      productId,
+      vendor: parsed.data.vendor,
+      url: parsed.data.url,
+      priceCents: Math.round(Number(parsed.data.price) * 100),
+      inStock: values.inStock === "on",
+    });
+  } catch (err) {
+    console.error("[configurator-admin] createOffer failed:", err);
+    return { ok: false, error: "Something went wrong saving the offer.", values };
+  }
+
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function deleteOffer(
+  _prev: AdminActionState,
+  formData: FormData,
+): Promise<AdminActionState> {
+  if (!(await isAdmin())) return notAuthorized();
+
+  const offerId = String(formData.get("offerId") ?? "");
+  try {
+    await db.delete(schema.offers).where(eq(schema.offers.id, offerId));
+  } catch (err) {
+    console.error("[configurator-admin] deleteOffer failed:", err);
+    return { ok: false, error: "Something went wrong deleting the offer." };
+  }
+
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/* ------------------------------------------------------------------ */
+/* Brand actions                                                      */
+/* ------------------------------------------------------------------ */
+
+const brandSchema = z.object({
+  id: z
+    .string()
+    .trim()
+    .min(2, "Enter a slug id, e.g. moza.")
+    .max(60, "Keep the id under 60 characters.")
+    .regex(KEBAB, "Use kebab-case: lowercase letters, numbers, hyphens."),
+  name: z
+    .string()
+    .trim()
+    .min(2, "Enter the brand name.")
+    .max(120, "Keep the name under 120 characters."),
+  websiteUrl: z
+    .string()
+    .trim()
+    .refine((v) => v === "" || URL.canParse(v), {
+      message: "Enter a full URL (https://…).",
+    }),
+});
+
+export async function createBrand(
+  _prev: AdminActionState,
+  formData: FormData,
+): Promise<AdminActionState> {
+  if (!(await isAdmin())) return notAuthorized();
+
+  const values: Record<string, string | string[]> = {
+    id: String(formData.get("id") ?? ""),
+    name: String(formData.get("name") ?? ""),
+    websiteUrl: String(formData.get("websiteUrl") ?? ""),
+  };
+
+  const parsed = brandSchema.safeParse({
+    id: values.id,
+    name: values.name,
+    websiteUrl: values.websiteUrl,
+  });
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: "Please fix the highlighted fields.",
+      fieldErrors: fieldErrorsFromZod(parsed.error.issues),
+      values,
+    };
+  }
+
+  try {
+    await db.insert(schema.brands).values({
+      id: parsed.data.id,
+      name: parsed.data.name,
+      websiteUrl: parsed.data.websiteUrl === "" ? null : parsed.data.websiteUrl,
+    });
+  } catch (err) {
+    if (isUniqueViolation(err)) {
+      return {
+        ok: false,
+        error: "A brand with that id already exists.",
+        fieldErrors: { id: "Already in use." },
+        values,
+      };
+    }
+    console.error("[configurator-admin] createBrand failed:", err);
+    return { ok: false, error: "Something went wrong saving the brand.", values };
+  }
+
+  revalidatePath("/", "layout");
+  return { ok: true };
+}

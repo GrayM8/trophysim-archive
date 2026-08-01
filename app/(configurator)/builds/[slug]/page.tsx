@@ -1,0 +1,128 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowRight, Pencil } from "lucide-react";
+import { canonical } from "@/lib/seo";
+import { formatPrice } from "@/lib/configurator/format";
+import { getBuildBySlug, getCategories } from "@/lib/configurator/queries";
+import { evaluateBuild } from "@/lib/configurator/rules";
+import { PLATFORM_LABELS } from "@/lib/configurator/types";
+import type { Platform } from "@/lib/configurator/types";
+
+export const revalidate = 3600;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  return {
+    title: "Shared Rig Build | TrophySim Configurator",
+    description:
+      "A sim racing rig specced in the TrophySim configurator — parts, compatibility, and pricing.",
+    alternates: { canonical: canonical(`/builds/${slug}`) },
+    robots: { index: false, follow: true },
+  };
+}
+
+export default async function BuildPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const [shared, categories] = await Promise.all([
+    getBuildBySlug(slug),
+    getCategories(),
+  ]);
+  if (!shared) notFound();
+  const { build, products } = shared;
+  const { verdicts, platforms } = evaluateBuild(products);
+  const totalCents = products.reduce((sum, p) => sum + (p.msrpCents ?? 0), 0);
+  const categoryOrder = new Map(categories.map((c) => [c.id, c.sortOrder]));
+  const sorted = [...products].sort(
+    (a, b) => (categoryOrder.get(a.categoryId) ?? 99) - (categoryOrder.get(b.categoryId) ?? 99),
+  );
+
+  return (
+    <main className="mx-auto w-full max-w-4xl px-6 py-16 md:py-20">
+      <header className="mb-8">
+        <span className="label-spaced text-gold">Shared build</span>
+        <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight md:text-5xl">
+          {build.name ?? "Sim racing rig"}
+        </h1>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <span className="font-display text-2xl font-semibold">
+            {formatPrice(totalCents)}
+          </span>
+          <span className="text-sm text-muted-foreground">MSRP estimate</span>
+          <span className="flex items-center gap-2">
+            {platforms.map((platform: Platform) => (
+              <span
+                key={platform}
+                className="rounded-sm border border-gold/60 bg-gold/10 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-gold"
+              >
+                {PLATFORM_LABELS[platform]}
+              </span>
+            ))}
+          </span>
+        </div>
+      </header>
+
+      <div className="divide-y divide-border/40 rounded-sm border border-border/70 bg-card">
+        {sorted.map((p) => (
+          <div key={p.id} className="flex items-center justify-between gap-3 px-5 py-3">
+            <div className="min-w-0">
+              <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                {p.category.singular}
+              </p>
+              <Link
+                href={`/parts/${p.categoryId}/${p.slug}`}
+                className="block truncate text-sm font-medium hover:text-gold"
+              >
+                {p.name}
+              </Link>
+            </div>
+            <span className="shrink-0 text-sm font-medium">
+              {formatPrice(p.msrpCents)}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {verdicts.length > 0 && (
+        <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
+          {verdicts.map((v, i) => (
+            <li key={i}>
+              {v.level === "incompatible" ? "⛔" : v.level === "warning" ? "⚠️" : "ℹ️"}{" "}
+              {v.message}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link
+          href={`/contact?source=configurator&build=${build.slug}`}
+          className="group inline-flex h-12 items-center gap-2 rounded-sm border border-gold bg-gold px-8 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold"
+        >
+          Get this built
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+        </Link>
+        <Link
+          href={`/builder?load=${build.slug}`}
+          className="inline-flex h-12 items-center gap-2 rounded-sm border border-border px-8 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground"
+        >
+          <Pencil className="size-4" />
+          Customize
+        </Link>
+      </div>
+
+      <p className="mt-6 text-xs text-muted-foreground/70">
+        Prices are manufacturer MSRPs for planning. TrophySim sources, installs,
+        and calibrates — installation quoted separately.
+      </p>
+    </main>
+  );
+}

@@ -25,6 +25,8 @@ export const categories = pgTable("categories", {
   required: boolean("required").notNull().default(false),
   /** Whether a build may contain multiple items from this category. */
   multi: boolean("multi").notNull().default(false),
+  /** Category tile image (mega-menu, tiles). Icon placeholder when null. */
+  imageUrl: text("image_url"),
   /** Drives the admin spec form and product filters for this category. */
   specFields: jsonb("spec_fields").$type<SpecField[]>().notNull().default([]),
 });
@@ -96,7 +98,7 @@ export const builds = pgTable(
   "builds",
   {
     id: text("id").primaryKey(),
-    /** Short public slug for /configurator/build/[slug]. */
+    /** Short public slug for /builds/[slug]. */
     slug: text("slug").notNull(),
     name: text("name"),
     items: jsonb("items").$type<BuildItem[]>().notNull(),

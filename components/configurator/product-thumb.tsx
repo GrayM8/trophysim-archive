@@ -12,7 +12,7 @@ import {
   GitCommitVertical,
 } from "lucide-react";
 
-const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+export const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   wheelbase: Cog,
   wheel: LifeBuoy,
   pedals: Footprints,

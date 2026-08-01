@@ -19,17 +19,20 @@ request into the existing contact pipeline.
 - **Neon Postgres** via Vercel Marketplace integration + **Drizzle ORM**.
 - Never add AI co-author trailers to commits (standing rule, all repos).
 
-## Public surface
+## Public surface (URLs finalized Aug 2026)
 
-- `/configurator` — the builder: one slot per category, live compatibility
-  verdicts, running total, shareable permalink, "Get this built" CTA.
-- `/configurator/parts` → `/configurator/parts/[category]` — filterable
-  listings (wheelbases, wheels, pedals, cockpits, seats, displays, shifters &
-  handbrakes, accessories…).
-- `/configurator/parts/[category]/[slug]` — product page: specs, images,
-  platform matrix, "works with" compatibility info, offers with affiliate
-  links (FTC disclosure line required).
-- `/configurator/build/[slug]` — shared build permalink.
+- `/builder` — the builder: PCPP-style table (Component / Selection / Base /
+  Availability / Price / Where), live compatibility banner, running total,
+  shareable permalink, "Get this built" CTA.
+- `/parts/[category]` — the category page IS the choose experience: filterable
+  product table (spec-derived columns, brand/price/spec filters, compatibility
+  filter on by default), indexable for SEO. No `/parts` index — the Products
+  mega-menu (category tiles) in the sub-nav is the entry point.
+- `/parts/[category]/[slug]` — product page: image header, specs, build-fit
+  widget, vendor offer table with affiliate links (FTC disclosure), related
+  parts.
+- `/builds/[slug]` — shared build permalink (noindex).
+- `/admin` + `/admin/login` — gated admin (products, brands, offers).
 
 SEO: ISR static pages, Product + Offer JSON-LD (price rich results),
 BreadcrumbList/ItemList, canonical() reuse, per-product/build OG images,

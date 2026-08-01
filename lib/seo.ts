@@ -147,7 +147,7 @@ export function productJsonLd(
   offers: Offer[],
 ): object {
   const url = canonical(
-    `/configurator/parts/${product.categoryId}/${product.slug}`,
+    `/parts/${product.categoryId}/${product.slug}`,
   );
   const offerList = offers.length
     ? offers.map((o) => ({

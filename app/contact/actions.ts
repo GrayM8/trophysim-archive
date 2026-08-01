@@ -128,7 +128,7 @@ export async function submitContact(
       `Budget: ${budgetLabels[data.budget]}`,
       ...(source ? [`Source: ${source}`] : []),
       ...(buildSlug
-        ? [`Build: ${siteUrl}/configurator/build/${buildSlug}`]
+        ? [`Build: ${siteUrl}/builds/${buildSlug}`]
         : []),
       "",
       "Message:",

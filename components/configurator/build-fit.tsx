@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import type { ProductWithRefs } from "@/lib/configurator/queries";
 import { evaluateBuild } from "@/lib/configurator/rules";
-import { fetchBuildProducts } from "@/app/configurator/actions";
+import { fetchBuildProducts } from "@/lib/configurator/actions";
 import { track } from "@/lib/analytics";
 import {
   readBuildIds,
@@ -91,7 +91,7 @@ export function BuildFit({
       price_cents: product.msrpCents,
       via: "product-page",
     });
-    router.push("/configurator");
+    router.push("/builder");
   }
 
   return (
@@ -139,7 +139,7 @@ export function BuildFit({
       {/* Action */}
       {inBuild ? (
         <Link
-          href="/configurator"
+          href="/builder"
           className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-sm border border-gold/50 px-6 text-sm font-semibold uppercase tracking-[0.12em] text-gold transition-colors hover:bg-gold hover:text-white"
         >
           <Check className="size-4" />

@@ -104,13 +104,15 @@ PostHog wired in `components/analytics/posthog-provider.tsx` with cookieless per
 
 ## Parts Configurator
 
-PC-Part-Picker for sim racing gear at `/configurator`. Working spec: `CONFIGURATOR.md`.
+PC-Part-Picker for sim racing gear. Working spec: `CONFIGURATOR.md`.
+
+**URL map:** `/builder` (the build tool) · `/parts/[category]` (category page = the filterable choose table, indexable) · `/parts/[category]/[slug]` (product detail) · `/builds/[slug]` (shared build permalinks, noindex) · `/admin` + `/admin/login` (gated). Public routes live in the `app/(configurator)/` route group, which renders the Builder/Products sub-nav; there is deliberately no `/parts` index page — the Products mega-menu (category tiles) is the catalog entry point. Build state is shared across routes via localStorage (`components/configurator/use-build.ts`).
 
 - **Data:** Neon Postgres (Vercel integration `neon-aqua-jacket`) + Drizzle. Schema in `lib/db/schema.ts`; client in `lib/db/index.ts` (node-postgres pool + `attachDatabasePool`). `npm run db:push` applies schema (uses `DATABASE_URL_UNPOOLED`), `npm run db:seed` upserts the catalog idempotently.
 - **Categories carry their spec-field definitions** (`specFields` jsonb) — the admin form and product filters are generated from them. Canonical defs live in `lib/configurator/specs.ts`; spec KEYS are load-bearing (the rules engine reads them) — renaming one is a breaking change.
 - **Compatibility engine:** `lib/configurator/rules.ts`, pure TS, runs client-side in the builder and server-side on build pages. Verdict levels: incompatible / warning / note. Console support = base + wheel licensing intersection.
-- **Auth:** better-auth (`lib/auth.ts`), email/password with **signup disabled**; admin accounts via `npm run admin:create -- <email> <password>`. Admin UI at `/configurator/admin`, login at `/configurator/login`. Server actions must re-check `role === "admin"` themselves.
-- **Builds** are anonymous with short-slug permalinks (`/configurator/build/[slug]`, noindex). "Get this built" routes to `/contact?source=configurator&build=<slug>`; the contact action appends the build URL to the internal email.
+- **Auth:** better-auth (`lib/auth.ts`), email/password with **signup disabled**; admin accounts via `npm run admin:create -- <email> <password>`. Admin UI at `/admin`, login at `/admin/login`. Server actions must re-check `role === "admin"` themselves.
+- **Builds** are anonymous with short-slug permalinks (`/builds/[slug]`, noindex). "Get this built" routes to `/contact?source=configurator&build=<slug>`; the contact action appends the build URL to the internal email.
 - **Analytics funnel** (PostHog via `lib/analytics.ts` `track()`): `part_added`, `part_removed`, `incompatibility_hit`, `build_completed`, `build_saved`, `quote_requested`, `affiliate_clicked`.
 - **Affiliate:** offer URLs are affiliate-tagged in the DB when programs exist; outbound links use `rel="sponsored nofollow"` + an FTC disclosure line near offers.
 
