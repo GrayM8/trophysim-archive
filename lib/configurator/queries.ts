@@ -162,6 +162,7 @@ export type ReviewWithUser = {
   id: string;
   userId: string;
   userName: string | null;
+  userUsername: string | null;
   rating: number;
   body: string;
   createdAt: Date;
@@ -172,7 +173,11 @@ export async function getProductReviews(
   productId: string,
 ): Promise<ReviewWithUser[]> {
   const rows = await db
-    .select({ review: schema.reviews, userName: schema.user.name })
+    .select({
+      review: schema.reviews,
+      userName: schema.user.name,
+      userUsername: schema.user.username,
+    })
     .from(schema.reviews)
     .leftJoin(schema.user, eq(schema.reviews.userId, schema.user.id))
     .where(eq(schema.reviews.productId, productId))
@@ -181,6 +186,7 @@ export async function getProductReviews(
     id: r.review.id,
     userId: r.review.userId,
     userName: r.userName,
+    userUsername: r.userUsername,
     rating: r.review.rating,
     body: r.review.body,
     createdAt: r.review.createdAt,
@@ -252,11 +258,20 @@ export async function getBuildsByUser(userId: string): Promise<Build[]> {
 }
 
 export async function getBuildBySlug(slug: string): Promise<
-  | { build: Build; products: ProductWithRefs[]; userName: string | null }
+  | {
+      build: Build;
+      products: ProductWithRefs[];
+      userName: string | null;
+      userUsername: string | null;
+    }
   | undefined
 > {
   const rows = await db
-    .select({ build: schema.builds, userName: schema.user.name })
+    .select({
+      build: schema.builds,
+      userName: schema.user.name,
+      userUsername: schema.user.username,
+    })
     .from(schema.builds)
     .leftJoin(schema.user, eq(schema.builds.userId, schema.user.id))
     .where(eq(schema.builds.slug, slug));
@@ -265,18 +280,28 @@ export async function getBuildBySlug(slug: string): Promise<
   const products = await getProductsByIds(
     row.build.items.map((i) => i.productId),
   );
-  return { build: row.build, products, userName: row.userName };
+  return {
+    build: row.build,
+    products,
+    userName: row.userName,
+    userUsername: row.userUsername,
+  };
 }
 
 export type PublishedBuild = Build & {
   userName: string | null;
+  userUsername: string | null;
   commentCount: number;
   voteCount: number;
 };
 
 export async function getPublishedBuilds(): Promise<PublishedBuild[]> {
   const rows = await db
-    .select({ build: schema.builds, userName: schema.user.name })
+    .select({
+      build: schema.builds,
+      userName: schema.user.name,
+      userUsername: schema.user.username,
+    })
     .from(schema.builds)
     .leftJoin(schema.user, eq(schema.builds.userId, schema.user.id))
     .where(isNotNull(schema.builds.publishedAt))
@@ -306,8 +331,60 @@ export async function getPublishedBuilds(): Promise<PublishedBuild[]> {
   return rows.map((r) => ({
     ...r.build,
     userName: r.userName,
+    userUsername: r.userUsername,
     commentCount: commentCounts.get(r.build.id) ?? 0,
     voteCount: voteCounts.get(r.build.id) ?? 0,
+  }));
+}
+
+export type PublicProfile = {
+  id: string;
+  name: string;
+  username: string;
+  createdAt: Date;
+};
+
+export async function getUserByUsername(
+  username: string,
+): Promise<PublicProfile | undefined> {
+  const row = await db.query.user.findFirst({
+    where: eq(schema.user.username, username),
+    columns: { id: true, name: true, username: true, createdAt: true },
+  });
+  return row && row.username
+    ? { id: row.id, name: row.name, username: row.username, createdAt: row.createdAt }
+    : undefined;
+}
+
+export type UserReview = {
+  id: string;
+  rating: number;
+  body: string;
+  createdAt: Date;
+  productName: string;
+  productSlug: string;
+  categoryId: string;
+};
+
+export async function getReviewsByUser(
+  userId: string,
+  limit = 5,
+): Promise<UserReview[]> {
+  const rows = await db
+    .select({ review: schema.reviews, product: schema.products })
+    .from(schema.reviews)
+    .innerJoin(schema.products, eq(schema.reviews.productId, schema.products.id))
+    .where(eq(schema.reviews.userId, userId))
+    .orderBy(desc(schema.reviews.createdAt))
+    .limit(limit);
+  return rows.map((r) => ({
+    id: r.review.id,
+    rating: r.review.rating,
+    body: r.review.body,
+    createdAt: r.review.createdAt,
+    productName: r.product.name,
+    productSlug: r.product.slug,
+    categoryId: r.product.categoryId,
   }));
 }
 
@@ -315,6 +392,7 @@ export type CommentWithUser = {
   id: string;
   userId: string;
   userName: string | null;
+  userUsername: string | null;
   parentId: string | null;
   body: string;
   createdAt: Date;
@@ -324,7 +402,11 @@ export async function getBuildComments(
   buildId: string,
 ): Promise<CommentWithUser[]> {
   const rows = await db
-    .select({ comment: schema.comments, userName: schema.user.name })
+    .select({
+      comment: schema.comments,
+      userName: schema.user.name,
+      userUsername: schema.user.username,
+    })
     .from(schema.comments)
     .leftJoin(schema.user, eq(schema.comments.userId, schema.user.id))
     .where(eq(schema.comments.buildId, buildId))
@@ -333,6 +415,7 @@ export async function getBuildComments(
     id: r.comment.id,
     userId: r.comment.userId,
     userName: r.userName,
+    userUsername: r.userUsername,
     parentId: r.comment.parentId,
     body: r.comment.body,
     createdAt: r.comment.createdAt,

@@ -200,7 +200,16 @@ export function ReviewsSection({
                   <div className="flex items-center gap-3">
                     <Stars value={review.rating} className="size-3.5" />
                     <span className="text-sm font-medium">
-                      {review.userName ?? "anonymous"}
+                      {review.userUsername ? (
+                        <Link
+                          href={`/u/${review.userUsername}`}
+                          className="underline-offset-4 hover:text-gold hover:underline"
+                        >
+                          {review.userName ?? review.userUsername}
+                        </Link>
+                      ) : (
+                        (review.userName ?? "anonymous")
+                      )}
                     </span>
                     <span className="text-xs text-muted-foreground">
                       {new Date(review.createdAt).toLocaleDateString("en-US", {

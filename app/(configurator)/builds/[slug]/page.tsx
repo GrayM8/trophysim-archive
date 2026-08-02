@@ -48,7 +48,7 @@ export default async function BuildPage({
     getCategories(),
   ]);
   if (!shared) notFound();
-  const { build, products, userName } = shared;
+  const { build, products, userName, userUsername } = shared;
   const comments = build.publishedAt ? await getBuildComments(build.id) : [];
   const { verdicts, platforms } = evaluateBuild(products);
   const totalCents = products.reduce((sum, p) => sum + (p.msrpCents ?? 0), 0);
@@ -69,7 +69,18 @@ export default async function BuildPage({
         {build.publishedAt && (
           <div className="mt-2 flex flex-wrap items-center gap-3">
             <p className="text-sm text-muted-foreground">
-              by {userName ?? "anonymous"} ·{" "}
+              by{" "}
+              {userUsername ? (
+                <Link
+                  href={`/u/${userUsername}`}
+                  className="font-medium text-gold underline-offset-4 hover:underline"
+                >
+                  {userName ?? userUsername}
+                </Link>
+              ) : (
+                (userName ?? "anonymous")
+              )}{" "}
+              ·{" "}
               {build.publishedAt.toLocaleDateString("en-US", {
                 month: "long",
                 day: "numeric",

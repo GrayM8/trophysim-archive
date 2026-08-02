@@ -302,6 +302,12 @@ export const user = pgTable("user", {
   emailVerified: boolean("email_verified").notNull().default(false),
   image: text("image"),
   role: text("role"),
+  /**
+   * Claimable public handle (lowercase kebab), set from the account page —
+   * unlocks the /u/[username] profile. Managed by our own action, not
+   * better-auth.
+   */
+  username: text("username").unique(),
   banned: boolean("banned").default(false),
   banReason: text("ban_reason"),
   banExpires: timestamp("ban_expires"),

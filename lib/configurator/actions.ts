@@ -19,6 +19,36 @@ const shortId = customAlphabet(
   16,
 );
 
+/** Owner (or admin): permanently delete a saved build. */
+export async function deleteBuild(slug: string): Promise<PublishResult> {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) return { ok: false, error: "Sign in first." };
+
+  const build = await db.query.builds.findFirst({
+    where: eq(schema.builds.slug, slug),
+  });
+  if (!build) return { ok: false, error: "Build not found." };
+  const isOwner = build.userId === session.user.id;
+  const isAdmin = session.user.role === "admin";
+  if (!isOwner && !isAdmin) return { ok: false, error: "Not allowed." };
+
+  // Guides reference builds with a cascade — protect curated content.
+  const guide = await db.query.guides.findFirst({
+    where: eq(schema.guides.buildId, build.id),
+  });
+  if (guide) {
+    return {
+      ok: false,
+      error: "This build backs a published guide — delete the guide first.",
+    };
+  }
+
+  await db.delete(schema.builds).where(eq(schema.builds.id, build.id));
+  revalidatePath("/builds");
+  revalidatePath("/account");
+  return { ok: true };
+}
+
 /* ------------------------------------------------------------------ */
 /* Build votes                                                        */
 /* ------------------------------------------------------------------ */

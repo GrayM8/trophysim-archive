@@ -206,7 +206,16 @@ function CommentBody({
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-baseline gap-3">
           <span className="text-sm font-medium">
-            {comment.userName ?? "anonymous"}
+            {comment.userUsername ? (
+              <Link
+                href={`/u/${comment.userUsername}`}
+                className="underline-offset-4 hover:text-gold hover:underline"
+              >
+                {comment.userName ?? comment.userUsername}
+              </Link>
+            ) : (
+              (comment.userName ?? "anonymous")
+            )}
             {comment.userId === buildOwnerId && (
               <span className="ml-1.5 rounded-sm border border-gold/50 bg-gold/10 px-1.5 py-0.5 text-[9px] uppercase tracking-[0.14em] text-gold">
                 Builder
