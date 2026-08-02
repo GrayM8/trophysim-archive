@@ -24,6 +24,11 @@ truth for what's done and what's pending. Check items off as they land.
 
 ## Projects
 
+- [ ] **Community features** (uploads/comments/reviews — the reason accounts
+      exist). Blocked on: Vercel Blob store for photos (Gray provisions →
+      `BLOB_READ_WRITE_TOKEN`). Then: completed-build uploads with pictures,
+      comments on builds, part reviews, with admin moderation tools.
+
 - [ ] **Price history tracking** — infra built Aug 2026: `price_points`
       snapshots (on offer edits + nightly cron at `/api/cron/price-sync`,
       manual via `npm run price:snapshot`; first 70 points recorded),

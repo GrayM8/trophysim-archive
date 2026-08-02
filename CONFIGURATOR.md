@@ -91,8 +91,14 @@ build browsing. Founders-only in v1.
 3. **Builder** — compatibility engine, build state, permalinks, price totals.
 4. **Revenue wiring** — affiliate links + disclosure, quote CTA integration,
    PostHog funnel, OG images.
-5. **Later** — public accounts/saved builds (better-auth already in place),
-   price automation, community build gallery, price history charts.
+5. **Accounts (done Aug 2026)** — public signup with 6-digit OTP email
+   verification (no magic links), nav account menu, saved builds on
+   `/account`, `?next=` login redirects, forgot-password via OTP.
+6. **Community (next)** — upload completed builds with photos, comments on
+   builds, part reviews. Prerequisite: **Vercel Blob store** for images
+   (Gray provisions; `BLOB_READ_WRITE_TOKEN`). Needs moderation posture
+   (admin delete + report button minimum) before anything user-generated
+   goes public.
 
 ## Prerequisites
 
