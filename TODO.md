@@ -24,13 +24,14 @@ truth for what's done and what's pending. Check items off as they land.
 
 ## Projects
 
-- [ ] **Price history tracking** — phase 1: `price_points` snapshot table
-      written on every offer create/update (history starts when recording
-      starts — do this early). Phase 2: nightly Vercel Cron pulling
-      sanctioned price data (affiliate network feeds first, PA-API/retailer
-      APIs second; avoid scraping). Phase 3: product-page price chart +
-      "lowest in 90 days" badges. Phase 4: price-drop email alerts (lead
-      capture / future accounts driver).
+- [ ] **Price history tracking** — infra built Aug 2026: `price_points`
+      snapshots (on offer edits + nightly cron at `/api/cron/price-sync`,
+      manual via `npm run price:snapshot`; first 70 points recorded),
+      product-page chart + lowest-in-90d badge, price-drop email alerts with
+      unsubscribe. **Remaining:** Gray adds `CRON_SECRET` to Vercel env
+      (cron activates on next main deploy); affiliate feed adapters in
+      `lib/configurator/price-feeds.ts` once program signups land (no
+      scraping — feeds/APIs only).
 
 - [ ] **Parts Configurator** — PC Part Picker, but for sim rig equipment.
       Scoped and greenlit — see `CONFIGURATOR.md` for the working spec,

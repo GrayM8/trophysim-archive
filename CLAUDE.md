@@ -115,6 +115,7 @@ PC-Part-Picker for sim racing gear. Working spec: `CONFIGURATOR.md`.
 - **Builds** are anonymous with short-slug permalinks (`/builds/[slug]`, noindex). "Get this built" routes to `/contact?source=configurator&build=<slug>`; the contact action appends the build URL to the internal email.
 - **Analytics funnel** (PostHog via `lib/analytics.ts` `track()`): `part_added`, `part_removed`, `incompatibility_hit`, `build_completed`, `build_saved`, `quote_requested`, `affiliate_clicked`.
 - **Affiliate:** offer URLs are affiliate-tagged in the DB when programs exist; outbound links use `rel="sponsored nofollow"` + an FTC disclosure line near offers.
+- **Price history:** `price_points` snapshots — written on admin offer edits, nightly by the `/api/cron/price-sync` cron (vercel.json; needs `CRON_SECRET` in env), or manually via `npm run price:snapshot`. One point per (product, vendor) per UTC day; MSRP is tracked as vendor `"MSRP"`. Product pages render a best-price-per-day SVG chart + "lowest in 90 days" badge. Price-drop alerts (`price_alerts`) are checked by the cron and emailed via Resend with tokenized unsubscribe (`/api/alerts/unsubscribe`). Vendor feed adapters (affiliate feeds/APIs only — never scraping) register in `lib/configurator/price-feeds.ts`.
 
 ## Task Tracking
 
