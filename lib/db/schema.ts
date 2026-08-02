@@ -91,6 +91,27 @@ export const offers = pgTable(
 );
 
 /* ------------------------------------------------------------------ */
+/* Build comments (published builds only)                             */
+/* ------------------------------------------------------------------ */
+
+export const comments = pgTable(
+  "comments",
+  {
+    id: text("id").primaryKey(),
+    buildId: text("build_id")
+      .notNull()
+      .references(() => builds.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    body: text("body").notNull(),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  },
+  (t) => [index("comments_build_idx").on(t.buildId)],
+);
+
+/* ------------------------------------------------------------------ */
 /* Part reviews                                                       */
 /* ------------------------------------------------------------------ */
 
@@ -281,5 +302,6 @@ export type Offer = typeof offers.$inferSelect;
 export type Build = typeof builds.$inferSelect;
 export type Guide = typeof guides.$inferSelect;
 export type Review = typeof reviews.$inferSelect;
+export type Comment = typeof comments.$inferSelect;
 export type PricePoint = typeof pricePoints.$inferSelect;
 export type PriceAlert = typeof priceAlerts.$inferSelect;

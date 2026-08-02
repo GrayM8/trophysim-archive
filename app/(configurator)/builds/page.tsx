@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MessageSquare } from "lucide-react";
 import { breadcrumbJsonLd, canonical, jsonLdScript } from "@/lib/seo";
 import { formatPrice } from "@/lib/configurator/format";
 import {
@@ -116,15 +116,23 @@ export default async function CompletedBuildsPage() {
                     {partCount} part{partCount === 1 ? "" : "s"}
                   </span>
                 </span>
-                <span className="flex items-center gap-1.5">
-                  {platforms.map((platform: Platform) => (
-                    <span
-                      key={platform}
-                      className="rounded-sm border border-gold/60 bg-gold/10 px-1.5 py-0.5 text-[9px] uppercase tracking-[0.14em] text-gold"
-                    >
-                      {PLATFORM_LABELS[platform]}
+                <span className="flex items-center gap-2">
+                  {build.commentCount > 0 && (
+                    <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                      <MessageSquare className="size-3.5" />
+                      {build.commentCount}
                     </span>
-                  ))}
+                  )}
+                  <span className="flex items-center gap-1.5">
+                    {platforms.map((platform: Platform) => (
+                      <span
+                        key={platform}
+                        className="rounded-sm border border-gold/60 bg-gold/10 px-1.5 py-0.5 text-[9px] uppercase tracking-[0.14em] text-gold"
+                      >
+                        {PLATFORM_LABELS[platform]}
+                      </span>
+                    ))}
+                  </span>
                 </span>
               </div>
             </Link>

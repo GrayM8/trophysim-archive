@@ -241,7 +241,10 @@ export async function getBuildBySlug(slug: string): Promise<
   return { build: row.build, products, userName: row.userName };
 }
 
-export type PublishedBuild = Build & { userName: string | null };
+export type PublishedBuild = Build & {
+  userName: string | null;
+  commentCount: number;
+};
 
 export async function getPublishedBuilds(): Promise<PublishedBuild[]> {
   const rows = await db
@@ -250,7 +253,52 @@ export async function getPublishedBuilds(): Promise<PublishedBuild[]> {
     .leftJoin(schema.user, eq(schema.builds.userId, schema.user.id))
     .where(isNotNull(schema.builds.publishedAt))
     .orderBy(desc(schema.builds.publishedAt));
-  return rows.map((r) => ({ ...r.build, userName: r.userName }));
+  if (rows.length === 0) return [];
+  const countRows = await db
+    .select({
+      buildId: schema.comments.buildId,
+      count: sql<number>`count(*)::int`,
+    })
+    .from(schema.comments)
+    .where(
+      inArray(
+        schema.comments.buildId,
+        rows.map((r) => r.build.id),
+      ),
+    )
+    .groupBy(schema.comments.buildId);
+  const counts = new Map(countRows.map((r) => [r.buildId, r.count]));
+  return rows.map((r) => ({
+    ...r.build,
+    userName: r.userName,
+    commentCount: counts.get(r.build.id) ?? 0,
+  }));
+}
+
+export type CommentWithUser = {
+  id: string;
+  userId: string;
+  userName: string | null;
+  body: string;
+  createdAt: Date;
+};
+
+export async function getBuildComments(
+  buildId: string,
+): Promise<CommentWithUser[]> {
+  const rows = await db
+    .select({ comment: schema.comments, userName: schema.user.name })
+    .from(schema.comments)
+    .leftJoin(schema.user, eq(schema.comments.userId, schema.user.id))
+    .where(eq(schema.comments.buildId, buildId))
+    .orderBy(asc(schema.comments.createdAt));
+  return rows.map((r) => ({
+    id: r.comment.id,
+    userId: r.comment.userId,
+    userName: r.userName,
+    body: r.comment.body,
+    createdAt: r.comment.createdAt,
+  }));
 }
 
 export type GuideWithBuild = Guide & { build: Build };

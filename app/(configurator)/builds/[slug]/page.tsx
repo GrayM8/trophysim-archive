@@ -9,6 +9,8 @@ import { evaluateBuild } from "@/lib/configurator/rules";
 import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import type { Platform } from "@/lib/configurator/types";
 import { PublishBuild } from "@/components/configurator/publish-build";
+import { BuildComments } from "@/components/configurator/comments";
+import { getBuildComments } from "@/lib/configurator/queries";
 
 export const revalidate = 3600;
 
@@ -45,6 +47,7 @@ export default async function BuildPage({
   ]);
   if (!shared) notFound();
   const { build, products, userName } = shared;
+  const comments = build.publishedAt ? await getBuildComments(build.id) : [];
   const { verdicts, platforms } = evaluateBuild(products);
   const totalCents = products.reduce((sum, p) => sum + (p.msrpCents ?? 0), 0);
   const categoryOrder = new Map(categories.map((c) => [c.id, c.sortOrder]));
@@ -150,6 +153,15 @@ export default async function BuildPage({
         initialDescription={build.description}
         isPublished={Boolean(build.publishedAt)}
       />
+
+      {build.publishedAt && (
+        <BuildComments
+          buildSlug={build.slug}
+          buildOwnerId={build.userId}
+          buildPath={`/builds/${build.slug}`}
+          comments={comments}
+        />
+      )}
 
       <p className="mt-6 text-xs text-muted-foreground/70">
         Prices are manufacturer MSRPs for planning. TrophySim sources, installs,

@@ -14,10 +14,84 @@ import {
 } from "@/lib/configurator/queries";
 import { createPriceAlert } from "@/lib/configurator/price-history";
 
-const reviewId = customAlphabet(
+const shortId = customAlphabet(
   "abcdefghijklmnopqrstuvwxyz0123456789",
   16,
 );
+
+/* ------------------------------------------------------------------ */
+/* Build comments                                                     */
+/* ------------------------------------------------------------------ */
+
+const commentSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9]{4,20}$/),
+  body: z
+    .string()
+    .trim()
+    .min(2, "Say a little more.")
+    .max(1000, "Keep it under 1,000 characters."),
+});
+
+export type CommentResult = { ok: true } | { ok: false; error: string };
+
+/** Post a comment on a published build (signed-in users only). */
+export async function addComment(input: {
+  slug: string;
+  body: string;
+}): Promise<CommentResult> {
+  const parsed = commentSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? "Check the comment and try again.",
+    };
+  }
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) return { ok: false, error: "Sign in to comment." };
+
+  const build = await db.query.builds.findFirst({
+    where: eq(schema.builds.slug, parsed.data.slug),
+  });
+  if (!build || !build.publishedAt) {
+    return { ok: false, error: "Comments are only open on published builds." };
+  }
+
+  await db.insert(schema.comments).values({
+    id: `cmt_${shortId()}`,
+    buildId: build.id,
+    userId: session.user.id,
+    body: parsed.data.body,
+  });
+
+  revalidatePath(`/builds/${build.slug}`);
+  revalidatePath("/builds");
+  return { ok: true };
+}
+
+/** Delete a comment — its author, the build's owner, or an admin. */
+export async function deleteComment(commentId: string): Promise<CommentResult> {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) return { ok: false, error: "Sign in first." };
+
+  const rows = await db
+    .select({ comment: schema.comments, build: schema.builds })
+    .from(schema.comments)
+    .innerJoin(schema.builds, eq(schema.comments.buildId, schema.builds.id))
+    .where(eq(schema.comments.id, commentId));
+  const row = rows[0];
+  if (!row) return { ok: false, error: "Comment not found." };
+
+  const allowed =
+    row.comment.userId === session.user.id ||
+    row.build.userId === session.user.id ||
+    session.user.role === "admin";
+  if (!allowed) return { ok: false, error: "Not allowed." };
+
+  await db.delete(schema.comments).where(eq(schema.comments.id, commentId));
+  revalidatePath(`/builds/${row.build.slug}`);
+  revalidatePath("/builds");
+  return { ok: true };
+}
 
 /* ------------------------------------------------------------------ */
 /* Part reviews                                                       */
@@ -75,7 +149,7 @@ export async function upsertReview(input: {
       .where(eq(schema.reviews.id, existing.id));
   } else {
     await db.insert(schema.reviews).values({
-      id: `rev_${reviewId()}`,
+      id: `rev_${shortId()}`,
       productId: product.id,
       userId: session.user.id,
       rating: parsed.data.rating,
