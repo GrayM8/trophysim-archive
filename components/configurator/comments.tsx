@@ -9,6 +9,7 @@ import { addComment, deleteComment } from "@/lib/configurator/actions";
 import type { CommentWithUser } from "@/lib/configurator/queries";
 import { track } from "@/lib/analytics";
 import { Textarea } from "@/components/ui/textarea";
+import { ReportButton } from "@/components/configurator/report-button";
 
 export function BuildComments({
   buildSlug,
@@ -220,16 +221,19 @@ function CommentBody({
             })}
           </span>
         </div>
-        {canDelete && (
-          <button
-            type="button"
-            onClick={onDelete}
-            aria-label="Delete comment"
-            className="rounded-sm p-1 text-muted-foreground transition-colors hover:text-destructive"
-          >
-            <Trash2 className="size-4" />
-          </button>
-        )}
+        <span className="flex items-center gap-1">
+          <ReportButton targetType="comment" targetId={comment.id} />
+          {canDelete && (
+            <button
+              type="button"
+              onClick={onDelete}
+              aria-label="Delete comment"
+              className="rounded-sm p-1 text-muted-foreground transition-colors hover:text-destructive"
+            >
+              <Trash2 className="size-4" />
+            </button>
+          )}
+        </span>
       </div>
       <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-foreground/90">
         {comment.body}

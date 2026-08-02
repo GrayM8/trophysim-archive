@@ -82,10 +82,9 @@ export type ProductWithOffers = ProductWithRefs & {
  * Active products with their best offer attached (cheapest in-stock offer,
  * else cheapest overall). Powers the builder table and choose screens.
  */
-export async function getActiveProductsWithOffers(
-  categoryId?: string,
+async function attachOffersAndRatings(
+  products: ProductWithRefs[],
 ): Promise<ProductWithOffers[]> {
-  const products = await getActiveProducts(categoryId);
   if (products.length === 0) return [];
   const ids = products.map((p) => p.id);
   const [offerRows, ratingRows] = await Promise.all([
@@ -129,6 +128,34 @@ export async function getActiveProductsWithOffers(
       ratingCount: rating?.count ?? 0,
     };
   });
+}
+
+export async function getActiveProductsWithOffers(
+  categoryId?: string,
+): Promise<ProductWithOffers[]> {
+  return attachOffersAndRatings(await getActiveProducts(categoryId));
+}
+
+/** Products by slug, in the requested order (compare pages). */
+export async function getProductsBySlugsWithOffers(
+  slugs: string[],
+): Promise<ProductWithOffers[]> {
+  if (slugs.length === 0) return [];
+  const rows = await db
+    .select()
+    .from(schema.products)
+    .innerJoin(schema.brands, eq(schema.products.brandId, schema.brands.id))
+    .innerJoin(schema.categories, eq(schema.products.categoryId, schema.categories.id))
+    .where(inArray(schema.products.slug, slugs));
+  const bySlug = new Map(
+    joinRefs(rows)
+      .filter((p) => p.status === "active")
+      .map((p) => [p.slug, p]),
+  );
+  const ordered = slugs
+    .map((s) => bySlug.get(s))
+    .filter((p): p is ProductWithRefs => Boolean(p));
+  return attachOffersAndRatings(ordered);
 }
 
 export type ReviewWithUser = {
@@ -244,6 +271,7 @@ export async function getBuildBySlug(slug: string): Promise<
 export type PublishedBuild = Build & {
   userName: string | null;
   commentCount: number;
+  voteCount: number;
 };
 
 export async function getPublishedBuilds(): Promise<PublishedBuild[]> {
@@ -254,24 +282,32 @@ export async function getPublishedBuilds(): Promise<PublishedBuild[]> {
     .where(isNotNull(schema.builds.publishedAt))
     .orderBy(desc(schema.builds.publishedAt));
   if (rows.length === 0) return [];
-  const countRows = await db
-    .select({
-      buildId: schema.comments.buildId,
-      count: sql<number>`count(*)::int`,
-    })
-    .from(schema.comments)
-    .where(
-      inArray(
-        schema.comments.buildId,
-        rows.map((r) => r.build.id),
-      ),
-    )
-    .groupBy(schema.comments.buildId);
-  const counts = new Map(countRows.map((r) => [r.buildId, r.count]));
+  const ids = rows.map((r) => r.build.id);
+  const [commentRows, voteRows] = await Promise.all([
+    db
+      .select({
+        buildId: schema.comments.buildId,
+        count: sql<number>`count(*)::int`,
+      })
+      .from(schema.comments)
+      .where(inArray(schema.comments.buildId, ids))
+      .groupBy(schema.comments.buildId),
+    db
+      .select({
+        buildId: schema.buildVotes.buildId,
+        count: sql<number>`count(*)::int`,
+      })
+      .from(schema.buildVotes)
+      .where(inArray(schema.buildVotes.buildId, ids))
+      .groupBy(schema.buildVotes.buildId),
+  ]);
+  const commentCounts = new Map(commentRows.map((r) => [r.buildId, r.count]));
+  const voteCounts = new Map(voteRows.map((r) => [r.buildId, r.count]));
   return rows.map((r) => ({
     ...r.build,
     userName: r.userName,
-    commentCount: counts.get(r.build.id) ?? 0,
+    commentCount: commentCounts.get(r.build.id) ?? 0,
+    voteCount: voteCounts.get(r.build.id) ?? 0,
   }));
 }
 

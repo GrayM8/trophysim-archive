@@ -12,6 +12,7 @@ import {
 import type { ReviewWithUser } from "@/lib/configurator/queries";
 import { track } from "@/lib/analytics";
 import { Textarea } from "@/components/ui/textarea";
+import { ReportButton } from "@/components/configurator/report-button";
 
 /** Static star row (also used in tables/summaries). */
 export function Stars({
@@ -209,16 +210,19 @@ export function ReviewsSection({
                       })}
                     </span>
                   </div>
-                  {canDelete && (
-                    <button
-                      type="button"
-                      onClick={() => handleDelete(review.id)}
-                      aria-label="Delete review"
-                      className="rounded-sm p-1 text-muted-foreground transition-colors hover:text-destructive"
-                    >
-                      <Trash2 className="size-4" />
-                    </button>
-                  )}
+                  <span className="flex items-center gap-1">
+                    <ReportButton targetType="review" targetId={review.id} />
+                    {canDelete && (
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(review.id)}
+                        aria-label="Delete review"
+                        className="rounded-sm p-1 text-muted-foreground transition-colors hover:text-destructive"
+                      >
+                        <Trash2 className="size-4" />
+                      </button>
+                    )}
+                  </span>
                 </div>
                 <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-foreground/90">
                   {review.body}

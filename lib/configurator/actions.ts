@@ -2,7 +2,7 @@
 
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { customAlphabet } from "nanoid";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
@@ -18,6 +18,184 @@ const shortId = customAlphabet(
   "abcdefghijklmnopqrstuvwxyz0123456789",
   16,
 );
+
+/* ------------------------------------------------------------------ */
+/* Build votes                                                        */
+/* ------------------------------------------------------------------ */
+
+const BUILD_SLUG = /^[a-z0-9]{4,20}$/;
+
+export type VoteState = { count: number; voted: boolean };
+
+/** Current vote count + whether the signed-in user has voted. */
+export async function getBuildVoteState(slug: string): Promise<VoteState> {
+  if (!BUILD_SLUG.test(slug)) return { count: 0, voted: false };
+  const build = await db.query.builds.findFirst({
+    where: eq(schema.builds.slug, slug),
+  });
+  if (!build) return { count: 0, voted: false };
+  const session = await auth.api.getSession({ headers: await headers() });
+  const [countRow, mine] = await Promise.all([
+    db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(schema.buildVotes)
+      .where(eq(schema.buildVotes.buildId, build.id)),
+    session
+      ? db.query.buildVotes.findFirst({
+          where: and(
+            eq(schema.buildVotes.buildId, build.id),
+            eq(schema.buildVotes.userId, session.user.id),
+          ),
+        })
+      : Promise.resolve(undefined),
+  ]);
+  return { count: countRow[0]?.count ?? 0, voted: Boolean(mine) };
+}
+
+export type ToggleVoteResult =
+  | ({ ok: true } & VoteState)
+  | { ok: false; error: string };
+
+/** Toggle the signed-in user's vote on a published build (no self-votes). */
+export async function toggleBuildVote(slug: string): Promise<ToggleVoteResult> {
+  if (!BUILD_SLUG.test(slug)) return { ok: false, error: "Bad build." };
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) return { ok: false, error: "Sign in to vote." };
+
+  const build = await db.query.builds.findFirst({
+    where: eq(schema.builds.slug, slug),
+  });
+  if (!build || !build.publishedAt) {
+    return { ok: false, error: "Voting is only open on published builds." };
+  }
+  if (build.userId === session.user.id) {
+    return { ok: false, error: "You can't vote for your own build." };
+  }
+
+  const existing = await db.query.buildVotes.findFirst({
+    where: and(
+      eq(schema.buildVotes.buildId, build.id),
+      eq(schema.buildVotes.userId, session.user.id),
+    ),
+  });
+  if (existing) {
+    await db
+      .delete(schema.buildVotes)
+      .where(
+        and(
+          eq(schema.buildVotes.buildId, build.id),
+          eq(schema.buildVotes.userId, session.user.id),
+        ),
+      );
+  } else {
+    await db.insert(schema.buildVotes).values({
+      buildId: build.id,
+      userId: session.user.id,
+    });
+  }
+
+  const countRow = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(schema.buildVotes)
+    .where(eq(schema.buildVotes.buildId, build.id));
+
+  revalidatePath("/builds");
+  return { ok: true, count: countRow[0]?.count ?? 0, voted: !existing };
+}
+
+/* ------------------------------------------------------------------ */
+/* Content reports                                                    */
+/* ------------------------------------------------------------------ */
+
+const reportSchema = z.object({
+  targetType: z.enum(["build", "comment", "review"]),
+  targetId: z.string().max(64),
+  reason: z.string().trim().max(500, "Keep it under 500 characters.").optional(),
+});
+
+export type ReportResult = { ok: true } | { ok: false; error: string };
+
+/** Flag content for the founders — records the report and emails them. */
+export async function reportContent(input: {
+  targetType: "build" | "comment" | "review";
+  targetId: string;
+  reason?: string;
+}): Promise<ReportResult> {
+  const parsed = reportSchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, error: "Check the report and try again." };
+  }
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) return { ok: false, error: "Sign in to report content." };
+
+  const { targetType, targetId, reason } = parsed.data;
+  let targetPath: string | null = null;
+  if (targetType === "build") {
+    const build = await db.query.builds.findFirst({
+      where: eq(schema.builds.id, targetId),
+    });
+    if (build) targetPath = `/builds/${build.slug}`;
+  } else if (targetType === "comment") {
+    const rows = await db
+      .select({ slug: schema.builds.slug })
+      .from(schema.comments)
+      .innerJoin(schema.builds, eq(schema.comments.buildId, schema.builds.id))
+      .where(eq(schema.comments.id, targetId));
+    if (rows[0]) targetPath = `/builds/${rows[0].slug}`;
+  } else {
+    const rows = await db
+      .select({ categoryId: schema.products.categoryId, slug: schema.products.slug })
+      .from(schema.reviews)
+      .innerJoin(schema.products, eq(schema.reviews.productId, schema.products.id))
+      .where(eq(schema.reviews.id, targetId));
+    if (rows[0]) targetPath = `/parts/${rows[0].categoryId}/${rows[0].slug}`;
+  }
+  if (!targetPath) return { ok: false, error: "That content no longer exists." };
+
+  try {
+    await db.insert(schema.reports).values({
+      id: `rpt_${shortId()}`,
+      targetType,
+      targetId,
+      reason: reason || null,
+      reporterId: session.user.id,
+    });
+  } catch {
+    // Unique violation — this user already reported it. Treat as success.
+    return { ok: true };
+  }
+
+  const apiKey = process.env.RESEND_API_KEY;
+  if (apiKey) {
+    try {
+      const { Resend } = await import("resend");
+      const { site } = await import("@/lib/site");
+      const { siteUrl } = await import("@/lib/seo");
+      const resend = new Resend(apiKey);
+      await resend.emails.send({
+        from: `${site.name} <noreply@${site.domains.sending}>`,
+        to: site.email.notifyTo,
+        cc: site.email.notifyCc as unknown as string[],
+        subject: `[report] ${targetType} flagged on ${site.name}`,
+        text: [
+          `A ${targetType} was reported.`,
+          ``,
+          `Where: ${siteUrl}${targetPath}`,
+          `Target id: ${targetId}`,
+          `Reported by: ${session.user.email}`,
+          `Reason: ${reason || "(none given)"}`,
+          ``,
+          `Admins can remove it from the page itself.`,
+        ].join("\n"),
+      });
+    } catch (err) {
+      console.error("[reports] email failed:", err);
+    }
+  } else {
+    console.info(`[reports] (resend disabled) ${targetType} ${targetId} reported`);
+  }
+  return { ok: true };
+}
 
 /* ------------------------------------------------------------------ */
 /* Build comments                                                     */

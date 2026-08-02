@@ -5,6 +5,7 @@ import {
   jsonb,
   pgTable,
   text,
+  primaryKey,
   timestamp,
   uniqueIndex,
   type AnyPgColumn,
@@ -118,6 +119,55 @@ export const comments = pgTable(
     updatedAt: timestamp("updated_at").notNull().defaultNow(),
   },
   (t) => [index("comments_build_idx").on(t.buildId)],
+);
+
+/* ------------------------------------------------------------------ */
+/* Build votes (one per user per published build)                     */
+/* ------------------------------------------------------------------ */
+
+export const buildVotes = pgTable(
+  "build_votes",
+  {
+    buildId: text("build_id")
+      .notNull()
+      .references(() => builds.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.buildId, t.userId] }),
+    index("build_votes_build_idx").on(t.buildId),
+  ],
+);
+
+/* ------------------------------------------------------------------ */
+/* Content reports (user flagging → founders get an email)            */
+/* ------------------------------------------------------------------ */
+
+export const reports = pgTable(
+  "reports",
+  {
+    id: text("id").primaryKey(),
+    targetType: text("target_type", {
+      enum: ["build", "comment", "review"],
+    }).notNull(),
+    targetId: text("target_id").notNull(),
+    reason: text("reason"),
+    reporterId: text("reporter_id").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (t) => [
+    // One report per user per target.
+    uniqueIndex("reports_target_reporter_idx").on(
+      t.targetType,
+      t.targetId,
+      t.reporterId,
+    ),
+  ],
 );
 
 /* ------------------------------------------------------------------ */

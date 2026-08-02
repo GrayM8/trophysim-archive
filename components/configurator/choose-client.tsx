@@ -66,7 +66,9 @@ export function ChooseClient({
   /* Filters */
   const [search, setSearch] = useState("");
   const [compatOnly, setCompatOnly] = useState(true);
+  const [inStockOnly, setInStockOnly] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
+  const [compareSel, setCompareSel] = useState<Set<string>>(new Set());
   const [brandSel, setBrandSel] = useState<Set<string>>(new Set());
   const [specSel, setSpecSel] = useState<Record<string, Set<string>>>({});
   const [boolSel, setBoolSel] = useState<Set<string>>(new Set());
@@ -117,6 +119,7 @@ export function ChooseClient({
         return false;
       }
       if (compatOnly && !compatibility.get(p.id)) return false;
+      if (inStockOnly && !p.bestOffer?.inStock) return false;
       if (brandSel.size > 0 && !brandSel.has(p.brand.id)) return false;
       const price = displayPriceOf(p);
       if (min !== null && (price === null || price < min)) return false;
@@ -149,6 +152,7 @@ export function ChooseClient({
     products,
     search,
     compatOnly,
+    inStockOnly,
     compatibility,
     brandSel,
     specSel,
@@ -157,6 +161,15 @@ export function ChooseClient({
     priceMax,
     sort,
   ]);
+
+  function toggleCompare(slug: string) {
+    setCompareSel((prev) => {
+      const next = new Set(prev);
+      if (next.has(slug)) next.delete(slug);
+      else if (next.size < 4) next.add(slug);
+      return next;
+    });
+  }
 
   const hiddenByCompat = useMemo(
     () => products.filter((p) => !compatibility.get(p.id)).length,
@@ -281,6 +294,14 @@ export function ChooseClient({
             </label>
           </div>
 
+          <FilterGroup label="Availability">
+            <FilterCheckbox
+              label="In stock only"
+              checked={inStockOnly}
+              onChange={() => setInStockOnly((v) => !v)}
+            />
+          </FilterGroup>
+
           <FilterGroup label="Price">
             <div className="flex items-center gap-2">
               <input
@@ -367,6 +388,7 @@ export function ChooseClient({
             <table className="w-full min-w-[720px] text-sm">
               <thead>
                 <tr className="border-b border-border/60 text-left">
+                  <Th className="w-8"> </Th>
                   <Th>Product</Th>
                   {columns.map((field) => (
                     <Th key={field.key}>{field.label}</Th>
@@ -380,6 +402,16 @@ export function ChooseClient({
               <tbody className="divide-y divide-border/40">
                 {filtered.map((p) => (
                   <tr key={p.id} className="transition-colors hover:bg-gold/5">
+                    <td className="px-3 py-2.5">
+                      <input
+                        type="checkbox"
+                        checked={compareSel.has(p.slug)}
+                        disabled={!compareSel.has(p.slug) && compareSel.size >= 4}
+                        onChange={() => toggleCompare(p.slug)}
+                        aria-label={`Compare ${p.name}`}
+                        className="size-4 accent-gold"
+                      />
+                    </td>
                     <td className="px-4 py-2.5">
                       <span className="flex items-center gap-3">
                         <ProductThumb
@@ -445,7 +477,7 @@ export function ChooseClient({
                 {filtered.length === 0 && (
                   <tr>
                     <td
-                      colSpan={columns.length + 5}
+                      colSpan={columns.length + 6}
                       className="px-4 py-10 text-center text-muted-foreground"
                     >
                       Nothing matches these filters
@@ -461,6 +493,27 @@ export function ChooseClient({
           </div>
         </div>
       </div>
+
+      {/* Floating compare bar */}
+      {compareSel.size >= 2 && (
+        <div className="fixed inset-x-0 bottom-6 z-40 flex justify-center px-6">
+          <div className="flex items-center gap-3 rounded-sm border border-border bg-popover px-4 py-3 shadow-lg">
+            <Link
+              href={`/compare?p=${[...compareSel].join(",")}`}
+              className="inline-flex h-9 items-center gap-2 rounded-sm border border-gold bg-gold px-5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold"
+            >
+              Compare {compareSel.size} parts
+            </Link>
+            <button
+              type="button"
+              onClick={() => setCompareSel(new Set())}
+              className="text-xs uppercase tracking-[0.12em] text-muted-foreground hover:text-foreground"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

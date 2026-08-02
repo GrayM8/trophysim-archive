@@ -10,6 +10,8 @@ import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import type { Platform } from "@/lib/configurator/types";
 import { PublishBuild } from "@/components/configurator/publish-build";
 import { BuildComments } from "@/components/configurator/comments";
+import { VoteButton } from "@/components/configurator/vote-button";
+import { ReportButton } from "@/components/configurator/report-button";
 import { getBuildComments } from "@/lib/configurator/queries";
 
 export const revalidate = 3600;
@@ -65,14 +67,18 @@ export default async function BuildPage({
           {build.name ?? "Sim racing rig"}
         </h1>
         {build.publishedAt && (
-          <p className="mt-2 text-sm text-muted-foreground">
-            by {userName ?? "anonymous"} ·{" "}
-            {build.publishedAt.toLocaleDateString("en-US", {
-              month: "long",
-              day: "numeric",
-              year: "numeric",
-            })}
-          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-3">
+            <p className="text-sm text-muted-foreground">
+              by {userName ?? "anonymous"} ·{" "}
+              {build.publishedAt.toLocaleDateString("en-US", {
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+              })}
+            </p>
+            <VoteButton buildSlug={build.slug} />
+            <ReportButton targetType="build" targetId={build.id} />
+          </div>
         )}
         {build.description && (
           <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">

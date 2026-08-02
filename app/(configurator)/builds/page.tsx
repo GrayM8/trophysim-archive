@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, MessageSquare } from "lucide-react";
+import { ArrowBigUp, ArrowRight, MessageSquare } from "lucide-react";
 import { breadcrumbJsonLd, canonical, jsonLdScript } from "@/lib/seo";
 import { formatPrice } from "@/lib/configurator/format";
 import {
@@ -11,8 +11,6 @@ import { resolvePlatforms } from "@/lib/configurator/rules";
 import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import type { Platform } from "@/lib/configurator/types";
 
-export const revalidate = 120;
-
 export const metadata: Metadata = {
   title: "Completed Sim Racing Builds | TrophySim",
   description:
@@ -20,8 +18,21 @@ export const metadata: Metadata = {
   alternates: { canonical: canonical("/builds") },
 };
 
-export default async function CompletedBuildsPage() {
+export default async function CompletedBuildsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ sort?: string }>;
+}) {
+  const { sort } = await searchParams;
+  const topFirst = sort === "top";
   const published = await getPublishedBuilds();
+  if (topFirst) {
+    published.sort(
+      (a, b) =>
+        b.voteCount - a.voteCount ||
+        (b.publishedAt?.getTime() ?? 0) - (a.publishedAt?.getTime() ?? 0),
+    );
+  }
   const allIds = [
     ...new Set(published.flatMap((b) => b.items.map((i) => i.productId))),
   ];
@@ -64,6 +75,23 @@ export default async function CompletedBuildsPage() {
           . Open one to see every part — or clone it and make it yours.
         </p>
       </header>
+
+      {cards.length > 0 && (
+        <div className="mb-4 flex items-center gap-4 text-xs font-medium uppercase tracking-[0.14em]">
+          <Link
+            href="/builds"
+            className={!topFirst ? "text-gold" : "text-muted-foreground hover:text-foreground"}
+          >
+            Newest
+          </Link>
+          <Link
+            href="/builds?sort=top"
+            className={topFirst ? "text-gold" : "text-muted-foreground hover:text-foreground"}
+          >
+            Top voted
+          </Link>
+        </div>
+      )}
 
       {cards.length === 0 ? (
         <div className="rounded-sm border border-border/70 bg-card p-10">
@@ -117,6 +145,12 @@ export default async function CompletedBuildsPage() {
                   </span>
                 </span>
                 <span className="flex items-center gap-2">
+                  {build.voteCount > 0 && (
+                    <span className="inline-flex items-center gap-1 text-xs text-gold">
+                      <ArrowBigUp className="size-3.5 fill-gold" />
+                      {build.voteCount}
+                    </span>
+                  )}
                   {build.commentCount > 0 && (
                     <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                       <MessageSquare className="size-3.5" />
