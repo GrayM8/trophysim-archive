@@ -1,6 +1,10 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/seo";
-import { getActiveProducts, getCategories } from "@/lib/configurator/queries";
+import {
+  getActiveProducts,
+  getCategories,
+  getPublishedGuides,
+} from "@/lib/configurator/queries";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
@@ -14,9 +18,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Configurator catalog — degrade to static routes if the DB is unreachable
   // rather than failing the whole sitemap.
   try {
-    const [categories, products] = await Promise.all([
+    const [categories, products, guides] = await Promise.all([
       getCategories(),
       getActiveProducts(),
+      getPublishedGuides(),
     ]);
     const configuratorRoutes = [
       {
@@ -25,6 +30,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "weekly" as const,
         priority: 0.9,
       },
+      {
+        url: `${siteUrl}/guides`,
+        lastModified: now,
+        changeFrequency: "weekly" as const,
+        priority: 0.8,
+      },
+      {
+        url: `${siteUrl}/builds`,
+        lastModified: now,
+        changeFrequency: "daily" as const,
+        priority: 0.6,
+      },
+      ...guides.map((g) => ({
+        url: `${siteUrl}/guides/${g.slug}`,
+        lastModified: g.updatedAt,
+        changeFrequency: "weekly" as const,
+        priority: 0.7,
+      })),
       ...categories.map((c) => ({
         url: `${siteUrl}/parts/${c.id}`,
         lastModified: now,

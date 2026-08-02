@@ -1,7 +1,14 @@
-import { asc, desc, eq, inArray, sql } from "drizzle-orm";
+import { asc, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import { customAlphabet } from "nanoid";
 import { db, schema } from "@/lib/db";
-import type { Brand, Build, Category, Offer, Product } from "@/lib/db/schema";
+import type {
+  Brand,
+  Build,
+  Category,
+  Guide,
+  Offer,
+  Product,
+} from "@/lib/db/schema";
 import type { BuildItem } from "./types";
 
 export type ProductWithRefs = Product & { brand: Brand; category: Category };
@@ -178,15 +185,56 @@ export async function getBuildsByUser(userId: string): Promise<Build[]> {
 }
 
 export async function getBuildBySlug(slug: string): Promise<
-  | { build: Build; products: ProductWithRefs[] }
+  | { build: Build; products: ProductWithRefs[]; userName: string | null }
   | undefined
 > {
-  const build = await db.query.builds.findFirst({
-    where: eq(schema.builds.slug, slug),
-  });
-  if (!build) return undefined;
-  const products = await getProductsByIds(build.items.map((i) => i.productId));
-  return { build, products };
+  const rows = await db
+    .select({ build: schema.builds, userName: schema.user.name })
+    .from(schema.builds)
+    .leftJoin(schema.user, eq(schema.builds.userId, schema.user.id))
+    .where(eq(schema.builds.slug, slug));
+  const row = rows[0];
+  if (!row) return undefined;
+  const products = await getProductsByIds(
+    row.build.items.map((i) => i.productId),
+  );
+  return { build: row.build, products, userName: row.userName };
+}
+
+export type PublishedBuild = Build & { userName: string | null };
+
+export async function getPublishedBuilds(): Promise<PublishedBuild[]> {
+  const rows = await db
+    .select({ build: schema.builds, userName: schema.user.name })
+    .from(schema.builds)
+    .leftJoin(schema.user, eq(schema.builds.userId, schema.user.id))
+    .where(isNotNull(schema.builds.publishedAt))
+    .orderBy(desc(schema.builds.publishedAt));
+  return rows.map((r) => ({ ...r.build, userName: r.userName }));
+}
+
+export type GuideWithBuild = Guide & { build: Build };
+
+export async function getPublishedGuides(): Promise<GuideWithBuild[]> {
+  const rows = await db
+    .select()
+    .from(schema.guides)
+    .innerJoin(schema.builds, eq(schema.guides.buildId, schema.builds.id))
+    .where(eq(schema.guides.published, true))
+    .orderBy(asc(schema.guides.sortOrder), asc(schema.guides.createdAt));
+  return rows.map((r) => ({ ...r.guides, build: r.builds }));
+}
+
+export async function getGuideBySlug(
+  slug: string,
+): Promise<GuideWithBuild | undefined> {
+  const rows = await db
+    .select()
+    .from(schema.guides)
+    .innerJoin(schema.builds, eq(schema.guides.buildId, schema.builds.id))
+    .where(eq(schema.guides.slug, slug));
+  const row = rows[0];
+  return row ? { ...row.guides, build: row.builds } : undefined;
 }
 
 export { formatPrice } from "./format";

@@ -8,6 +8,7 @@ import { getBuildBySlug, getCategories } from "@/lib/configurator/queries";
 import { evaluateBuild } from "@/lib/configurator/rules";
 import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import type { Platform } from "@/lib/configurator/types";
+import { PublishBuild } from "@/components/configurator/publish-build";
 
 export const revalidate = 3600;
 
@@ -17,12 +18,18 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const shared = await getBuildBySlug(slug);
+  const published = Boolean(shared?.build.publishedAt);
   return {
-    title: "Shared Rig Build | TrophySim Configurator",
+    title: published
+      ? `${shared?.build.name ?? "Completed Build"} | TrophySim Completed Builds`
+      : "Shared Rig Build | TrophySim Configurator",
     description:
+      shared?.build.description ??
       "A sim racing rig specced in the TrophySim configurator — parts, compatibility, and pricing.",
     alternates: { canonical: canonical(`/builds/${slug}`) },
-    robots: { index: false, follow: true },
+    // Published community builds are indexable; private share links are not.
+    robots: { index: published, follow: true },
   };
 }
 
@@ -37,7 +44,7 @@ export default async function BuildPage({
     getCategories(),
   ]);
   if (!shared) notFound();
-  const { build, products } = shared;
+  const { build, products, userName } = shared;
   const { verdicts, platforms } = evaluateBuild(products);
   const totalCents = products.reduce((sum, p) => sum + (p.msrpCents ?? 0), 0);
   const categoryOrder = new Map(categories.map((c) => [c.id, c.sortOrder]));
@@ -48,10 +55,27 @@ export default async function BuildPage({
   return (
     <main className="mx-auto w-full max-w-4xl px-6 py-16 md:py-20">
       <header className="mb-8">
-        <span className="label-spaced text-gold">Shared build</span>
+        <span className="label-spaced text-gold">
+          {build.publishedAt ? "Completed build" : "Shared build"}
+        </span>
         <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight md:text-5xl">
           {build.name ?? "Sim racing rig"}
         </h1>
+        {build.publishedAt && (
+          <p className="mt-2 text-sm text-muted-foreground">
+            by {userName ?? "anonymous"} ·{" "}
+            {build.publishedAt.toLocaleDateString("en-US", {
+              month: "long",
+              day: "numeric",
+              year: "numeric",
+            })}
+          </p>
+        )}
+        {build.description && (
+          <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
+            {build.description}
+          </p>
+        )}
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <span className="font-display text-2xl font-semibold">
             {formatPrice(totalCents)}
@@ -118,6 +142,14 @@ export default async function BuildPage({
           Customize
         </Link>
       </div>
+
+      <PublishBuild
+        slug={build.slug}
+        ownerId={build.userId}
+        initialTitle={build.name}
+        initialDescription={build.description}
+        isPublished={Boolean(build.publishedAt)}
+      />
 
       <p className="mt-6 text-xs text-muted-foreground/70">
         Prices are manufacturer MSRPs for planning. TrophySim sources, installs,

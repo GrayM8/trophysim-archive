@@ -147,12 +147,41 @@ export const builds = pgTable(
     source: text("source"),
     /** Set when the build was saved by a signed-in user (anonymous = null). */
     userId: text("user_id").references(() => user.id, { onDelete: "set null" }),
+    /** Owner-written blurb, shown when the build is published. */
+    description: text("description"),
+    /** Set when the owner publishes to the public Completed Builds gallery. */
+    publishedAt: timestamp("published_at"),
     createdAt: timestamp("created_at").notNull().defaultNow(),
   },
   (t) => [
     uniqueIndex("builds_slug_idx").on(t.slug),
     index("builds_user_idx").on(t.userId),
+    index("builds_published_idx").on(t.publishedAt),
   ],
+);
+
+/**
+ * Admin-curated build guides (PCPP-style), each backed by a saved build and
+ * loosely tied to a TrophySim service tier for cross-linking.
+ */
+export const guides = pgTable(
+  "guides",
+  {
+    id: text("id").primaryKey(),
+    slug: text("slug").notNull(),
+    title: text("title").notNull(),
+    /** Display tier label, e.g. "Trophy Premium" (matches lib/tiers.ts names). */
+    tier: text("tier"),
+    blurb: text("blurb").notNull(),
+    buildId: text("build_id")
+      .notNull()
+      .references(() => builds.id, { onDelete: "cascade" }),
+    sortOrder: integer("sort_order").notNull().default(0),
+    published: boolean("published").notNull().default(false),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("guides_slug_idx").on(t.slug)],
 );
 
 /* ------------------------------------------------------------------ */
@@ -223,5 +252,6 @@ export type Brand = typeof brands.$inferSelect;
 export type Product = typeof products.$inferSelect;
 export type Offer = typeof offers.$inferSelect;
 export type Build = typeof builds.$inferSelect;
+export type Guide = typeof guides.$inferSelect;
 export type PricePoint = typeof pricePoints.$inferSelect;
 export type PriceAlert = typeof priceAlerts.$inferSelect;

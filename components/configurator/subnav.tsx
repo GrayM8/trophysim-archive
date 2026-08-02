@@ -34,9 +34,16 @@ export function ConfiguratorSubnav({
     return () => document.removeEventListener("mousedown", onClick);
   }, [open]);
 
-  const builderActive =
-    pathname === "/builder" || pathname.startsWith("/builds");
+  const builderActive = pathname === "/builder";
   const productsActive = pathname.startsWith("/parts");
+  const guidesActive = pathname.startsWith("/guides");
+  const buildsActive = pathname.startsWith("/builds");
+  const tabClass = (active: boolean) =>
+    `inline-flex h-full items-center border-b-2 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
+      active
+        ? "border-gold text-gold"
+        : "border-transparent text-muted-foreground hover:text-foreground"
+    }`;
 
   return (
     <div
@@ -70,6 +77,13 @@ export function ConfiguratorSubnav({
             className={`size-3.5 transition-transform ${open ? "rotate-180" : ""}`}
           />
         </button>
+
+        <Link href="/guides" className={tabClass(guidesActive)}>
+          Guides
+        </Link>
+        <Link href="/builds" className={tabClass(buildsActive)}>
+          Completed Builds
+        </Link>
       </div>
 
       <AnimatePresence>

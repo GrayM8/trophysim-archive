@@ -39,6 +39,9 @@ export default async function ConfiguratorAdminLayout({
             <Link href="/admin/brands" className={navLinkClasses}>
               Brands
             </Link>
+            <Link href="/admin/guides" className={navLinkClasses}>
+              Guides
+            </Link>
           </nav>
         </div>
         <div className="flex flex-wrap items-center gap-4">

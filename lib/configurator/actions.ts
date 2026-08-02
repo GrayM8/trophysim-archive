@@ -1,8 +1,11 @@
 "use server";
 
 import { headers } from "next/headers";
+import { revalidatePath } from "next/cache";
+import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
+import { db, schema } from "@/lib/db";
 import {
   createBuild,
   getProductsByIds,
@@ -68,6 +71,81 @@ export async function fetchBuildProducts(
   const parsed = idListSchema.safeParse(ids);
   if (!parsed.success) return [];
   return getProductsByIds(parsed.data);
+}
+
+const publishSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9]{4,20}$/),
+  title: z
+    .string()
+    .trim()
+    .min(3, "Give the build a title (at least 3 characters).")
+    .max(80, "Keep the title under 80 characters."),
+  description: z.string().trim().max(1000, "Keep it under 1,000 characters.").optional(),
+});
+
+export type PublishResult = { ok: true } | { ok: false; error: string };
+
+/** Owner-only: publish a saved build to the public Completed Builds gallery. */
+export async function publishBuild(input: {
+  slug: string;
+  title: string;
+  description?: string;
+}): Promise<PublishResult> {
+  const parsed = publishSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? "Check the form and try again.",
+    };
+  }
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) return { ok: false, error: "Sign in to publish builds." };
+
+  const build = await db.query.builds.findFirst({
+    where: eq(schema.builds.slug, parsed.data.slug),
+  });
+  if (!build) return { ok: false, error: "Build not found." };
+  if (build.userId !== session.user.id) {
+    return { ok: false, error: "Only the build's owner can publish it." };
+  }
+
+  await db
+    .update(schema.builds)
+    .set({
+      name: parsed.data.title,
+      description: parsed.data.description || null,
+      publishedAt: build.publishedAt ?? new Date(),
+    })
+    .where(eq(schema.builds.id, build.id));
+
+  revalidatePath("/builds");
+  revalidatePath(`/builds/${build.slug}`);
+  return { ok: true };
+}
+
+/** Owner or admin (moderation): remove a build from the public gallery. */
+export async function unpublishBuild(slug: string): Promise<PublishResult> {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) return { ok: false, error: "Sign in first." };
+
+  const build = await db.query.builds.findFirst({
+    where: eq(schema.builds.slug, slug),
+  });
+  if (!build) return { ok: false, error: "Build not found." };
+  const isOwner = build.userId === session.user.id;
+  const isAdmin = session.user.role === "admin";
+  if (!isOwner && !isAdmin) {
+    return { ok: false, error: "Not allowed." };
+  }
+
+  await db
+    .update(schema.builds)
+    .set({ publishedAt: null })
+    .where(eq(schema.builds.id, build.id));
+
+  revalidatePath("/builds");
+  revalidatePath(`/builds/${build.slug}`);
+  return { ok: true };
 }
 
 const saveBuildSchema = z.object({

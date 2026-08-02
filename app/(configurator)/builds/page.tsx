@@ -1,0 +1,136 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { breadcrumbJsonLd, canonical, jsonLdScript } from "@/lib/seo";
+import { formatPrice } from "@/lib/configurator/format";
+import {
+  getProductsByIds,
+  getPublishedBuilds,
+} from "@/lib/configurator/queries";
+import { resolvePlatforms } from "@/lib/configurator/rules";
+import { PLATFORM_LABELS } from "@/lib/configurator/types";
+import type { Platform } from "@/lib/configurator/types";
+
+export const revalidate = 120;
+
+export const metadata: Metadata = {
+  title: "Completed Sim Racing Builds | TrophySim",
+  description:
+    "Real rigs specced by the community in the TrophySim configurator — parts lists, prices, and platform support.",
+  alternates: { canonical: canonical("/builds") },
+};
+
+export default async function CompletedBuildsPage() {
+  const published = await getPublishedBuilds();
+  const allIds = [
+    ...new Set(published.flatMap((b) => b.items.map((i) => i.productId))),
+  ];
+  const products = await getProductsByIds(allIds);
+  const productById = new Map(products.map((p) => [p.id, p]));
+
+  const cards = published.map((build) => {
+    const parts = build.items
+      .map((i) => productById.get(i.productId))
+      .filter((p): p is NonNullable<typeof p> => Boolean(p));
+    const totalCents = parts.reduce((sum, p) => sum + (p.msrpCents ?? 0), 0);
+    const platforms = resolvePlatforms(parts);
+    const keyParts = parts
+      .filter((p) => p.categoryId === "wheelbase" || p.categoryId === "wheel")
+      .map((p) => p.name);
+    return { build, totalCents, platforms, keyParts, partCount: parts.length };
+  });
+
+  return (
+    <main className="mx-auto w-full max-w-6xl px-6 py-16 md:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLdScript(
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Completed Builds", path: "/builds" },
+          ]),
+        )}
+      />
+      <header className="mb-10 max-w-2xl">
+        <span className="label-spaced text-gold">Completed builds</span>
+        <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight md:text-6xl">
+          Rigs the community specced.
+        </h1>
+        <p className="mt-4 text-lg text-muted-foreground">
+          Builds from real users, published from the{" "}
+          <Link href="/builder" className="text-gold underline underline-offset-4">
+            configurator
+          </Link>
+          . Open one to see every part — or clone it and make it yours.
+        </p>
+      </header>
+
+      {cards.length === 0 ? (
+        <div className="rounded-sm border border-border/70 bg-card p-10">
+          <p className="text-muted-foreground">
+            No published builds yet — yours could be the first.
+          </p>
+          <Link
+            href="/builder"
+            className="group mt-5 inline-flex h-11 items-center gap-2 rounded-sm border border-gold bg-gold px-6 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold"
+          >
+            Start a build
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+      ) : (
+        <div className="grid gap-4 md:grid-cols-2">
+          {cards.map(({ build, totalCents, platforms, keyParts, partCount }) => (
+            <Link
+              key={build.id}
+              href={`/builds/${build.slug}`}
+              className="group flex flex-col justify-between rounded-sm border border-border/70 bg-card p-6 transition-colors hover:border-gold/60"
+            >
+              <div>
+                <h2 className="font-display text-2xl font-semibold tracking-tight group-hover:text-gold">
+                  {build.name ?? `Build ${build.slug}`}
+                </h2>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  by {build.userName ?? "anonymous"} ·{" "}
+                  {build.publishedAt?.toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                </p>
+                {build.description && (
+                  <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                    {build.description}
+                  </p>
+                )}
+                {keyParts.length > 0 && (
+                  <p className="mt-3 text-xs text-muted-foreground">
+                    {keyParts.join(" · ")}
+                  </p>
+                )}
+              </div>
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
+                <span className="font-display text-lg font-semibold">
+                  {formatPrice(totalCents)}
+                  <span className="ml-2 text-xs font-normal text-muted-foreground">
+                    {partCount} part{partCount === 1 ? "" : "s"}
+                  </span>
+                </span>
+                <span className="flex items-center gap-1.5">
+                  {platforms.map((platform: Platform) => (
+                    <span
+                      key={platform}
+                      className="rounded-sm border border-gold/60 bg-gold/10 px-1.5 py-0.5 text-[9px] uppercase tracking-[0.14em] text-gold"
+                    >
+                      {PLATFORM_LABELS[platform]}
+                    </span>
+                  ))}
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      )}
+    </main>
+  );
+}

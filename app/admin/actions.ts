@@ -489,6 +489,181 @@ export async function deleteOffer(
 }
 
 /* ------------------------------------------------------------------ */
+/* Guide actions                                                      */
+/* ------------------------------------------------------------------ */
+
+const guideSchema = z.object({
+  slug: z
+    .string()
+    .trim()
+    .min(2, "Enter a slug, e.g. trophy-premium-build.")
+    .max(60, "Keep the slug under 60 characters.")
+    .regex(KEBAB, "Use kebab-case: lowercase letters, numbers, hyphens."),
+  title: z.string().trim().min(3, "Enter a title.").max(120),
+  tier: z.string().trim().max(60).optional().or(z.literal("")),
+  blurb: z
+    .string()
+    .trim()
+    .min(10, "Write a short blurb — it shows on the guide card.")
+    .max(2000, "Keep the blurb under 2,000 characters."),
+  buildSlug: z
+    .string()
+    .trim()
+    .regex(/^[a-z0-9]{4,20}$/, "Paste a build slug from a /builds/… permalink."),
+  sortOrder: z.coerce.number().int().min(0).max(999),
+});
+
+function guideValues(formData: FormData): Record<string, string | string[]> {
+  return {
+    slug: String(formData.get("slug") ?? ""),
+    title: String(formData.get("title") ?? ""),
+    tier: String(formData.get("tier") ?? ""),
+    blurb: String(formData.get("blurb") ?? ""),
+    buildSlug: String(formData.get("buildSlug") ?? ""),
+    sortOrder: String(formData.get("sortOrder") ?? "0"),
+    published: formData.get("published") != null ? "on" : "",
+  };
+}
+
+type GuideParseResult =
+  | { error: AdminActionState }
+  | {
+      error?: never;
+      data: z.infer<typeof guideSchema>;
+      build: typeof schema.builds.$inferSelect;
+      values: Record<string, string | string[]>;
+      published: boolean;
+    };
+
+async function parseGuide(formData: FormData): Promise<GuideParseResult> {
+  const values = guideValues(formData);
+  const parsed = guideSchema.safeParse({
+    slug: values.slug,
+    title: values.title,
+    tier: values.tier,
+    blurb: values.blurb,
+    buildSlug: values.buildSlug,
+    sortOrder: values.sortOrder,
+  });
+  if (!parsed.success) {
+    return {
+      error: {
+        ok: false,
+        error: "Please fix the highlighted fields.",
+        fieldErrors: fieldErrorsFromZod(parsed.error.issues),
+        values,
+      } satisfies AdminActionState,
+    };
+  }
+  const build = await db.query.builds.findFirst({
+    where: eq(schema.builds.slug, parsed.data.buildSlug),
+  });
+  if (!build) {
+    return {
+      error: {
+        ok: false,
+        error: "No build with that slug — save it in the builder first.",
+        fieldErrors: { buildSlug: "Build not found." },
+        values,
+      } satisfies AdminActionState,
+    };
+  }
+  return { data: parsed.data, build, values, published: values.published === "on" };
+}
+
+export async function createGuide(
+  _prev: AdminActionState,
+  formData: FormData,
+): Promise<AdminActionState> {
+  if (!(await isAdmin())) return notAuthorized();
+  const result = await parseGuide(formData);
+  if (result.error) return result.error;
+
+  try {
+    await db.insert(schema.guides).values({
+      id: `guide_${nanoid()}`,
+      slug: result.data.slug,
+      title: result.data.title,
+      tier: result.data.tier || null,
+      blurb: result.data.blurb,
+      buildId: result.build.id,
+      sortOrder: result.data.sortOrder,
+      published: result.published,
+    });
+  } catch (err) {
+    if (isUniqueViolation(err)) {
+      return {
+        ok: false,
+        error: "That slug is already in use — slugs must be unique.",
+        fieldErrors: { slug: "Already in use." },
+        values: result.values,
+      };
+    }
+    console.error("[configurator-admin] createGuide failed:", err);
+    return { ok: false, error: "Something went wrong saving the guide.", values: result.values };
+  }
+
+  revalidatePath("/", "layout");
+  redirect("/admin/guides");
+}
+
+export async function updateGuide(
+  _prev: AdminActionState,
+  formData: FormData,
+): Promise<AdminActionState> {
+  if (!(await isAdmin())) return notAuthorized();
+  const guideId = String(formData.get("guideId") ?? "");
+  const result = await parseGuide(formData);
+  if (result.error) return result.error;
+
+  try {
+    await db
+      .update(schema.guides)
+      .set({
+        slug: result.data.slug,
+        title: result.data.title,
+        tier: result.data.tier || null,
+        blurb: result.data.blurb,
+        buildId: result.build.id,
+        sortOrder: result.data.sortOrder,
+        published: result.published,
+        updatedAt: new Date(),
+      })
+      .where(eq(schema.guides.id, guideId));
+  } catch (err) {
+    if (isUniqueViolation(err)) {
+      return {
+        ok: false,
+        error: "That slug is already in use — slugs must be unique.",
+        fieldErrors: { slug: "Already in use." },
+        values: result.values,
+      };
+    }
+    console.error("[configurator-admin] updateGuide failed:", err);
+    return { ok: false, error: "Something went wrong saving the guide.", values: result.values };
+  }
+
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function deleteGuide(
+  _prev: AdminActionState,
+  formData: FormData,
+): Promise<AdminActionState> {
+  if (!(await isAdmin())) return notAuthorized();
+  const guideId = String(formData.get("guideId") ?? "");
+  try {
+    await db.delete(schema.guides).where(eq(schema.guides.id, guideId));
+  } catch (err) {
+    console.error("[configurator-admin] deleteGuide failed:", err);
+    return { ok: false, error: "Something went wrong deleting the guide." };
+  }
+  revalidatePath("/", "layout");
+  redirect("/admin/guides");
+}
+
+/* ------------------------------------------------------------------ */
 /* Brand actions                                                      */
 /* ------------------------------------------------------------------ */
 
