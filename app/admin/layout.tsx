@@ -22,7 +22,7 @@ export default async function ConfiguratorAdminLayout({
 }) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session || session.user.role !== "admin") {
-    redirect("/admin/login");
+    redirect("/login?next=/admin");
   }
 
   return (

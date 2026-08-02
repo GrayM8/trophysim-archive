@@ -145,9 +145,14 @@ export const builds = pgTable(
     items: jsonb("items").$type<BuildItem[]>().notNull(),
     /** Attribution, e.g. "configurator" or a campaign source. */
     source: text("source"),
+    /** Set when the build was saved by a signed-in user (anonymous = null). */
+    userId: text("user_id").references(() => user.id, { onDelete: "set null" }),
     createdAt: timestamp("created_at").notNull().defaultNow(),
   },
-  (t) => [uniqueIndex("builds_slug_idx").on(t.slug)],
+  (t) => [
+    uniqueIndex("builds_slug_idx").on(t.slug),
+    index("builds_user_idx").on(t.userId),
+  ],
 );
 
 /* ------------------------------------------------------------------ */

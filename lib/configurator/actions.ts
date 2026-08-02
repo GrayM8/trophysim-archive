@@ -1,6 +1,8 @@
 "use server";
 
+import { headers } from "next/headers";
 import { z } from "zod";
+import { auth } from "@/lib/auth";
 import {
   createBuild,
   getProductsByIds,
@@ -94,10 +96,14 @@ export async function saveBuild(input: {
     return { ok: false, error: "No valid parts in this build." };
   }
 
+  // Attach the build to the signed-in user, if any (anonymous is fine).
+  const session = await auth.api.getSession({ headers: await headers() });
+
   const build = await createBuild({
     items: products.map((p) => ({ productId: p.id, quantity: 1 })),
     name: parsed.data.name,
     source: parsed.data.source,
+    userId: session?.user.id,
   });
   return { ok: true, slug: build.slug };
 }

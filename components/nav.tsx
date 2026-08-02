@@ -5,6 +5,10 @@ import { useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
+import {
+  NavAccount,
+  NavAccountMobile,
+} from "@/components/auth/nav-account";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -36,6 +40,7 @@ export function Nav() {
             Get a quote
             <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
           </Link>
+          <NavAccount />
         </nav>
 
         <div className="flex items-center gap-3 md:hidden">
@@ -69,6 +74,7 @@ export function Nav() {
               {item.label}
             </Link>
           ))}
+          <NavAccountMobile onNavigate={() => setOpen(false)} />
         </nav>
       </div>
     </header>

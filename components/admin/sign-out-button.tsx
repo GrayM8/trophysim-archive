@@ -14,7 +14,7 @@ export function SignOutButton() {
     try {
       await authClient.signOut();
     } finally {
-      router.push("/admin/login");
+      router.push("/login");
       router.refresh();
     }
   }

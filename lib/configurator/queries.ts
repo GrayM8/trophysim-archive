@@ -1,4 +1,4 @@
-import { asc, eq, inArray, sql } from "drizzle-orm";
+import { asc, desc, eq, inArray, sql } from "drizzle-orm";
 import { customAlphabet } from "nanoid";
 import { db, schema } from "@/lib/db";
 import type { Brand, Build, Category, Offer, Product } from "@/lib/db/schema";
@@ -153,6 +153,7 @@ export async function createBuild(input: {
   items: BuildItem[];
   name?: string;
   source?: string;
+  userId?: string;
 }): Promise<Build> {
   const slug = buildSlug();
   const [row] = await db
@@ -163,9 +164,17 @@ export async function createBuild(input: {
       name: input.name ?? null,
       items: input.items,
       source: input.source ?? null,
+      userId: input.userId ?? null,
     })
     .returning();
   return row;
+}
+
+export async function getBuildsByUser(userId: string): Promise<Build[]> {
+  return db.query.builds.findMany({
+    where: eq(schema.builds.userId, userId),
+    orderBy: desc(schema.builds.createdAt),
+  });
 }
 
 export async function getBuildBySlug(slug: string): Promise<
