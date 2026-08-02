@@ -26,10 +26,10 @@ truth for what's done and what's pending. Check items off as they land.
 
 - [ ] **Community features, remaining** — photos on completed builds
       (image provider undecided: Vercel Blob vs Cloudinary vs other — Gray
-      deciding), comments on builds, part reviews + admin moderation tools.
-      Done Aug 2026: Guides (admin-curated, `/guides` + `/admin/guides`) and
-      the Completed Builds gallery (`/builds`, owner publish/unpublish,
-      admin unpublish moderation).
+      deciding) and comments on builds. Done Aug 2026: Guides, the Completed
+      Builds gallery (publish/unpublish + admin moderation), and part
+      reviews (stars + text, one per user per part, AggregateRating JSON-LD,
+      rating column in choose tables, owner/admin delete).
 - [ ] **Seed the first guides** — Gray/Mark/Dylan: build the three tier
       builds (Trophy Premium / Max / Ultra) in the builder while signed in,
       save each, then create guides from the slugs in `/admin/guides`.
