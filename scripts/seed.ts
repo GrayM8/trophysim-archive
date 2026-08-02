@@ -43,6 +43,11 @@ const BRAND_SEEDS: BrandSeed[] = [
   { id: "sony", name: "Sony", websiteUrl: "https://www.playstation.com" },
   { id: "microsoft", name: "Microsoft", websiteUrl: "https://www.xbox.com" },
   { id: "dayton-audio", name: "Dayton Audio", websiteUrl: "https://www.daytonaudio.com" },
+  { id: "buttkicker", name: "ButtKicker", websiteUrl: "https://thebuttkicker.com" },
+  { id: "meta", name: "Meta", websiteUrl: "https://www.meta.com" },
+  { id: "pimax", name: "Pimax", websiteUrl: "https://pimax.com" },
+  { id: "d-box", name: "D-BOX", websiteUrl: "https://www.d-box.com" },
+  { id: "pxn", name: "PXN", websiteUrl: "https://www.pxn-game.com" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -1217,29 +1222,304 @@ const ACCESSORIES: ProductSeed[] = [
       connection: "none",
     },
   }),
+];
+
+/* ---- Pedal add-ons ----------------------------------------------- */
+/* Spec keys: addonType, forEcosystem                                  */
+
+const PEDAL_ADDONS: ProductSeed[] = [
+  product({
+    slug: "fanatec-csl-pedals-brake-performance-kit",
+    name: "Fanatec CSL Pedals Brake Performance Kit",
+    categoryId: "pedal-addon",
+    brandId: "fanatec",
+    msrpCents: 1995,
+    description:
+      "Stiffer brake feel for the CSL Pedals via progressive elastomer springs.",
+    specs: { addonType: "brake-performance-kit", forEcosystem: "fanatec" },
+  }),
+  product({
+    slug: "fanatec-clubsport-v3-damper-kit",
+    name: "Fanatec ClubSport Pedals V3 Damper Kit",
+    categoryId: "pedal-addon",
+    brandId: "fanatec",
+    msrpCents: 7995,
+    description:
+      "Hydraulic damper for the ClubSport V3 throttle or brake for smoother, more realistic travel.",
+    specs: { addonType: "damper", forEcosystem: "fanatec" },
+  }),
+  product({
+    slug: "heusinkveld-sprint-base-plate",
+    name: "Heusinkveld Sim Pedals Sprint Base Plate",
+    categoryId: "pedal-addon",
+    brandId: "heusinkveld",
+    msrpCents: 9500,
+    description:
+      "Mounting base plate that sets the Sprint pedals at the correct angle on flat surfaces.",
+    specs: { addonType: "baseplate", forEcosystem: "heusinkveld" },
+  }),
+];
+
+/* ---- Monitor mounts ----------------------------------------------- */
+/* Spec keys: mountType, maxScreens, maxSizeInches, vesa               */
+
+const MONITOR_MOUNTS: ProductSeed[] = [
   product({
     slug: "next-level-racing-free-standing-monitor-stand",
     name: "Next Level Racing Free Standing Monitor Stand",
-    categoryId: "accessory",
+    categoryId: "monitor-mount",
     brandId: "next-level-racing",
     msrpCents: 24999,
-    description: "Freestanding single-monitor stand that decouples the display from the rig.",
+    description:
+      "Freestanding single-monitor stand that decouples the display from the rig.",
     specs: {
-      accessoryType: "monitor-mount",
-      connection: "none",
+      mountType: "freestanding",
+      maxScreens: "1",
+      maxSizeInches: 65,
+      vesa: "up to 600×400",
     },
   }),
   product({
+    slug: "next-level-racing-free-standing-triple-monitor-stand",
+    name: "Next Level Racing Free Standing Triple Monitor Stand",
+    categoryId: "monitor-mount",
+    brandId: "next-level-racing",
+    msrpCents: 39999,
+    description:
+      "Freestanding triple stand with independently adjustable side wings.",
+    specs: {
+      mountType: "freestanding",
+      maxScreens: "3",
+      maxSizeInches: 32,
+      vesa: "up to 400×400",
+    },
+  }),
+  product({
+    slug: "sim-lab-triple-monitor-mount",
+    name: "Sim-Lab Triple Monitor Mount",
+    categoryId: "monitor-mount",
+    brandId: "sim-lab",
+    msrpCents: 23900,
+    description:
+      "Rig-integrated aluminum-profile triple mount for Sim-Lab cockpits.",
+    specs: {
+      mountType: "integrated",
+      maxScreens: "3",
+      maxSizeInches: 32,
+      vesa: "up to 400×400",
+    },
+  }),
+];
+
+/* ---- VR headsets --------------------------------------------------- */
+/* Spec keys: resolutionPerEye, refreshHz, fovDegrees, tracking,
+ *            connection                                                */
+
+const VR_HEADSETS: ProductSeed[] = [
+  product({
+    slug: "meta-quest-3",
+    name: "Meta Quest 3",
+    categoryId: "vr",
+    brandId: "meta",
+    msrpCents: 49999,
+    description:
+      "Standalone headset that also does PC VR over Link or Air Link — the most common sim racing entry into VR.",
+    specs: {
+      resolutionPerEye: "2064×2208",
+      refreshHz: 120,
+      fovDegrees: 110,
+      tracking: "inside-out",
+      connection: "wireless",
+    },
+  }),
+  product({
+    slug: "meta-quest-3s",
+    name: "Meta Quest 3S",
+    categoryId: "vr",
+    brandId: "meta",
+    msrpCents: 29999,
+    description:
+      "Budget Quest with the same chipset as Quest 3 at a lower-resolution panel.",
+    specs: {
+      resolutionPerEye: "1832×1920",
+      refreshHz: 120,
+      fovDegrees: 96,
+      tracking: "inside-out",
+      connection: "wireless",
+    },
+  }),
+  product({
+    slug: "pimax-crystal-light",
+    name: "Pimax Crystal Light",
+    categoryId: "vr",
+    brandId: "pimax",
+    msrpCents: 69900,
+    description:
+      "High-resolution PC-only headset popular with sim racers chasing visual clarity.",
+    specs: {
+      resolutionPerEye: "2880×2880",
+      refreshHz: 120,
+      fovDegrees: 115,
+      tracking: "inside-out",
+      connection: "displayport",
+    },
+  }),
+];
+
+/* ---- Button boxes -------------------------------------------------- */
+/* Spec keys: connection, inputs, hasDisplay, mount                     */
+
+const BUTTON_BOXES: ProductSeed[] = [
+  product({
+    slug: "pxn-cb1",
+    name: "PXN CB1 Button Box",
+    categoryId: "button-box",
+    brandId: "pxn",
+    msrpCents: 6999,
+    description:
+      "Entry USB button box with a mix of buttons, toggles, and rotary encoders.",
+    specs: {
+      connection: "usb",
+      inputs: 32,
+      hasDisplay: false,
+      mount: "desk",
+    },
+  }),
+];
+
+/* ---- Haptics ------------------------------------------------------- */
+/* Spec keys: hapticType, units, powerW, ampIncluded, mountLocation     */
+
+const HAPTIC_UNITS: ProductSeed[] = [
+  product({
     slug: "dayton-audio-bst-1",
     name: "Dayton Audio BST-1",
-    categoryId: "accessory",
+    categoryId: "haptics",
     brandId: "dayton-audio",
     msrpCents: 12999,
     description:
       "High-power bass shaker for seat-mounted tactile feedback. Requires a separate amplifier.",
     specs: {
-      accessoryType: "bass-shaker",
-      connection: "power",
+      hapticType: "bass-shaker",
+      units: 1,
+      powerW: 50,
+      ampIncluded: false,
+      mountLocation: ["seat"],
+    },
+  }),
+  product({
+    slug: "buttkicker-gamer-plus",
+    name: "ButtKicker Gamer Plus",
+    categoryId: "haptics",
+    brandId: "buttkicker",
+    msrpCents: 32999,
+    description:
+      "Self-contained bass shaker with its own amplifier — clamp it to the seat or chassis and go.",
+    specs: {
+      hapticType: "bass-shaker",
+      units: 1,
+      powerW: 90,
+      ampIncluded: true,
+      mountLocation: ["seat", "chassis"],
+    },
+  }),
+];
+
+/* ---- Motion systems ------------------------------------------------ */
+/* Spec keys: motionType, dof, actuators, travelMm, payloadKg           */
+
+const MOTION_SYSTEMS: ProductSeed[] = [
+  product({
+    slug: "next-level-racing-motion-platform-v3",
+    name: "Next Level Racing Motion Platform V3",
+    categoryId: "motion",
+    brandId: "next-level-racing",
+    msrpCents: 349900,
+    description:
+      "Under-seat motion platform simulating pitch and roll — the most accessible route into motion.",
+    specs: {
+      motionType: "seat-mover",
+      dof: "2",
+      actuators: 2,
+      payloadKg: 130,
+    },
+  }),
+  product({
+    slug: "next-level-racing-traction-plus",
+    name: "Next Level Racing Traction Plus Platform",
+    categoryId: "motion",
+    brandId: "next-level-racing",
+    msrpCents: 299900,
+    description:
+      "Adds traction-loss (yaw) movement under a compatible NLR cockpit — pairs with the Motion Platform.",
+    specs: {
+      motionType: "traction-loss",
+      dof: "2",
+      actuators: 2,
+      payloadKg: 200,
+    },
+  }),
+  product({
+    slug: "d-box-g5-4250i",
+    name: "D-BOX G5 4250i Haptic System",
+    categoryId: "motion",
+    brandId: "d-box",
+    msrpCents: 1490000,
+    description:
+      "Four-actuator full-rig motion and haptics with 1.5 in of travel — reference-grade immersion, professional install strongly recommended.",
+    specs: {
+      motionType: "actuator-platform",
+      dof: "3",
+      actuators: 4,
+      travelMm: 38,
+      payloadKg: 400,
+    },
+  }),
+];
+
+/* ---- Adapters & hubs ----------------------------------------------- */
+/* Spec keys: adapterType, fromEcosystem, toEcosystem                   */
+
+const ADAPTERS: ProductSeed[] = [
+  product({
+    slug: "fanatec-podium-hub",
+    name: "Fanatec Podium Hub",
+    categoryId: "adapter",
+    brandId: "fanatec",
+    msrpCents: 19995,
+    description:
+      "Mounts third-party wheels with a standard 50.8/70 mm bolt pattern on Fanatec bases, with button-module support.",
+    specs: {
+      adapterType: "wheel-hub",
+      fromEcosystem: "universal",
+      toEcosystem: "fanatec",
+    },
+  }),
+  product({
+    slug: "moza-universal-hub",
+    name: "MOZA Universal Hub",
+    categoryId: "adapter",
+    brandId: "moza",
+    msrpCents: 8900,
+    description:
+      "Adapts standard-bolt-pattern third-party wheels to the MOZA quick release.",
+    specs: {
+      adapterType: "wheel-hub",
+      fromEcosystem: "universal",
+      toEcosystem: "moza",
+    },
+  }),
+  product({
+    slug: "fanatec-clubsport-usb-adapter",
+    name: "Fanatec ClubSport USB Adapter",
+    categoryId: "adapter",
+    brandId: "fanatec",
+    msrpCents: 3995,
+    description:
+      "Runs Fanatec base-connected pedals or shifters directly over USB — no Fanatec wheelbase required.",
+    specs: {
+      adapterType: "usb-conversion",
+      fromEcosystem: "fanatec",
     },
   }),
 ];
@@ -1248,12 +1528,19 @@ const PRODUCT_SEEDS: ProductSeed[] = [
   ...WHEELBASES,
   ...WHEELS,
   ...PEDALS,
+  ...PEDAL_ADDONS,
   ...COCKPITS,
   ...SEATS,
   ...DISPLAYS,
+  ...MONITOR_MOUNTS,
+  ...VR_HEADSETS,
   ...SHIFTERS,
   ...HANDBRAKES,
+  ...BUTTON_BOXES,
+  ...HAPTIC_UNITS,
+  ...MOTION_SYSTEMS,
   ...COMPUTE,
+  ...ADAPTERS,
   ...ACCESSORIES,
 ];
 

@@ -1,27 +1,41 @@
 import Image from "next/image";
 import {
   Armchair,
+  Cable,
   Cog,
   Cpu,
   Gauge,
+  Glasses,
+  Grid3x3,
   Hand,
   LifeBuoy,
   Monitor,
+  MonitorUp,
+  Move3d,
   Package,
   Footprints,
   GitCommitVertical,
+  Vibrate,
+  Wrench,
 } from "lucide-react";
 
 export const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   wheelbase: Cog,
   wheel: LifeBuoy,
   pedals: Footprints,
+  "pedal-addon": Wrench,
   cockpit: Gauge,
   seat: Armchair,
   display: Monitor,
+  "monitor-mount": MonitorUp,
+  vr: Glasses,
   shifter: GitCommitVertical,
   handbrake: Hand,
+  "button-box": Grid3x3,
+  haptics: Vibrate,
+  motion: Move3d,
   compute: Cpu,
+  adapter: Cable,
   accessory: Package,
 };
 

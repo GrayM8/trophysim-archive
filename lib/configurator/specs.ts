@@ -14,6 +14,7 @@ export const ECOSYSTEMS = [
   "logitech",
   "thrustmaster",
   "asetek",
+  "heusinkveld",
   "universal",
 ] as const;
 
@@ -86,12 +87,26 @@ export const CATEGORY_DEFS: CategoryDef[] = [
     ],
   },
   {
+    id: "pedal-addon",
+    name: "Pedal Add-ons",
+    singular: "Pedal add-on",
+    description:
+      "Dampers, brake performance kits, and haptic upgrades for your pedal set.",
+    sortOrder: 4,
+    required: false,
+    multi: true,
+    specFields: [
+      { key: "addonType", label: "Type", type: "select", options: ["damper", "brake-performance-kit", "haptic-kit", "baseplate", "heel-rest"], required: true },
+      { key: "forEcosystem", label: "For pedal brand", type: "select", options: [...ECOSYSTEMS], required: true, help: "Which brand's pedals this add-on fits. 'universal' fits any." },
+    ],
+  },
+  {
     id: "cockpit",
     name: "Cockpits & Rigs",
     singular: "Cockpit",
     description:
       "Aluminum profile rigs, tube-frame cockpits, and stands — the chassis everything mounts to.",
-    sortOrder: 4,
+    sortOrder: 5,
     required: true,
     multi: false,
     specFields: [
@@ -107,7 +122,7 @@ export const CATEGORY_DEFS: CategoryDef[] = [
     name: "Seats",
     singular: "Seat",
     description: "GT and formula seats for rigs that don't include one.",
-    sortOrder: 5,
+    sortOrder: 6,
     required: false,
     multi: false,
     specFields: [
@@ -118,17 +133,49 @@ export const CATEGORY_DEFS: CategoryDef[] = [
   },
   {
     id: "display",
-    name: "Displays & VR",
+    name: "Displays",
     singular: "Display",
-    description: "Monitors, triples, ultrawides, TVs, and VR headsets.",
-    sortOrder: 6,
+    description: "Monitors, triples, ultrawides, and TVs.",
+    sortOrder: 7,
     required: false,
     multi: false,
     specFields: [
-      { key: "kind", label: "Kind", type: "select", options: ["single-monitor", "triple-monitor", "ultrawide", "tv", "vr"], required: true },
+      { key: "kind", label: "Kind", type: "select", options: ["single-monitor", "triple-monitor", "ultrawide", "tv"], required: true },
       { key: "sizeInches", label: "Size", type: "number", unit: '"' },
       { key: "resolution", label: "Resolution", type: "text", help: "e.g. 3840×2160, 3×2560×1440" },
       { key: "refreshHz", label: "Refresh rate", type: "number", unit: "Hz" },
+    ],
+  },
+  {
+    id: "monitor-mount",
+    name: "Monitor Mounts",
+    singular: "Monitor mount",
+    description:
+      "Freestanding and rig-integrated stands for singles, triples, and TVs.",
+    sortOrder: 8,
+    required: false,
+    multi: false,
+    specFields: [
+      { key: "mountType", label: "Type", type: "select", options: ["freestanding", "integrated", "wall"], required: true },
+      { key: "maxScreens", label: "Screens supported", type: "select", options: ["1", "3"] },
+      { key: "maxSizeInches", label: "Max screen size", type: "number", unit: '"' },
+      { key: "vesa", label: "VESA", type: "text", help: "e.g. up to 600×400" },
+    ],
+  },
+  {
+    id: "vr",
+    name: "VR Headsets",
+    singular: "VR headset",
+    description: "Headsets for full-immersion sim racing.",
+    sortOrder: 9,
+    required: false,
+    multi: false,
+    specFields: [
+      { key: "resolutionPerEye", label: "Resolution (per eye)", type: "text", help: "e.g. 2064×2208" },
+      { key: "refreshHz", label: "Refresh rate", type: "number", unit: "Hz" },
+      { key: "fovDegrees", label: "Horizontal FOV", type: "number", unit: "°" },
+      { key: "tracking", label: "Tracking", type: "select", options: ["inside-out", "base-station"] },
+      { key: "connection", label: "Connection", type: "select", options: ["displayport", "usb-c", "wireless"] },
     ],
   },
   {
@@ -136,7 +183,7 @@ export const CATEGORY_DEFS: CategoryDef[] = [
     name: "Shifters",
     singular: "Shifter",
     description: "H-pattern and sequential shifters.",
-    sortOrder: 7,
+    sortOrder: 10,
     required: false,
     multi: false,
     specFields: [
@@ -150,7 +197,7 @@ export const CATEGORY_DEFS: CategoryDef[] = [
     name: "Handbrakes",
     singular: "Handbrake",
     description: "For drift and rally builds.",
-    sortOrder: 8,
+    sortOrder: 11,
     required: false,
     multi: false,
     specFields: [
@@ -160,11 +207,61 @@ export const CATEGORY_DEFS: CategoryDef[] = [
     ],
   },
   {
+    id: "button-box",
+    name: "Button Boxes",
+    singular: "Button box",
+    description:
+      "Auxiliary controls — buttons, rotaries, and toggles for pit strategy and car settings.",
+    sortOrder: 12,
+    required: false,
+    multi: true,
+    specFields: [
+      { key: "connection", label: "Connection", type: "select", options: ["usb", "wireless"], required: true },
+      { key: "inputs", label: "Inputs", type: "number", help: "Total buttons, encoders, and switches." },
+      { key: "hasDisplay", label: "Built-in display", type: "boolean" },
+      { key: "mount", label: "Mounting", type: "select", options: ["chassis-mount", "desk", "wheel-mount", "handheld"] },
+    ],
+  },
+  {
+    id: "haptics",
+    name: "Haptics",
+    singular: "Haptic unit",
+    description:
+      "Bass shakers and tactile transducers — feel curbs, gear shifts, and road texture.",
+    sortOrder: 13,
+    required: false,
+    multi: true,
+    specFields: [
+      { key: "hapticType", label: "Type", type: "select", options: ["bass-shaker", "tactile-transducer", "tactile-kit"], required: true },
+      { key: "units", label: "Transducers included", type: "number" },
+      { key: "powerW", label: "Power handling", type: "number", unit: "W" },
+      { key: "ampIncluded", label: "Amplifier included", type: "boolean", help: "Bass shakers need an amp — flag it so the build warns when one is missing." },
+      { key: "mountLocation", label: "Mounts to", type: "multiselect", options: ["seat", "pedal-plate", "chassis", "shifter-mount"] },
+    ],
+  },
+  {
+    id: "motion",
+    name: "Motion Systems",
+    singular: "Motion system",
+    description:
+      "Actuator platforms, seat movers, and traction-loss systems — the deepest immersion upgrade there is.",
+    sortOrder: 14,
+    required: false,
+    multi: false,
+    specFields: [
+      { key: "motionType", label: "Type", type: "select", options: ["actuator-platform", "seat-mover", "traction-loss", "integrated-cockpit"], required: true },
+      { key: "dof", label: "Degrees of freedom", type: "select", options: ["2", "3", "4", "6"] },
+      { key: "actuators", label: "Actuators", type: "number" },
+      { key: "travelMm", label: "Actuator travel", type: "number", unit: "mm" },
+      { key: "payloadKg", label: "Max payload", type: "number", unit: "kg" },
+    ],
+  },
+  {
     id: "compute",
     name: "PCs & Consoles",
     singular: "Computer / console",
     description: "Gaming PCs specced for sim titles, plus consoles.",
-    sortOrder: 9,
+    sortOrder: 15,
     required: false,
     multi: false,
     specFields: [
@@ -176,16 +273,31 @@ export const CATEGORY_DEFS: CategoryDef[] = [
     ],
   },
   {
+    id: "adapter",
+    name: "Adapters & Hubs",
+    singular: "Adapter",
+    description:
+      "Quick-release adapters, wheel hubs, and USB converters that bridge brand ecosystems.",
+    sortOrder: 16,
+    required: false,
+    multi: true,
+    specFields: [
+      { key: "adapterType", label: "Type", type: "select", options: ["quick-release", "wheel-hub", "usb-conversion"], required: true, help: "quick-release/wheel-hub: mounts one brand's wheel on another's base. usb-conversion: runs base-connected pedals or shifters over USB." },
+      { key: "fromEcosystem", label: "Device side", type: "select", options: [...ECOSYSTEMS], required: true, help: "The brand of the wheel/pedals/shifter this adapter accepts." },
+      { key: "toEcosystem", label: "Base side", type: "select", options: [...ECOSYSTEMS], help: "For QR/hub adapters: the wheelbase brand it mounts to. Leave empty for USB conversions." },
+    ],
+  },
+  {
     id: "accessory",
     name: "Accessories",
     singular: "Accessory",
     description:
-      "Button boxes, bass shakers, wind kits, monitor mounts, keyboard trays, and everything else.",
-    sortOrder: 10,
+      "Wind kits, keyboard trays, casters, cable management, and everything else.",
+    sortOrder: 17,
     required: false,
     multi: true,
     specFields: [
-      { key: "accessoryType", label: "Type", type: "select", options: ["button-box", "bass-shaker", "wind-kit", "monitor-mount", "keyboard-tray", "caster-wheels", "cable-management", "other"], required: true },
+      { key: "accessoryType", label: "Type", type: "select", options: ["wind-kit", "keyboard-tray", "caster-wheels", "cable-management", "other"], required: true },
       { key: "connection", label: "Connection", type: "select", options: ["usb", "power", "none"] },
     ],
   },

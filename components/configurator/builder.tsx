@@ -156,8 +156,8 @@ export function Builder({
   }, [addProductId, productById, categories]);
 
   const { verdicts, platforms } = useMemo(
-    () => evaluateBuild(selected),
-    [selected],
+    () => evaluateBuild(selected, products),
+    [selected, products],
   );
 
   const incompatibleIds = useMemo(() => {

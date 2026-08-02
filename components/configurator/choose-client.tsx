@@ -101,11 +101,11 @@ export function ChooseClient({
   const compatibility = useMemo(() => {
     const map = new Map<string, boolean>();
     for (const p of products) {
-      const { verdicts } = evaluateBuild([...buildOthers, p]);
+      const { verdicts } = evaluateBuild([...buildOthers, p], allProducts);
       map.set(p.id, verdicts.every((v) => v.level !== "incompatible"));
     }
     return map;
-  }, [products, buildOthers]);
+  }, [products, buildOthers, allProducts]);
 
   const filtered = useMemo(() => {
     const min = priceMin ? Number(priceMin) * 100 : null;
