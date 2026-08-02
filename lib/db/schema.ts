@@ -91,6 +91,47 @@ export const offers = pgTable(
 );
 
 /* ------------------------------------------------------------------ */
+/* Price history + alerts                                             */
+/* ------------------------------------------------------------------ */
+
+export const pricePoints = pgTable(
+  "price_points",
+  {
+    id: text("id").primaryKey(),
+    productId: text("product_id")
+      .notNull()
+      .references(() => products.id, { onDelete: "cascade" }),
+    /** Matches offers.vendor, or the literal "MSRP" for manufacturer list price. */
+    vendor: text("vendor").notNull(),
+    priceCents: integer("price_cents").notNull(),
+    inStock: boolean("in_stock").notNull().default(true),
+    capturedAt: timestamp("captured_at").notNull().defaultNow(),
+  },
+  (t) => [index("price_points_product_time_idx").on(t.productId, t.capturedAt)],
+);
+
+export const priceAlerts = pgTable(
+  "price_alerts",
+  {
+    id: text("id").primaryKey(),
+    productId: text("product_id")
+      .notNull()
+      .references(() => products.id, { onDelete: "cascade" }),
+    email: text("email").notNull(),
+    thresholdCents: integer("threshold_cents").notNull(),
+    /** Unsubscribe token (in every alert email). */
+    token: text("token").notNull(),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    /** Set when the alert fires; the alert is then inactive. */
+    triggeredAt: timestamp("triggered_at"),
+  },
+  (t) => [
+    index("price_alerts_product_idx").on(t.productId),
+    uniqueIndex("price_alerts_token_idx").on(t.token),
+  ],
+);
+
+/* ------------------------------------------------------------------ */
 /* Builds (anonymous, shareable permalinks)                           */
 /* ------------------------------------------------------------------ */
 
@@ -177,3 +218,5 @@ export type Brand = typeof brands.$inferSelect;
 export type Product = typeof products.$inferSelect;
 export type Offer = typeof offers.$inferSelect;
 export type Build = typeof builds.$inferSelect;
+export type PricePoint = typeof pricePoints.$inferSelect;
+export type PriceAlert = typeof priceAlerts.$inferSelect;

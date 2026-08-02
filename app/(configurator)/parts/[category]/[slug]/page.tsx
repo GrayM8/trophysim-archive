@@ -23,6 +23,12 @@ import type { Platform } from "@/lib/configurator/types";
 import { OfferLink } from "@/components/configurator/offer-link";
 import { ProductThumb } from "@/components/configurator/product-thumb";
 import { BuildFit } from "@/components/configurator/build-fit";
+import { PriceAlert } from "@/components/configurator/price-alert";
+import { PriceHistoryChart } from "@/components/configurator/price-history-chart";
+import {
+  getPriceHistory,
+  toDailyBest,
+} from "@/lib/configurator/price-history";
 
 export const revalidate = 300;
 
@@ -68,12 +74,20 @@ export default async function ProductPage({
   if (!product || product.categoryId !== categoryId || product.status !== "active") {
     notFound();
   }
-  const [offers, categoryProducts] = await Promise.all([
+  const [offers, categoryProducts, history] = await Promise.all([
     getOffers(product.id),
     getActiveProductsWithOffers(categoryId),
+    getPriceHistory(product.id, 90),
   ]);
   const category = product.category;
   const best = bestOfferOf(offers);
+
+  const daily = toDailyBest(history);
+  const currentCents = best?.priceCents ?? product.msrpCents;
+  const isLowest =
+    daily.length >= 5 &&
+    currentCents !== null &&
+    currentCents <= Math.min(...daily.map((d) => d.priceCents));
 
   const related = categoryProducts
     .filter((p) => p.id !== product.id)
@@ -169,6 +183,13 @@ export default async function ProductPage({
               </dl>
             </section>
           )}
+
+          <section className="mt-10">
+            <h2 className="label-spaced text-gold">Price history</h2>
+            <div className="mt-3">
+              <PriceHistoryChart points={daily} />
+            </div>
+          </section>
         </div>
 
         {/* Right: buy card */}
@@ -190,10 +211,20 @@ export default async function ProductPage({
                   : ""}
               </p>
             )}
+            {isLowest && (
+              <p className="mt-2 inline-flex rounded-sm border border-gold/50 bg-gold/10 px-2 py-1 text-[10px] uppercase tracking-[0.14em] text-gold">
+                Lowest price in 90 days
+              </p>
+            )}
 
             <div className="mt-5">
               <BuildFit product={product} multi={category.multi} />
             </div>
+            <PriceAlert
+              productId={product.id}
+              productSlug={product.slug}
+              defaultDollars={currentCents !== null ? currentCents / 100 : null}
+            />
           </div>
 
           <div className="rounded-sm border border-border/70 bg-card p-5">

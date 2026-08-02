@@ -9,6 +9,7 @@ import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { db, schema } from "@/lib/db";
 import type { Platform, SpecField, SpecValues } from "@/lib/configurator/types";
+import { recordPricePoint } from "@/lib/configurator/price-history";
 
 /* ------------------------------------------------------------------ */
 /* Shared action state (house pattern — see app/contact/actions.ts)   */
@@ -443,13 +444,21 @@ export async function createOffer(
   });
   if (!product) return { ok: false, error: "Product not found." };
 
+  const priceCents = Math.round(Number(parsed.data.price) * 100);
   try {
     await db.insert(schema.offers).values({
       id: `offer_${nanoid()}`,
       productId,
       vendor: parsed.data.vendor,
       url: parsed.data.url,
-      priceCents: Math.round(Number(parsed.data.price) * 100),
+      priceCents,
+      inStock: values.inStock === "on",
+    });
+    // Every offer edit is a price-history data point (phase 1 tracking).
+    await recordPricePoint({
+      productId,
+      vendor: parsed.data.vendor,
+      priceCents,
       inStock: values.inStock === "on",
     });
   } catch (err) {

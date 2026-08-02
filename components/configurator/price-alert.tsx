@@ -1,0 +1,118 @@
+"use client";
+
+import { useActionState, useEffect, useRef, useState } from "react";
+import { Bell, CheckCircle2, ChevronDown } from "lucide-react";
+import {
+  createPriceAlertAction,
+  type PriceAlertState,
+} from "@/lib/configurator/actions";
+import { formatPrice } from "@/lib/configurator/format";
+import { track } from "@/lib/analytics";
+import { Input } from "@/components/ui/input";
+
+const initialState: PriceAlertState = { status: "idle" };
+
+/** "Watch price" — email capture with purchase intent, fired by the cron job. */
+export function PriceAlert({
+  productId,
+  productSlug,
+  defaultDollars,
+}: {
+  productId: string;
+  productSlug: string;
+  defaultDollars: number | null;
+}) {
+  const [open, setOpen] = useState(false);
+  const [state, formAction, pending] = useActionState(
+    createPriceAlertAction,
+    initialState,
+  );
+  const tracked = useRef(false);
+
+  useEffect(() => {
+    if (state.status === "success" && !tracked.current) {
+      tracked.current = true;
+      track("price_alert_created", {
+        product_slug: productSlug,
+        threshold_cents: state.thresholdCents,
+      });
+    }
+  }, [state, productSlug]);
+
+  if (state.status === "success") {
+    return (
+      <p className="mt-3 inline-flex items-start gap-1.5 text-xs text-gold">
+        <CheckCircle2 className="mt-0.5 size-3.5 shrink-0" />
+        Watching — we&rsquo;ll email you when it drops below{" "}
+        {formatPrice(state.thresholdCents)}.
+      </p>
+    );
+  }
+
+  return (
+    <div className="mt-3">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-gold"
+      >
+        <Bell className="size-3.5" />
+        Watch price
+        <ChevronDown
+          className={`size-3.5 transition-transform ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      {open && (
+        <form action={formAction} className="mt-3 space-y-2.5">
+          <input type="hidden" name="productId" value={productId} />
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden
+            className="hidden"
+          />
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-muted-foreground">Below $</span>
+            <Input
+              name="threshold"
+              type="number"
+              inputMode="decimal"
+              min={1}
+              step="1"
+              required
+              defaultValue={
+                defaultDollars !== null ? Math.floor(defaultDollars) : undefined
+              }
+              className="h-9 w-24"
+            />
+          </div>
+          <Input
+            name="email"
+            type="email"
+            required
+            placeholder="you@example.com"
+            autoComplete="email"
+            className="h-9"
+          />
+          {state.status === "error" && state.message && (
+            <p className="text-xs text-destructive">{state.message}</p>
+          )}
+          <button
+            type="submit"
+            disabled={pending}
+            className="inline-flex h-9 w-full items-center justify-center rounded-sm border border-border px-4 text-xs font-semibold uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-gold disabled:opacity-50"
+          >
+            {pending ? "Saving…" : "Start watching"}
+          </button>
+          <p className="text-[10px] leading-relaxed text-muted-foreground/70">
+            One email when the price drops — unsubscribe link included.
+          </p>
+        </form>
+      )}
+    </div>
+  );
+}
