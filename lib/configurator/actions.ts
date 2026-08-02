@@ -30,14 +30,16 @@ const commentSchema = z.object({
     .trim()
     .min(2, "Say a little more.")
     .max(1000, "Keep it under 1,000 characters."),
+  parentId: z.string().max(64).optional(),
 });
 
 export type CommentResult = { ok: true } | { ok: false; error: string };
 
-/** Post a comment on a published build (signed-in users only). */
+/** Post a comment (or a single-level reply) on a published build. */
 export async function addComment(input: {
   slug: string;
   body: string;
+  parentId?: string;
 }): Promise<CommentResult> {
   const parsed = commentSchema.safeParse(input);
   if (!parsed.success) {
@@ -56,10 +58,24 @@ export async function addComment(input: {
     return { ok: false, error: "Comments are only open on published builds." };
   }
 
+  if (parsed.data.parentId) {
+    const parent = await db.query.comments.findFirst({
+      where: eq(schema.comments.id, parsed.data.parentId),
+    });
+    if (!parent || parent.buildId !== build.id) {
+      return { ok: false, error: "That comment no longer exists." };
+    }
+    // Single-level threading: no replies to replies.
+    if (parent.parentId !== null) {
+      return { ok: false, error: "Replies can't be replied to." };
+    }
+  }
+
   await db.insert(schema.comments).values({
     id: `cmt_${shortId()}`,
     buildId: build.id,
     userId: session.user.id,
+    parentId: parsed.data.parentId ?? null,
     body: parsed.data.body,
   });
 

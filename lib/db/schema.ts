@@ -7,6 +7,7 @@ import {
   text,
   timestamp,
   uniqueIndex,
+  type AnyPgColumn,
 } from "drizzle-orm/pg-core";
 import type { BuildItem, Platform, SpecField, SpecValues } from "@/lib/configurator/types";
 
@@ -104,6 +105,14 @@ export const comments = pgTable(
     userId: text("user_id")
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
+    /**
+     * Single-level threading: set only on replies, and always points at a
+     * TOP-LEVEL comment (enforced in the action). Deleting the parent
+     * cascades to its replies.
+     */
+    parentId: text("parent_id").references((): AnyPgColumn => comments.id, {
+      onDelete: "cascade",
+    }),
     body: text("body").notNull(),
     createdAt: timestamp("created_at").notNull().defaultNow(),
     updatedAt: timestamp("updated_at").notNull().defaultNow(),

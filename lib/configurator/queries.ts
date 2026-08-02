@@ -279,6 +279,7 @@ export type CommentWithUser = {
   id: string;
   userId: string;
   userName: string | null;
+  parentId: string | null;
   body: string;
   createdAt: Date;
 };
@@ -296,6 +297,7 @@ export async function getBuildComments(
     id: r.comment.id,
     userId: r.comment.userId,
     userName: r.userName,
+    parentId: r.comment.parentId,
     body: r.comment.body,
     createdAt: r.comment.createdAt,
   }));
