@@ -50,6 +50,100 @@ export async function deleteBuild(slug: string): Promise<PublishResult> {
 }
 
 /* ------------------------------------------------------------------ */
+/* Build photos                                                       */
+/* ------------------------------------------------------------------ */
+
+const MAX_PHOTOS_PER_BUILD = 6;
+
+export type PhotoResult = { ok: true } | { ok: false; error: string };
+
+/**
+ * Register an uploaded photo. The blob was already gated by the upload-token
+ * route; this re-verifies ownership and that the URL points into our store
+ * at this build's prefix before trusting it.
+ */
+export async function addBuildPhoto(input: {
+  slug: string;
+  url: string;
+}): Promise<PhotoResult> {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) return { ok: false, error: "Sign in first." };
+
+  const build = await db.query.builds.findFirst({
+    where: eq(schema.builds.slug, input.slug),
+  });
+  if (!build || build.userId !== session.user.id) {
+    return { ok: false, error: "Only the build's owner can add photos." };
+  }
+
+  let parsed: URL;
+  try {
+    parsed = new URL(input.url);
+  } catch {
+    return { ok: false, error: "Bad photo URL." };
+  }
+  if (
+    parsed.protocol !== "https:" ||
+    !parsed.hostname.endsWith(".public.blob.vercel-storage.com") ||
+    !parsed.pathname.startsWith(`/builds/${build.id}/`)
+  ) {
+    return { ok: false, error: "Bad photo URL." };
+  }
+
+  const existing = await db.query.buildPhotos.findMany({
+    where: eq(schema.buildPhotos.buildId, build.id),
+    columns: { id: true, url: true },
+  });
+  if (existing.some((p) => p.url === input.url)) return { ok: true };
+  if (existing.length >= MAX_PHOTOS_PER_BUILD) {
+    return { ok: false, error: `Limit is ${MAX_PHOTOS_PER_BUILD} photos per build.` };
+  }
+
+  await db.insert(schema.buildPhotos).values({
+    id: `photo_${shortId()}`,
+    buildId: build.id,
+    url: input.url,
+  });
+
+  revalidatePath(`/builds/${build.slug}`);
+  revalidatePath("/builds");
+  return { ok: true };
+}
+
+/** Delete a photo — the build's owner or an admin. Removes the blob too. */
+export async function removeBuildPhoto(photoId: string): Promise<PhotoResult> {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) return { ok: false, error: "Sign in first." };
+
+  const rows = await db
+    .select({ photo: schema.buildPhotos, build: schema.builds })
+    .from(schema.buildPhotos)
+    .innerJoin(schema.builds, eq(schema.buildPhotos.buildId, schema.builds.id))
+    .where(eq(schema.buildPhotos.id, photoId));
+  const row = rows[0];
+  if (!row) return { ok: false, error: "Photo not found." };
+
+  const allowed =
+    row.build.userId === session.user.id || session.user.role === "admin";
+  if (!allowed) return { ok: false, error: "Not allowed." };
+
+  await db
+    .delete(schema.buildPhotos)
+    .where(eq(schema.buildPhotos.id, photoId));
+  try {
+    const { del } = await import("@vercel/blob");
+    await del(row.photo.url);
+  } catch (err) {
+    // Orphaned blob — non-fatal; log for a future cleanup pass.
+    console.error("[build-photos] blob delete failed:", err);
+  }
+
+  revalidatePath(`/builds/${row.build.slug}`);
+  revalidatePath("/builds");
+  return { ok: true };
+}
+
+/* ------------------------------------------------------------------ */
 /* Build votes                                                        */
 /* ------------------------------------------------------------------ */
 

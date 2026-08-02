@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import NextImage from "next/image";
 import { ArrowBigUp, ArrowRight, MessageSquare } from "lucide-react";
 import { breadcrumbJsonLd, canonical, jsonLdScript } from "@/lib/seo";
 import { formatPrice } from "@/lib/configurator/format";
@@ -112,8 +113,20 @@ export default async function CompletedBuildsPage({
             <Link
               key={build.id}
               href={`/builds/${build.slug}`}
-              className="group flex flex-col justify-between rounded-sm border border-border/70 bg-card p-6 transition-colors hover:border-gold/60"
+              className="group flex flex-col justify-between overflow-hidden rounded-sm border border-border/70 bg-card transition-colors hover:border-gold/60"
             >
+              {build.coverUrl && (
+                <span className="relative block aspect-video w-full overflow-hidden border-b border-border/60 bg-muted/40">
+                  <NextImage
+                    src={build.coverUrl}
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                </span>
+              )}
+              <div className="flex flex-1 flex-col justify-between p-6">
               <div>
                 <h2 className="font-display text-2xl font-semibold tracking-tight group-hover:text-gold">
                   {build.name ?? `Build ${build.slug}`}
@@ -168,6 +181,7 @@ export default async function CompletedBuildsPage({
                     ))}
                   </span>
                 </span>
+              </div>
               </div>
             </Link>
           ))}

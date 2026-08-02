@@ -10,6 +10,10 @@ import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import type { Platform } from "@/lib/configurator/types";
 import { PublishBuild } from "@/components/configurator/publish-build";
 import { BuildComments } from "@/components/configurator/comments";
+import {
+  BuildPhotoGallery,
+  BuildPhotosManager,
+} from "@/components/configurator/build-photos";
 import { VoteButton } from "@/components/configurator/vote-button";
 import { ReportButton } from "@/components/configurator/report-button";
 import { getBuildComments } from "@/lib/configurator/queries";
@@ -48,7 +52,7 @@ export default async function BuildPage({
     getCategories(),
   ]);
   if (!shared) notFound();
-  const { build, products, userName, userUsername } = shared;
+  const { build, products, userName, userUsername, photos } = shared;
   const comments = build.publishedAt ? await getBuildComments(build.id) : [];
   const { verdicts, platforms } = evaluateBuild(products);
   const totalCents = products.reduce((sum, p) => sum + (p.msrpCents ?? 0), 0);
@@ -114,6 +118,11 @@ export default async function BuildPage({
         </div>
       </header>
 
+      <BuildPhotoGallery
+        photos={photos}
+        buildName={build.name ?? "Sim racing rig"}
+      />
+
       <div className="divide-y divide-border/40 rounded-sm border border-border/70 bg-card">
         {sorted.map((p) => (
           <div key={p.id} className="flex items-center justify-between gap-3 px-5 py-3">
@@ -162,6 +171,13 @@ export default async function BuildPage({
           Customize
         </Link>
       </div>
+
+      <BuildPhotosManager
+        slug={build.slug}
+        buildId={build.id}
+        ownerId={build.userId}
+        photos={photos}
+      />
 
       <PublishBuild
         slug={build.slug}

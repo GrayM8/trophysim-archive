@@ -122,6 +122,24 @@ export const comments = pgTable(
 );
 
 /* ------------------------------------------------------------------ */
+/* Build photos (Vercel Blob URLs, owner-uploaded, max 6 per build)   */
+/* ------------------------------------------------------------------ */
+
+export const buildPhotos = pgTable(
+  "build_photos",
+  {
+    id: text("id").primaryKey(),
+    buildId: text("build_id")
+      .notNull()
+      .references(() => builds.id, { onDelete: "cascade" }),
+    /** Public Vercel Blob URL (pathname prefix builds/<buildId>/). */
+    url: text("url").notNull(),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (t) => [index("build_photos_build_idx").on(t.buildId)],
+);
+
+/* ------------------------------------------------------------------ */
 /* Build votes (one per user per published build)                     */
 /* ------------------------------------------------------------------ */
 
@@ -368,5 +386,6 @@ export type Build = typeof builds.$inferSelect;
 export type Guide = typeof guides.$inferSelect;
 export type Review = typeof reviews.$inferSelect;
 export type Comment = typeof comments.$inferSelect;
+export type BuildPhoto = typeof buildPhotos.$inferSelect;
 export type PricePoint = typeof pricePoints.$inferSelect;
 export type PriceAlert = typeof priceAlerts.$inferSelect;

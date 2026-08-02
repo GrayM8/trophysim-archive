@@ -263,6 +263,7 @@ export async function getBuildBySlug(slug: string): Promise<
       products: ProductWithRefs[];
       userName: string | null;
       userUsername: string | null;
+      photos: { id: string; url: string }[];
     }
   | undefined
 > {
@@ -277,14 +278,20 @@ export async function getBuildBySlug(slug: string): Promise<
     .where(eq(schema.builds.slug, slug));
   const row = rows[0];
   if (!row) return undefined;
-  const products = await getProductsByIds(
-    row.build.items.map((i) => i.productId),
-  );
+  const [products, photoRows] = await Promise.all([
+    getProductsByIds(row.build.items.map((i) => i.productId)),
+    db.query.buildPhotos.findMany({
+      where: eq(schema.buildPhotos.buildId, row.build.id),
+      orderBy: asc(schema.buildPhotos.createdAt),
+      columns: { id: true, url: true },
+    }),
+  ]);
   return {
     build: row.build,
     products,
     userName: row.userName,
     userUsername: row.userUsername,
+    photos: photoRows,
   };
 }
 
@@ -293,6 +300,7 @@ export type PublishedBuild = Build & {
   userUsername: string | null;
   commentCount: number;
   voteCount: number;
+  coverUrl: string | null;
 };
 
 export async function getPublishedBuilds(): Promise<PublishedBuild[]> {
@@ -308,7 +316,7 @@ export async function getPublishedBuilds(): Promise<PublishedBuild[]> {
     .orderBy(desc(schema.builds.publishedAt));
   if (rows.length === 0) return [];
   const ids = rows.map((r) => r.build.id);
-  const [commentRows, voteRows] = await Promise.all([
+  const [commentRows, voteRows, photoRows] = await Promise.all([
     db
       .select({
         buildId: schema.comments.buildId,
@@ -325,15 +333,25 @@ export async function getPublishedBuilds(): Promise<PublishedBuild[]> {
       .from(schema.buildVotes)
       .where(inArray(schema.buildVotes.buildId, ids))
       .groupBy(schema.buildVotes.buildId),
+    db.query.buildPhotos.findMany({
+      where: inArray(schema.buildPhotos.buildId, ids),
+      orderBy: asc(schema.buildPhotos.createdAt),
+      columns: { buildId: true, url: true },
+    }),
   ]);
   const commentCounts = new Map(commentRows.map((r) => [r.buildId, r.count]));
   const voteCounts = new Map(voteRows.map((r) => [r.buildId, r.count]));
+  const covers = new Map<string, string>();
+  for (const photo of photoRows) {
+    if (!covers.has(photo.buildId)) covers.set(photo.buildId, photo.url);
+  }
   return rows.map((r) => ({
     ...r.build,
     userName: r.userName,
     userUsername: r.userUsername,
     commentCount: commentCounts.get(r.build.id) ?? 0,
     voteCount: voteCounts.get(r.build.id) ?? 0,
+    coverUrl: covers.get(r.build.id) ?? null,
   }));
 }
 
