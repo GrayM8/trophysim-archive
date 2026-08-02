@@ -24,10 +24,15 @@ truth for what's done and what's pending. Check items off as they land.
 
 ## Projects
 
-- [ ] **Community features** (uploads/comments/reviews — the reason accounts
-      exist). Blocked on: Vercel Blob store for photos (Gray provisions →
-      `BLOB_READ_WRITE_TOKEN`). Then: completed-build uploads with pictures,
-      comments on builds, part reviews, with admin moderation tools.
+- [ ] **Community features, remaining** — photos on completed builds
+      (image provider undecided: Vercel Blob vs Cloudinary vs other — Gray
+      deciding), comments on builds, part reviews + admin moderation tools.
+      Done Aug 2026: Guides (admin-curated, `/guides` + `/admin/guides`) and
+      the Completed Builds gallery (`/builds`, owner publish/unpublish,
+      admin unpublish moderation).
+- [ ] **Seed the first guides** — Gray/Mark/Dylan: build the three tier
+      builds (Trophy Premium / Max / Ultra) in the builder while signed in,
+      save each, then create guides from the slugs in `/admin/guides`.
 
 - [ ] **Price history tracking** — infra built Aug 2026: `price_points`
       snapshots (on offer edits + nightly cron at `/api/cron/price-sync`,
