@@ -1,5 +1,26 @@
 # TrophySim site — open assumptions & follow-ups
 
+## Competitor watch: Ready Set Sim (readysetsim.com) — recon Aug 2026
+
+Self-described "The PCPartPicker for sim racing" and "The Original Sim Rig
+Builder." Claims ~194K rigs configured. Surface: Sim Rig Builder (17 part
+slots incl. Motion/Haptics/VR/Complete Kits; multi-vendor price dropdowns
+incl. Amazon; adapter-aware compatibility warnings; "Find best prices"
+summary; multi-region), Simfigurator™ (AI quiz → recommended build), MySim
+(community builds w/ likes/comments), Resources guides, Sim Center Finder,
+SimRacing Expo 2026 promo. Monetization is evolving fast: affiliate →
+**own store + "New USA Distributor"** (VRS et al., branded prebuilt PCs) →
+**"RSS Used Marketplace" coming soon** (preowned gear, seller fees). Their
+about page still claims "We don't sell hardware" — stale since the store
+launch. Community posts on homepage were ~1y old.
+
+What they have that we don't: AI quiz, adapter-aware compat, multi-vendor
+best-price comparison, motion/haptics/VR categories, used marketplace
+(soon), scale/brand. What we have that they can't easily copy: **the
+install/calibration service layer** ("Get this built" → local quote),
+price history + drop alerts, part reviews, tier-linked guides, Texas
+physical presence. They monetize the buy; we monetize the build.
+
 A working scratchpad. Each item is something I (Claude) made an assumption about
 or left for Mark/Gray to revisit. Trim entries as they're resolved.
 
