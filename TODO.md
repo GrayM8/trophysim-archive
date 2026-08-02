@@ -24,13 +24,12 @@ truth for what's done and what's pending. Check items off as they land.
 
 ## Projects
 
-- [ ] **Community features, remaining** — photos on completed builds only
-      (image provider undecided: Vercel Blob vs Cloudinary vs other — Gray
-      deciding). Done Aug 2026: Guides, the Completed Builds gallery
-      (publish/unpublish + admin moderation), part reviews (stars + text,
-      AggregateRating JSON-LD, rating column in choose tables), and comments
-      on published builds (author/owner/admin delete, Builder badge, counts
-      in gallery).
+- [x] **Community features — COMPLETE** (Aug 2026): Guides, Completed Builds
+      gallery (publish/unpublish + admin moderation), part reviews, comments
+      with single-level replies, votes, reports, profiles, and build photos
+      on **Vercel Blob** (Gray's provider call; store `trophysim-photos`,
+      max 6/build, owner-gated uploads, admin delete). Photo moderation is
+      manual: report button + owner/admin delete.
 - [ ] **Seed the first guides** — Gray/Mark/Dylan: build the three tier
       builds (Trophy Premium / Max / Ultra) in the builder while signed in,
       save each, then create guides from the slugs in `/admin/guides`.
