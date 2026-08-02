@@ -74,6 +74,8 @@ export type BestOffer = {
 export type ProductWithOffers = ProductWithRefs & {
   bestOffer: BestOffer | null;
   offerCount: number;
+  ratingAvg: number | null;
+  ratingCount: number;
 };
 
 /**
@@ -85,27 +87,33 @@ export async function getActiveProductsWithOffers(
 ): Promise<ProductWithOffers[]> {
   const products = await getActiveProducts(categoryId);
   if (products.length === 0) return [];
-  const offerRows = await db
-    .select()
-    .from(schema.offers)
-    .where(
-      inArray(
-        schema.offers.productId,
-        products.map((p) => p.id),
-      ),
-    );
+  const ids = products.map((p) => p.id);
+  const [offerRows, ratingRows] = await Promise.all([
+    db.select().from(schema.offers).where(inArray(schema.offers.productId, ids)),
+    db
+      .select({
+        productId: schema.reviews.productId,
+        avg: sql<number>`avg(${schema.reviews.rating})::float`,
+        count: sql<number>`count(*)::int`,
+      })
+      .from(schema.reviews)
+      .where(inArray(schema.reviews.productId, ids))
+      .groupBy(schema.reviews.productId),
+  ]);
   const byProduct = new Map<string, Offer[]>();
   for (const offer of offerRows) {
     const list = byProduct.get(offer.productId) ?? [];
     list.push(offer);
     byProduct.set(offer.productId, list);
   }
+  const ratingByProduct = new Map(ratingRows.map((r) => [r.productId, r]));
   return products.map((p) => {
     const offers = byProduct.get(p.id) ?? [];
     const pool = offers.some((o) => o.inStock)
       ? offers.filter((o) => o.inStock)
       : offers;
     const best = pool.sort((a, b) => a.priceCents - b.priceCents)[0];
+    const rating = ratingByProduct.get(p.id);
     return {
       ...p,
       offerCount: offers.length,
@@ -117,8 +125,40 @@ export async function getActiveProductsWithOffers(
             url: best.url,
           }
         : null,
+      ratingAvg: rating?.avg ?? null,
+      ratingCount: rating?.count ?? 0,
     };
   });
+}
+
+export type ReviewWithUser = {
+  id: string;
+  userId: string;
+  userName: string | null;
+  rating: number;
+  body: string;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+export async function getProductReviews(
+  productId: string,
+): Promise<ReviewWithUser[]> {
+  const rows = await db
+    .select({ review: schema.reviews, userName: schema.user.name })
+    .from(schema.reviews)
+    .leftJoin(schema.user, eq(schema.reviews.userId, schema.user.id))
+    .where(eq(schema.reviews.productId, productId))
+    .orderBy(desc(schema.reviews.createdAt));
+  return rows.map((r) => ({
+    id: r.review.id,
+    userId: r.review.userId,
+    userName: r.userName,
+    rating: r.review.rating,
+    body: r.review.body,
+    createdAt: r.review.createdAt,
+    updatedAt: r.review.updatedAt,
+  }));
 }
 
 export async function getProductBySlug(slug: string): Promise<ProductWithRefs | undefined> {

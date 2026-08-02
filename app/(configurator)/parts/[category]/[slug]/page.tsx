@@ -25,6 +25,8 @@ import { ProductThumb } from "@/components/configurator/product-thumb";
 import { BuildFit } from "@/components/configurator/build-fit";
 import { PriceAlert } from "@/components/configurator/price-alert";
 import { PriceHistoryChart } from "@/components/configurator/price-history-chart";
+import { ReviewsSection, Stars } from "@/components/configurator/reviews";
+import { getProductReviews } from "@/lib/configurator/queries";
 import {
   getPriceHistory,
   toDailyBest,
@@ -74,13 +76,19 @@ export default async function ProductPage({
   if (!product || product.categoryId !== categoryId || product.status !== "active") {
     notFound();
   }
-  const [offers, categoryProducts, history] = await Promise.all([
+  const [offers, categoryProducts, history, reviews] = await Promise.all([
     getOffers(product.id),
     getActiveProductsWithOffers(categoryId),
     getPriceHistory(product.id, 90),
+    getProductReviews(product.id),
   ]);
   const category = product.category;
   const best = bestOfferOf(offers);
+  const ratingCount = reviews.length;
+  const ratingAvg =
+    ratingCount > 0
+      ? reviews.reduce((sum, r) => sum + r.rating, 0) / ratingCount
+      : 0;
 
   const daily = toDailyBest(history);
   const currentCents = best?.priceCents ?? product.msrpCents;
@@ -109,7 +117,13 @@ export default async function ProductPage({
     <main className="mx-auto w-full max-w-6xl px-6 py-12 md:py-16">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLdScript(productJsonLd(product, offers))}
+        dangerouslySetInnerHTML={jsonLdScript(
+          productJsonLd(
+            product,
+            offers,
+            ratingCount > 0 ? { value: ratingAvg, count: ratingCount } : undefined,
+          ),
+        )}
       />
       <script
         type="application/ld+json"
@@ -154,15 +168,25 @@ export default async function ProductPage({
                   {product.description}
                 </p>
               )}
-              <div className="mt-4 flex items-center gap-2">
-                {(product.platforms as Platform[]).map((platform) => (
-                  <span
-                    key={platform}
-                    className="rounded-sm border border-gold/60 bg-gold/10 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-gold"
-                  >
-                    {PLATFORM_LABELS[platform]}
-                  </span>
-                ))}
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <span className="flex items-center gap-2">
+                  {(product.platforms as Platform[]).map((platform) => (
+                    <span
+                      key={platform}
+                      className="rounded-sm border border-gold/60 bg-gold/10 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-gold"
+                    >
+                      {PLATFORM_LABELS[platform]}
+                    </span>
+                  ))}
+                </span>
+                {ratingCount > 0 && (
+                  <a href="#reviews" className="flex items-center gap-1.5">
+                    <Stars value={ratingAvg} className="size-3.5" />
+                    <span className="text-xs text-muted-foreground">
+                      {ratingAvg.toFixed(1)} ({ratingCount})
+                    </span>
+                  </a>
+                )}
               </div>
             </div>
           </div>
@@ -188,6 +212,29 @@ export default async function ProductPage({
             <h2 className="label-spaced text-gold">Price history</h2>
             <div className="mt-3">
               <PriceHistoryChart points={daily} />
+            </div>
+          </section>
+
+          <section id="reviews" className="mt-10 scroll-mt-32">
+            <div className="flex flex-wrap items-center gap-3">
+              <h2 className="label-spaced text-gold">Reviews</h2>
+              {ratingCount > 0 && (
+                <span className="flex items-center gap-1.5">
+                  <Stars value={ratingAvg} className="size-3.5" />
+                  <span className="text-xs text-muted-foreground">
+                    {ratingAvg.toFixed(1)} · {ratingCount} review
+                    {ratingCount === 1 ? "" : "s"}
+                  </span>
+                </span>
+              )}
+            </div>
+            <div className="mt-3">
+              <ReviewsSection
+                productId={product.id}
+                productSlug={product.slug}
+                productPath={`/parts/${category.id}/${product.slug}`}
+                reviews={reviews}
+              />
             </div>
           </section>
         </div>

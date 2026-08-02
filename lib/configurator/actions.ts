@@ -2,7 +2,8 @@
 
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
+import { customAlphabet } from "nanoid";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { db, schema } from "@/lib/db";
@@ -12,6 +13,103 @@ import {
   type ProductWithRefs,
 } from "@/lib/configurator/queries";
 import { createPriceAlert } from "@/lib/configurator/price-history";
+
+const reviewId = customAlphabet(
+  "abcdefghijklmnopqrstuvwxyz0123456789",
+  16,
+);
+
+/* ------------------------------------------------------------------ */
+/* Part reviews                                                       */
+/* ------------------------------------------------------------------ */
+
+const reviewSchema = z.object({
+  productId: z.string().max(64),
+  rating: z.coerce.number().int().min(1, "Pick a star rating.").max(5),
+  body: z
+    .string()
+    .trim()
+    .min(10, "Tell people a bit more — at least 10 characters.")
+    .max(2000, "Keep it under 2,000 characters."),
+});
+
+export type ReviewResult = { ok: true } | { ok: false; error: string };
+
+/** Create or update the signed-in user's review of a product. */
+export async function upsertReview(input: {
+  productId: string;
+  rating: number;
+  body: string;
+}): Promise<ReviewResult> {
+  const parsed = reviewSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? "Check the form and try again.",
+    };
+  }
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) return { ok: false, error: "Sign in to review parts." };
+
+  const product = await db.query.products.findFirst({
+    where: eq(schema.products.id, parsed.data.productId),
+  });
+  if (!product || product.status !== "active") {
+    return { ok: false, error: "Product not found." };
+  }
+
+  const existing = await db.query.reviews.findFirst({
+    where: and(
+      eq(schema.reviews.productId, product.id),
+      eq(schema.reviews.userId, session.user.id),
+    ),
+  });
+  if (existing) {
+    await db
+      .update(schema.reviews)
+      .set({
+        rating: parsed.data.rating,
+        body: parsed.data.body,
+        updatedAt: new Date(),
+      })
+      .where(eq(schema.reviews.id, existing.id));
+  } else {
+    await db.insert(schema.reviews).values({
+      id: `rev_${reviewId()}`,
+      productId: product.id,
+      userId: session.user.id,
+      rating: parsed.data.rating,
+      body: parsed.data.body,
+    });
+  }
+
+  revalidatePath(`/parts/${product.categoryId}/${product.slug}`);
+  revalidatePath(`/parts/${product.categoryId}`);
+  return { ok: true };
+}
+
+/** Delete a review — its author, or an admin (moderation). */
+export async function deleteReview(reviewId: string): Promise<ReviewResult> {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) return { ok: false, error: "Sign in first." };
+
+  const rows = await db
+    .select({ review: schema.reviews, product: schema.products })
+    .from(schema.reviews)
+    .innerJoin(schema.products, eq(schema.reviews.productId, schema.products.id))
+    .where(eq(schema.reviews.id, reviewId));
+  const row = rows[0];
+  if (!row) return { ok: false, error: "Review not found." };
+
+  const isOwner = row.review.userId === session.user.id;
+  const isAdmin = session.user.role === "admin";
+  if (!isOwner && !isAdmin) return { ok: false, error: "Not allowed." };
+
+  await db.delete(schema.reviews).where(eq(schema.reviews.id, reviewId));
+  revalidatePath(`/parts/${row.product.categoryId}/${row.product.slug}`);
+  revalidatePath(`/parts/${row.product.categoryId}`);
+  return { ok: true };
+}
 
 const priceAlertSchema = z.object({
   productId: z.string().max(64),

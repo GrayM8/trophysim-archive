@@ -145,6 +145,7 @@ export function faqJsonLd(entries: FaqEntry[]) {
 export function productJsonLd(
   product: ProductWithRefs,
   offers: Offer[],
+  rating?: { value: number; count: number },
 ): object {
   const url = canonical(
     `/parts/${product.categoryId}/${product.slug}`,
@@ -182,6 +183,17 @@ export function productJsonLd(
     category: product.category.name,
     url,
     ...(offerList.length ? { offers: offerList } : {}),
+    ...(rating && rating.count > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: rating.value.toFixed(1),
+            reviewCount: rating.count,
+            bestRating: "5",
+            worstRating: "1",
+          },
+        }
+      : {}),
   };
 }
 

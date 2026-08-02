@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Plus, Search, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, Plus, Search, SlidersHorizontal, Star } from "lucide-react";
 import type { Category } from "@/lib/db/schema";
 import type {
   ProductWithOffers,
@@ -30,7 +30,7 @@ function displayPriceOf(p: ProductWithOffers): number | null {
   return p.bestOffer?.priceCents ?? p.msrpCents;
 }
 
-type Sort = "price-asc" | "price-desc" | "name";
+type Sort = "price-asc" | "price-desc" | "rating" | "name";
 
 export function ChooseClient({
   category,
@@ -138,6 +138,9 @@ export function ChooseClient({
     });
     return rows.sort((a, b) => {
       if (sort === "name") return a.name.localeCompare(b.name);
+      if (sort === "rating") {
+        return (b.ratingAvg ?? -1) - (a.ratingAvg ?? -1) || b.ratingCount - a.ratingCount;
+      }
       const pa = displayPriceOf(a) ?? Number.MAX_SAFE_INTEGER;
       const pb = displayPriceOf(b) ?? Number.MAX_SAFE_INTEGER;
       return sort === "price-asc" ? pa - pb : pb - pa;
@@ -244,6 +247,7 @@ export function ChooseClient({
           >
             <option value="price-asc">Price: low to high</option>
             <option value="price-desc">Price: high to low</option>
+            <option value="rating">Rating</option>
             <option value="name">Name</option>
           </select>
         </div>
@@ -367,6 +371,7 @@ export function ChooseClient({
                   {columns.map((field) => (
                     <Th key={field.key}>{field.label}</Th>
                   ))}
+                  <Th>Rating</Th>
                   <Th>Availability</Th>
                   <Th className="text-right">Price</Th>
                   <Th className="w-24"> </Th>
@@ -396,6 +401,19 @@ export function ChooseClient({
                         {formatSpecValue(field, p.specs) || "—"}
                       </td>
                     ))}
+                    <td className="px-4 py-3">
+                      {p.ratingCount > 0 && p.ratingAvg !== null ? (
+                        <span className="inline-flex items-center gap-1">
+                          <Star className="size-3.5 fill-gold stroke-gold" />
+                          <span>{p.ratingAvg.toFixed(1)}</span>
+                          <span className="text-xs text-muted-foreground">
+                            ({p.ratingCount})
+                          </span>
+                        </span>
+                      ) : (
+                        <span className="text-muted-foreground/60">—</span>
+                      )}
+                    </td>
                     <td className="px-4 py-3">
                       {p.bestOffer ? (
                         p.bestOffer.inStock ? (
@@ -427,7 +445,7 @@ export function ChooseClient({
                 {filtered.length === 0 && (
                   <tr>
                     <td
-                      colSpan={columns.length + 4}
+                      colSpan={columns.length + 5}
                       className="px-4 py-10 text-center text-muted-foreground"
                     >
                       Nothing matches these filters

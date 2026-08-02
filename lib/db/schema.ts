@@ -91,6 +91,33 @@ export const offers = pgTable(
 );
 
 /* ------------------------------------------------------------------ */
+/* Part reviews                                                       */
+/* ------------------------------------------------------------------ */
+
+export const reviews = pgTable(
+  "reviews",
+  {
+    id: text("id").primaryKey(),
+    productId: text("product_id")
+      .notNull()
+      .references(() => products.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    /** 1–5 stars. */
+    rating: integer("rating").notNull(),
+    body: text("body").notNull(),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  },
+  (t) => [
+    // One review per user per product — writing again updates it.
+    uniqueIndex("reviews_product_user_idx").on(t.productId, t.userId),
+    index("reviews_product_idx").on(t.productId),
+  ],
+);
+
+/* ------------------------------------------------------------------ */
 /* Price history + alerts                                             */
 /* ------------------------------------------------------------------ */
 
@@ -253,5 +280,6 @@ export type Product = typeof products.$inferSelect;
 export type Offer = typeof offers.$inferSelect;
 export type Build = typeof builds.$inferSelect;
 export type Guide = typeof guides.$inferSelect;
+export type Review = typeof reviews.$inferSelect;
 export type PricePoint = typeof pricePoints.$inferSelect;
 export type PriceAlert = typeof priceAlerts.$inferSelect;
