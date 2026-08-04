@@ -10,6 +10,7 @@ import {
   getCategories,
 } from "@/lib/configurator/queries";
 import { Builder } from "@/components/configurator/builder";
+import { CtaBand } from "@/components/sections/cta-band";
 
 export const metadata: Metadata = {
   title: "Rig Configurator — Build Your Sim Racing Setup | TrophySim",
@@ -38,6 +39,7 @@ export default async function ConfiguratorPage({
   }
 
   return (
+    <>
     <main className="mx-auto w-full max-w-6xl px-6 py-16 md:py-20">
       <script
         type="application/ld+json"
@@ -66,5 +68,12 @@ export default async function ConfiguratorPage({
         addProductId={add}
       />
     </main>
+    <CtaBand
+      eyebrow="Skip the box pile"
+      heading="Spec it here. We'll build it there."
+      body="Save your build and hand it to us — TrophySim sources the parts, installs on-site anywhere in Texas, and calibrates every input before we leave."
+      ctaHref="/contact?source=cta-builder"
+    />
+    </>
   );
 }

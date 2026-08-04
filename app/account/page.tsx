@@ -137,7 +137,13 @@ export default async function AccountPage() {
       </section>
 
     </main>
-    <CtaBand />
+    <CtaBand
+      eyebrow="White glove available"
+      heading="Any of these builds, built for real."
+      body="Pick a saved build and we'll source every part, assemble it on-site, and calibrate it until it drives right. Quotes land within 24 hours."
+      ctaLabel="Get it built"
+      ctaHref="/contact?source=cta-account"
+    />
     </>
   );
 }

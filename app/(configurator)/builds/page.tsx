@@ -11,6 +11,7 @@ import {
 import { resolvePlatforms } from "@/lib/configurator/rules";
 import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import type { Platform } from "@/lib/configurator/types";
+import { CtaBand } from "@/components/sections/cta-band";
 
 export const metadata: Metadata = {
   title: "Completed Sim Racing Builds | TrophySim",
@@ -53,6 +54,7 @@ export default async function CompletedBuildsPage({
   });
 
   return (
+    <>
     <main className="mx-auto w-full max-w-6xl px-6 py-16 md:py-20">
       <script
         type="application/ld+json"
@@ -188,5 +190,12 @@ export default async function CompletedBuildsPage({
         </div>
       )}
     </main>
+    <CtaBand
+      eyebrow="Yours could be next"
+      heading="Dream it here. Drive it at home."
+      body="Publish your build to the gallery — or skip the DIY and have TrophySim deliver it assembled, wired, and race-ready."
+      ctaHref="/contact?source=cta-gallery"
+    />
+    </>
   );
 }

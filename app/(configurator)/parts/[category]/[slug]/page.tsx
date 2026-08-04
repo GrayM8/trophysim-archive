@@ -23,6 +23,7 @@ import type { Platform } from "@/lib/configurator/types";
 import { OfferLink } from "@/components/configurator/offer-link";
 import { ProductThumb } from "@/components/configurator/product-thumb";
 import { BuildFit } from "@/components/configurator/build-fit";
+import { CtaBand } from "@/components/sections/cta-band";
 import { PriceAlert } from "@/components/configurator/price-alert";
 import { PriceHistoryChart } from "@/components/configurator/price-history-chart";
 import { ReviewsSection, Stars } from "@/components/configurator/reviews";
@@ -114,6 +115,7 @@ export default async function ProductPage({
     .filter((row): row is { label: string; display: string } => row !== null);
 
   return (
+    <>
     <main className="mx-auto w-full max-w-6xl px-6 py-12 md:py-16">
       <script
         type="application/ld+json"
@@ -368,5 +370,12 @@ export default async function ProductPage({
         </section>
       )}
     </main>
+    <CtaBand
+      eyebrow="The white glove route"
+      heading="Want it installed, not just shipped?"
+      body="Drop it into a build, or have TrophySim deliver the whole rig — assembled, wired, and calibrated on-site."
+      ctaHref="/contact?source=cta-product"
+    />
+    </>
   );
 }

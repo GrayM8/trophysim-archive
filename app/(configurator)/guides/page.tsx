@@ -7,6 +7,7 @@ import {
   getProductsByIds,
   getPublishedGuides,
 } from "@/lib/configurator/queries";
+import { CtaBand } from "@/components/sections/cta-band";
 
 export const revalidate = 300;
 
@@ -26,6 +27,7 @@ export default async function GuidesPage() {
   const productById = new Map(products.map((p) => [p.id, p]));
 
   return (
+    <>
     <main className="mx-auto w-full max-w-6xl px-6 py-16 md:py-20">
       <script
         type="application/ld+json"
@@ -99,5 +101,12 @@ export default async function GuidesPage() {
         </div>
       )}
     </main>
+    <CtaBand
+      eyebrow="Beyond the parts list"
+      heading="Every guide here is a rig we'll build."
+      body="These lists mirror our installed packages — pick one and we handle sourcing, assembly, and calibration end to end."
+      ctaHref="/contact?source=cta-guides"
+    />
+    </>
   );
 }

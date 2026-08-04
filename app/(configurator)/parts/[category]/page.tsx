@@ -8,6 +8,7 @@ import {
   getCategory,
 } from "@/lib/configurator/queries";
 import { ChooseClient } from "@/components/configurator/choose-client";
+import { CtaBand } from "@/components/sections/cta-band";
 
 export const revalidate = 300;
 
@@ -46,6 +47,7 @@ export default async function CategoryPage({
   ]);
 
   return (
+    <>
     <main className="mx-auto w-full max-w-7xl px-6 py-10 md:py-12">
       <script
         type="application/ld+json"
@@ -62,5 +64,12 @@ export default async function CategoryPage({
         allProducts={allProducts}
       />
     </main>
+    <CtaBand
+      eyebrow="White glove option"
+      heading={`${category.name}, installed and tuned.`}
+      body="Every part in this catalog can arrive as a finished rig — sourced, assembled, wired, and calibrated by TrophySim."
+      ctaHref="/contact?source=cta-parts"
+    />
+    </>
   );
 }
