@@ -215,6 +215,24 @@ export async function getProductsByIds(ids: string[]): Promise<ProductWithRefs[]
   return joinRefs(rows);
 }
 
+/**
+ * Products by compact `numId` (deterministic /list/[code] URLs). Ids that no
+ * longer exist simply don't come back — callers degrade gracefully, mirroring
+ * getProductsByIds for stale build references.
+ */
+export async function getProductsByNumIds(
+  numIds: number[],
+): Promise<ProductWithRefs[]> {
+  if (numIds.length === 0) return [];
+  const rows = await db
+    .select()
+    .from(schema.products)
+    .innerJoin(schema.brands, eq(schema.products.brandId, schema.brands.id))
+    .innerJoin(schema.categories, eq(schema.products.categoryId, schema.categories.id))
+    .where(inArray(schema.products.numId, numIds));
+  return joinRefs(rows);
+}
+
 export async function getOffers(productId: string): Promise<Offer[]> {
   return db.query.offers.findMany({
     where: eq(schema.offers.productId, productId),
