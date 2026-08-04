@@ -4,14 +4,10 @@
  * same code (PCPP-style determinism). Decoding yields numIds; the caller
  * resolves products and gracefully skips ids that no longer exist.
  *
- * v2 (current, emitted by encode): a compact byte stream — sentinel 0x01,
- * version 0x02, item count, then per item a varint of (delta << 1 | qtyFlag)
- * over the SORTED numIds (delta from the previous id) with an optional
- * quantity varint — converted to a BigInt and rendered in base62. Reads as
- * an opaque hash-like token: /list/2xK9mQv7bL
- *
- * v1 (legacy, still decoded): dotted tokens "1.5.Z.4Q-2" — kept so links
- * shared before the format change keep resolving.
+ * Format: a compact byte stream — sentinel 0x01, version 0x02, item count,
+ * then per item a varint of (delta << 1 | qtyFlag) over the SORTED numIds
+ * (delta from the previous id) with an optional quantity varint — rendered
+ * in base62. Reads as an opaque hash-like token: /list/2xK9mQv7bL
  */
 
 const ALPHABET =
@@ -152,51 +148,11 @@ function decodeV2(code: string): DecodedList | null {
 }
 
 /* ------------------------------------------------------------------ */
-/* v1 (legacy dotted tokens) — decode only                            */
-/* ------------------------------------------------------------------ */
-
-function fromB62Token(s: string): number | null {
-  if (!s.length || s.length > 8) return null;
-  let n = 0;
-  for (const ch of s) {
-    const v = ALPHABET.indexOf(ch);
-    if (v === -1) return null;
-    n = n * 62 + v;
-  }
-  return n;
-}
-
-function decodeV1(code: string): DecodedList | null {
-  const tokens = code.split(".");
-  if (tokens[0] !== "1") return null;
-  const items: { numId: number; quantity: number }[] = [];
-  const seen = new Set<number>();
-  for (const token of tokens.slice(1)) {
-    if (items.length >= MAX_ITEMS) return null;
-    const [idPart, qtyPart, ...rest] = token.split("-");
-    if (rest.length > 0) return null;
-    const numId = fromB62Token(idPart);
-    if (numId === null || seen.has(numId)) return null;
-    let quantity = 1;
-    if (qtyPart !== undefined) {
-      quantity = Number.parseInt(qtyPart, 10);
-      if (!Number.isInteger(quantity) || quantity < 2 || quantity > MAX_QTY)
-        return null;
-      if (String(quantity) !== qtyPart) return null;
-    }
-    seen.add(numId);
-    items.push({ numId, quantity });
-  }
-  return { items };
-}
-
-/* ------------------------------------------------------------------ */
 /* Entry point                                                        */
 /* ------------------------------------------------------------------ */
 
 /** null = malformed or unsupported. Empty list decodes to []. */
 export function decodeListCode(code: string): DecodedList | null {
   if (!code || code.length > MAX_CODE_LENGTH) return null;
-  if (code === "1" || code.startsWith("1.")) return decodeV1(code);
   return decodeV2(code);
 }
