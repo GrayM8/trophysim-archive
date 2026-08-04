@@ -10,6 +10,7 @@ import type { CommentWithUser } from "@/lib/configurator/queries";
 import { track } from "@/lib/analytics";
 import { Textarea } from "@/components/ui/textarea";
 import { ReportButton } from "@/components/configurator/report-button";
+import { Expand } from "@/components/motion/expand";
 
 export function BuildComments({
   buildSlug,
@@ -133,7 +134,7 @@ export function BuildComments({
                 )}
 
                 {/* Reply form */}
-                {replyingTo === comment.id && (
+                <Expand show={replyingTo === comment.id}>
                   <ReplyForm
                     pending={pending}
                     error={error}
@@ -147,7 +148,7 @@ export function BuildComments({
                       }
                     }}
                   />
-                )}
+                </Expand>
               </li>
             );
           })}

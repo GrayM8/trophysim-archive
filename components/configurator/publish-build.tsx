@@ -8,6 +8,7 @@ import { publishBuild, unpublishBuild } from "@/lib/configurator/actions";
 import { track } from "@/lib/analytics";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Expand } from "@/components/motion/expand";
 
 /**
  * Owner controls on a build page: publish to / remove from the public
@@ -95,7 +96,17 @@ export function PublishBuild({
 
   return (
     <div className="mt-8 rounded-sm border border-border/70 bg-card px-5 py-4">
-      {open ? (
+      {!open && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="inline-flex items-center gap-2 text-sm font-medium text-gold transition-colors hover:text-gold-soft"
+        >
+          <Globe className="size-4" />
+          Publish this build to the public gallery
+        </button>
+      )}
+      <Expand show={open}>
         <form onSubmit={handlePublish} className="space-y-3">
           <p className="text-sm font-medium">Publish to Completed Builds</p>
           <Input
@@ -130,16 +141,7 @@ export function PublishBuild({
             </button>
           </div>
         </form>
-      ) : (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-2 text-sm font-medium text-gold transition-colors hover:text-gold-soft"
-        >
-          <Globe className="size-4" />
-          Publish this build to the public gallery
-        </button>
-      )}
+      </Expand>
     </div>
   );
 }

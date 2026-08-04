@@ -9,6 +9,7 @@ import {
 import { formatPrice } from "@/lib/configurator/format";
 import { track } from "@/lib/analytics";
 import { Input } from "@/components/ui/input";
+import { Expand } from "@/components/motion/expand";
 
 const initialState: PriceAlertState = { status: "idle" };
 
@@ -64,8 +65,8 @@ export function PriceAlert({
         />
       </button>
 
-      {open && (
-        <form action={formAction} className="mt-3 space-y-2.5">
+      <Expand show={open}>
+        <form action={formAction} className="space-y-2.5 pt-3">
           <input type="hidden" name="productId" value={productId} />
           <input
             type="text"
@@ -112,7 +113,7 @@ export function PriceAlert({
             One email when the price drops — unsubscribe link included.
           </p>
         </form>
-      )}
+      </Expand>
     </div>
   );
 }

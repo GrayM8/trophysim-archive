@@ -28,6 +28,7 @@ import { track } from "@/lib/analytics";
 import { readBuildIds, writeBuildIds } from "@/components/configurator/use-build";
 import { ProductThumb } from "@/components/configurator/product-thumb";
 import { OfferLink } from "@/components/configurator/offer-link";
+import { Expand } from "@/components/motion/expand";
 
 type Props = {
   categories: Category[];
@@ -385,7 +386,7 @@ export function Builder({
       </div>
 
       {/* Compatibility banner */}
-      {selected.length > 0 && (
+      <Expand show={selected.length > 0}>
         <div
           className={`rounded-sm border px-4 py-3 text-sm ${
             issueCount > 0
@@ -443,7 +444,7 @@ export function Builder({
             </ul>
           )}
         </div>
-      )}
+      </Expand>
 
       {/* Build table */}
       <div className="overflow-x-auto rounded-sm border border-border/70 bg-card">

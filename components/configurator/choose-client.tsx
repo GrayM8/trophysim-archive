@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Plus, Search, SlidersHorizontal, Star } from "lucide-react";
 import type { Category } from "@/lib/db/schema";
 import type {
@@ -495,8 +496,14 @@ export function ChooseClient({
       </div>
 
       {/* Floating compare bar */}
+      <AnimatePresence>
       {compareSel.size >= 2 && (
-        <div className="fixed inset-x-0 bottom-6 z-40 flex justify-center px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 24 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-x-0 bottom-6 z-40 flex justify-center px-6">
           <div className="flex items-center gap-3 rounded-sm border border-border bg-popover px-4 py-3 shadow-lg">
             <Link
               href={`/compare?p=${[...compareSel].join(",")}`}
@@ -512,8 +519,9 @@ export function ChooseClient({
               Clear
             </button>
           </div>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   );
 }
