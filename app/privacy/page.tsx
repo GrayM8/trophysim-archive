@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LAST_UPDATED = "April 11, 2026";
+const LAST_UPDATED = "August 4, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -62,9 +62,19 @@ export default function PrivacyPage() {
                   <strong>phone number</strong> (optional), the{" "}
                   <strong>type of inquiry</strong> (individual or commercial),
                   your <strong>budget range</strong>, and the{" "}
-                  <strong>message</strong> you send. We collect this so we can
-                  respond to your inquiry. We do not collect this information
-                  for any other purpose.
+                  <strong>message</strong> you send. For team and enterprise
+                  inquiries we also ask for your <strong>company name</strong>{" "}
+                  and, optionally, your <strong>company address</strong>. We
+                  collect this so we can respond to your inquiry. We do not
+                  collect this information for any other purpose.
+                </p>
+                <p>
+                  If you create an account, we store your{" "}
+                  <strong>email address</strong>, <strong>name</strong>, a
+                  hashed password (or a Google sign-in link if you use it),
+                  your chosen <strong>public handle</strong>, and the content
+                  you post — saved builds, part reviews, comments, and build
+                  photos.
                 </p>
                 <p>
                   If you email us directly at{" "}
@@ -77,8 +87,9 @@ export default function PrivacyPage() {
                 <h3>b. Information collected automatically</h3>
                 <p>
                   When you visit any page on this site, our hosting provider
-                  (Vercel) and analytics service (Vercel Analytics)
-                  automatically receive: your <strong>IP address</strong>,{" "}
+                  (Vercel) and analytics services (Vercel Analytics and
+                  PostHog) automatically receive: your{" "}
+                  <strong>IP address</strong>,{" "}
                   <strong>browser type and version</strong>, the{" "}
                   <strong>page you requested</strong>, the{" "}
                   <strong>page that referred you</strong>, the{" "}
@@ -87,11 +98,13 @@ export default function PrivacyPage() {
                   city or country level, derived from IP).
                 </p>
                 <p>
-                  Vercel Analytics is a privacy-focused service. It does{" "}
-                  <strong>not</strong> use cookies, does{" "}
-                  <strong>not</strong> fingerprint your device, and does{" "}
-                  <strong>not</strong> track you across other websites. See
-                  Vercel&rsquo;s privacy documentation for technical details.
+                  Both are configured without cookies: neither fingerprints
+                  your device or tracks you across other websites. PostHog
+                  records which pages and configurator features are used; if
+                  you are signed in, those events are associated with your
+                  account (user id, email, and name) so we can understand how
+                  the product is used. See Vercel&rsquo;s and PostHog&rsquo;s
+                  privacy documentation for technical details.
                 </p>
               </Section>
 
@@ -122,7 +135,7 @@ export default function PrivacyPage() {
                 </p>
                 <p>
                   We do <strong>not</strong> use your information for
-                  advertising, profiling, or automated decision-making. We do{" "}
+                  advertising or automated decision-making. We do{" "}
                   <strong>not</strong> sell, rent, or trade your personal
                   information to anyone, ever.
                 </p>
@@ -161,6 +174,20 @@ export default function PrivacyPage() {
                       className="link"
                     >
                       Resend&rsquo;s privacy policy
+                    </a>
+                    .
+                  </li>
+                  <li>
+                    <strong>PostHog</strong> — provides product analytics
+                    (which pages and configurator features are used). Hosted
+                    in the US; configured without cookies. See{" "}
+                    <a
+                      href="https://posthog.com/privacy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link"
+                    >
+                      PostHog&rsquo;s privacy policy
                     </a>
                     .
                   </li>
@@ -225,7 +252,8 @@ export default function PrivacyPage() {
                 </p>
                 <p>
                   We do not use Google Analytics, Facebook Pixel, or any
-                  third-party advertising or behavioral tracking technologies.
+                  advertising trackers. Our product analytics (PostHog) runs
+                  without cookies and does not follow you to other websites.
                 </p>
               </Section>
 

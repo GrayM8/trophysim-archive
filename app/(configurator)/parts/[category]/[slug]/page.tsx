@@ -98,6 +98,16 @@ export default async function ProductPage({
     ratingCount > 0
       ? reviews.reduce((sum, r) => sum + r.rating, 0) / ratingCount
       : 0;
+  // AggregateRating JSON-LD must come from users, not the site itself
+  // (Google review-snippet policy) — exclude TrophySim staff notes.
+  const userReviews = reviews.filter(
+    (r) => r.userUsername !== "trophysim-team",
+  );
+  const schemaRatingCount = userReviews.length;
+  const schemaRatingAvg =
+    schemaRatingCount > 0
+      ? userReviews.reduce((sum, r) => sum + r.rating, 0) / schemaRatingCount
+      : 0;
 
   const daily = toDailyBest(history);
   const currentCents = best?.priceCents ?? product.msrpCents;
@@ -131,7 +141,9 @@ export default async function ProductPage({
           productJsonLd(
             product,
             offers,
-            ratingCount > 0 ? { value: ratingAvg, count: ratingCount } : undefined,
+            schemaRatingCount > 0
+              ? { value: schemaRatingAvg, count: schemaRatingCount }
+              : undefined,
           ),
         )}
       />

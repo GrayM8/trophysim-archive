@@ -306,7 +306,7 @@ export async function reportContent(input: {
           ["Reason", reason || "(none given)"],
         ],
         cta: { label: "Open reported content", url: `${siteUrl}${targetPath}` },
-        footerNote: "Admins can remove it from the page itself.",
+        footerNote: "Moderate it from the admin Reports tab (/admin/reports).",
       });
       await resend.emails.send({
         from: `${site.name} <noreply@${site.domains.sending}>`,
@@ -537,7 +537,9 @@ export async function createPriceAlertAction(
 ): Promise<PriceAlertState> {
   const parsed = priceAlertSchema.safeParse({
     productId: formData.get("productId"),
-    email: formData.get("email"),
+    // Signed-in users have no email input (session email is used below) —
+    // coerce the absent field to "" so validation doesn't reject null.
+    email: formData.get("email") ?? "",
     thresholdDollars: formData.get("threshold"),
     website: formData.get("website") ?? "",
   });

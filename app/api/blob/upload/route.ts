@@ -34,7 +34,14 @@ export async function POST(request: Request) {
             throw new Error("Only admins can upload product images.");
           }
           return {
-            allowedContentTypes: ["image/*"],
+            // Raster only — next/image won't render SVG without
+            // dangerouslyAllowSVG, and public SVG blobs keep active content.
+            allowedContentTypes: [
+              "image/jpeg",
+              "image/png",
+              "image/webp",
+              "image/avif",
+            ],
             maximumSizeInBytes: 8 * 1024 * 1024,
             addRandomSuffix: true,
           };

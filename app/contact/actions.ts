@@ -40,8 +40,10 @@ export async function submitContact(
     email: formData.get("email"),
     phone: formData.get("phone"),
     audience: formData.get("audience"),
-    company: formData.get("company"),
-    address: formData.get("address"),
+    // Conditionally-rendered fields are absent (null) for individual leads —
+    // coerce to "" or zod's optional-string union rejects the submission.
+    company: formData.get("company") ?? "",
+    address: formData.get("address") ?? "",
     budget: formData.get("budget"),
     message: formData.get("message"),
   };

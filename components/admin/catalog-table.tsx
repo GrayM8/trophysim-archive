@@ -59,15 +59,19 @@ export function CatalogTable({
   /* -------------------- URL-driven filters -------------------- */
 
   const [search, setSearch] = useState(params.q);
-  // Adjust-during-render: external q changes (nav, clear) reset the input.
+  const [pushedQ, setPushedQ] = useState<string | null>(null);
+  // Adjust-during-render: reset the input only on EXTERNAL q changes (nav,
+  // clear-filters). Values we pushed ourselves must not clobber keystrokes
+  // typed while the URL round-trip was in flight.
   const [lastQ, setLastQ] = useState(params.q);
   if (lastQ !== params.q) {
     setLastQ(params.q);
-    setSearch(params.q);
+    if (params.q !== pushedQ) setSearch(params.q);
   }
   useEffect(() => {
     if (search === params.q) return;
     const t = setTimeout(() => {
+      setPushedQ(search);
       router.replace(buildUrl(params, { q: search, page: 1 }));
     }, 300);
     return () => clearTimeout(t);

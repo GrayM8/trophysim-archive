@@ -36,6 +36,12 @@ truth for what's done and what's pending. Check items off as they land.
       **Images still missing (10):** Meta Quest 3/3S (signed CDN — upload
       manually), plus the discontinued SKUs above.
 
+- [ ] **Decide fate of the seeded test reviews** — `npm run db:seed-reviews`
+      created 6 staff reviews under the `trophysim-team` account to test the
+      builder-review layout. They're excluded from AggregateRating JSON-LD
+      (Google policy) but still show in review lists and rating columns.
+      Keep as labeled installer notes, or delete before launch.
+
 ## Polish (not blocking)
 
 - [ ] Business phone number (`telephone` in `organizationJsonLd()`).

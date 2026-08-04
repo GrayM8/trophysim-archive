@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
@@ -380,6 +380,14 @@ export async function deleteProduct(
     return { ok: false, error: "Type DELETE (all caps) to confirm." };
   }
 
+  const referencing = await buildsReferencing([productId]);
+  if (referencing.length > 0) {
+    return {
+      ok: false,
+      error: `Blocked: this product appears in saved builds (${referencing.join(", ")}). Discontinue it instead.`,
+    };
+  }
+
   try {
     // Offers cascade via the FK.
     await db.delete(schema.products).where(eq(schema.products.id, productId));
@@ -390,6 +398,23 @@ export async function deleteProduct(
 
   revalidatePath("/", "layout");
   redirect("/admin");
+}
+
+/** Slugs of builds whose items jsonb references any of these product ids (max 5). */
+async function buildsReferencing(productIds: string[]): Promise<string[]> {
+  if (productIds.length === 0) return [];
+  const inList = sql.join(
+    productIds.map((id) => sql`${id}`),
+    sql`, `,
+  );
+  const rows = await db
+    .select({ slug: schema.builds.slug })
+    .from(schema.builds)
+    .where(
+      sql`exists (select 1 from jsonb_array_elements(${schema.builds.items}) e where e->>'productId' in (${inList}))`,
+    )
+    .limit(5);
+  return rows.map((r) => r.slug);
 }
 
 const BULK_ACTIONS = ["activate", "draft", "discontinue", "delete"] as const;
@@ -409,9 +434,17 @@ export async function bulkProductAction(
 
   try {
     if (action === "delete") {
-      // Offers, reviews, price points, and alerts cascade via FKs. Build
-      // items reference products by id inside jsonb — same trade-off the
-      // single-product delete already accepts.
+      // Offers, reviews, price points, and alerts cascade via FKs — but
+      // builds reference products by id inside jsonb with no FK, so deleting
+      // a referenced product silently guts saved builds and guide pages.
+      // Block the delete instead (mirrors deleteBuild's guide guard).
+      const referencing = await buildsReferencing(clean);
+      if (referencing.length > 0) {
+        return {
+          ok: false,
+          error: `Blocked: selected products appear in saved builds (${referencing.join(", ")}${referencing.length >= 5 ? ", …" : ""}). Discontinue them instead.`,
+        };
+      }
       await db.delete(schema.products).where(inArray(schema.products.id, clean));
     } else {
       const status =
