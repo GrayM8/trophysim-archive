@@ -6,7 +6,6 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
-  ArrowLeftRight,
   Plus,
   Search,
   SlidersHorizontal,
@@ -551,12 +550,8 @@ function ChooseInner({
             <table className="w-full min-w-[620px] text-xs md:min-w-[720px] md:text-sm">
               <thead>
                 <tr className="border-b border-border/60 text-left">
-                  <Th className="w-px whitespace-nowrap text-center">
-                    <span
-                      className="inline-flex items-center gap-1.5"
-                      title="Select 2–4 parts to compare side by side"
-                    >
-                      <ArrowLeftRight className="size-3" />
+                  <Th className="w-px whitespace-nowrap !px-1.5 text-center md:!px-2">
+                    <span title="Select 2–4 parts to compare side by side">
                       Compare
                     </span>
                   </Th>
@@ -573,7 +568,7 @@ function ChooseInner({
               <tbody className="divide-y divide-border/40">
                 {pageRows.map((p) => (
                   <tr key={p.id} className="transition-colors hover:bg-gold/5">
-                    <td className="px-2 py-2 md:px-3 md:py-2.5 text-center">
+                    <td className="px-1.5 py-2 text-center md:px-2 md:py-2.5">
                       <input
                         type="checkbox"
                         checked={compareSel.has(p.slug)}

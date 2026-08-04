@@ -857,9 +857,12 @@ function ComponentRows({
                 className="inline-flex h-9 items-center gap-2 rounded-sm border border-gold/50 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-gold transition-colors hover:bg-gold hover:text-white"
               >
                 <Plus className="size-3.5" />
-                {items.length > 0
-                  ? `Add another ${category.singular.toLowerCase()}`
-                  : `Choose a ${category.singular.toLowerCase()}`}
+                <span className="md:hidden">Add</span>
+                <span className="hidden md:inline">
+                  {items.length > 0
+                    ? `Add another ${category.singular.toLowerCase()}`
+                    : `Choose a ${category.singular.toLowerCase()}`}
+                </span>
               </Link>
               {inclusion && items.length === 0 && (
                 <span className="inline-flex items-center gap-1.5 rounded-sm border border-gold/25 bg-gold/5 px-2.5 py-1.5 text-xs text-muted-foreground">

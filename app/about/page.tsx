@@ -298,7 +298,7 @@ function BackedByLSR() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Longhorn Sim Racing"
-                className="hidden shrink-0 transition-transform hover:scale-105 md:block"
+                className="order-first shrink-0 justify-self-start transition-transform hover:scale-105 md:order-none"
               >
                 <img
                   src="/lsr-logo.png"
@@ -306,7 +306,7 @@ function BackedByLSR() {
                   width={566}
                   height={566}
                   loading="lazy"
-                  className="size-40 invert dark:invert-0 lg:size-48"
+                  className="size-28 invert dark:invert-0 md:size-40 lg:size-48"
                 />
               </a>
             </div>
