@@ -49,7 +49,7 @@ export default async function GuidesPage() {
       <header className="mb-10 max-w-2xl">
         <span className="label-spaced text-gold">Build guides</span>
         <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight md:text-6xl">
-          Proven builds, by tier.
+          Proven sim racing builds, by tier.
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
           Parts lists we stand behind — curated by the same team that installs
@@ -88,7 +88,7 @@ export default async function GuidesPage() {
                   <span className="relative block aspect-video w-full overflow-hidden border-b border-border/60 bg-white">
                     <NextImage
                       src={coverImage}
-                      alt=""
+                      alt={`${guide.title} — sim racing build`}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-contain p-6 transition-transform duration-300 group-hover:scale-[1.02]"

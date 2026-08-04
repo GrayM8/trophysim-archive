@@ -460,7 +460,7 @@ function ChooseInner({
             Back to builder
           </Link>
           <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight md:text-4xl">
-            {category.name}
+            Sim Racing {category.name}
           </h1>
           {category.description && (
             <p className="mt-2 max-w-xl text-sm text-muted-foreground">

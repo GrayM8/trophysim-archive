@@ -233,7 +233,7 @@ function AllPartsInner({
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-semibold tracking-tight md:text-4xl">
-            All parts
+            All Sim Racing Parts
           </h1>
           <p className="mt-2 max-w-xl text-sm text-muted-foreground">
             The complete catalog — every part we stock, spec, and install, in

@@ -10,6 +10,7 @@ import {
   getCategories,
 } from "@/lib/configurator/queries";
 import { decodeListCode } from "@/lib/configurator/list-code";
+import { BUILDER_INTRO } from "@/lib/configurator/category-copy";
 import { Builder } from "@/components/configurator/builder";
 import { CtaBand } from "@/components/sections/cta-band";
 
@@ -71,7 +72,7 @@ export default async function ConfiguratorPage({
       <header className="mb-10 max-w-2xl">
         <span className="label-spaced text-gold">Rig configurator</span>
         <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight md:text-6xl">
-          Spec your rig, part by part.
+          Spec your sim racing rig, part by part.
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
           Pick components and we&rsquo;ll flag what doesn&rsquo;t fit —
@@ -85,6 +86,19 @@ export default async function ConfiguratorPage({
         initialProductIds={initialProductIds}
         addProductId={add}
       />
+
+      {/* How-it-works prose — single source in lib/configurator/category-copy.ts. */}
+      <section className="mt-16 max-w-3xl border-t border-border/60 pt-10">
+        <span className="label-spaced text-gold">How it works</span>
+        <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight md:text-3xl">
+          Compatibility-checked before checkout
+        </h2>
+        <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">
+          {BUILDER_INTRO.map((paragraph, i) => (
+            <p key={i}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
     </main>
     <CtaBand
       eyebrow="Skip the box pile"

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cache } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -32,8 +33,25 @@ import {
   getPriceHistory,
   toDailyBest,
 } from "@/lib/configurator/price-history";
+import {
+  lowercaseCategoryName,
+  productCategoryPhrase,
+} from "@/lib/configurator/category-copy";
 
 export const revalidate = 300;
+
+// Dedupe the product + offer fetches between generateMetadata and the page
+// render — both run in the same request, so each hits the DB once.
+const getProductBySlugCached = cache(getProductBySlug);
+const getOffersCached = cache(getOffers);
+
+/** Trim to ~max chars at a word boundary for meta descriptions. */
+function truncateAtWord(text: string, max = 155): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${cut.slice(0, lastSpace > 80 ? lastSpace : max).trimEnd()}…`;
+}
 
 export async function generateStaticParams() {
   const { getActiveProducts } = await import("@/lib/configurator/queries");
@@ -47,13 +65,26 @@ export async function generateMetadata({
   params: Promise<{ category: string; slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = await getProductBySlug(slug);
+  const product = await getProductBySlugCached(slug);
   if (!product) return {};
-  // Root layout template appends "| TrophySim".
-  const title = `${product.name} — Specs, Compatibility & Price`;
-  const description =
-    product.description ??
-    `${product.name}: specs, console compatibility, and pricing in the TrophySim sim racing parts catalog.`;
+  const offers = await getOffersCached(product.id);
+  // Brand + product + category phrase, e.g. "Fanatec CSL DD — Direct Drive
+  // Wheelbase Specs & Price". Root layout template appends "| TrophySim".
+  const phrase = productCategoryPhrase(
+    product.categoryId,
+    product.specs,
+    product.category.singular,
+  );
+  const title = `${product.name} — ${phrase} Specs & Price`;
+  const best = bestOfferOf(offers);
+  const priceCents = best?.priceCents ?? product.msrpCents;
+  const description = product.description
+    ? truncateAtWord(product.description)
+    : `${product.name} ${lowercaseCategoryName(phrase)}: full specs, console compatibility, reviews${
+        priceCents !== null
+          ? `, and prices from ${formatPrice(priceCents)}`
+          : ", and price history"
+      } in the TrophySim catalog.`;
   const url = canonical(`/parts/${product.categoryId}/${product.slug}`);
   return {
     title,
@@ -81,12 +112,12 @@ export default async function ProductPage({
   params: Promise<{ category: string; slug: string }>;
 }) {
   const { category: categoryId, slug } = await params;
-  const product = await getProductBySlug(slug);
+  const product = await getProductBySlugCached(slug);
   if (!product || product.categoryId !== categoryId || product.status !== "active") {
     notFound();
   }
   const [offers, categoryProducts, history, reviews] = await Promise.all([
-    getOffers(product.id),
+    getOffersCached(product.id),
     getActiveProductsWithOffers(categoryId),
     getPriceHistory(product.id, 90),
     getProductReviews(product.id),
@@ -152,6 +183,7 @@ export default async function ProductPage({
         dangerouslySetInnerHTML={jsonLdScript(
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
+            { name: "All Parts", path: "/parts" },
             { name: category.name, path: `/parts/${category.id}` },
             {
               name: product.name,
