@@ -1,4 +1,4 @@
-import { and, asc, eq, gte, isNull } from "drizzle-orm";
+import { and, asc, eq, gte, inArray, isNull } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { Resend } from "resend";
 import { db, schema } from "@/lib/db";
@@ -111,6 +111,86 @@ export function toDailyBest(points: PricePoint[]): DailyPrice[] {
   return [...byDay.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([day, priceCents]) => ({ day, priceCents }));
+}
+
+export type CombinedDailyPrice = {
+  day: string;
+  totalCents: number;
+  itemsCovered: number;
+};
+
+/**
+ * Combined best-price series for a whole parts list (PCPP-style build total).
+ * For each UTC day, a product's price is its best (lowest in-stock) point
+ * that day, carrying the last known price forward across gap days; a
+ * product's series starts at its first recorded point. `totalCents` sums the
+ * covered products; `itemsCovered` counts how many of the ids had data as of
+ * that day. Days are walked from the first to the last observed point, and
+ * only days with itemsCovered > 0 are emitted. One batched query; grouping
+ * happens in JS. Most of the catalog only has points from Aug 2026 on, so
+ * short series are expected.
+ */
+export async function getCombinedPriceHistory(
+  productIds: string[],
+  days = 90,
+): Promise<CombinedDailyPrice[]> {
+  const ids = [...new Set(productIds)];
+  if (ids.length === 0) return [];
+  const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+  const points = await db.query.pricePoints.findMany({
+    where: and(
+      inArray(schema.pricePoints.productId, ids),
+      gte(schema.pricePoints.capturedAt, since),
+    ),
+    orderBy: asc(schema.pricePoints.capturedAt),
+    columns: {
+      productId: true,
+      priceCents: true,
+      inStock: true,
+      capturedAt: true,
+    },
+  });
+
+  // productId -> (day -> best in-stock price that day)
+  const perProduct = new Map<string, Map<string, number>>();
+  const observedDays = new Set<string>();
+  for (const point of points) {
+    if (!point.inStock) continue;
+    const day = point.capturedAt.toISOString().slice(0, 10);
+    observedDays.add(day);
+    let byDay = perProduct.get(point.productId);
+    if (!byDay) {
+      byDay = new Map();
+      perProduct.set(point.productId, byDay);
+    }
+    const existing = byDay.get(day);
+    if (existing === undefined || point.priceCents < existing) {
+      byDay.set(day, point.priceCents);
+    }
+  }
+
+  const sortedDays = [...observedDays].sort();
+  if (sortedDays.length === 0) return [];
+  const first = Date.parse(`${sortedDays[0]}T00:00:00Z`);
+  const last = Date.parse(`${sortedDays[sortedDays.length - 1]}T00:00:00Z`);
+
+  const lastKnown = new Map<string, number>();
+  const result: CombinedDailyPrice[] = [];
+  for (let t = first; t <= last; t += 86_400_000) {
+    const day = new Date(t).toISOString().slice(0, 10);
+    let totalCents = 0;
+    let itemsCovered = 0;
+    for (const id of ids) {
+      const todays = perProduct.get(id)?.get(day);
+      if (todays !== undefined) lastKnown.set(id, todays);
+      const price = lastKnown.get(id);
+      if (price === undefined) continue;
+      totalCents += price;
+      itemsCovered++;
+    }
+    if (itemsCovered > 0) result.push({ day, totalCents, itemsCovered });
+  }
+  return result;
 }
 
 /* ------------------------------------------------------------------ */

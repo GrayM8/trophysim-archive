@@ -15,7 +15,14 @@ function labelDate(day: string): string {
  * classes; per-point native tooltips; the Low/High/Current row doubles as
  * the text form of the data.
  */
-export function PriceHistoryChart({ points }: { points: DailyPrice[] }) {
+export function PriceHistoryChart({
+  points,
+  caption,
+}: {
+  points: DailyPrice[];
+  /** Overrides the default footnote (e.g. "Build total, best price per day"). */
+  caption?: string;
+}) {
   if (points.length < 2) {
     const since = points[0] ? labelDate(points[0].day) : null;
     return (
@@ -108,7 +115,7 @@ export function PriceHistoryChart({ points }: { points: DailyPrice[] }) {
         <span>{labelDate(points[points.length - 1].day)}</span>
       </div>
       <p className="mt-3 text-xs text-muted-foreground/70">
-        Best available price per day (vendor offers, falling back to MSRP).
+        {caption ?? "Best available price per day (vendor offers, falling back to MSRP)."}
       </p>
     </div>
   );

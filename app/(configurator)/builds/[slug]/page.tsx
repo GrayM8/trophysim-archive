@@ -6,6 +6,8 @@ import { canonical } from "@/lib/seo";
 import { formatPrice } from "@/lib/configurator/format";
 import { getBuildBySlug, getCategories } from "@/lib/configurator/queries";
 import { getBuilderReviews } from "@/lib/configurator/build-reviews";
+import { getCombinedPriceHistory } from "@/lib/configurator/price-history";
+import { encodeListCode } from "@/lib/configurator/list-code";
 import { evaluateBuild } from "@/lib/configurator/rules";
 import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import type { Platform } from "@/lib/configurator/types";
@@ -18,6 +20,7 @@ import {
 } from "@/components/configurator/build-photos";
 import { VoteButton } from "@/components/configurator/vote-button";
 import { ReportButton } from "@/components/configurator/report-button";
+import { PriceHistoryChart } from "@/components/configurator/price-history-chart";
 import { getBuildComments } from "@/lib/configurator/queries";
 
 export const revalidate = 3600;
@@ -89,10 +92,22 @@ export default async function BuildPage({
   if (!shared) notFound();
   const { build, products, userName, userUsername, photos } = shared;
   const comments = build.publishedAt ? await getBuildComments(build.id) : [];
-  const builderReviews = await getBuilderReviews(
-    build.userId,
-    products.map((p) => p.id),
-  );
+  const [builderReviews, combinedHistory] = await Promise.all([
+    getBuilderReviews(
+      build.userId,
+      products.map((p) => p.id),
+    ),
+    getCombinedPriceHistory(products.map((p) => p.id)),
+  ]);
+  const combinedDaily = combinedHistory.map((d) => ({
+    day: d.day,
+    priceCents: d.totalCents,
+  }));
+  const trackedCount = combinedHistory.at(-1)?.itemsCovered ?? 0;
+  const listCode =
+    products.length > 0
+      ? encodeListCode(products.map((p) => ({ numId: p.numId })))
+      : null;
   const { verdicts, platforms } = evaluateBuild(products);
   const totalCents = products.reduce((sum, p) => sum + (p.msrpCents ?? 0), 0);
   const categoryOrder = new Map(categories.map((c) => [c.id, c.sortOrder]));
@@ -162,6 +177,17 @@ export default async function BuildPage({
         buildName={build.name ?? "Sim racing rig"}
       />
 
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
+        <h2 className="label-spaced text-gold">Parts list</h2>
+        {listCode && (
+          <Link
+            href={`/list/${listCode}`}
+            className="text-xs font-medium text-gold underline-offset-4 hover:underline"
+          >
+            Permalink
+          </Link>
+        )}
+      </div>
       <div className="divide-y divide-border/40 rounded-sm border border-border/70 bg-card">
         {sorted.map((p) => {
           const builderReview = builderReviews.get(p.id);
@@ -210,6 +236,22 @@ export default async function BuildPage({
             </li>
           ))}
         </ul>
+      )}
+
+      {combinedDaily.length >= 2 && (
+        <section className="mt-10">
+          <h2 className="label-spaced text-gold">Price history</h2>
+          <div className="mt-3">
+            <PriceHistoryChart
+              points={combinedDaily}
+              caption={
+                trackedCount < products.length
+                  ? `Build total, best price per day — tracking ${trackedCount} of ${products.length} parts.`
+                  : "Build total, best price per day (vendor offers, falling back to MSRP)."
+              }
+            />
+          </div>
+        </section>
       )}
 
       <div className="mt-8 flex flex-wrap gap-3">
