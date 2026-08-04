@@ -499,4 +499,50 @@ export async function getGuideBySlug(
   return row ? { ...row.guides, build: row.builds } : undefined;
 }
 
+/* ------------------------------------------------------------------ */
+/* Watchlist                                                          */
+/* ------------------------------------------------------------------ */
+
+export type WatchlistRow = {
+  alert: {
+    id: string;
+    thresholdCents: number;
+    createdAt: Date;
+    triggeredAt: Date | null;
+  };
+  product: ProductWithOffers;
+};
+
+/** Price alerts for one email (the watchlist page), newest first. */
+export async function getPriceAlertsForEmail(
+  email: string,
+): Promise<WatchlistRow[]> {
+  const alerts = await db
+    .select()
+    .from(schema.priceAlerts)
+    .where(eq(schema.priceAlerts.email, email))
+    .orderBy(desc(schema.priceAlerts.createdAt));
+  if (alerts.length === 0) return [];
+  const products = await attachOffersAndRatings(
+    await getProductsByIds([...new Set(alerts.map((a) => a.productId))]),
+  );
+  const byId = new Map(products.map((p) => [p.id, p]));
+  return alerts.flatMap((a) => {
+    const product = byId.get(a.productId);
+    return product
+      ? [
+          {
+            alert: {
+              id: a.id,
+              thresholdCents: a.thresholdCents,
+              createdAt: a.createdAt,
+              triggeredAt: a.triggeredAt,
+            },
+            product,
+          },
+        ]
+      : [];
+  });
+}
+
 export { formatPrice } from "./format";
