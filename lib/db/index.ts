@@ -10,9 +10,20 @@ import * as schema from "./schema";
  */
 const globalForDb = globalThis as unknown as { __trophyPool?: Pool };
 
+/**
+ * Pin sslmode=verify-full explicitly. pg currently treats "require" as an
+ * alias for verify-full but will downgrade it to weaker libpq semantics in
+ * pg v9 — declaring it locks in cert + hostname verification and silences
+ * the SECURITY WARNING the driver prints on every process start.
+ */
+function pinSslMode(url: string | undefined): string | undefined {
+  if (!url) return url;
+  return url.replace(/sslmode=(prefer|require|verify-ca)\b/, "sslmode=verify-full");
+}
+
 function createPool() {
   const pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
+    connectionString: pinSslMode(process.env.DATABASE_URL),
     max: 5,
   });
   attachDatabasePool(pool);
