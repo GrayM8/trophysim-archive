@@ -55,9 +55,12 @@ export async function submitContact(
   const listRaw = String(formData.get("list") ?? "")
     .trim()
     .slice(0, 512);
-  const listCode = /^1(\.[0-9a-zA-Z]{1,8}(-[0-9]{1,2})?)*$/.test(listRaw)
-    ? listRaw
-    : "";
+  // v2 codes are opaque base62 tokens; v1 legacy codes are dotted (kept
+  // so old links keep working).
+  const listCode =
+    /^(1(\.[0-9a-zA-Z]{1,8}(-[0-9]{1,2})?)*|[0-9a-zA-Z]{2,512})$/.test(listRaw)
+      ? listRaw
+      : "";
 
   const turnstileToken = String(formData.get("cf-turnstile-response") ?? "");
   const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
