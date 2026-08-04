@@ -12,9 +12,10 @@ import { Expand } from "@/components/motion/expand";
 
 /**
  * Owner controls on a build page: publish to / remove from the public
- * Completed Builds gallery. Admins can also unpublish (moderation). The
- * server actions re-verify ownership — this component only decides what to
- * show.
+ * Completed Builds gallery. Owner-only in the public UI — admin moderation
+ * lives in the admin portal (the server actions keep their admin capability).
+ * The server actions re-verify ownership — this component only decides what
+ * to show.
  */
 export function PublishBuild({
   slug,
@@ -36,8 +37,7 @@ export function PublishBuild({
   const [error, setError] = useState<string | null>(null);
 
   const isOwner = Boolean(session && ownerId && session.user.id === ownerId);
-  const isAdmin = session?.user.role === "admin";
-  if (!isOwner && !(isAdmin && isPublished)) return null;
+  if (!isOwner) return null;
 
   async function handleUnpublish() {
     setPending(true);
@@ -76,9 +76,7 @@ export function PublishBuild({
       <div className="mt-8 rounded-sm border border-gold/40 bg-gold/5 px-5 py-4">
         <p className="inline-flex items-center gap-2 text-sm text-foreground/90">
           <CheckCircle2 className="size-4 text-gold" />
-          {isOwner
-            ? "This build is live in Completed Builds."
-            : "Published build (admin view)."}
+          This build is live in Completed Builds.
         </p>
         <button
           type="button"

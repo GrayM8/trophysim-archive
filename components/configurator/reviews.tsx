@@ -59,7 +59,6 @@ export function ReviewsSection({
   const myReview = session
     ? reviews.find((r) => r.userId === session.user.id)
     : undefined;
-  const isAdmin = session?.user.role === "admin";
 
   const [rating, setRating] = useState(myReview?.rating ?? 0);
   const [hovered, setHovered] = useState(0);
@@ -199,9 +198,9 @@ export function ReviewsSection({
       ) : (
         <ul className="divide-y divide-border/40 rounded-sm border border-border/70 bg-card">
           {reviews.map((review) => {
-            const canDelete =
-              session &&
-              (review.userId === session.user.id || isAdmin);
+            // Author only — admin moderation lives in /admin/reports (the
+            // server action still permits admins).
+            const canDelete = session && review.userId === session.user.id;
             return (
               <li key={review.id} className="px-5 py-4">
                 <div className="flex items-center justify-between gap-3">

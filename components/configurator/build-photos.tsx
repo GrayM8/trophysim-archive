@@ -54,7 +54,11 @@ export function BuildPhotoGallery({
   );
 }
 
-/** Owner-only photo manager: upload (client → Blob) + delete. */
+/**
+ * Owner-only photo manager: upload (client → Blob) + delete. Admin photo
+ * moderation lives in the admin portal — the removeBuildPhoto action keeps
+ * its admin capability, but no admin controls render on the public page.
+ */
 export function BuildPhotosManager({
   slug,
   buildId,
@@ -74,8 +78,7 @@ export function BuildPhotosManager({
   const [error, setError] = useState<string | null>(null);
 
   const isOwner = Boolean(session && ownerId && session.user.id === ownerId);
-  const isAdmin = session?.user.role === "admin";
-  if (!isOwner && !(isAdmin && photos.length > 0)) return null;
+  if (!isOwner) return null;
 
   async function handleFiles(e: React.ChangeEvent<HTMLInputElement>) {
     const files = [...(e.target.files ?? [])];

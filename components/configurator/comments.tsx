@@ -31,7 +31,6 @@ export function BuildComments({
   const [error, setError] = useState<string | null>(null);
   const [replyingTo, setReplyingTo] = useState<string | null>(null);
 
-  const isAdmin = session?.user.role === "admin";
   const isOwner = Boolean(session && buildOwnerId === session.user.id);
 
   const { topLevel, repliesByParent } = useMemo(() => {
@@ -74,9 +73,11 @@ export function BuildComments({
     if (result.ok) router.refresh();
   }
 
+  // Author or build owner only — admin moderation lives in /admin/reports
+  // (the server action still permits admins).
   function canDelete(comment: CommentWithUser): boolean {
     return Boolean(
-      session && (comment.userId === session.user.id || isOwner || isAdmin),
+      session && (comment.userId === session.user.id || isOwner),
     );
   }
 

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Pencil } from "lucide-react";
+import { ArrowRight, Pencil, Star } from "lucide-react";
 import { canonical } from "@/lib/seo";
 import { formatPrice } from "@/lib/configurator/format";
 import { getBuildBySlug, getCategories } from "@/lib/configurator/queries";
+import { getBuilderReviews } from "@/lib/configurator/build-reviews";
 import { evaluateBuild } from "@/lib/configurator/rules";
 import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import type { Platform } from "@/lib/configurator/types";
@@ -19,6 +20,28 @@ import { ReportButton } from "@/components/configurator/report-button";
 import { getBuildComments } from "@/lib/configurator/queries";
 
 export const revalidate = 3600;
+
+/** Static gold star row — mirrors the Stars pattern in components/configurator/reviews.tsx. */
+function BuilderStars({ value }: { value: number }) {
+  return (
+    <span
+      className="inline-flex items-center gap-0.5"
+      role="img"
+      aria-label={`${value.toFixed(1)} out of 5 stars`}
+    >
+      {[1, 2, 3, 4, 5].map((i) => (
+        <Star
+          key={i}
+          className={`size-3.5 ${
+            i <= Math.round(value)
+              ? "fill-gold stroke-gold"
+              : "stroke-muted-foreground/40"
+          }`}
+        />
+      ))}
+    </span>
+  );
+}
 
 export async function generateMetadata({
   params,
@@ -65,6 +88,10 @@ export default async function BuildPage({
   if (!shared) notFound();
   const { build, products, userName, userUsername, photos } = shared;
   const comments = build.publishedAt ? await getBuildComments(build.id) : [];
+  const builderReviews = await getBuilderReviews(
+    build.userId,
+    products.map((p) => p.id),
+  );
   const { verdicts, platforms } = evaluateBuild(products);
   const totalCents = products.reduce((sum, p) => sum + (p.msrpCents ?? 0), 0);
   const categoryOrder = new Map(categories.map((c) => [c.id, c.sortOrder]));
@@ -135,24 +162,42 @@ export default async function BuildPage({
       />
 
       <div className="divide-y divide-border/40 rounded-sm border border-border/70 bg-card">
-        {sorted.map((p) => (
-          <div key={p.id} className="flex items-center justify-between gap-3 px-5 py-3">
-            <div className="min-w-0">
-              <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
-                {p.category.singular}
-              </p>
-              <Link
-                href={`/parts/${p.categoryId}/${p.slug}`}
-                className="block truncate text-sm font-medium hover:text-gold"
-              >
-                {p.name}
-              </Link>
+        {sorted.map((p) => {
+          const builderReview = builderReviews.get(p.id);
+          return (
+            <div key={p.id} className="px-5 py-3">
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                    {p.category.singular}
+                  </p>
+                  <Link
+                    href={`/parts/${p.categoryId}/${p.slug}`}
+                    className="block truncate text-sm font-medium hover:text-gold"
+                  >
+                    {p.name}
+                  </Link>
+                </div>
+                <span className="shrink-0 text-sm font-medium">
+                  {formatPrice(p.msrpCents)}
+                </span>
+              </div>
+              {builderReview && (
+                <div className="mt-3 rounded-sm border border-gold/30 bg-gold/5 px-4 py-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-gold">
+                      Builder&rsquo;s review
+                    </span>
+                    <BuilderStars value={builderReview.rating} />
+                  </div>
+                  <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-foreground/90">
+                    {builderReview.body}
+                  </p>
+                </div>
+              )}
             </div>
-            <span className="shrink-0 text-sm font-medium">
-              {formatPrice(p.msrpCents)}
-            </span>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {verdicts.length > 0 && (
