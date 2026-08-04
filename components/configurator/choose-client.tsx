@@ -4,7 +4,14 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, Plus, Search, SlidersHorizontal, Star } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowLeftRight,
+  Plus,
+  Search,
+  SlidersHorizontal,
+  Star,
+} from "lucide-react";
 import type { Category } from "@/lib/db/schema";
 import type {
   ProductWithOffers,
@@ -389,7 +396,15 @@ export function ChooseClient({
             <table className="w-full min-w-[720px] text-sm">
               <thead>
                 <tr className="border-b border-border/60 text-left">
-                  <Th className="w-8"> </Th>
+                  <Th className="w-px whitespace-nowrap text-center">
+                    <span
+                      className="inline-flex items-center gap-1.5"
+                      title="Select 2–4 parts to compare side by side"
+                    >
+                      <ArrowLeftRight className="size-3" />
+                      Compare
+                    </span>
+                  </Th>
                   <Th>Product</Th>
                   {columns.map((field) => (
                     <Th key={field.key}>{field.label}</Th>
@@ -403,14 +418,21 @@ export function ChooseClient({
               <tbody className="divide-y divide-border/40">
                 {filtered.map((p) => (
                   <tr key={p.id} className="transition-colors hover:bg-gold/5">
-                    <td className="px-3 py-2.5">
+                    <td className="px-3 py-2.5 text-center">
                       <input
                         type="checkbox"
                         checked={compareSel.has(p.slug)}
                         disabled={!compareSel.has(p.slug) && compareSel.size >= 4}
                         onChange={() => toggleCompare(p.slug)}
-                        aria-label={`Compare ${p.name}`}
-                        className="size-4 accent-gold"
+                        aria-label={`Add ${p.name} to comparison`}
+                        title={
+                          compareSel.has(p.slug)
+                            ? "Remove from comparison"
+                            : compareSel.size >= 4
+                              ? "Comparison is full — 4 parts max"
+                              : "Add to comparison"
+                        }
+                        className="size-4 cursor-pointer accent-gold disabled:cursor-not-allowed disabled:opacity-40"
                       />
                     </td>
                     <td className="px-4 py-2.5">
