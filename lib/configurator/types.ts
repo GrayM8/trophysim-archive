@@ -44,4 +44,9 @@ export type Verdict = {
   message: string;
   /** Product ids involved, for highlighting the offending slots. */
   productIds: string[];
+  /**
+   * When the message names a catalog product (e.g. a suggested adapter),
+   * renderers link that name to its product page.
+   */
+  suggestion?: { name: string; categoryId: string; slug: string };
 };

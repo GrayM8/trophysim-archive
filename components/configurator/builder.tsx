@@ -23,6 +23,7 @@ import type { ProductWithOffers } from "@/lib/configurator/queries";
 import type { Platform, Verdict } from "@/lib/configurator/types";
 import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import { evaluateBuild } from "@/lib/configurator/rules";
+import { VerdictMessage } from "@/components/configurator/verdict-message";
 import { formatPrice } from "@/lib/configurator/format";
 import { saveBuild } from "@/lib/configurator/actions";
 import { track } from "@/lib/analytics";
@@ -477,7 +478,7 @@ export function Builder({
                           : "text-muted-foreground"
                     }
                   >
-                    {v.message}
+                    <VerdictMessage verdict={v} />
                   </span>
                 </li>
               ))}

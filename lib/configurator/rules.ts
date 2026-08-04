@@ -93,6 +93,11 @@ function findAdapter(
   return pool?.find((p) => p.categoryId === "adapter" && match(p));
 }
 
+/** Suggestion payload so renderers can link the adapter's name in the message. */
+function suggest(p: Product): Verdict["suggestion"] {
+  return { name: p.name, categoryId: p.categoryId, slug: p.slug };
+}
+
 type Rule = (ctx: BuildContext) => Verdict[];
 
 /* ------------------------------------------------------------------ */
@@ -119,6 +124,7 @@ const wheelEcosystemMatch: Rule = (ctx) => {
           rule: "universal-wheel-hub",
           message: `${wheel.name} mounts on ${base.name} via ${hubInBuild.name}.`,
           productIds: [wheel.id, base.id, hubInBuild.id],
+          suggestion: suggest(hubInBuild),
         },
       ];
     }
@@ -133,6 +139,7 @@ const wheelEcosystemMatch: Rule = (ctx) => {
           ? `${wheel.name} uses a universal bolt pattern — add ${hubAvailable.name} (Adapters & Hubs) to mount it on ${base.name}.`
           : `${wheel.name} uses a universal bolt pattern — it needs a ${ecoName(baseEco)}-compatible hub to mount on ${base.name}.`,
         productIds: [wheel.id, base.id],
+        ...(hubAvailable ? { suggestion: suggest(hubAvailable) } : {}),
       },
     ];
   }
@@ -149,6 +156,7 @@ const wheelEcosystemMatch: Rule = (ctx) => {
         rule: "ecosystem-match",
         message: `${wheel.name} connects to ${base.name} via ${adapterInBuild.name}.`,
         productIds: [wheel.id, base.id, adapterInBuild.id],
+        suggestion: suggest(adapterInBuild),
       },
     ];
   }
@@ -163,6 +171,7 @@ const wheelEcosystemMatch: Rule = (ctx) => {
         rule: "ecosystem-match",
         message: `${wheel.name} (${ecoName(wheelEco)}) doesn't natively attach to ${base.name} — add ${adapterAvailable.name} (Adapters & Hubs) to make them work together.`,
         productIds: [wheel.id, base.id],
+        suggestion: suggest(adapterAvailable),
       },
     ];
   }
@@ -248,6 +257,7 @@ const peripheralConnection: Rule = (ctx) => {
         rule: "peripheral-ecosystem",
         message: `${item.name} runs over USB via ${usbInBuild.name}.`,
         productIds: [item.id, usbInBuild.id],
+        suggestion: suggest(usbInBuild),
       });
       continue;
     }
@@ -264,6 +274,7 @@ const peripheralConnection: Rule = (ctx) => {
           ? `${item.name} connects through a ${ecoName(itemEco)} wheelbase — or add ${usbAvailable.name} (Adapters & Hubs) to run it over USB.`
           : `${item.name} connects through a ${ecoName(itemEco)} wheelbase, not USB — it won't work standalone.`,
         productIds: [item.id],
+        ...(usbAvailable ? { suggestion: suggest(usbAvailable) } : {}),
       });
       continue;
     }
@@ -275,6 +286,7 @@ const peripheralConnection: Rule = (ctx) => {
             rule: "peripheral-ecosystem",
             message: `${item.name} plugs into a ${ecoName(itemEco)} wheelbase, not the ${base.name} — add ${usbAvailable.name} (Adapters & Hubs) to run it over USB instead.`,
             productIds: [item.id, base.id],
+            suggestion: suggest(usbAvailable),
           }
         : {
             level: "incompatible",

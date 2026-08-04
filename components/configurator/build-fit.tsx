@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type { ProductWithRefs } from "@/lib/configurator/queries";
 import { evaluateBuild } from "@/lib/configurator/rules";
+import { VerdictMessage } from "@/components/configurator/verdict-message";
 import { fetchBuildProducts } from "@/lib/configurator/actions";
 import { track } from "@/lib/analytics";
 import {
@@ -124,7 +125,7 @@ export function BuildFit({
                     : "text-muted-foreground"
                 }
               >
-                {v.message}
+                <VerdictMessage verdict={v} />
               </span>
             </li>
           ))}

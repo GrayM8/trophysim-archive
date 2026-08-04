@@ -10,6 +10,7 @@ import { evaluateBuild } from "@/lib/configurator/rules";
 import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import type { Platform } from "@/lib/configurator/types";
 import { PublishBuild } from "@/components/configurator/publish-build";
+import { VerdictMessage } from "@/components/configurator/verdict-message";
 import { BuildComments } from "@/components/configurator/comments";
 import {
   BuildPhotoGallery,
@@ -205,7 +206,7 @@ export default async function BuildPage({
           {verdicts.map((v, i) => (
             <li key={i}>
               {v.level === "incompatible" ? "⛔" : v.level === "warning" ? "⚠️" : "ℹ️"}{" "}
-              {v.message}
+              <VerdictMessage verdict={v} />
             </li>
           ))}
         </ul>
