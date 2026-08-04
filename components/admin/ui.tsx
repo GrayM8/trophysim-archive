@@ -58,6 +58,40 @@ export function Field({
   );
 }
 
+/**
+ * Table-style form row: label left, input right (per Gray — faster to fill
+ * than stacked fields). Stack collapses on small screens.
+ */
+export function RowField({
+  label,
+  htmlFor,
+  error,
+  help,
+  children,
+}: {
+  label: string;
+  htmlFor?: string;
+  error?: string;
+  help?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="grid gap-1.5 border-b border-border/40 py-3 last:border-0 sm:grid-cols-[170px_1fr] sm:gap-4">
+      <Label
+        htmlFor={htmlFor}
+        className="label-spaced text-muted-foreground sm:pt-2.5"
+      >
+        {label}
+      </Label>
+      <div className="max-w-xl space-y-1.5">
+        {children}
+        {help && <FieldHelp>{help}</FieldHelp>}
+        {error && <FieldError>{error}</FieldError>}
+      </div>
+    </div>
+  );
+}
+
 export function FieldHelp({ children }: { children: React.ReactNode }) {
   return <p className="text-xs text-muted-foreground">{children}</p>;
 }

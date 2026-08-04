@@ -27,25 +27,10 @@ export default async function AdminProductsPage({
 
   return (
     <div className="space-y-10">
-      <section className="space-y-3">
-        <p className="label-spaced text-gold">New product</p>
-        <div className="flex flex-wrap gap-2">
-          {categories.map((c) => (
-            <Link
-              key={c.id}
-              href={`/admin/products/new?category=${c.id}`}
-              className={smallButtonClasses}
-            >
-              + {c.singular}
-            </Link>
-          ))}
-        </div>
-      </section>
-
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="label-spaced text-gold">Products</p>
+            <p className="label-spaced text-gold">Catalog</p>
             <p className="mt-1 text-sm text-muted-foreground">
               {products.length} {products.length === 1 ? "product" : "products"}
               {categoryFilter ? " in this category" : " across all categories"} — all
@@ -132,8 +117,8 @@ export default async function AdminProductsPage({
                     colSpan={6}
                     className="px-4 py-12 text-center text-muted-foreground"
                   >
-                    No products yet. Use a New-product button above to add the first
-                    one.
+                    No products yet. Use the New Product menu in the admin bar
+                    to add the first one.
                   </td>
                 </tr>
               )}

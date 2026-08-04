@@ -1,13 +1,43 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { BookOpen, Package, ShieldCheck, Tag } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  BookOpen,
+  ChevronDown,
+  Package,
+  Plus,
+  ShieldCheck,
+  Tag,
+} from "lucide-react";
+import type { Category } from "@/lib/db/schema";
+import { CATEGORY_ICONS } from "@/components/configurator/product-thumb";
 import { SignOutButton } from "@/components/admin/sign-out-button";
 
 /** Slim sticky admin bar — same aesthetic as the configurator sub-nav. */
-export function AdminBar({ email }: { email: string }) {
+export function AdminBar({
+  email,
+  categories,
+}: {
+  email: string;
+  categories: Category[];
+}) {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function onClick(e: MouseEvent) {
+      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
+    }
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, [open]);
+
   const tabClass = (active: boolean) =>
     `inline-flex h-full items-center gap-1.5 border-b-2 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
       active
@@ -15,23 +45,43 @@ export function AdminBar({ email }: { email: string }) {
         : "border-transparent text-muted-foreground hover:text-foreground"
     }`;
 
-  const productsActive =
-    pathname === "/admin" || pathname.startsWith("/admin/products");
+  const catalogActive =
+    pathname === "/admin" ||
+    (pathname.startsWith("/admin/products") &&
+      !pathname.startsWith("/admin/products/new"));
+  const newActive = pathname.startsWith("/admin/products/new");
   const brandsActive = pathname.startsWith("/admin/brands");
   const guidesActive = pathname.startsWith("/admin/guides");
 
   return (
-    <div className="sticky top-16 z-30 border-b border-border/60 bg-background/95 backdrop-blur">
+    <div
+      ref={wrapRef}
+      className="sticky top-16 z-30 border-b border-border/60 bg-background/95 backdrop-blur"
+    >
       <div className="mx-auto flex h-11 w-full max-w-6xl items-center gap-6 px-6">
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-gold">
           <ShieldCheck className="size-3.5" />
           Admin
         </span>
 
-        <Link href="/admin" className={tabClass(productsActive)}>
+        <Link href="/admin" className={tabClass(catalogActive)}>
           <Package className="size-3.5" />
-          Products
+          Catalog
         </Link>
+
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          className={tabClass(newActive)}
+        >
+          <Plus className="size-3.5" />
+          New Product
+          <ChevronDown
+            className={`size-3.5 transition-transform ${open ? "rotate-180" : ""}`}
+          />
+        </button>
+
         <Link href="/admin/brands" className={tabClass(brandsActive)}>
           <Tag className="size-3.5" />
           Brands
@@ -48,6 +98,49 @@ export function AdminBar({ email }: { email: string }) {
           <SignOutButton />
         </div>
       </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-x-0 top-full overflow-hidden border-b border-border bg-popover shadow-lg"
+          >
+            <div className="mx-auto grid w-full max-w-6xl grid-cols-3 gap-2 px-6 py-4 sm:grid-cols-4 lg:grid-cols-6">
+              {categories.map((category) => {
+                const Icon = CATEGORY_ICONS[category.id] ?? Package;
+                return (
+                  <Link
+                    key={category.id}
+                    href={`/admin/products/new?category=${category.id}`}
+                    onClick={() => setOpen(false)}
+                    className="group rounded-sm border border-border/60 bg-card p-2.5 transition-colors hover:border-gold/60"
+                  >
+                    <span className="flex h-12 items-center justify-center overflow-hidden rounded-sm bg-muted/50 text-muted-foreground/50">
+                      {category.imageUrl ? (
+                        <Image
+                          src={category.imageUrl}
+                          alt=""
+                          width={120}
+                          height={48}
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <Icon className="size-5" />
+                      )}
+                    </span>
+                    <span className="mt-1.5 block truncate text-xs font-medium group-hover:text-gold">
+                      + {category.singular}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

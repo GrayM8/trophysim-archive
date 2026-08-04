@@ -18,10 +18,8 @@ import {
   arr,
   checkLabelClasses,
   ErrorBanner,
-  Field,
-  FieldError,
-  FieldHelp,
   primaryButtonClasses,
+  RowField,
   selectClasses,
   str,
   SuccessBanner,
@@ -70,27 +68,25 @@ export function ProductForm({
         <input type="hidden" name="productId" value={product?.id ?? ""} />
       )}
 
-      <div className="grid gap-5 md:grid-cols-2">
-        <Field label="Name" htmlFor="name" error={err.name}>
+      <fieldset className="rounded-sm border border-border/70 bg-card px-5 py-1">
+        <legend className="label-spaced px-2 text-gold">Product</legend>
+        <RowField label="Name" htmlFor="name" error={err.name}>
           <Input
             id="name"
             name="name"
             defaultValue={str(current.name)}
             placeholder="Gran Turismo DD Pro"
           />
-        </Field>
-        <Field label="Slug" htmlFor="slug" error={err.slug} help="kebab-case, unique">
+        </RowField>
+        <RowField label="Slug" htmlFor="slug" error={err.slug} help="kebab-case, unique">
           <Input
             id="slug"
             name="slug"
             defaultValue={str(current.slug)}
             placeholder="gran-turismo-dd-pro"
           />
-        </Field>
-      </div>
-
-      <div className="grid gap-5 md:grid-cols-3">
-        <Field label="Brand" htmlFor="brandId" error={err.brandId}>
+        </RowField>
+        <RowField label="Brand" htmlFor="brandId" error={err.brandId}>
           <select
             id="brandId"
             name="brandId"
@@ -106,11 +102,11 @@ export function ProductForm({
               </option>
             ))}
           </select>
-        </Field>
-        <Field
+        </RowField>
+        <RowField
           label="Category"
           htmlFor="category-display"
-          help={mode === "create" ? "Set by the New-product link." : "Fixed after creation."}
+          help={mode === "create" ? "Set by the New Product menu." : "Fixed after creation."}
         >
           <div
             id="category-display"
@@ -118,8 +114,8 @@ export function ProductForm({
           >
             {category.singular}
           </div>
-        </Field>
-        <Field label="Status" htmlFor="status" error={err.status}>
+        </RowField>
+        <RowField label="Status" htmlFor="status" error={err.status}>
           <select
             id="status"
             name="status"
@@ -132,11 +128,8 @@ export function ProductForm({
               </option>
             ))}
           </select>
-        </Field>
-      </div>
-
-      <div className="grid gap-5 md:grid-cols-2">
-        <Field label="MSRP" htmlFor="msrp" error={err.msrp} help="Dollars — stored as cents.">
+        </RowField>
+        <RowField label="MSRP" htmlFor="msrp" error={err.msrp} help="Dollars — stored as cents.">
           <div className="relative">
             <span className="pointer-events-none absolute inset-y-0 left-2.5 flex items-center text-xs text-muted-foreground">
               $
@@ -152,64 +145,58 @@ export function ProductForm({
               placeholder="599.99"
             />
           </div>
-        </Field>
-        <Field label="Image URL" htmlFor="imageUrl" error={err.imageUrl}>
+        </RowField>
+        <RowField label="Image URL" htmlFor="imageUrl" error={err.imageUrl}>
           <Input
             id="imageUrl"
             name="imageUrl"
             defaultValue={str(current.imageUrl)}
             placeholder="https://…"
           />
-        </Field>
-      </div>
-
-      <Field label="Description" htmlFor="description" error={err.description}>
-        <Textarea
-          id="description"
-          name="description"
-          rows={5}
-          defaultValue={str(current.description)}
-        />
-      </Field>
-
-      <fieldset className="space-y-3">
-        <legend className="label-spaced text-muted-foreground">Platforms</legend>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {PLATFORM_VALUES.map((p) => (
-            <label key={p} className={checkLabelClasses}>
-              <input
-                type="checkbox"
-                name="platforms"
-                value={p}
-                defaultChecked={arr(current.platforms).includes(p)}
-                className="size-4 accent-gold"
-              />
-              {PLATFORM_LABELS[p]}
-            </label>
-          ))}
-        </div>
-        {err.platforms && <FieldError>{err.platforms}</FieldError>}
+        </RowField>
+        <RowField label="Description" htmlFor="description" error={err.description}>
+          <Textarea
+            id="description"
+            name="description"
+            rows={5}
+            defaultValue={str(current.description)}
+          />
+        </RowField>
+        <RowField label="Platforms" error={err.platforms}>
+          <div className="flex flex-wrap gap-2">
+            {PLATFORM_VALUES.map((p) => (
+              <label key={p} className={checkLabelClasses}>
+                <input
+                  type="checkbox"
+                  name="platforms"
+                  value={p}
+                  defaultChecked={arr(current.platforms).includes(p)}
+                  className="size-4 accent-gold"
+                />
+                {PLATFORM_LABELS[p]}
+              </label>
+            ))}
+          </div>
+        </RowField>
       </fieldset>
 
-      <fieldset className="space-y-5 rounded-sm border border-border/70 bg-card p-5">
+      <fieldset className="rounded-sm border border-border/70 bg-card px-5 py-1">
         <legend className="label-spaced px-2 text-gold">
           {category.singular} specs
         </legend>
         {category.specFields.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
+          <p className="py-3 text-sm text-muted-foreground">
             No spec fields defined for this category.
           </p>
         ) : (
-          <div className="grid gap-5 md:grid-cols-2">
-            {category.specFields.map((f) => (
-              <SpecInput
-                key={f.key}
-                field={f}
-                value={current[`spec_${f.key}`]}
-                error={err[`spec_${f.key}`]}
-              />
-            ))}
-          </div>
+          category.specFields.map((f) => (
+            <SpecInput
+              key={f.key}
+              field={f}
+              value={current[`spec_${f.key}`]}
+              error={err[`spec_${f.key}`]}
+            />
+          ))
         )}
       </fieldset>
 
@@ -245,9 +232,8 @@ function SpecInput({
 
   if (field.type === "multiselect") {
     return (
-      <fieldset className="space-y-2 md:col-span-2">
-        <legend className="label-spaced text-muted-foreground">{labelText}</legend>
-        <div className="mt-2 flex flex-wrap gap-2">
+      <RowField label={labelText} error={error} help={field.help}>
+        <div className="flex flex-wrap gap-2">
           {(field.options ?? []).map((opt) => (
             <label key={opt} className={checkLabelClasses}>
               <input
@@ -261,9 +247,7 @@ function SpecInput({
             </label>
           ))}
         </div>
-        {field.help && <FieldHelp>{field.help}</FieldHelp>}
-        {error && <FieldError>{error}</FieldError>}
-      </fieldset>
+      </RowField>
     );
   }
 
@@ -314,9 +298,9 @@ function SpecInput({
   }
 
   return (
-    <Field label={labelText} htmlFor={name} error={error} help={field.help}>
+    <RowField label={labelText} htmlFor={name} error={error} help={field.help}>
       {control}
-    </Field>
+    </RowField>
   );
 }
 
