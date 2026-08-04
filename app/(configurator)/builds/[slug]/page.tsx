@@ -12,7 +12,7 @@ import { evaluateBuild } from "@/lib/configurator/rules";
 import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import type { Platform } from "@/lib/configurator/types";
 import { PublishBuild } from "@/components/configurator/publish-build";
-import { VerdictMessage } from "@/components/configurator/verdict-message";
+import { CompatPanel } from "@/components/configurator/compat-panel";
 import { BuildComments } from "@/components/configurator/comments";
 import {
   BuildPhotoGallery,
@@ -227,16 +227,9 @@ export default async function BuildPage({
         })}
       </div>
 
-      {verdicts.length > 0 && (
-        <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
-          {verdicts.map((v, i) => (
-            <li key={i}>
-              {v.level === "incompatible" ? "⛔" : v.level === "warning" ? "⚠️" : "ℹ️"}{" "}
-              <VerdictMessage verdict={v} />
-            </li>
-          ))}
-        </ul>
-      )}
+      <div className="mt-6">
+        <CompatPanel verdicts={verdicts} platforms={platforms} />
+      </div>
 
       {combinedDaily.length >= 2 && (
         <section className="mt-10">

@@ -17,7 +17,7 @@ import type { Platform } from "@/lib/configurator/types";
 import { getCombinedPriceHistory } from "@/lib/configurator/price-history";
 import { PriceHistoryChart } from "@/components/configurator/price-history-chart";
 import { ProductThumb } from "@/components/configurator/product-thumb";
-import { VerdictMessage } from "@/components/configurator/verdict-message";
+import { CompatPanel } from "@/components/configurator/compat-panel";
 
 // Content-addressed pages are pure functions of the URL — same ISR window
 // as build permalinks.
@@ -232,16 +232,9 @@ export default async function ListPage({
         </section>
       )}
 
-      {verdicts.length > 0 && (
-        <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
-          {verdicts.map((v, i) => (
-            <li key={i}>
-              {v.level === "incompatible" ? "⛔" : v.level === "warning" ? "⚠️" : "ℹ️"}{" "}
-              <VerdictMessage verdict={v} />
-            </li>
-          ))}
-        </ul>
-      )}
+      <div className="mt-6">
+        <CompatPanel verdicts={verdicts} platforms={platforms} />
+      </div>
 
       <div className="mt-8 flex flex-wrap gap-3">
         <Link

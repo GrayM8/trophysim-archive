@@ -4,75 +4,38 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  AlertTriangle,
   ArrowRight,
   Check,
   History,
   PackageCheck,
   RotateCcw,
   Save,
-  CheckCircle2,
   ChevronDown,
   Copy,
   Download,
-  Info,
   Link2,
-  OctagonX,
   Plus,
   X,
 } from "lucide-react";
 import type { Category } from "@/lib/db/schema";
 import type { ProductWithOffers } from "@/lib/configurator/queries";
-import type { Platform, Verdict } from "@/lib/configurator/types";
-import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import { evaluateBuild } from "@/lib/configurator/rules";
-import { VerdictMessage } from "@/components/configurator/verdict-message";
+import { CompatPanel } from "@/components/configurator/compat-panel";
 import { encodeListCode } from "@/lib/configurator/list-code";
 import { site } from "@/lib/site";
 
 /** Canonical host for the spelled-out permalink display. */
 const SITE_HOST = site.url.replace(/^https?:\/\//, "");
 
-/* ------------------------------------------------------------------ */
-/* Local parts-list history (builder actions only)                    */
-/* ------------------------------------------------------------------ */
-
-type HistoryEntry = {
-  t: number;
-  a: "add" | "remove" | "restore" | "clear";
-  label: string;
-  /** Snapshot of the full list AFTER this action. */
-  ids: string[];
-};
-
-const HISTORY_KEY = "trophysim:build-history";
-const HISTORY_CAP = 50;
-
-function readHistory(): HistoryEntry[] {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(HISTORY_KEY) ?? "[]");
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function appendHistory(entry: Omit<HistoryEntry, "t">) {
-  try {
-    localStorage.setItem(
-      HISTORY_KEY,
-      JSON.stringify(
-        [{ t: Date.now(), ...entry }, ...readHistory()].slice(0, HISTORY_CAP),
-      ),
-    );
-  } catch {
-    // Storage full/blocked — history is best-effort.
-  }
-}
 import { formatPrice } from "@/lib/configurator/format";
 import { saveBuild } from "@/lib/configurator/actions";
 import { track } from "@/lib/analytics";
-import { readBuildIds, writeBuildIds } from "@/components/configurator/use-build";
+import {
+  readBuildHistory,
+  readBuildIds,
+  writeBuildIds,
+  type BuildHistoryEntry,
+} from "@/components/configurator/use-build";
 import { ProductThumb } from "@/components/configurator/product-thumb";
 import { OfferLink } from "@/components/configurator/offer-link";
 import { Expand } from "@/components/motion/expand";
@@ -124,7 +87,7 @@ export function Builder({
   const [exportFeedback, setExportFeedback] = useState<string | null>(null);
   const [confirmNew, setConfirmNew] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
-  const [historyEntries, setHistoryEntries] = useState<HistoryEntry[]>([]);
+  const [historyEntries, setHistoryEntries] = useState<BuildHistoryEntry[]>([]);
   const exportRef = useRef<HTMLDivElement>(null);
 
   // Auto-disarm the start-new confirm if the user walks away.
@@ -167,11 +130,6 @@ export function Builder({
               (id) => productById.get(id)?.categoryId !== product.categoryId,
             );
         base = [...kept, product.id];
-        appendHistory({
-          a: "add",
-          label: product.name,
-          ids: base,
-        });
         track("part_added", {
           category: product.categoryId,
           product_slug: product.slug,
@@ -213,21 +171,25 @@ export function Builder({
   );
   const listCode = useMemo(() => codeForIds(ids), [codeForIds, ids]);
 
-  function logHistory(a: HistoryEntry["a"], label: string, next: string[]) {
-    appendHistory({ a, label, ids: next });
-    if (historyOpen) setHistoryEntries(readHistory());
-  }
-
   function toggleHistory() {
     const next = !historyOpen;
     setHistoryOpen(next);
-    if (next) setHistoryEntries(readHistory());
+    if (next) setHistoryEntries(readBuildHistory());
   }
 
-  function restoreHistory(entry: HistoryEntry) {
+  function restoreHistory(entry: BuildHistoryEntry) {
     const valid = entry.ids.filter((id) => productById.has(id));
+    // Labeled write first — the persist effect's follow-up write is a no-op diff.
+    writeBuildIds(valid, "restore");
     setIds(valid);
-    logHistory("restore", `Restored a ${valid.length}-part version`, valid);
+    if (historyOpen) setHistoryEntries(readBuildHistory());
+  }
+
+  /** Render-time label for a history entry (survives product deletions). */
+  function historyLabel(entry: BuildHistoryEntry): string {
+    if (entry.a === "restore") return `Restored a ${entry.ids.length}-part version`;
+    if (entry.a === "clear") return "Cleared the list";
+    return entry.p ? (productById.get(entry.p)?.name ?? "a part") : "a part";
   }
 
   const selectedByCategory = useMemo(() => {
@@ -283,11 +245,6 @@ export function Builder({
       const product = productById.get(id);
       const next = ids.filter((x) => x !== id);
       setIds(next);
-      appendHistory({
-        a: "remove",
-        label: product?.name ?? "part",
-        ids: next,
-      });
       if (product) {
         track("part_removed", {
           category: product.categoryId,
@@ -391,10 +348,12 @@ export function Builder({
       return;
     }
     setConfirmNew(false);
+    // Labeled write first — the persist effect's follow-up write is a no-op diff.
+    writeBuildIds([], "clear");
     setIds([]);
     setSaved(null);
     setSaveError(null);
-    logHistory("clear", "Cleared the list", []);
+    if (historyOpen) setHistoryEntries(readBuildHistory());
   }
 
   function handleQuote() {
@@ -493,8 +452,6 @@ export function Builder({
     setTimeout(() => setExportFeedback(null), 2500);
   }
 
-  const issueCount = verdicts.filter((v) => v.level === "incompatible").length;
-  const warningCount = verdicts.filter((v) => v.level === "warning").length;
 
   return (
     <div className="space-y-6">
@@ -659,7 +616,7 @@ export function Builder({
                       : entry.a === "restore"
                         ? "↺"
                         : "×"}{" "}
-                  {entry.label}
+                  {historyLabel(entry)}
                 </span>
                 <span className="ml-auto flex items-center gap-3">
                   <Link
@@ -684,63 +641,15 @@ export function Builder({
 
       {/* Compatibility banner */}
       <Expand show={selected.length > 0}>
-        <div
-          className={`rounded-sm border px-4 py-3 text-sm ${
-            issueCount > 0
-              ? "border-destructive/40 bg-destructive/5"
-              : warningCount > 0
-                ? "border-amber/40 bg-amber/5"
-                : "border-gold/40 bg-gold/5"
-          }`}
-        >
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span className="inline-flex items-center gap-2 font-medium">
-              {issueCount > 0 ? (
-                <>
-                  <OctagonX className="size-4 text-destructive" />
-                  {issueCount} compatibility issue{issueCount > 1 ? "s" : ""}
-                </>
-              ) : warningCount > 0 ? (
-                <>
-                  <AlertTriangle className="size-4 text-amber" />
-                  Compatible, with {warningCount} warning{warningCount > 1 ? "s" : ""}
-                </>
-              ) : (
-                <>
-                  <CheckCircle2 className="size-4 text-gold" />
-                  No compatibility issues
-                </>
-              )}
-            </span>
-            <span className="text-muted-foreground">
-              Supports:{" "}
-              {platforms.map((p: Platform) => PLATFORM_LABELS[p]).join(" · ")}
-            </span>
+        <CompatPanel
+          verdicts={verdicts}
+          platforms={platforms}
+          extra={
             <span className="text-muted-foreground">
               {filledRequired.length}/{requiredCategories.length} core parts
             </span>
-          </div>
-          {verdicts.length > 0 && (
-            <ul className="mt-2 space-y-1.5 border-t border-border/40 pt-2">
-              {verdicts.map((v, i) => (
-                <li key={`${v.rule}-${i}`} className="flex items-start gap-2">
-                  <VerdictIcon level={v.level} />
-                  <span
-                    className={
-                      v.level === "incompatible"
-                        ? "text-destructive"
-                        : v.level === "warning"
-                          ? "text-foreground/90"
-                          : "text-muted-foreground"
-                    }
-                  >
-                    <VerdictMessage verdict={v} />
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+          }
+        />
       </Expand>
 
       {/* Build table */}
@@ -951,12 +860,3 @@ function ComponentRows({
   );
 }
 
-function VerdictIcon({ level }: { level: Verdict["level"] }) {
-  if (level === "incompatible") {
-    return <OctagonX className="mt-0.5 size-4 shrink-0 text-destructive" />;
-  }
-  if (level === "warning") {
-    return <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber" />;
-  }
-  return <Info className="mt-0.5 size-4 shrink-0 text-muted-foreground" />;
-}
