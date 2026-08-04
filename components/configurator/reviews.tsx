@@ -105,6 +105,13 @@ export function ReviewsSection({
           >
             Sign in
           </Link>{" "}
+          or{" "}
+          <Link
+            href="/signup"
+            className="font-medium text-gold underline underline-offset-4"
+          >
+            create an account
+          </Link>{" "}
           to review this part.
         </p>
       ) : showForm ? (

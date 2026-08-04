@@ -338,12 +338,12 @@ export default async function ProductPage({
             </h2>
             <Link
               href={`/parts/${category.id}`}
-              className="group relative text-xs uppercase tracking-[0.12em] text-gold"
+              className="group relative inline-block pb-1 text-xs uppercase tracking-[0.12em] text-gold"
             >
               View all
               <span
                 aria-hidden
-                className="absolute inset-x-0 -bottom-1 h-px origin-right scale-x-0 bg-gold transition-transform duration-300 ease-out group-hover:scale-x-100"
+                className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gold transition-transform duration-300 ease-out group-hover:scale-x-100"
               />
             </Link>
           </div>
