@@ -67,12 +67,80 @@ export function readBuildIds(): string[] {
   }
 }
 
-export function writeBuildIds(ids: string[]) {
+/**
+ * Write the build AND log the change to the local parts-list history.
+ * This is the single choke point every mutation flows through (choose
+ * tables, builder, deep links), so the history sees everything. Plain
+ * writes are auto-diffed into add/remove entries; pass `action` for
+ * bulk operations that deserve a single labeled entry.
+ */
+export function writeBuildIds(ids: string[], action?: "restore" | "clear") {
+  const prev = readBuildIds();
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
     window.dispatchEvent(new Event(CHANGE_EVENT));
   } catch {
     // Storage blocked/full — non-fatal.
+  }
+  if (action) {
+    appendHistoryEntries([{ a: action, ids: [...ids] }]);
+    return;
+  }
+  const prevSet = new Set(prev);
+  const nextSet = new Set(ids);
+  appendHistoryEntries([
+    ...prev
+      .filter((id) => !nextSet.has(id))
+      .map((id) => ({ a: "remove" as const, p: id, ids: [...ids] })),
+    ...ids
+      .filter((id) => !prevSet.has(id))
+      .map((id) => ({ a: "add" as const, p: id, ids: [...ids] })),
+  ]);
+}
+
+/* ------------------------------------------------------------------ */
+/* Parts-list history (local, best-effort)                            */
+/* ------------------------------------------------------------------ */
+
+export type BuildHistoryEntry = {
+  t: number;
+  a: "add" | "remove" | "restore" | "clear";
+  /** Product involved (add/remove only) — label resolved at render time. */
+  p?: string;
+  /** Snapshot of the full list AFTER this action. */
+  ids: string[];
+};
+
+const HISTORY_KEY = "trophysim-build-history-v2";
+const HISTORY_CAP = 50;
+
+export function readBuildHistory(): BuildHistoryEntry[] {
+  try {
+    const parsed = JSON.parse(
+      window.localStorage.getItem(HISTORY_KEY) ?? "[]",
+    );
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function appendHistoryEntries(entries: Omit<BuildHistoryEntry, "t">[]) {
+  if (entries.length === 0) return;
+  try {
+    const t = Date.now();
+    window.localStorage.setItem(
+      HISTORY_KEY,
+      JSON.stringify(
+        [
+          // Reverse so the chronologically-last entry renders first.
+          ...entries.map((e) => ({ t, ...e })).reverse(),
+          ...readBuildHistory(),
+        ].slice(0, HISTORY_CAP),
+      ),
+    );
+  } catch {
+    // Best-effort.
   }
 }
 
