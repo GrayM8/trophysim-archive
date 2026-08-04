@@ -24,6 +24,28 @@ export const site = {
     { href: "/about", label: "About" },
     { href: "/contact", label: "Get a quote" },
   ] as const,
+  // Grouped link columns for the footer. Same single-source rule as `nav`:
+  // edit here, not in the component.
+  footerNav: [
+    {
+      label: "Company",
+      links: [
+        { href: "/services", label: "Services" },
+        { href: "/about", label: "About" },
+        { href: "/contact", label: "Get a quote" },
+        { href: "/privacy", label: "Privacy" },
+      ],
+    },
+    {
+      label: "Configurator",
+      links: [
+        { href: "/builder", label: "Builder" },
+        { href: "/parts", label: "All parts" },
+        { href: "/guides", label: "Guides" },
+        { href: "/builds", label: "Completed builds" },
+      ],
+    },
+  ] as const,
   social: [
     { label: "Instagram", href: "https://www.instagram.com/trophysim", icon: "instagram" },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/trophy-sim-solutions/", icon: "linkedin" },
