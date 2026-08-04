@@ -150,6 +150,7 @@ export function Builder({
         category: product.categoryId,
         product_slug: product.slug,
         price_cents: product.msrpCents,
+        via: "deep-link",
       });
     }
     window.history.replaceState(null, "", "/builder");
