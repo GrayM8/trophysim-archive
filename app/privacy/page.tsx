@@ -71,10 +71,22 @@ export default function PrivacyPage() {
                 <p>
                   If you create an account, we store your{" "}
                   <strong>email address</strong>, <strong>name</strong>, a
-                  hashed password (or a Google sign-in link if you use it),
-                  your chosen <strong>public handle</strong>, and the content
-                  you post — saved builds, part reviews, comments, and build
-                  photos.
+                  hashed password (or, if you sign in with Google, the name
+                  and email address Google shares with us), your chosen{" "}
+                  <strong>public handle</strong>, and the content you post —
+                  saved builds, part reviews, comments, and build photos.
+                  Content you publish (builds, reviews, comments, photos) and
+                  your handle are <strong>publicly visible</strong> on the
+                  site alongside your display name.
+                </p>
+                <p>
+                  If you set a <strong>price watch</strong> on a part, we
+                  store the <strong>email address</strong> you provide (or
+                  your account email) and your <strong>target price</strong>,
+                  used only to send you an alert when the price drops. Every
+                  alert email includes a one-click unsubscribe link, and
+                  signed-in users can remove watches on the Watchlist page at
+                  any time.
                 </p>
                 <p>
                   If you email us directly at{" "}
@@ -192,6 +204,36 @@ export default function PrivacyPage() {
                     .
                   </li>
                   <li>
+                    <strong>Neon</strong> — hosts the Postgres database that
+                    stores account, catalog, and configurator data (builds,
+                    reviews, comments, price watches) on our behalf. See{" "}
+                    <a
+                      href="https://neon.tech/privacy-policy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link"
+                    >
+                      Neon&rsquo;s privacy policy
+                    </a>
+                    .
+                  </li>
+                  <li>
+                    <strong>Cloudflare Turnstile</strong> — protects our forms
+                    from bots. When you submit a protected form, Cloudflare
+                    processes technical signals (such as your IP address and
+                    browser characteristics) to distinguish humans from
+                    automation. See{" "}
+                    <a
+                      href="https://www.cloudflare.com/privacypolicy/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link"
+                    >
+                      Cloudflare&rsquo;s privacy policy
+                    </a>
+                    .
+                  </li>
+                  <li>
                     <strong>Zoho Mail</strong> — hosts our{" "}
                     <code>@{site.domains.primary}</code> email accounts. If
                     you email us, your message and attachments are stored on
@@ -237,6 +279,12 @@ export default function PrivacyPage() {
                   privacy policies for specifics.
                 </p>
                 <p>
+                  Account data and the content you post are kept until you
+                  delete them or ask us to delete your account. Price watches
+                  are kept until you remove them, unsubscribe, or the alert
+                  fires and you don&rsquo;t renew it.
+                </p>
+                <p>
                   You can request that we delete your information at any time
                   — see Section 7.
                 </p>
@@ -245,10 +293,13 @@ export default function PrivacyPage() {
               <Section title="6. Cookies and tracking">
                 <p>
                   This site does <strong>not</strong> use advertising or
-                  tracking cookies. The only cookies we may set are strictly
-                  necessary for the site to function (for example, to
-                  remember your light/dark mode preference, which is stored in
-                  your browser&rsquo;s local storage and never sent to us).
+                  tracking cookies. The only cookies we set are strictly
+                  necessary for the site to function: a{" "}
+                  <strong>session cookie</strong> when you sign in to an
+                  account, and Cloudflare Turnstile&rsquo;s bot-protection
+                  cookie on protected forms. Preferences like light/dark mode
+                  and your in-progress builder parts list live in your
+                  browser&rsquo;s local storage and are never sent to us.
                 </p>
                 <p>
                   We do not use Google Analytics, Facebook Pixel, or any
