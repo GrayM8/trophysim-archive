@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import {
   Armchair,
@@ -41,7 +44,9 @@ export const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: st
 
 /**
  * Product image with a category-icon placeholder until real photography /
- * press shots are uploaded via the admin.
+ * press shots are uploaded via the admin. Also falls back to the icon at
+ * RUNTIME when the remote image fails to load (flaky CDN hosts like
+ * oss.conspit.com intermittently fail DNS and 500 the image optimizer).
  */
 export function ProductThumb({
   imageUrl,
@@ -54,13 +59,15 @@ export function ProductThumb({
   name: string;
   size?: number;
 }) {
-  if (imageUrl) {
+  const [failed, setFailed] = useState(false);
+  if (imageUrl && !failed) {
     return (
       <Image
         src={imageUrl}
         alt={name}
         width={size}
         height={size}
+        onError={() => setFailed(true)}
         className="shrink-0 rounded-sm border border-border/60 bg-white object-contain"
         style={{ width: size, height: size }}
       />
