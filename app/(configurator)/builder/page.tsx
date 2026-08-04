@@ -9,6 +9,7 @@ import {
   getBuildBySlug,
   getCategories,
 } from "@/lib/configurator/queries";
+import { decodeListCode } from "@/lib/configurator/list-code";
 import { Builder } from "@/components/configurator/builder";
 import { CtaBand } from "@/components/sections/cta-band";
 
@@ -27,9 +28,9 @@ export const metadata: Metadata = {
 export default async function ConfiguratorPage({
   searchParams,
 }: {
-  searchParams: Promise<{ add?: string; load?: string }>;
+  searchParams: Promise<{ add?: string; load?: string; list?: string }>;
 }) {
-  const { add, load } = await searchParams;
+  const { add, load, list } = await searchParams;
   const [categories, products] = await Promise.all([
     getCategories(),
     getActiveProductsWithOffers(),
@@ -40,6 +41,18 @@ export default async function ConfiguratorPage({
     const shared = await getBuildBySlug(load);
     if (shared) {
       initialProductIds = shared.build.items.map((i) => i.productId);
+    }
+  }
+  // Deterministic list URLs (?list=<code>) — decode to numIds, resolve
+  // against the already-fetched catalog. Unknown ids just drop out.
+  if (!initialProductIds && list) {
+    const decoded = decodeListCode(list);
+    if (decoded && decoded.items.length > 0) {
+      const byNum = new Map(products.map((p) => [p.numId, p.id]));
+      const ids = decoded.items
+        .map((i) => byNum.get(i.numId))
+        .filter((id): id is string => Boolean(id));
+      if (ids.length > 0) initialProductIds = ids;
     }
   }
 

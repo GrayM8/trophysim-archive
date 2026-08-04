@@ -7,6 +7,7 @@ import {
   AlertTriangle,
   ArrowRight,
   Check,
+  History,
   PackageCheck,
   RotateCcw,
   Save,
@@ -26,10 +27,46 @@ import type { Platform, Verdict } from "@/lib/configurator/types";
 import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import { evaluateBuild } from "@/lib/configurator/rules";
 import { VerdictMessage } from "@/components/configurator/verdict-message";
+import { encodeListCode } from "@/lib/configurator/list-code";
 import { site } from "@/lib/site";
 
 /** Canonical host for the spelled-out permalink display. */
 const SITE_HOST = site.url.replace(/^https?:\/\//, "");
+
+/* ------------------------------------------------------------------ */
+/* Local parts-list history (builder actions only)                    */
+/* ------------------------------------------------------------------ */
+
+type HistoryEntry = {
+  t: number;
+  a: "add" | "remove" | "restore" | "clear";
+  label: string;
+  /** Snapshot of the full list AFTER this action. */
+  ids: string[];
+};
+
+const HISTORY_KEY = "trophysim:build-history";
+const HISTORY_CAP = 50;
+
+function readHistory(): HistoryEntry[] {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(HISTORY_KEY) ?? "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function appendHistory(entry: HistoryEntry) {
+  try {
+    localStorage.setItem(
+      HISTORY_KEY,
+      JSON.stringify([entry, ...readHistory()].slice(0, HISTORY_CAP)),
+    );
+  } catch {
+    // Storage full/blocked — history is best-effort.
+  }
+}
 import { formatPrice } from "@/lib/configurator/format";
 import { saveBuild } from "@/lib/configurator/actions";
 import { track } from "@/lib/analytics";
@@ -84,6 +121,8 @@ export function Builder({
   const [exportOpen, setExportOpen] = useState(false);
   const [exportFeedback, setExportFeedback] = useState<string | null>(null);
   const [confirmNew, setConfirmNew] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [historyEntries, setHistoryEntries] = useState<HistoryEntry[]>([]);
   const exportRef = useRef<HTMLDivElement>(null);
 
   // Auto-disarm the start-new confirm if the user walks away.
@@ -106,12 +145,42 @@ export function Builder({
     return () => document.removeEventListener("mousedown", onClick);
   }, [exportOpen]);
 
-  /* Restore from localStorage (unless a shared build was loaded). */
+  /* Restore from localStorage (unless a shared build/list was loaded), then
+     apply a ?add= deep link on top — merged so the add sees the hydrated
+     list and its history snapshot is accurate. */
   useEffect(() => {
+    let base = initialProductIds ?? [];
     if (!initialProductIds) {
       const stored = readBuildIds().filter((id) => productById.has(id));
-      if (stored.length) setIds(stored);
+      if (stored.length) base = stored;
     }
+    if (addProductId && !addHandled.current) {
+      addHandled.current = true;
+      const product = productById.get(addProductId);
+      if (product && !base.includes(product.id)) {
+        const category = categories.find((c) => c.id === product.categoryId);
+        const kept = category?.multi
+          ? base
+          : base.filter(
+              (id) => productById.get(id)?.categoryId !== product.categoryId,
+            );
+        base = [...kept, product.id];
+        appendHistory({
+          t: Date.now(),
+          a: "add",
+          label: product.name,
+          ids: base,
+        });
+        track("part_added", {
+          category: product.categoryId,
+          product_slug: product.slug,
+          price_cents: product.msrpCents,
+          via: "deep-link",
+        });
+      }
+      window.history.replaceState(null, "", "/builder");
+    }
+    setIds(base);
     setHydrated(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -129,6 +198,36 @@ export function Builder({
         .filter((p): p is ProductWithOffers => Boolean(p)),
     [ids, productById],
   );
+
+  /** Deterministic /list code for any set of product ids. */
+  const codeForIds = useCallback(
+    (list: string[]) =>
+      encodeListCode(
+        list
+          .map((id) => productById.get(id))
+          .filter((p): p is ProductWithOffers => Boolean(p))
+          .map((p) => ({ numId: p.numId })),
+      ),
+    [productById],
+  );
+  const listCode = useMemo(() => codeForIds(ids), [codeForIds, ids]);
+
+  function logHistory(a: HistoryEntry["a"], label: string, next: string[]) {
+    appendHistory({ t: Date.now(), a, label, ids: next });
+    if (historyOpen) setHistoryEntries(readHistory());
+  }
+
+  function toggleHistory() {
+    const next = !historyOpen;
+    setHistoryOpen(next);
+    if (next) setHistoryEntries(readHistory());
+  }
+
+  function restoreHistory(entry: HistoryEntry) {
+    const valid = entry.ids.filter((id) => productById.has(id));
+    setIds(valid);
+    logHistory("restore", `Restored a ${valid.length}-part version`, valid);
+  }
 
   const selectedByCategory = useMemo(() => {
     const map = new Map<string, ProductWithOffers[]>();
@@ -181,7 +280,14 @@ export function Builder({
   const removeProduct = useCallback(
     (id: string) => {
       const product = productById.get(id);
-      setIds((prev) => prev.filter((x) => x !== id));
+      const next = ids.filter((x) => x !== id);
+      setIds(next);
+      appendHistory({
+        t: Date.now(),
+        a: "remove",
+        label: product?.name ?? "part",
+        ids: next,
+      });
       if (product) {
         track("part_removed", {
           category: product.categoryId,
@@ -189,32 +295,8 @@ export function Builder({
         });
       }
     },
-    [productById],
+    [ids, productById],
   );
-
-  /* Handle ?add= from product pages, once. */
-  useEffect(() => {
-    if (!addProductId || addHandled.current) return;
-    addHandled.current = true;
-    const product = productById.get(addProductId);
-    if (product) {
-      setIds((prev) => {
-        if (prev.includes(product.id)) return prev;
-        const category = categories.find((c) => c.id === product.categoryId);
-        const kept = category?.multi
-          ? prev
-          : prev.filter((id) => productById.get(id)?.categoryId !== product.categoryId);
-        return [...kept, product.id];
-      });
-      track("part_added", {
-        category: product.categoryId,
-        product_slug: product.slug,
-        price_cents: product.msrpCents,
-        via: "deep-link",
-      });
-    }
-    window.history.replaceState(null, "", "/builder");
-  }, [addProductId, productById, categories]);
 
   const { verdicts, platforms } = useMemo(
     () => evaluateBuild(selected, products),
@@ -291,12 +373,10 @@ export function Builder({
   }
 
   async function handleShare() {
-    const slug = await ensureSaved();
-    if (!slug) return;
-    track("build_saved", { slug, item_count: ids.length });
+    track("build_shared", { list: listCode, item_count: ids.length });
     try {
       await navigator.clipboard.writeText(
-        `${window.location.origin}/builds/${slug}`,
+        `${window.location.origin}/list/${listCode}`,
       );
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -314,13 +394,16 @@ export function Builder({
     setIds([]);
     setSaved(null);
     setSaveError(null);
+    logHistory("clear", "Cleared the list", []);
   }
 
-  async function handleQuote() {
-    const slug = await ensureSaved();
-    track("quote_requested", { slug, total_cents: totalCents });
-    const params = new URLSearchParams({ source: "configurator" });
-    if (slug) params.set("build", slug);
+  function handleQuote() {
+    track("quote_requested", { list: listCode, total_cents: totalCents });
+    const params = new URLSearchParams({
+      source: "configurator",
+      list: listCode,
+    });
+    if (savedSlug) params.set("build", savedSlug);
     router.push(`/contact?${params.toString()}`);
   }
 
@@ -501,36 +584,103 @@ export function Builder({
         {saveError && <p className="text-xs text-destructive">{saveError}</p>}
       </div>
 
-      {/* Permalink bar — the full URL, spelled out. */}
+      {/* Permalink bar — the deterministic list URL, spelled out live. */}
       <Expand show={selected.length > 0}>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-sm border border-border/60 bg-muted/30 px-3 py-2">
           <Link2 className="size-3.5 shrink-0 text-muted-foreground" />
-          {savedSlug ? (
-            <>
-              <Link
-                href={`/builds/${savedSlug}`}
-                className="font-mono text-xs text-foreground/90 underline-offset-4 hover:text-gold hover:underline"
-              >
-                {SITE_HOST}/builds/{savedSlug}
-              </Link>
-              <button
-                type="button"
-                onClick={handleShare}
-                className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-gold"
-              >
-                {copied ? <Check className="size-3 text-gold" /> : <Copy className="size-3" />}
-                {copied ? "Copied" : "Copy"}
-              </button>
-            </>
-          ) : (
-            <span className="text-xs text-muted-foreground">
-              {saved
-                ? "Edited since last save — Save again for a fresh permalink."
-                : "Unsaved parts list — Save to mint a permanent link."}
-            </span>
+          <Link
+            href={`/list/${listCode}`}
+            className="break-all font-mono text-xs text-foreground/90 underline-offset-4 hover:text-gold hover:underline"
+          >
+            {SITE_HOST}/list/{listCode}
+          </Link>
+          <button
+            type="button"
+            onClick={handleShare}
+            className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-gold"
+          >
+            {copied ? <Check className="size-3 text-gold" /> : <Copy className="size-3" />}
+            {copied ? "Copied" : "Copy"}
+          </button>
+          {savedSlug && (
+            <Link
+              href={`/builds/${savedSlug}`}
+              className="text-xs text-muted-foreground underline-offset-4 hover:text-gold hover:underline"
+            >
+              saved: /builds/{savedSlug}
+            </Link>
           )}
         </div>
       </Expand>
+
+      {/* Parts-list history — local log of adds/removes with restorable versions. */}
+      <div>
+        <button
+          type="button"
+          onClick={toggleHistory}
+          className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <History className="size-3.5" />
+          History
+          <ChevronDown
+            className={`size-3.5 transition-transform ${historyOpen ? "rotate-180" : ""}`}
+          />
+        </button>
+        <Expand show={historyOpen}>
+          <ul className="mt-2 space-y-1.5 rounded-sm border border-border/60 bg-card px-4 py-3">
+            {historyEntries.length === 0 && (
+              <li className="text-xs text-muted-foreground">
+                No changes logged yet — add or remove parts and they&rsquo;ll
+                show up here.
+              </li>
+            )}
+            {historyEntries.slice(0, 30).map((entry, i) => (
+              <li
+                key={`${entry.t}-${i}`}
+                className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs"
+              >
+                <span className="w-16 shrink-0 font-mono text-muted-foreground">
+                  {new Date(entry.t).toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
+                </span>
+                <span
+                  className={
+                    entry.a === "remove" || entry.a === "clear"
+                      ? "text-muted-foreground"
+                      : "text-foreground/90"
+                  }
+                >
+                  {entry.a === "add"
+                    ? "+"
+                    : entry.a === "remove"
+                      ? "−"
+                      : entry.a === "restore"
+                        ? "↺"
+                        : "×"}{" "}
+                  {entry.label}
+                </span>
+                <span className="ml-auto flex items-center gap-3">
+                  <Link
+                    href={`/list/${codeForIds(entry.ids)}`}
+                    className="text-muted-foreground underline-offset-4 transition-colors hover:text-gold hover:underline"
+                  >
+                    View
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => restoreHistory(entry)}
+                    className="text-muted-foreground underline-offset-4 transition-colors hover:text-gold hover:underline"
+                  >
+                    Restore
+                  </button>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Expand>
+      </div>
 
       {/* Compatibility banner */}
       <Expand show={selected.length > 0}>
