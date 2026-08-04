@@ -3,13 +3,18 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { eq, inArray } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { db, schema } from "@/lib/db";
 import type { Platform, SpecField, SpecValues } from "@/lib/configurator/types";
 import { recordPricePoint } from "@/lib/configurator/price-history";
+import {
+  deleteComment,
+  deleteReview,
+  unpublishBuild,
+} from "@/lib/configurator/actions";
 
 /* ------------------------------------------------------------------ */
 /* Shared action state (house pattern — see app/contact/actions.ts)   */
@@ -771,5 +776,95 @@ export async function createBrand(
   }
 
   revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/* ------------------------------------------------------------------ */
+/* Report moderation                                                  */
+/* ------------------------------------------------------------------ */
+
+export type ModerationResult = { ok: boolean; error?: string };
+
+/** Dismiss a report — deletes the report row, leaves the content up. */
+export async function dismissReport(reportId: string): Promise<ModerationResult> {
+  if (!(await isAdmin())) return notAuthorized();
+
+  const id = String(reportId ?? "");
+  if (!id) return { ok: false, error: "Report not found." };
+
+  try {
+    await db.delete(schema.reports).where(eq(schema.reports.id, id));
+  } catch (err) {
+    console.error("[configurator-admin] dismissReport failed:", err);
+    return { ok: false, error: "Something went wrong dismissing the report." };
+  }
+
+  revalidatePath("/admin/reports");
+  return { ok: true };
+}
+
+/**
+ * Act on a report: delete the reported comment/review (or unpublish the
+ * reported build) via the existing admin-capable actions, then clear every
+ * report pointing at that target — once the content is gone, sibling reports
+ * from other users are moot.
+ */
+export async function removeReportedContent(
+  reportId: string,
+): Promise<ModerationResult> {
+  if (!(await isAdmin())) return notAuthorized();
+
+  const report = await db.query.reports.findFirst({
+    where: eq(schema.reports.id, String(reportId ?? "")),
+  });
+  if (!report) return { ok: false, error: "Report not found." };
+
+  // The lib/configurator actions re-check the session themselves (admins
+  // pass) and revalidate the public pages the content lived on. A target
+  // that's already gone is fine — we just clear the stale report rows.
+  if (report.targetType === "comment") {
+    const exists = await db.query.comments.findFirst({
+      where: eq(schema.comments.id, report.targetId),
+      columns: { id: true },
+    });
+    if (exists) {
+      const result = await deleteComment(report.targetId);
+      if (!result.ok) return result;
+    }
+  } else if (report.targetType === "review") {
+    const exists = await db.query.reviews.findFirst({
+      where: eq(schema.reviews.id, report.targetId),
+      columns: { id: true },
+    });
+    if (exists) {
+      const result = await deleteReview(report.targetId);
+      if (!result.ok) return result;
+    }
+  } else {
+    const build = await db.query.builds.findFirst({
+      where: eq(schema.builds.id, report.targetId),
+      columns: { slug: true, publishedAt: true },
+    });
+    if (build && build.publishedAt) {
+      const result = await unpublishBuild(build.slug);
+      if (!result.ok) return result;
+    }
+  }
+
+  try {
+    await db
+      .delete(schema.reports)
+      .where(
+        and(
+          eq(schema.reports.targetType, report.targetType),
+          eq(schema.reports.targetId, report.targetId),
+        ),
+      );
+  } catch (err) {
+    console.error("[configurator-admin] removeReportedContent failed:", err);
+    return { ok: false, error: "Content handled, but clearing the report failed." };
+  }
+
+  revalidatePath("/admin/reports");
   return { ok: true };
 }

@@ -8,6 +8,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   BookOpen,
   ChevronDown,
+  Flag,
+  Images,
   Package,
   Plus,
   ShieldCheck,
@@ -52,6 +54,8 @@ export function AdminBar({
   const newActive = pathname.startsWith("/admin/products/new");
   const brandsActive = pathname.startsWith("/admin/brands");
   const guidesActive = pathname.startsWith("/admin/guides");
+  const galleryActive = pathname.startsWith("/admin/builds");
+  const reportsActive = pathname.startsWith("/admin/reports");
 
   return (
     <div
@@ -89,6 +93,14 @@ export function AdminBar({
         <Link href="/admin/guides" className={tabClass(guidesActive)}>
           <BookOpen className="size-3.5" />
           Guides
+        </Link>
+        <Link href="/admin/builds" className={tabClass(galleryActive)}>
+          <Images className="size-3.5" />
+          Gallery
+        </Link>
+        <Link href="/admin/reports" className={tabClass(reportsActive)}>
+          <Flag className="size-3.5" />
+          Reports
         </Link>
 
         <div className="ml-auto flex items-center gap-4">
