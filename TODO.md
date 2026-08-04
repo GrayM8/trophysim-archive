@@ -51,23 +51,27 @@ truth for what's done and what's pending. Check items off as they land.
       on **Vercel Blob** (Gray's provider call; store `trophysim-photos`,
       max 6/build, owner-gated uploads, admin delete). Photo moderation is
       manual: report button + owner/admin delete.
-- [ ] **Seed the first guides** — Gray/Mark/Dylan: build the three tier
-      builds (Trophy Premium / Max / Ultra) in the builder while signed in,
-      save each, then create guides from the slugs in `/admin/guides`.
+- [x] **Seed the first guides** — done Aug 2026 via `npm run db:seed-examples`
+      (idempotent): three tier guides (Trophy Premium / Max / Ultra, slugs
+      `trophy-*-build`) + three example gallery builds, all parts lists
+      verified compatible before insert. Founders: review/edit the copy in
+      `/admin/guides` whenever — the script won't overwrite `publishedAt`.
 
 - [ ] **Price history tracking** — infra built Aug 2026: `price_points`
       snapshots (on offer edits + nightly cron at `/api/cron/price-sync`,
       manual via `npm run price:snapshot`; first 70 points recorded),
       product-page chart + lowest-in-90d badge, price-drop email alerts with
-      unsubscribe. **Remaining:** Gray adds `CRON_SECRET` to Vercel env
-      (cron activates on next main deploy); affiliate feed adapters in
+      unsubscribe. `CRON_SECRET` is in Vercel prod env (cron activates on
+      next main deploy). **Remaining:** affiliate feed adapters in
       `lib/configurator/price-feeds.ts` once program signups land (no
       scraping — feeds/APIs only).
 
-- [ ] **Parts Configurator** — PC Part Picker, but for sim rig equipment.
-      Scoped and greenlit — see `CONFIGURATOR.md` for the working spec,
-      decisions, and phasing. Blocked on: Vercel CLI + Neon provisioning
-      (Gray), then build begins.
+- [x] **Parts Configurator — v1 BUILT** (Aug 2026, on `dev`): builder,
+      all-parts + category + product pages, compare, guides, gallery,
+      reviews/comments/votes, price history, admin catalog (search/sort/
+      pagination/bulk actions), Google OAuth wired (keys in prod env).
+      See `CONFIGURATOR.md`. Remaining before/at launch: dev→main PR,
+      catalog freshness pass (above), affiliate signups.
 
 ## Done (Aug 2026)
 
