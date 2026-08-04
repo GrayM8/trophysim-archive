@@ -338,13 +338,9 @@ export default async function ProductPage({
             </h2>
             <Link
               href={`/parts/${category.id}`}
-              className="group relative inline-block pb-1 text-xs uppercase tracking-[0.12em] text-gold"
+              className="inline-block bg-gradient-to-r from-gold to-gold bg-no-repeat pb-1 text-xs uppercase tracking-[0.12em] text-gold transition-[background-size] duration-300 ease-out [background-position:0_100%] [background-size:0%_1px] hover:[background-size:100%_1px]"
             >
               View all
-              <span
-                aria-hidden
-                className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gold transition-transform duration-300 ease-out group-hover:scale-x-100"
-              />
             </Link>
           </div>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
