@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -40,16 +40,90 @@ function displayPriceOf(p: ProductWithOffers): number | null {
 
 type Sort = "price-asc" | "price-desc" | "rating" | "name";
 
-export function ChooseClient({
-  category,
-  products,
-  allProducts,
-}: {
+/* -------------------- pagination (mirrors all-parts-client) -------------------- */
+
+const PER_PAGE_OPTIONS = [25, 50, 100];
+const DEFAULT_PER = 25;
+
+function parsePage(raw: string | null): number {
+  const n = Number(raw);
+  return Number.isInteger(n) && n > 1 ? n : 1;
+}
+
+function parsePer(raw: string | null): number {
+  const n = Number(raw);
+  return PER_PAGE_OPTIONS.includes(n) ? n : DEFAULT_PER;
+}
+
+/** Compact secondary button (house style, matches this page's controls). */
+const pagerButtonClasses =
+  "inline-flex h-8 items-center rounded-sm border border-border px-3 text-xs font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground disabled:pointer-events-none disabled:opacity-50";
+
+type ChooseProps = {
   category: Category;
   products: ProductWithOffers[];
   allProducts: ProductWithRefs[];
+};
+
+/**
+ * Category choose table. Pagination is URL-driven (?page / ?per) like the
+ * all-parts index, slicing client-side over the filtered list so the route
+ * stays static (SSG + ISR). The useSearchParams read needs a Suspense
+ * boundary — the fallback renders page 1 with defaults.
+ */
+export function ChooseClient(props: ChooseProps) {
+  return (
+    <Suspense
+      fallback={<ChooseInner {...props} requestedPage={1} per={DEFAULT_PER} />}
+    >
+      <ChooseWithUrlState {...props} />
+    </Suspense>
+  );
+}
+
+function ChooseWithUrlState(props: ChooseProps) {
+  const searchParams = useSearchParams();
+  return (
+    <ChooseInner
+      {...props}
+      requestedPage={parsePage(searchParams.get("page"))}
+      per={parsePer(searchParams.get("per"))}
+    />
+  );
+}
+
+function ChooseInner({
+  category,
+  products,
+  allProducts,
+  requestedPage,
+  per,
+}: ChooseProps & {
+  requestedPage: number;
+  per: number;
 }) {
   const router = useRouter();
+  const pathname = usePathname();
+
+  /** Merge page/per into the current URL, dropping defaults, keeping other params. */
+  const setPageParams = (next: { page?: number; per?: number }) => {
+    const sp = new URLSearchParams(window.location.search);
+    const nextPage = next.page ?? requestedPage;
+    const nextPer = next.per ?? per;
+    if (nextPage > 1) sp.set("page", String(nextPage));
+    else sp.delete("page");
+    if (nextPer !== DEFAULT_PER) sp.set("per", String(nextPer));
+    else sp.delete("per");
+    const s = sp.toString();
+    router.replace(s ? `${pathname}?${s}` : pathname, { scroll: false });
+  };
+
+  /** Any filter/sort change lands back on page 1. */
+  const resetPage = () => {
+    if (new URLSearchParams(window.location.search).has("page")) {
+      setPageParams({ page: 1 });
+    }
+  };
 
   /* Current build (SSR-safe reactive read from localStorage). */
   const buildIds = useBuildIds();
@@ -170,6 +244,24 @@ export function ChooseClient({
     sort,
   ]);
 
+  const total = filtered.length;
+  const maxPage = Math.max(1, Math.ceil(total / per));
+  // Clamp during render: if ?page strands past the filtered set, show the last page.
+  const page = Math.min(requestedPage, maxPage);
+  const from = total === 0 ? 0 : (page - 1) * per + 1;
+  const to = Math.min(total, page * per);
+  const pageRows = filtered.slice((page - 1) * per, page * per);
+
+  // Normalize a stranded ?page in the URL to the clamped page.
+  useEffect(() => {
+    if (requestedPage <= maxPage) return;
+    const sp = new URLSearchParams(window.location.search);
+    if (maxPage > 1) sp.set("page", String(maxPage));
+    else sp.delete("page");
+    const s = sp.toString();
+    router.replace(s ? `${pathname}?${s}` : pathname, { scroll: false });
+  }, [requestedPage, maxPage, pathname, router]);
+
   function toggleCompare(slug: string) {
     setCompareSel((prev) => {
       const next = new Set(prev);
@@ -199,6 +291,7 @@ export function ChooseClient({
     setBoolSel(new Set());
     setPriceMin("");
     setPriceMax("");
+    resetPage();
   }
 
   function handleAdd(product: ProductWithOffers) {
@@ -244,7 +337,10 @@ export function ChooseClient({
             <input
               type="search"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                resetPage();
+              }}
               placeholder={`Search ${category.name.toLowerCase()}…`}
               className="h-9 w-52 rounded-sm border border-input bg-background pl-9 pr-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 md:w-64"
             />
@@ -263,13 +359,33 @@ export function ChooseClient({
           <select
             id="sort"
             value={sort}
-            onChange={(e) => setSort(e.target.value as Sort)}
+            onChange={(e) => {
+              setSort(e.target.value as Sort);
+              resetPage();
+            }}
             className="h-9 rounded-sm border border-input bg-background px-2 text-sm outline-none focus-visible:border-ring"
           >
             <option value="price-asc">Price: low to high</option>
             <option value="price-desc">Price: high to low</option>
             <option value="rating">Rating</option>
             <option value="name">Name</option>
+          </select>
+          <label className="text-xs text-muted-foreground" htmlFor="per-page">
+            Per page
+          </label>
+          <select
+            id="per-page"
+            value={per}
+            onChange={(e) =>
+              setPageParams({ per: Number(e.target.value), page: 1 })
+            }
+            className="h-9 rounded-sm border border-input bg-background px-2 text-sm outline-none focus-visible:border-ring"
+          >
+            {PER_PAGE_OPTIONS.map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
           </select>
         </div>
       </div>
@@ -284,7 +400,10 @@ export function ChooseClient({
               <input
                 type="checkbox"
                 checked={compatOnly}
-                onChange={(e) => setCompatOnly(e.target.checked)}
+                onChange={(e) => {
+                  setCompatOnly(e.target.checked);
+                  resetPage();
+                }}
                 className="mt-0.5 size-4 accent-gold"
               />
               <span>
@@ -306,7 +425,10 @@ export function ChooseClient({
             <FilterCheckbox
               label="In stock only"
               checked={inStockOnly}
-              onChange={() => setInStockOnly((v) => !v)}
+              onChange={() => {
+                setInStockOnly((v) => !v);
+                resetPage();
+              }}
             />
           </FilterGroup>
 
@@ -317,7 +439,10 @@ export function ChooseClient({
                 inputMode="numeric"
                 placeholder="Min"
                 value={priceMin}
-                onChange={(e) => setPriceMin(e.target.value)}
+                onChange={(e) => {
+                  setPriceMin(e.target.value);
+                  resetPage();
+                }}
                 className="h-9 w-full rounded-sm border border-input bg-background px-2 text-sm outline-none focus-visible:border-ring"
               />
               <span className="text-muted-foreground">–</span>
@@ -326,7 +451,10 @@ export function ChooseClient({
                 inputMode="numeric"
                 placeholder="Max"
                 value={priceMax}
-                onChange={(e) => setPriceMax(e.target.value)}
+                onChange={(e) => {
+                  setPriceMax(e.target.value);
+                  resetPage();
+                }}
                 className="h-9 w-full rounded-sm border border-input bg-background px-2 text-sm outline-none focus-visible:border-ring"
               />
             </div>
@@ -338,7 +466,10 @@ export function ChooseClient({
                 key={brand.id}
                 label={brand.name}
                 checked={brandSel.has(brand.id)}
-                onChange={() => setBrandSel((s) => toggleSet(s, brand.id))}
+                onChange={() => {
+                  setBrandSel((s) => toggleSet(s, brand.id));
+                  resetPage();
+                }}
               />
             ))}
           </FilterGroup>
@@ -350,15 +481,16 @@ export function ChooseClient({
                   key={option}
                   label={humanizeSpecValue(option)}
                   checked={specSel[field.key]?.has(option) ?? false}
-                  onChange={() =>
+                  onChange={() => {
                     setSpecSel((prev) => ({
                       ...prev,
                       [field.key]: toggleSet(
                         prev[field.key] ?? new Set<string>(),
                         option,
                       ),
-                    }))
-                  }
+                    }));
+                    resetPage();
+                  }}
                 />
               ))}
             </FilterGroup>
@@ -371,7 +503,10 @@ export function ChooseClient({
                   key={field.key}
                   label={field.label}
                   checked={boolSel.has(field.key)}
-                  onChange={() => setBoolSel((s) => toggleSet(s, field.key))}
+                  onChange={() => {
+                    setBoolSel((s) => toggleSet(s, field.key));
+                    resetPage();
+                  }}
                 />
               ))}
             </FilterGroup>
@@ -388,10 +523,6 @@ export function ChooseClient({
 
         {/* Product table */}
         <div className="min-w-0">
-          <p className="mb-2 text-xs text-muted-foreground">
-            Showing {filtered.length} of {products.length}{" "}
-            {category.name.toLowerCase()}
-          </p>
           <div className="overflow-x-auto rounded-sm border border-border/70 bg-card">
             <table className="w-full min-w-[720px] text-sm">
               <thead>
@@ -416,7 +547,7 @@ export function ChooseClient({
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/40">
-                {filtered.map((p) => (
+                {pageRows.map((p) => (
                   <tr key={p.id} className="transition-colors hover:bg-gold/5">
                     <td className="px-3 py-2.5 text-center">
                       <input
@@ -497,7 +628,7 @@ export function ChooseClient({
                     </td>
                   </tr>
                 ))}
-                {filtered.length === 0 && (
+                {total === 0 && (
                   <tr>
                     <td
                       colSpan={columns.length + 6}
@@ -513,6 +644,34 @@ export function ChooseClient({
                 )}
               </tbody>
             </table>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs text-muted-foreground">
+              {total === 0
+                ? `0 of ${products.length} ${category.name.toLowerCase()}`
+                : `Showing ${from}–${to} of ${total} ${category.name.toLowerCase()}`}
+            </p>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setPageParams({ page: page - 1 })}
+                disabled={page <= 1}
+                className={pagerButtonClasses}
+              >
+                Prev
+              </button>
+              <span className="text-xs text-muted-foreground">
+                Page {page} of {maxPage}
+              </span>
+              <button
+                type="button"
+                onClick={() => setPageParams({ page: page + 1 })}
+                disabled={page >= maxPage}
+                className={pagerButtonClasses}
+              >
+                Next
+              </button>
+            </div>
           </div>
         </div>
       </div>
