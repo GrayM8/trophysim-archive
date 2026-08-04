@@ -49,6 +49,9 @@ export const CATEGORY_DEFS: CategoryDef[] = [
       { key: "mountPattern", label: "Mounting", type: "multiselect", options: ["front-mount", "top-mount", "side-mount"], help: "How the base bolts to a rig." },
       { key: "psReady", label: "PlayStation-licensed base", type: "boolean", help: "Base hardware certified for PS5 (wheel must also be licensed)." },
       { key: "xboxReady", label: "Xbox-capable base", type: "boolean", help: "Base works on Xbox without a licensed wheel." },
+      { key: "includedWheel", label: "Wheel included", type: "boolean", help: "Ships with a wheel in the box (bundles like the GT DD Pro). Still swappable unless the wheel is integrated." },
+      { key: "includedPedals", label: "Pedals included", type: "boolean", help: "Ships with a pedal set in the box." },
+      { key: "integratedWheel", label: "Integrated wheel (not swappable)", type: "boolean", help: "The wheel is fixed to the base — separate wheels can't be mounted (e.g. G923, T248)." },
     ],
   },
   {

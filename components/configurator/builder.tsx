@@ -7,6 +7,7 @@ import {
   AlertTriangle,
   ArrowRight,
   Check,
+  PackageCheck,
   CheckCircle2,
   ChevronDown,
   Copy,
@@ -117,6 +118,44 @@ export function Builder({
     return map;
   }, [selected]);
 
+  /**
+   * Slots covered by another selected part (bundle wheels/pedals, cockpit
+   * seats/mounts, integrated wheels). Rendered as a boxed hint on the empty
+   * slot row and counted toward build completeness.
+   */
+  const inclusions = useMemo(() => {
+    const map = new Map<string, { label: string; integrated: boolean }>();
+    const has = (p: ProductWithOffers | undefined, key: string) =>
+      p?.specs?.[key] === true;
+    const base = selectedByCategory.get("wheelbase")?.[0];
+    const cockpit = selectedByCategory.get("cockpit")?.[0];
+    if (base) {
+      if (has(base, "integratedWheel")) {
+        map.set("wheel", {
+          label: `Integrated into ${base.name} — not swappable`,
+          integrated: true,
+        });
+      } else if (has(base, "includedWheel")) {
+        map.set("wheel", { label: `Included with ${base.name}`, integrated: false });
+      }
+      if (has(base, "includedPedals")) {
+        map.set("pedals", { label: `Included with ${base.name}`, integrated: false });
+      }
+    }
+    if (cockpit) {
+      if (has(cockpit, "seatIncluded")) {
+        map.set("seat", { label: `Included with ${cockpit.name}`, integrated: false });
+      }
+      if (has(cockpit, "monitorMountIncluded")) {
+        map.set("monitor-mount", {
+          label: `Included with ${cockpit.name}`,
+          integrated: false,
+        });
+      }
+    }
+    return map;
+  }, [selectedByCategory]);
+
   const removeProduct = useCallback(
     (id: string) => {
       const product = productById.get(id);
@@ -184,7 +223,8 @@ export function Builder({
 
   const requiredCategories = categories.filter((c) => c.required);
   const filledRequired = requiredCategories.filter(
-    (c) => (selectedByCategory.get(c.id)?.length ?? 0) > 0,
+    (c) =>
+      (selectedByCategory.get(c.id)?.length ?? 0) > 0 || inclusions.has(c.id),
   );
   const complete =
     requiredCategories.length > 0 &&
@@ -472,6 +512,7 @@ export function Builder({
                   showChoose={showChoose}
                   incompatibleIds={incompatibleIds}
                   onRemove={removeProduct}
+                  inclusion={inclusions.get(category.id)}
                 />
               );
             })}
@@ -546,12 +587,14 @@ function ComponentRows({
   showChoose,
   incompatibleIds,
   onRemove,
+  inclusion,
 }: {
   category: Category;
   items: ProductWithOffers[];
   showChoose: boolean;
   incompatibleIds: Set<string>;
   onRemove: (id: string) => void;
+  inclusion?: { label: string; integrated: boolean };
 }) {
   return (
     <>
@@ -627,15 +670,23 @@ function ComponentRows({
             {items.length === 0 ? category.singular : ""}
           </td>
           <td colSpan={6} className="px-4 py-2.5">
-            <Link
-              href={`/parts/${category.id}`}
-              className="inline-flex h-9 items-center gap-2 rounded-sm border border-gold/50 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-gold transition-colors hover:bg-gold hover:text-white"
-            >
-              <Plus className="size-3.5" />
-              {items.length > 0
-                ? `Add another ${category.singular.toLowerCase()}`
-                : `Choose a ${category.singular.toLowerCase()}`}
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href={`/parts/${category.id}`}
+                className="inline-flex h-9 items-center gap-2 rounded-sm border border-gold/50 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-gold transition-colors hover:bg-gold hover:text-white"
+              >
+                <Plus className="size-3.5" />
+                {items.length > 0
+                  ? `Add another ${category.singular.toLowerCase()}`
+                  : `Choose a ${category.singular.toLowerCase()}`}
+              </Link>
+              {inclusion && items.length === 0 && (
+                <span className="inline-flex items-center gap-1.5 rounded-sm border border-gold/25 bg-gold/5 px-2.5 py-1.5 text-xs text-muted-foreground">
+                  <PackageCheck className="size-3.5 shrink-0 text-gold/70" />
+                  {inclusion.label}
+                </span>
+              )}
+            </div>
           </td>
         </tr>
       )}

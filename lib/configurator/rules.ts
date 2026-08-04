@@ -177,6 +177,52 @@ const wheelEcosystemMatch: Rule = (ctx) => {
   ];
 };
 
+/** Fixed-wheel bases (G923, T248 style) can't take a separate wheel at all. */
+const integratedWheelRule: Rule = (ctx) => {
+  const base = one(ctx, "wheelbase");
+  const wheel = one(ctx, "wheel");
+  if (!base || !wheel) return [];
+  if (spec<boolean>(base, "integratedWheel") !== true) return [];
+  return [
+    {
+      level: "incompatible",
+      rule: "integrated-wheel",
+      message: `${base.name}'s wheel is built in and can't be swapped — ${wheel.name} can't be mounted on it.`,
+      productIds: [base.id, wheel.id],
+    },
+  ];
+};
+
+/** Bundles: adding a separate wheel/pedals next to a bundle is fine, just worth knowing. */
+const bundledComponents: Rule = (ctx) => {
+  const base = one(ctx, "wheelbase");
+  if (!base) return [];
+  const verdicts: Verdict[] = [];
+  const wheel = one(ctx, "wheel");
+  const pedals = one(ctx, "pedals");
+  if (
+    wheel &&
+    spec<boolean>(base, "includedWheel") === true &&
+    spec<boolean>(base, "integratedWheel") !== true
+  ) {
+    verdicts.push({
+      level: "note",
+      rule: "wheel-bundled",
+      message: `${base.name} already ships with a wheel — ${wheel.name} is an upgrade, not a requirement.`,
+      productIds: [base.id, wheel.id],
+    });
+  }
+  if (pedals && spec<boolean>(base, "includedPedals") === true) {
+    verdicts.push({
+      level: "note",
+      rule: "pedals-bundled",
+      message: `${base.name} already ships with pedals — ${pedals.name} is an upgrade, not a requirement.`,
+      productIds: [base.id, pedals.id],
+    });
+  }
+  return verdicts;
+};
+
 /* ------------------------------------------------------------------ */
 /* Base-connected peripherals                                         */
 /* ------------------------------------------------------------------ */
@@ -551,6 +597,8 @@ const consoleSupport: Rule = (ctx) => {
 /* ------------------------------------------------------------------ */
 
 const RULES: Rule[] = [
+  integratedWheelRule,
+  bundledComponents,
   wheelEcosystemMatch,
   peripheralConnection,
   pedalAddonMatch,
