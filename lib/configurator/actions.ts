@@ -509,7 +509,14 @@ export async function deleteReview(reviewId: string): Promise<ReviewResult> {
 
 const priceAlertSchema = z.object({
   productId: z.string().max(64),
-  email: z.string().trim().email("That doesn't look like a valid email.").max(200),
+  // Optional in the form — signed-in users' session email wins.
+  email: z
+    .string()
+    .trim()
+    .email("That doesn't look like a valid email.")
+    .max(200)
+    .optional()
+    .or(z.literal("")),
   thresholdDollars: z.coerce
     .number()
     .min(1, "Enter a target price.")
@@ -544,10 +551,15 @@ export async function createPriceAlertAction(
   const [product] = await getProductsByIds([parsed.data.productId]);
   if (!product) return { status: "error", message: "Product not found." };
 
+  // Signed-in users never type their email — the session's address wins.
+  const session = await auth.api.getSession({ headers: await headers() });
+  const email = session?.user.email ?? parsed.data.email;
+  if (!email) return { status: "error", message: "Enter your email." };
+
   const thresholdCents = Math.round(parsed.data.thresholdDollars * 100);
   await createPriceAlert({
     productId: product.id,
-    email: parsed.data.email,
+    email,
     thresholdCents,
   });
   return { status: "success", thresholdCents };

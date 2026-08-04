@@ -6,6 +6,7 @@ import {
   createPriceAlertAction,
   type PriceAlertState,
 } from "@/lib/configurator/actions";
+import { authClient } from "@/lib/auth-client";
 import { formatPrice } from "@/lib/configurator/format";
 import { track } from "@/lib/analytics";
 import { Input } from "@/components/ui/input";
@@ -24,6 +25,7 @@ export function PriceAlert({
   defaultDollars: number | null;
 }) {
   const [open, setOpen] = useState(false);
+  const { data: session } = authClient.useSession();
   const [state, formAction, pending] = useActionState(
     createPriceAlertAction,
     initialState,
@@ -91,14 +93,20 @@ export function PriceAlert({
               className="h-9 w-24"
             />
           </div>
-          <Input
-            name="email"
-            type="email"
-            required
-            placeholder="you@example.com"
-            autoComplete="email"
-            className="h-9"
-          />
+          {session ? (
+            <p className="text-xs text-muted-foreground">
+              We&rsquo;ll email {session.user.email}.
+            </p>
+          ) : (
+            <Input
+              name="email"
+              type="email"
+              required
+              placeholder="you@example.com"
+              autoComplete="email"
+              className="h-9"
+            />
+          )}
           {state.status === "error" && state.message && (
             <p className="text-xs text-destructive">{state.message}</p>
           )}
