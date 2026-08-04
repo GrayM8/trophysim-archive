@@ -17,6 +17,25 @@ truth for what's done and what's pending. Check items off as they land.
 - [ ] **Regenerate OG screenshots** (`app/**/opengraph-image.png`) once the
       hero redesign ships — the current ones picture the old hero.
 
+- [ ] **Catalog freshness pass** (founders, in /admin — from the Aug 2026
+      manufacturer sweep; images + unambiguous prices already applied):
+      **Revision decisions** — keep old or swap to current: Fanatec CSL DD→
+      QR2 $399.99, CSL Pedals→steel $139.99, Podium Hub→QR2 bundle $289.98;
+      MOZA R9→V3 $349, R12→V2 $469, R16→Ultra $529, R21→Ultra $699;
+      Trak Racer TR8 Pro→V2 $699, TR160→V5 $730; Samsung G7→G70D $799.99;
+      Pimax Crystal Light→$899 w/ controllers; Sim-Lab triple mount→
+      "Freestanding Vario" $259.
+      **Discontinued — retire or remap:** MOZA ES (→ESX $139), FSR (→FSR2
+      $649), SR-P (→SRP2 $149); Fanatec CSL brake kit (gone), V3 damper kit
+      (refurb-only), Handbrake V1.5 (→V2 $229.99); Sim-Lab X1-Pro; NLR Wheel
+      Stand DD (→Wheel Stand 2.0) + Traction Plus; GT Omega RS9; Thrustmaster
+      TX (LE-only) + T-LCM (US-delisted).
+      **Unverified prices:** Heusinkveld (EUR-only pages), Fanatec Formula
+      V2.5, LG 27GP850, GT Omega Prime (FX-converted $1,130?), D-BOX 4250i
+      (seeded $14,900 wrong — resellers ~$7,950), Xbox Series X (~$799.99).
+      **Images still missing (10):** Meta Quest 3/3S (signed CDN — upload
+      manually), plus the discontinued SKUs above.
+
 ## Polish (not blocking)
 
 - [ ] Business phone number (`telephone` in `organizationJsonLd()`).
