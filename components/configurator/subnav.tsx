@@ -114,7 +114,7 @@ export function ConfiguratorSubnav({
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-x-0 top-full overflow-hidden border-b border-border bg-popover shadow-lg"
           >
-            <div className="mx-auto w-full max-w-6xl px-6 py-4">
+            <div className="mx-auto max-h-[70svh] w-full max-w-6xl overflow-y-auto px-6 py-4 lg:max-h-none lg:overflow-y-visible">
             <Link
               href="/parts"
               onClick={() => setOpen(false)}

@@ -22,6 +22,7 @@ import type { Category } from "@/lib/db/schema";
 import type { ProductWithOffers } from "@/lib/configurator/queries";
 import { evaluateBuild } from "@/lib/configurator/rules";
 import { CompatPanel } from "@/components/configurator/compat-panel";
+import { Modal } from "@/components/configurator/modal";
 import { encodeListCode } from "@/lib/configurator/list-code";
 import { site } from "@/lib/site";
 
@@ -121,15 +122,6 @@ export function Builder({
     return () => document.removeEventListener("mousedown", onClick);
   }, [exportOpen]);
 
-  const historyRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!historyOpen) return;
-    function onClick(e: MouseEvent) {
-      if (!historyRef.current?.contains(e.target as Node)) setHistoryOpen(false);
-    }
-    document.addEventListener("mousedown", onClick);
-    return () => document.removeEventListener("mousedown", onClick);
-  }, [historyOpen]);
 
   /* Restore from localStorage (unless a shared build/list was loaded), then
      apply a ?add= deep link on top — merged so the add sees the hydrated
@@ -547,81 +539,72 @@ export function Builder({
             )}
           </AnimatePresence>
         </div>
-        <div ref={historyRef} className="relative">
-          <button
-            type="button"
-            onClick={toggleHistory}
-            aria-expanded={historyOpen}
-            className="inline-flex h-11 items-center gap-2 rounded-sm border border-border px-5 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground"
-          >
-            <History className="size-4" />
-            History
-            <ChevronDown
-              className={`size-4 transition-transform ${historyOpen ? "rotate-180" : ""}`}
-            />
-          </button>
-          <AnimatePresence>
-            {historyOpen && (
-              <motion.div
-                {...menuMotion}
-                className="absolute left-0 top-full z-40 mt-1 w-[22rem] max-w-[85vw] rounded-sm border border-border bg-popover px-4 py-3 shadow-lg"
-              >
-                <ul className="max-h-72 space-y-1.5 overflow-y-auto">
-                  {historyEntries.length === 0 && (
-                    <li className="text-xs text-muted-foreground">
-                      No changes logged yet — add or remove parts and
-                      they&rsquo;ll show up here.
-                    </li>
-                  )}
-                  {historyEntries.slice(0, 30).map((entry, i) => (
-                    <li
-                      key={`${entry.t}-${i}`}
-                      className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs"
-                    >
-                      <span className="w-16 shrink-0 font-mono text-muted-foreground">
-                        {new Date(entry.t).toLocaleTimeString([], {
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })}
-                      </span>
-                      <span
-                        className={
-                          entry.a === "remove" || entry.a === "clear"
-                            ? "text-muted-foreground"
-                            : "text-foreground/90"
-                        }
-                      >
-                        {entry.a === "add"
-                          ? "+"
-                          : entry.a === "remove"
-                            ? "−"
-                            : entry.a === "restore"
-                              ? "↺"
-                              : "×"}{" "}
-                        {historyLabel(entry)}
-                      </span>
-                      <span className="ml-auto flex items-center gap-3">
-                        <Link
-                          href={`/list/${codeForIds(entry.ids)}`}
-                          className="text-muted-foreground underline-offset-4 transition-colors hover:text-gold hover:underline"
-                        >
-                          View
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => restoreHistory(entry)}
-                          className="text-muted-foreground underline-offset-4 transition-colors hover:text-gold hover:underline"
-                        >
-                          Restore
-                        </button>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
+        <button
+          type="button"
+          onClick={toggleHistory}
+          className="inline-flex h-11 items-center gap-2 rounded-sm border border-border px-5 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground"
+        >
+          <History className="size-4" />
+          History
+        </button>
+        <Modal
+          open={historyOpen}
+          onClose={() => setHistoryOpen(false)}
+          title="Parts list history"
+        >
+          <ul className="space-y-2.5">
+            {historyEntries.length === 0 && (
+              <li className="text-sm text-muted-foreground">
+                No changes logged yet — add or remove parts and they&rsquo;ll
+                show up here.
+              </li>
             )}
-          </AnimatePresence>
-        </div>
+            {historyEntries.map((entry, i) => (
+              <li
+                key={`${entry.t}-${i}`}
+                className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
+              >
+                <span className="w-16 shrink-0 font-mono text-xs text-muted-foreground">
+                  {new Date(entry.t).toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
+                </span>
+                <span
+                  className={
+                    entry.a === "remove" || entry.a === "clear"
+                      ? "text-muted-foreground"
+                      : "text-foreground/90"
+                  }
+                >
+                  {entry.a === "add"
+                    ? "+"
+                    : entry.a === "remove"
+                      ? "−"
+                      : entry.a === "restore"
+                        ? "↺"
+                        : "×"}{" "}
+                  {historyLabel(entry)}
+                </span>
+                <span className="ml-auto flex items-center gap-3 text-xs">
+                  <Link
+                    href={`/list/${codeForIds(entry.ids)}`}
+                    className="text-muted-foreground underline-offset-4 transition-colors hover:text-gold hover:underline"
+                  >
+                    View
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => restoreHistory(entry)}
+                    className="text-muted-foreground underline-offset-4 transition-colors hover:text-gold hover:underline"
+                  >
+                    Restore
+                  </button>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Modal>
         <button
           type="button"
           onClick={handleStartNew}

@@ -33,6 +33,7 @@ import {
   writeBuildIds,
 } from "@/components/configurator/use-build";
 import { ProductThumb } from "@/components/configurator/product-thumb";
+import { Modal } from "@/components/configurator/modal";
 
 function displayPriceOf(p: ProductWithOffers): number | null {
   return p.bestOffer?.priceCents ?? p.msrpCents;
@@ -318,6 +319,136 @@ function ChooseInner({
     router.push("/builder");
   }
 
+  /* Rendered in the desktop sidebar AND the mobile filters modal. */
+  const filterControls = (
+    <>
+      <div>
+        <label className="flex cursor-pointer items-start gap-2.5">
+          <input
+            type="checkbox"
+            checked={compatOnly}
+            onChange={(e) => {
+              setCompatOnly(e.target.checked);
+              resetPage();
+            }}
+            className="mt-0.5 size-4 accent-gold"
+          />
+          <span>
+            <span className="block text-sm font-medium">
+              Compatibility filter
+            </span>
+            <span className="block text-xs text-muted-foreground">
+              {buildOthers.length === 0
+                ? "Nothing in your build to check against yet."
+                : hiddenByCompat > 0
+                  ? `Hiding ${hiddenByCompat} incompatible part${hiddenByCompat > 1 ? "s" : ""}.`
+                  : "All parts fit your current build."}
+            </span>
+          </span>
+        </label>
+      </div>
+
+      <FilterGroup label="Availability">
+        <FilterCheckbox
+          label="In stock only"
+          checked={inStockOnly}
+          onChange={() => {
+            setInStockOnly((v) => !v);
+            resetPage();
+          }}
+        />
+      </FilterGroup>
+
+      <FilterGroup label="Price">
+        <div className="flex items-center gap-2">
+          <input
+            type="number"
+            inputMode="numeric"
+            placeholder="Min"
+            value={priceMin}
+            onChange={(e) => {
+              setPriceMin(e.target.value);
+              resetPage();
+            }}
+            className="h-9 w-full rounded-sm border border-input bg-background px-2 text-sm outline-none focus-visible:border-ring"
+          />
+          <span className="text-muted-foreground">–</span>
+          <input
+            type="number"
+            inputMode="numeric"
+            placeholder="Max"
+            value={priceMax}
+            onChange={(e) => {
+              setPriceMax(e.target.value);
+              resetPage();
+            }}
+            className="h-9 w-full rounded-sm border border-input bg-background px-2 text-sm outline-none focus-visible:border-ring"
+          />
+        </div>
+      </FilterGroup>
+
+      <FilterGroup label="Brand">
+        {brands.map((brand) => (
+          <FilterCheckbox
+            key={brand.id}
+            label={brand.name}
+            checked={brandSel.has(brand.id)}
+            onChange={() => {
+              setBrandSel((s) => toggleSet(s, brand.id));
+              resetPage();
+            }}
+          />
+        ))}
+      </FilterGroup>
+
+      {optionFields.map((field) => (
+        <FilterGroup key={field.key} label={field.label}>
+          {field.options!.map((option) => (
+            <FilterCheckbox
+              key={option}
+              label={humanizeSpecValue(option)}
+              checked={specSel[field.key]?.has(option) ?? false}
+              onChange={() => {
+                setSpecSel((prev) => ({
+                  ...prev,
+                  [field.key]: toggleSet(
+                    prev[field.key] ?? new Set<string>(),
+                    option,
+                  ),
+                }));
+                resetPage();
+              }}
+            />
+          ))}
+        </FilterGroup>
+      ))}
+
+      {boolFields.length > 0 && (
+        <FilterGroup label="Features">
+          {boolFields.map((field) => (
+            <FilterCheckbox
+              key={field.key}
+              label={field.label}
+              checked={boolSel.has(field.key)}
+              onChange={() => {
+                setBoolSel((s) => toggleSet(s, field.key));
+                resetPage();
+              }}
+            />
+          ))}
+        </FilterGroup>
+      )}
+
+      <button
+        type="button"
+        onClick={resetFilters}
+        className="text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-gold"
+      >
+        Reset filters
+      </button>
+    </>
+  );
+
   return (
     <div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -398,135 +529,18 @@ function ChooseInner({
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[240px_1fr]">
-        {/* Filter sidebar */}
-        <aside
-          className={`${showFilters ? "block" : "hidden"} h-fit space-y-6 rounded-sm border border-border/70 bg-card p-5 lg:block`}
-        >
-          <div>
-            <label className="flex cursor-pointer items-start gap-2.5">
-              <input
-                type="checkbox"
-                checked={compatOnly}
-                onChange={(e) => {
-                  setCompatOnly(e.target.checked);
-                  resetPage();
-                }}
-                className="mt-0.5 size-4 accent-gold"
-              />
-              <span>
-                <span className="block text-sm font-medium">
-                  Compatibility filter
-                </span>
-                <span className="block text-xs text-muted-foreground">
-                  {buildOthers.length === 0
-                    ? "Nothing in your build to check against yet."
-                    : hiddenByCompat > 0
-                      ? `Hiding ${hiddenByCompat} incompatible part${hiddenByCompat > 1 ? "s" : ""}.`
-                      : "All parts fit your current build."}
-                </span>
-              </span>
-            </label>
-          </div>
-
-          <FilterGroup label="Availability">
-            <FilterCheckbox
-              label="In stock only"
-              checked={inStockOnly}
-              onChange={() => {
-                setInStockOnly((v) => !v);
-                resetPage();
-              }}
-            />
-          </FilterGroup>
-
-          <FilterGroup label="Price">
-            <div className="flex items-center gap-2">
-              <input
-                type="number"
-                inputMode="numeric"
-                placeholder="Min"
-                value={priceMin}
-                onChange={(e) => {
-                  setPriceMin(e.target.value);
-                  resetPage();
-                }}
-                className="h-9 w-full rounded-sm border border-input bg-background px-2 text-sm outline-none focus-visible:border-ring"
-              />
-              <span className="text-muted-foreground">–</span>
-              <input
-                type="number"
-                inputMode="numeric"
-                placeholder="Max"
-                value={priceMax}
-                onChange={(e) => {
-                  setPriceMax(e.target.value);
-                  resetPage();
-                }}
-                className="h-9 w-full rounded-sm border border-input bg-background px-2 text-sm outline-none focus-visible:border-ring"
-              />
-            </div>
-          </FilterGroup>
-
-          <FilterGroup label="Brand">
-            {brands.map((brand) => (
-              <FilterCheckbox
-                key={brand.id}
-                label={brand.name}
-                checked={brandSel.has(brand.id)}
-                onChange={() => {
-                  setBrandSel((s) => toggleSet(s, brand.id));
-                  resetPage();
-                }}
-              />
-            ))}
-          </FilterGroup>
-
-          {optionFields.map((field) => (
-            <FilterGroup key={field.key} label={field.label}>
-              {field.options!.map((option) => (
-                <FilterCheckbox
-                  key={option}
-                  label={humanizeSpecValue(option)}
-                  checked={specSel[field.key]?.has(option) ?? false}
-                  onChange={() => {
-                    setSpecSel((prev) => ({
-                      ...prev,
-                      [field.key]: toggleSet(
-                        prev[field.key] ?? new Set<string>(),
-                        option,
-                      ),
-                    }));
-                    resetPage();
-                  }}
-                />
-              ))}
-            </FilterGroup>
-          ))}
-
-          {boolFields.length > 0 && (
-            <FilterGroup label="Features">
-              {boolFields.map((field) => (
-                <FilterCheckbox
-                  key={field.key}
-                  label={field.label}
-                  checked={boolSel.has(field.key)}
-                  onChange={() => {
-                    setBoolSel((s) => toggleSet(s, field.key));
-                    resetPage();
-                  }}
-                />
-              ))}
-            </FilterGroup>
-          )}
-
-          <button
-            type="button"
-            onClick={resetFilters}
-            className="text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-gold"
-          >
-            Reset filters
-          </button>
+        {/* Filter sidebar (desktop) */}
+        <aside className="hidden h-fit space-y-6 rounded-sm border border-border/70 bg-card p-5 lg:block">
+          {filterControls}
         </aside>
+        {/* Filters modal (mobile — the toolbar button is lg:hidden) */}
+        <Modal
+          open={showFilters}
+          onClose={() => setShowFilters(false)}
+          title="Filters"
+        >
+          <div className="space-y-6">{filterControls}</div>
+        </Modal>
 
         {/* Product table */}
         <div className="min-w-0">

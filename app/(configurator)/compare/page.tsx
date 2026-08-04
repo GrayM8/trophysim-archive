@@ -9,6 +9,7 @@ import {
 import { getProductsBySlugsWithOffers } from "@/lib/configurator/queries";
 import type { ProductWithOffers } from "@/lib/configurator/queries";
 import { ProductThumb } from "@/components/configurator/product-thumb";
+import { CtaBand } from "@/components/sections/cta-band";
 import { Stars } from "@/components/configurator/reviews";
 
 export const metadata: Metadata = {
@@ -66,6 +67,7 @@ export default async function ComparePage({
     ).size > 1;
 
   return (
+    <>
     <main className="mx-auto w-full max-w-6xl px-6 py-12 md:py-16">
       <header className="mb-8">
         <nav className="text-xs text-muted-foreground">
@@ -187,6 +189,13 @@ export default async function ComparePage({
         </table>
       </div>
     </main>
+    <CtaBand
+      eyebrow="Still torn?"
+      heading="Can't decide? You don't have to."
+      body="Tell us how and what you drive — we'll pick the right part, then source, install, and calibrate it as part of a complete rig."
+      ctaHref="/contact?source=cta-compare"
+    />
+    </>
   );
 }
 
