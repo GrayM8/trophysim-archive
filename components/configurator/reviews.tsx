@@ -111,6 +111,7 @@ export function ReviewsSection({
         <form
           onSubmit={handleSubmit}
           className="space-y-3 rounded-sm border border-border/70 bg-card p-5"
+          noValidate
         >
           <p className="text-sm font-medium">
             {myReview ? "Edit your review" : "Review this part"}

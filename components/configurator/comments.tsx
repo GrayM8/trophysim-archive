@@ -156,7 +156,12 @@ export function BuildComments({
       )}
 
       {session ? (
-        <form ref={formRef} onSubmit={handleTopLevel} className="mt-4 space-y-3">
+        <form
+          ref={formRef}
+          onSubmit={handleTopLevel}
+          className="mt-4 space-y-3"
+          noValidate
+        >
           <Textarea
             name="body"
             rows={3}
@@ -271,6 +276,7 @@ function ReplyForm({
         await onSubmit(body);
       }}
       className="mt-3 space-y-2 border-l-2 border-gold/40 pl-4"
+      noValidate
     >
       <Textarea
         name="body"

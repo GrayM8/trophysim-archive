@@ -107,7 +107,7 @@ export function PublishBuild({
         </button>
       )}
       <Expand show={open}>
-        <form onSubmit={handlePublish} className="space-y-3">
+        <form onSubmit={handlePublish} className="space-y-3" noValidate>
           <p className="text-sm font-medium">Publish to Completed Builds</p>
           <Input
             name="title"

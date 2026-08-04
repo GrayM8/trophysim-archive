@@ -46,7 +46,7 @@ export function UsernameForm({ current }: { current: string | null }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-2">
+    <form onSubmit={handleSubmit} className="space-y-2" noValidate>
       <div className="flex items-center gap-2">
         <span className="text-muted-foreground">@</span>
         <Input

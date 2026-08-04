@@ -51,6 +51,7 @@ Service schemas use `provider: { "@id": ".../#business" }`. Person schemas use `
 - **Dark mode** via `.dark` class managed by `ThemeProvider` (client component). System `prefers-color-scheme` fallback with `:root:not(.light)` selector for SSR.
 - **Shape language:** `rounded-sm` everywhere (buttons, cards, inputs, toggle). Don't introduce `rounded-lg` or `rounded-2xl`.
 - **Button pattern:** Primary = gold fill + border, inverts to transparent + gold text on hover. Secondary = border + sweep-fill on hover. Both use uppercase `tracking-[0.12em]`. Don't use `buttonVariants()` — custom classes directly.
+- **Forms:** always `noValidate` — the browser's native validation bubbles are never acceptable. Validation happens in zod server-side and renders as styled inline errors.
 - **Micro-animations (house rule, per Gray):** any show/hide UI — dropdowns, disclosures, inline forms, floating bars — animates open/closed. Pattern: framer-motion `AnimatePresence` + height 0↔auto with opacity, ~0.22s, ease `[0.22, 1, 0.36, 1]`; shared helper `components/motion/expand.tsx` (`<Expand show={...}>`); fixed-position elements slide + fade instead. Never pop UI in/out instantly.
 
 ## shadcn base-nova

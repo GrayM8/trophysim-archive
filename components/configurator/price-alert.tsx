@@ -68,7 +68,7 @@ export function PriceAlert({
       </button>
 
       <Expand show={open}>
-        <form action={formAction} className="space-y-2.5 pt-3">
+        <form action={formAction} className="space-y-2.5 pt-3" noValidate>
           <input type="hidden" name="productId" value={productId} />
           <input
             type="text"
