@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   Check,
@@ -26,6 +27,16 @@ import { site } from "@/lib/site";
 
 /** Canonical host for the spelled-out permalink display. */
 const SITE_HOST = site.url.replace(/^https?:\/\//, "");
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+/** Shared popover animation for the toolbar menus. */
+const menuMotion = {
+  initial: { opacity: 0, y: -4 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -4 },
+  transition: { duration: 0.18, ease: EASE },
+} as const;
 
 import { formatPrice } from "@/lib/configurator/format";
 import { saveBuild } from "@/lib/configurator/actions";
@@ -109,6 +120,16 @@ export function Builder({
     document.addEventListener("mousedown", onClick);
     return () => document.removeEventListener("mousedown", onClick);
   }, [exportOpen]);
+
+  const historyRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!historyOpen) return;
+    function onClick(e: MouseEvent) {
+      if (!historyRef.current?.contains(e.target as Node)) setHistoryOpen(false);
+    }
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, [historyOpen]);
 
   /* Restore from localStorage (unless a shared build/list was loaded), then
      apply a ?add= deep link on top — merged so the add sees the hydrated
@@ -501,25 +522,105 @@ export function Builder({
               className={`size-4 transition-transform ${exportOpen ? "rotate-180" : ""}`}
             />
           </button>
-          {exportOpen && (
-            <div className="absolute left-0 top-full z-40 mt-1 w-48 rounded-sm border border-border bg-popover py-1 shadow-lg">
-              <ExportItem onClick={() => handleExport("text")} icon={Copy}>
-                Copy as text
-              </ExportItem>
-              <ExportItem onClick={() => handleExport("markdown")} icon={Copy}>
-                Copy as Markdown
-              </ExportItem>
-              <ExportItem
-                onClick={() => handleExport("markdown-file")}
-                icon={Download}
+          <AnimatePresence>
+            {exportOpen && (
+              <motion.div
+                {...menuMotion}
+                className="absolute left-0 top-full z-40 mt-1 w-48 rounded-sm border border-border bg-popover py-1 shadow-lg"
               >
-                Download Markdown
-              </ExportItem>
-              <ExportItem onClick={() => handleExport("csv")} icon={Download}>
-                Download CSV
-              </ExportItem>
-            </div>
-          )}
+                <ExportItem onClick={() => handleExport("text")} icon={Copy}>
+                  Copy as text
+                </ExportItem>
+                <ExportItem onClick={() => handleExport("markdown")} icon={Copy}>
+                  Copy as Markdown
+                </ExportItem>
+                <ExportItem
+                  onClick={() => handleExport("markdown-file")}
+                  icon={Download}
+                >
+                  Download Markdown
+                </ExportItem>
+                <ExportItem onClick={() => handleExport("csv")} icon={Download}>
+                  Download CSV
+                </ExportItem>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+        <div ref={historyRef} className="relative">
+          <button
+            type="button"
+            onClick={toggleHistory}
+            aria-expanded={historyOpen}
+            className="inline-flex h-11 items-center gap-2 rounded-sm border border-border px-5 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground"
+          >
+            <History className="size-4" />
+            History
+            <ChevronDown
+              className={`size-4 transition-transform ${historyOpen ? "rotate-180" : ""}`}
+            />
+          </button>
+          <AnimatePresence>
+            {historyOpen && (
+              <motion.div
+                {...menuMotion}
+                className="absolute left-0 top-full z-40 mt-1 w-[22rem] max-w-[85vw] rounded-sm border border-border bg-popover px-4 py-3 shadow-lg"
+              >
+                <ul className="max-h-72 space-y-1.5 overflow-y-auto">
+                  {historyEntries.length === 0 && (
+                    <li className="text-xs text-muted-foreground">
+                      No changes logged yet — add or remove parts and
+                      they&rsquo;ll show up here.
+                    </li>
+                  )}
+                  {historyEntries.slice(0, 30).map((entry, i) => (
+                    <li
+                      key={`${entry.t}-${i}`}
+                      className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs"
+                    >
+                      <span className="w-16 shrink-0 font-mono text-muted-foreground">
+                        {new Date(entry.t).toLocaleTimeString([], {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })}
+                      </span>
+                      <span
+                        className={
+                          entry.a === "remove" || entry.a === "clear"
+                            ? "text-muted-foreground"
+                            : "text-foreground/90"
+                        }
+                      >
+                        {entry.a === "add"
+                          ? "+"
+                          : entry.a === "remove"
+                            ? "−"
+                            : entry.a === "restore"
+                              ? "↺"
+                              : "×"}{" "}
+                        {historyLabel(entry)}
+                      </span>
+                      <span className="ml-auto flex items-center gap-3">
+                        <Link
+                          href={`/list/${codeForIds(entry.ids)}`}
+                          className="text-muted-foreground underline-offset-4 transition-colors hover:text-gold hover:underline"
+                        >
+                          View
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => restoreHistory(entry)}
+                          className="text-muted-foreground underline-offset-4 transition-colors hover:text-gold hover:underline"
+                        >
+                          Restore
+                        </button>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
         <button
           type="button"
@@ -570,75 +671,6 @@ export function Builder({
         </div>
       </Expand>
 
-      {/* Parts-list history — local log of adds/removes with restorable versions. */}
-      <div>
-        <button
-          type="button"
-          onClick={toggleHistory}
-          className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <History className="size-3.5" />
-          History
-          <ChevronDown
-            className={`size-3.5 transition-transform ${historyOpen ? "rotate-180" : ""}`}
-          />
-        </button>
-        <Expand show={historyOpen}>
-          <ul className="mt-2 space-y-1.5 rounded-sm border border-border/60 bg-card px-4 py-3">
-            {historyEntries.length === 0 && (
-              <li className="text-xs text-muted-foreground">
-                No changes logged yet — add or remove parts and they&rsquo;ll
-                show up here.
-              </li>
-            )}
-            {historyEntries.slice(0, 30).map((entry, i) => (
-              <li
-                key={`${entry.t}-${i}`}
-                className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs"
-              >
-                <span className="w-16 shrink-0 font-mono text-muted-foreground">
-                  {new Date(entry.t).toLocaleTimeString([], {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
-                </span>
-                <span
-                  className={
-                    entry.a === "remove" || entry.a === "clear"
-                      ? "text-muted-foreground"
-                      : "text-foreground/90"
-                  }
-                >
-                  {entry.a === "add"
-                    ? "+"
-                    : entry.a === "remove"
-                      ? "−"
-                      : entry.a === "restore"
-                        ? "↺"
-                        : "×"}{" "}
-                  {historyLabel(entry)}
-                </span>
-                <span className="ml-auto flex items-center gap-3">
-                  <Link
-                    href={`/list/${codeForIds(entry.ids)}`}
-                    className="text-muted-foreground underline-offset-4 transition-colors hover:text-gold hover:underline"
-                  >
-                    View
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => restoreHistory(entry)}
-                    className="text-muted-foreground underline-offset-4 transition-colors hover:text-gold hover:underline"
-                  >
-                    Restore
-                  </button>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Expand>
-      </div>
-
       {/* Compatibility banner */}
       <Expand show={selected.length > 0}>
         <CompatPanel
@@ -654,7 +686,7 @@ export function Builder({
 
       {/* Build table */}
       <div className="overflow-x-auto rounded-sm border border-border/70 bg-card">
-        <table className="w-full min-w-[860px] text-sm">
+        <table className="w-full min-w-[780px] text-xs md:text-sm">
           <thead>
             <tr className="border-b border-border/60 text-left">
               <Th className="w-40">Component</Th>
@@ -685,13 +717,13 @@ export function Builder({
           </tbody>
           <tfoot>
             <tr className="border-t border-border/60">
-              <td colSpan={4} className="px-4 py-3 text-right font-medium">
+              <td colSpan={4} className="px-2.5 py-2 text-right font-medium md:px-4 md:py-3">
                 Total:
               </td>
-              <td className="px-4 py-3 text-right font-display text-lg font-semibold">
+              <td className="px-2.5 py-2 text-right font-display text-lg font-semibold md:px-4 md:py-3">
                 {formatPrice(totalCents)}
               </td>
-              <td colSpan={2} className="px-4 py-3 text-xs text-muted-foreground">
+              <td colSpan={2} className="px-2.5 py-2 text-xs text-muted-foreground md:px-4 md:py-3">
                 {unpriced > 0
                   ? `${unpriced} unpriced item${unpriced > 1 ? "s" : ""}`
                   : ""}
@@ -740,7 +772,7 @@ function Th({
 }) {
   return (
     <th
-      className={`px-4 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground ${className}`}
+      className={`px-2.5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground md:px-4 md:py-3 ${className}`}
     >
       {children}
     </th>
@@ -769,10 +801,10 @@ function ComponentRows({
           key={p.id}
           className={incompatibleIds.has(p.id) ? "bg-destructive/5" : undefined}
         >
-          <td className="px-4 py-3 align-middle text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
+          <td className="px-2.5 py-2 align-middle text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground md:px-4 md:py-3">
             {i === 0 ? category.singular : ""}
           </td>
-          <td className="px-4 py-2.5">
+          <td className="px-2.5 py-2 md:px-4 md:py-2.5">
             <span className="flex items-center gap-3">
               <ProductThumb
                 imageUrl={p.imageUrl}
@@ -788,10 +820,10 @@ function ComponentRows({
               </Link>
             </span>
           </td>
-          <td className="px-4 py-3 text-right text-muted-foreground">
+          <td className="px-2.5 py-2 text-right text-muted-foreground md:px-4 md:py-3">
             {formatPrice(p.msrpCents)}
           </td>
-          <td className="px-4 py-3">
+          <td className="px-2.5 py-2 md:px-4 md:py-3">
             {p.bestOffer ? (
               p.bestOffer.inStock ? (
                 <span className="text-foreground/90">In stock</span>
@@ -802,10 +834,10 @@ function ComponentRows({
               <span className="text-muted-foreground/60">—</span>
             )}
           </td>
-          <td className="px-4 py-3 text-right font-medium">
+          <td className="px-2.5 py-2 text-right font-medium md:px-4 md:py-3">
             {formatPrice(displayPriceOf(p))}
           </td>
-          <td className="px-4 py-3">
+          <td className="px-2.5 py-2 md:px-4 md:py-3">
             {p.bestOffer ? (
               <OfferLink
                 href={p.bestOffer.url}
@@ -818,7 +850,7 @@ function ComponentRows({
               <span className="text-muted-foreground/60">—</span>
             )}
           </td>
-          <td className="px-4 py-3">
+          <td className="px-2.5 py-2 md:px-4 md:py-3">
             <button
               type="button"
               onClick={() => onRemove(p.id)}
@@ -832,10 +864,10 @@ function ComponentRows({
       ))}
       {showChoose && (
         <tr>
-          <td className="px-4 py-3 align-middle text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
+          <td className="px-2.5 py-2 align-middle text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground md:px-4 md:py-3">
             {items.length === 0 ? category.singular : ""}
           </td>
-          <td colSpan={6} className="px-4 py-2.5">
+          <td colSpan={6} className="px-2.5 py-2 md:px-4 md:py-2.5">
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href={`/parts/${category.id}`}
