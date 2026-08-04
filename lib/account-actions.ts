@@ -20,10 +20,25 @@ export type UsernameResult =
   | { ok: true; username: string }
   | { ok: false; error: string };
 
-/** Claim or change the signed-in user's public handle. */
+/**
+ * Claim the signed-in user's public handle. Handles are PERMANENT once set
+ * (moderation/attribution stability — display names can change, handles
+ * can't). Only the claim path exists; there is no change path.
+ */
 export async function setUsername(raw: string): Promise<UsernameResult> {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) return { ok: false, error: "Sign in first." };
+
+  const me = await db.query.user.findFirst({
+    where: eq(schema.user.id, session.user.id),
+    columns: { username: true },
+  });
+  if (me?.username) {
+    return {
+      ok: false,
+      error: "Handles are permanent once claimed and can't be changed.",
+    };
+  }
 
   const username = raw.trim().toLowerCase();
   if (!USERNAME.test(username)) {

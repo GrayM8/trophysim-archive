@@ -5,7 +5,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Package } from "lucide-react";
+import {
+  BookOpen,
+  ChevronDown,
+  LayoutGrid,
+  Package,
+  Trophy,
+  Wrench,
+} from "lucide-react";
 import type { Category } from "@/lib/db/schema";
 import { CATEGORY_ICONS } from "@/components/configurator/product-thumb";
 
@@ -51,14 +58,8 @@ export function ConfiguratorSubnav({
       className="sticky top-16 z-30 border-b border-border/60 bg-background/95 backdrop-blur"
     >
       <div className="mx-auto flex h-11 w-full max-w-6xl items-center gap-6 px-6">
-        <Link
-          href="/builder"
-          className={`inline-flex h-full items-center border-b-2 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
-            builderActive
-              ? "border-gold text-gold"
-              : "border-transparent text-muted-foreground hover:text-foreground"
-          }`}
-        >
+        <Link href="/builder" className={`${tabClass(builderActive)} gap-1.5`}>
+          <Wrench className="size-3.5" />
           Builder
         </Link>
 
@@ -72,16 +73,19 @@ export function ConfiguratorSubnav({
               : "border-transparent text-muted-foreground hover:text-foreground"
           }`}
         >
+          <LayoutGrid className="size-3.5" />
           Products
           <ChevronDown
             className={`size-3.5 transition-transform ${open ? "rotate-180" : ""}`}
           />
         </button>
 
-        <Link href="/guides" className={tabClass(guidesActive)}>
+        <Link href="/guides" className={`${tabClass(guidesActive)} gap-1.5`}>
+          <BookOpen className="size-3.5" />
           Guides
         </Link>
-        <Link href="/builds" className={tabClass(buildsActive)}>
+        <Link href="/builds" className={`${tabClass(buildsActive)} gap-1.5`}>
+          <Trophy className="size-3.5" />
           Completed Builds
         </Link>
       </div>
