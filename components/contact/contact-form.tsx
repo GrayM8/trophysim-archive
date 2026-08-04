@@ -35,15 +35,18 @@ function ContactFormWithSource() {
   const searchParams = useSearchParams();
   const source = searchParams.get("source") ?? "";
   const build = searchParams.get("build") ?? "";
-  return <ContactFormInner source={source} build={build} />;
+  const list = searchParams.get("list") ?? "";
+  return <ContactFormInner source={source} build={build} list={list} />;
 }
 
 function ContactFormInner({
   source,
   build = "",
+  list = "",
 }: {
   source: string;
   build?: string;
+  list?: string;
 }) {
   const [state, formAction, pending] = useActionState(
     submitContact,
@@ -114,6 +117,7 @@ function ContactFormInner({
     <form key={state.status === "error" ? JSON.stringify(val) : "idle"} action={formAction} className="space-y-6" noValidate>
       <input type="hidden" name="source" value={source} />
       <input type="hidden" name="build" value={build} />
+      <input type="hidden" name="list" value={list} />
       {build ? (
         <p className="rounded-sm border border-gold/40 bg-gold/5 px-4 py-3 text-sm text-muted-foreground">
           Your configurator build{" "}
@@ -123,6 +127,18 @@ function ContactFormInner({
             className="font-medium text-gold underline underline-offset-4"
           >
             #{build}
+          </Link>{" "}
+          will be attached to this inquiry.
+        </p>
+      ) : list ? (
+        <p className="rounded-sm border border-gold/40 bg-gold/5 px-4 py-3 text-sm text-muted-foreground">
+          Your{" "}
+          <Link
+            href={`/list/${list}`}
+            target="_blank"
+            className="font-medium text-gold underline underline-offset-4"
+          >
+            parts list
           </Link>{" "}
           will be attached to this inquiry.
         </p>

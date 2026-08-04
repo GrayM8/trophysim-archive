@@ -52,6 +52,12 @@ export async function submitContact(
     .slice(0, 64);
   const buildRaw = String(formData.get("build") ?? "").trim();
   const buildSlug = /^[a-z0-9]{4,20}$/.test(buildRaw) ? buildRaw : "";
+  const listRaw = String(formData.get("list") ?? "")
+    .trim()
+    .slice(0, 512);
+  const listCode = /^1(\.[0-9a-zA-Z]{1,8}(-[0-9]{1,2})?)*$/.test(listRaw)
+    ? listRaw
+    : "";
 
   const turnstileToken = String(formData.get("cf-turnstile-response") ?? "");
   const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
@@ -151,8 +157,12 @@ export async function submitContact(
         ...(buildSlug
           ? [["Build", `${siteUrl}/builds/${buildSlug}`] as [string, string]]
           : []),
+        ...(listCode
+          ? [["Parts list", `${siteUrl}/list/${listCode}`] as [string, string]]
+          : []),
       ],
       body: [data.message],
+      // Build pages carry more context than raw lists — prefer their CTA.
       ...(buildSlug
         ? {
             cta: {
@@ -160,7 +170,14 @@ export async function submitContact(
               url: `${siteUrl}/builds/${buildSlug}`,
             },
           }
-        : {}),
+        : listCode
+          ? {
+              cta: {
+                label: "View their parts list",
+                url: `${siteUrl}/list/${listCode}`,
+              },
+            }
+          : {}),
       footerNote: "Reply directly — Reply-To is set to the lead.",
     });
 
