@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import NextImage from "next/image";
 import { ArrowRight } from "lucide-react";
 import { breadcrumbJsonLd, canonical, jsonLdScript } from "@/lib/seo";
 import { formatPrice } from "@/lib/configurator/format";
+import { buildCardMeta } from "@/lib/configurator/build-highlights";
+import { resolvePlatforms } from "@/lib/configurator/rules";
 import {
   getProductsByIds,
   getPublishedGuides,
@@ -72,12 +75,27 @@ export default async function GuidesPage() {
               (sum, p) => sum + (p.msrpCents ?? 0),
               0,
             );
+            const { coverImage, highlights } = buildCardMeta(parts, {
+              platforms: resolvePlatforms(parts),
+            });
             return (
               <Link
                 key={guide.id}
                 href={`/guides/${guide.slug}`}
-                className="group flex flex-col justify-between rounded-sm border border-border/70 bg-card p-6 transition-colors hover:border-gold/60"
+                className="group flex flex-col overflow-hidden rounded-sm border border-border/70 bg-card transition-colors hover:border-gold/60"
               >
+                {coverImage && (
+                  <span className="relative block aspect-video w-full overflow-hidden border-b border-border/60 bg-white">
+                    <NextImage
+                      src={coverImage}
+                      alt=""
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-contain p-6 transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </span>
+                )}
+                <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
                   {guide.tier && (
                     <span className="rounded-sm border border-gold/60 bg-gold/10 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-gold">
@@ -87,6 +105,11 @@ export default async function GuidesPage() {
                   <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight group-hover:text-gold">
                     {guide.title}
                   </h2>
+                  {highlights.length > 0 && (
+                    <p className="mt-2 text-xs text-muted-foreground">
+                      {highlights.join(" · ")}
+                    </p>
+                  )}
                   <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
                     {guide.blurb}
                   </p>
@@ -99,6 +122,7 @@ export default async function GuidesPage() {
                     </span>
                   </span>
                   <ArrowRight className="size-4 text-gold transition-transform group-hover:translate-x-1" />
+                </div>
                 </div>
               </Link>
             );

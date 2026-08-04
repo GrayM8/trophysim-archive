@@ -9,6 +9,7 @@ import {
   getPublishedBuilds,
 } from "@/lib/configurator/queries";
 import { resolvePlatforms } from "@/lib/configurator/rules";
+import { buildCardMeta } from "@/lib/configurator/build-highlights";
 import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import type { Platform } from "@/lib/configurator/types";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -52,10 +53,18 @@ export default async function CompletedBuildsPage({
       .filter((p): p is NonNullable<typeof p> => Boolean(p));
     const totalCents = parts.reduce((sum, p) => sum + (p.msrpCents ?? 0), 0);
     const platforms = resolvePlatforms(parts);
-    const keyParts = parts
-      .filter((p) => p.categoryId === "wheelbase" || p.categoryId === "wheel")
-      .map((p) => p.name);
-    return { build, totalCents, platforms, keyParts, partCount: parts.length };
+    const { coverImage, highlights } = buildCardMeta(parts, {
+      photoUrl: build.coverUrl,
+    });
+    return {
+      build,
+      totalCents,
+      platforms,
+      coverImage,
+      isPhoto: Boolean(build.coverUrl),
+      highlights,
+      partCount: parts.length,
+    };
   });
 
   return (
@@ -116,20 +125,26 @@ export default async function CompletedBuildsPage({
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
-          {cards.map(({ build, totalCents, platforms, keyParts, partCount }) => (
+          {cards.map(({ build, totalCents, platforms, coverImage, isPhoto, highlights, partCount }) => (
             <Link
               key={build.id}
               href={`/builds/${build.slug}`}
               className="group flex flex-col justify-between overflow-hidden rounded-sm border border-border/70 bg-card transition-colors hover:border-gold/60"
             >
-              {build.coverUrl && (
-                <span className="relative block aspect-video w-full overflow-hidden border-b border-border/60 bg-muted/40">
+              {coverImage && (
+                <span
+                  className={`relative block aspect-video w-full overflow-hidden border-b border-border/60 ${
+                    isPhoto ? "bg-muted/40" : "bg-white"
+                  }`}
+                >
                   <NextImage
-                    src={build.coverUrl}
+                    src={coverImage}
                     alt=""
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    className={`transition-transform duration-300 group-hover:scale-[1.02] ${
+                      isPhoto ? "object-cover" : "object-contain p-8"
+                    }`}
                   />
                 </span>
               )}
@@ -146,14 +161,14 @@ export default async function CompletedBuildsPage({
                     year: "numeric",
                   })}
                 </p>
+                {highlights.length > 0 && (
+                  <p className="mt-3 text-xs text-muted-foreground">
+                    {highlights.join(" · ")}
+                  </p>
+                )}
                 {build.description && (
                   <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
                     {build.description}
-                  </p>
-                )}
-                {keyParts.length > 0 && (
-                  <p className="mt-3 text-xs text-muted-foreground">
-                    {keyParts.join(" · ")}
                   </p>
                 )}
               </div>
