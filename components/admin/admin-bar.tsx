@@ -130,14 +130,14 @@ export function AdminBar({
                     onClick={() => setOpen(false)}
                     className="group rounded-sm border border-border/60 bg-card p-2.5 transition-colors hover:border-gold/60"
                   >
-                    <span className="flex h-12 items-center justify-center overflow-hidden rounded-sm bg-muted/50 text-muted-foreground/50">
+                    <span className="relative flex h-12 items-center justify-center overflow-hidden rounded-sm bg-muted/50 text-muted-foreground/50">
                       {category.imageUrl ? (
                         <Image
                           src={category.imageUrl}
                           alt=""
-                          width={120}
-                          height={48}
-                          className="h-full w-full object-cover"
+                          fill
+                          sizes="160px"
+                          className="object-cover"
                         />
                       ) : (
                         <Icon className="size-5" />

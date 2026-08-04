@@ -126,14 +126,14 @@ export function ConfiguratorSubnav({
                   onClick={() => setOpen(false)}
                   className="group rounded-sm border border-border/60 bg-card p-3 transition-colors hover:border-gold/60"
                 >
-                  <span className="flex h-16 items-center justify-center overflow-hidden rounded-sm bg-muted/50 text-muted-foreground/50">
+                  <span className="relative flex h-16 items-center justify-center overflow-hidden rounded-sm bg-muted/50 text-muted-foreground/50">
                     {category.imageUrl ? (
                       <Image
                         src={category.imageUrl}
                         alt=""
-                        width={180}
-                        height={64}
-                        className="h-full w-full object-cover"
+                        fill
+                        sizes="200px"
+                        className="object-cover"
                       />
                     ) : (
                       <Icon className="size-7" />

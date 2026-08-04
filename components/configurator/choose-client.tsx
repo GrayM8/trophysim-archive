@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -116,6 +116,13 @@ function ChooseInner({
     else sp.delete("per");
     const s = sp.toString();
     router.replace(s ? `${pathname}?${s}` : pathname, { scroll: false });
+  };
+
+  const listTopRef = useRef<HTMLDivElement>(null);
+  /** Pager clicks change page, then glide back to the top of the list. */
+  const goToPage = (p: number) => {
+    setPageParams({ page: p });
+    listTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   /** Any filter/sort change lands back on page 1. */
@@ -523,7 +530,10 @@ function ChooseInner({
 
         {/* Product table */}
         <div className="min-w-0">
-          <div className="overflow-x-auto rounded-sm border border-border/70 bg-card">
+          <div
+            ref={listTopRef}
+            className="scroll-mt-28 overflow-x-auto rounded-sm border border-border/70 bg-card"
+          >
             <table className="w-full min-w-[720px] text-sm">
               <thead>
                 <tr className="border-b border-border/60 text-left">
@@ -654,7 +664,7 @@ function ChooseInner({
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                onClick={() => setPageParams({ page: page - 1 })}
+                onClick={() => goToPage(page - 1)}
                 disabled={page <= 1}
                 className={pagerButtonClasses}
               >
@@ -665,7 +675,7 @@ function ChooseInner({
               </span>
               <button
                 type="button"
-                onClick={() => setPageParams({ page: page + 1 })}
+                onClick={() => goToPage(page + 1)}
                 disabled={page >= maxPage}
                 className={pagerButtonClasses}
               >
