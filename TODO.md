@@ -5,13 +5,15 @@ truth for what's done and what's pending. Check items off as they land.
 
 ## Open
 
-- [ ] **Google Business Profile** — investigating. No staffed office. Gray +
-      Dylan are moving into a north-campus house; it could serve as the
-      verification address via a Service-Area Business listing (real address
-      for verification, hidden from public display, service areas listed
-      instead). GBP rejects PO boxes and unstaffed virtual offices, so the
-      old virtual-mailbox idea is out. Decide after the move; only put an
-      address in `lib/seo.ts` if we're comfortable making it public.
+- [ ] **Google Business Profile — decided, waiting on the move** (Aug 2026,
+      all three founders): set up as a Service-Area Business using the
+      north-campus house as the hidden verification address once Gray +
+      Dylan have moved in. Expect video verification — film rig hardware,
+      tools, and LLC paperwork at the address in one continuous take. The
+      LLC already has a registered agent, so no SOS-filing privacy concern.
+      Keep `lib/seo.ts` city-only regardless (SAB addresses stay hidden).
+      Service areas to list: Austin, Round Rock, San Antonio, Houston,
+      Dallas–Fort Worth (matches the schema's areaServed).
 - [ ] **Regenerate OG screenshots** (`app/**/opengraph-image.png`) once the
       hero redesign ships — the current ones picture the old hero.
 
