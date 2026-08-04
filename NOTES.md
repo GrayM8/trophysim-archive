@@ -14,12 +14,23 @@ SimRacing Expo 2026 promo. Monetization is evolving fast: affiliate →
 about page still claims "We don't sell hardware" — stale since the store
 launch. Community posts on homepage were ~1y old.
 
-What they have that we don't: AI quiz, adapter-aware compat, multi-vendor
-best-price comparison, motion/haptics/VR categories, used marketplace
-(soon), scale/brand. What we have that they can't easily copy: **the
-install/calibration service layer** ("Get this built" → local quote),
-price history + drop alerts, part reviews, tier-linked guides, Texas
-physical presence. They monetize the buy; we monetize the build.
+What they have that we don't: AI quiz, multi-vendor best-price comparison,
+used marketplace (soon), scale/brand. What we have that they can't easily
+copy: **the install/calibration service layer** ("Get this built" → local
+quote), price history + drop alerts, part reviews, tier-linked guides,
+Texas physical presence. They monetize the buy; we monetize the build.
+(Adapter-aware compat + full category taxonomy: matched Aug 2026.)
+
+**Catalog size (from their sitemap, Aug 2026): 823 products vs our 86.**
+Per category (theirs → ours): wheel 139→9, cockpit 97→11, pedals 91→10,
+monitor-stand 61→3, wheelbase 48→23, seat 48→2, shifter 26→4, monitor
+24→4, accessory 22→1, motion 13→3, complete-kit 12→(guides), haptic 11→2,
+button-box 10→1, handbrake 6→2, VR 5→3, PC 3→2. Biggest gaps by likely
+build impact: wheels, pedals, cockpits, seats, monitor mounts. Their
+product pages are server-rendered (name/brand/price/specs in HTML), so a
+polite name-level inventory pass is feasible on demand — but source our
+own catalog data from MANUFACTURERS (specs/images/prices), never copy
+their descriptions/database wholesale.
 
 A working scratchpad. Each item is something I (Claude) made an assumption about
 or left for Mark/Gray to revisit. Trim entries as they're resolved.
