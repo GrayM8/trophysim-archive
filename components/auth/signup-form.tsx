@@ -10,11 +10,17 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   FormError,
+  OrDivider,
   OTPField,
   primaryButton,
 } from "@/components/auth/login-form";
+import { GoogleButton } from "@/components/auth/google-button";
 
-export function SignupForm() {
+export function SignupForm({
+  googleEnabled = false,
+}: {
+  googleEnabled?: boolean;
+}) {
   const router = useRouter();
   const [step, setStep] = useState<"details" | "verify">("details");
   const [error, setError] = useState<string | null>(null);
@@ -108,6 +114,12 @@ export function SignupForm() {
 
   return (
     <form onSubmit={handleDetails} className="space-y-5" noValidate>
+      {googleEnabled && (
+        <>
+          <GoogleButton label="Sign up with Google" />
+          <OrDivider label="or sign up with email" />
+        </>
+      )}
       <div className="space-y-2">
         <Label htmlFor="name" className="label-spaced text-muted-foreground">
           Name
@@ -139,15 +151,18 @@ export function SignupForm() {
         {pending ? "Creating account…" : "Create account"}
         <UserPlus className="size-4" />
       </button>
-      <p className="text-sm text-muted-foreground">
-        Already have an account?{" "}
+
+      <div className="border-t border-border/60 pt-5">
+        <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+          Already have an account?
+        </p>
         <Link
           href="/login"
-          className="font-medium text-gold underline underline-offset-4"
+          className="mt-3 inline-flex h-11 w-full items-center justify-center rounded-sm border border-border text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground"
         >
           Sign in
         </Link>
-      </p>
+      </div>
     </form>
   );
 }

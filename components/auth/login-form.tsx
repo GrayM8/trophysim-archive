@@ -7,8 +7,15 @@ import { AlertCircle, LogIn, ShieldCheck } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { GoogleButton } from "@/components/auth/google-button";
 
-export function LoginForm({ next }: { next?: string }) {
+export function LoginForm({
+  next,
+  googleEnabled = false,
+}: {
+  next?: string;
+  googleEnabled?: boolean;
+}) {
   const router = useRouter();
   const destination = next || "/account";
   const [step, setStep] = useState<"credentials" | "verify">("credentials");
@@ -114,6 +121,12 @@ export function LoginForm({ next }: { next?: string }) {
 
   return (
     <form onSubmit={handleCredentials} className="space-y-5" noValidate>
+      {googleEnabled && (
+        <>
+          <GoogleButton next={destination} />
+          <OrDivider label="or sign in with email" />
+        </>
+      )}
       <div className="space-y-2">
         <Label htmlFor="email" className="label-spaced text-muted-foreground">
           Email
@@ -145,16 +158,29 @@ export function LoginForm({ next }: { next?: string }) {
         {pending ? "Signing in…" : "Sign in"}
         <LogIn className="size-4" />
       </button>
-      <p className="text-sm text-muted-foreground">
-        No account?{" "}
+
+      <div className="border-t border-border/60 pt-5">
+        <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+          New to TrophySim?
+        </p>
         <Link
           href="/signup"
-          className="font-medium text-gold underline underline-offset-4"
+          className="mt-3 inline-flex h-11 w-full items-center justify-center rounded-sm border border-border text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground"
         >
-          Create one
+          Create an account
         </Link>
-      </p>
+      </div>
     </form>
+  );
+}
+
+export function OrDivider({ label }: { label: string }) {
+  return (
+    <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.16em] text-muted-foreground/60">
+      <span aria-hidden className="h-px flex-1 bg-border" />
+      {label}
+      <span aria-hidden className="h-px flex-1 bg-border" />
+    </div>
   );
 }
 

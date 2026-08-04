@@ -21,6 +21,19 @@ export const auth = betterAuth({
     enabled: true,
     requireEmailVerification: true,
   },
+  // Google sign-in activates automatically once OAuth credentials exist
+  // (Google Cloud Console → OAuth client → redirect URI
+  // <site>/api/auth/callback/google). Absent creds = email/password only.
+  ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+    ? {
+        socialProviders: {
+          google: {
+            clientId: process.env.GOOGLE_CLIENT_ID,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+          },
+        },
+      }
+    : {}),
   session: {
     cookieCache: { enabled: true, maxAge: 60 * 5 },
   },

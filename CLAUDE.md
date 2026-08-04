@@ -84,6 +84,7 @@ DATABASE_URL                    — Neon Postgres (pooled). From the Vercel Neon
 DATABASE_URL_UNPOOLED           — Neon direct connection. Used by drizzle-kit only.
 BETTER_AUTH_SECRET              — Session signing secret for configurator admin auth.
 BETTER_AUTH_URL                 — Auth base URL (http://localhost:3000 locally, site URL in prod).
+GOOGLE_CLIENT_ID / _SECRET      — Google OAuth (optional). Unset = Google button hidden.
 ```
 
 Production env vars live in Vercel project settings, not in the repo.
