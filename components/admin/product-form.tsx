@@ -1,11 +1,14 @@
 "use client";
 
-import { useActionState, useMemo } from "react";
+import { useActionState, useEffect, useMemo, useRef, useState } from "react";
+import { Check, ImageUp, Loader2 } from "lucide-react";
+import { upload } from "@vercel/blob/client";
 import {
   createProduct,
   updateProduct,
   type AdminActionState,
 } from "@/app/admin/actions";
+import { checkSlug } from "@/app/admin/slug-actions";
 import type { Brand, Category, Product } from "@/lib/db/schema";
 import {
   PLATFORM_LABELS,
@@ -14,6 +17,7 @@ import {
 } from "@/lib/configurator/types";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { ProductThumb } from "@/components/configurator/product-thumb";
 import {
   arr,
   checkLabelClasses,
@@ -21,6 +25,7 @@ import {
   primaryButtonClasses,
   RowField,
   selectClasses,
+  smallButtonClasses,
   str,
   SuccessBanner,
 } from "./ui";
@@ -29,8 +34,24 @@ const initialState: AdminActionState = { ok: false };
 
 const STATUS_VALUES = ["draft", "active", "discontinued"] as const;
 const PLATFORM_VALUES: Platform[] = ["pc", "ps", "xbox"];
+const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 type FormValues = Record<string, string | string[]>;
+
+type SlugStatus =
+  | { kind: "idle" }
+  | { kind: "available" }
+  | { kind: "taken"; suggestion: string }
+  | { kind: "adopted"; base: string; slug: string };
+
+function slugify(name: string): string {
+  return name
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
 export function ProductForm({
   mode,
@@ -55,6 +76,66 @@ export function ProductForm({
   const current: FormValues = { ...defaults, ...(state.values ?? {}) };
   const err = state.fieldErrors ?? {};
 
+  // Name/slug are controlled for live slug generation; state survives the
+  // remount-on-error key, so restored `values` still show what was typed.
+  const [name, setName] = useState(() => str(current.name));
+  const [slug, setSlug] = useState(() => str(current.slug));
+  const [slugStatus, setSlugStatus] = useState<SlugStatus>({ kind: "idle" });
+  const slugDirty = useRef(mode === "edit" || str(current.slug) !== "");
+  const adoptedSlug = useRef<string | null>(null);
+
+  function moveSlug(next: string) {
+    if (next === slug) return;
+    adoptedSlug.current = null;
+    setSlug(next);
+    setSlugStatus({ kind: "idle" });
+  }
+
+  function handleNameChange(v: string) {
+    setName(v);
+    if (mode === "create" && !slugDirty.current) moveSlug(slugify(v));
+  }
+
+  function handleSlugChange(v: string) {
+    if (mode === "create" && v === "") {
+      // Cleared — resume auto-generation from name.
+      slugDirty.current = false;
+      moveSlug(slugify(name));
+    } else {
+      slugDirty.current = true;
+      moveSlug(v);
+    }
+  }
+
+  // Debounced availability check. Advisory only — the create/update actions
+  // still enforce uniqueness on write.
+  useEffect(() => {
+    if (adoptedSlug.current === slug) return; // suggestion already verified free
+    if (!KEBAB.test(slug)) return;
+    if (mode === "edit" && slug === product?.slug) return;
+    let stale = false;
+    const timer = setTimeout(async () => {
+      const res = await checkSlug(
+        slug,
+        mode === "edit" ? product?.id : undefined,
+      ).catch(() => null);
+      if (stale || !res) return;
+      if (res.available) {
+        setSlugStatus({ kind: "available" });
+      } else if (mode === "create" && !slugDirty.current) {
+        adoptedSlug.current = res.suggestion;
+        setSlug(res.suggestion);
+        setSlugStatus({ kind: "adopted", base: slug, slug: res.suggestion });
+      } else {
+        setSlugStatus({ kind: "taken", suggestion: res.suggestion });
+      }
+    }, 350);
+    return () => {
+      stale = true;
+      clearTimeout(timer);
+    };
+  }, [slug, mode, product?.slug, product?.id]);
+
   return (
     <form
       key={state.values ? JSON.stringify(state.values) : "initial"}
@@ -74,17 +155,39 @@ export function ProductForm({
           <Input
             id="name"
             name="name"
-            defaultValue={str(current.name)}
+            value={name}
+            onChange={(e) => handleNameChange(e.target.value)}
             placeholder="Gran Turismo DD Pro"
           />
         </RowField>
-        <RowField label="Slug" htmlFor="slug" error={err.slug} help="kebab-case, unique">
+        <RowField
+          label="Slug"
+          htmlFor="slug"
+          error={err.slug}
+          help={slugStatus.kind === "idle" ? "kebab-case, unique" : undefined}
+        >
           <Input
             id="slug"
             name="slug"
-            defaultValue={str(current.slug)}
+            value={slug}
+            onChange={(e) => handleSlugChange(e.target.value)}
             placeholder="gran-turismo-dd-pro"
           />
+          {slugStatus.kind === "available" && (
+            <p className="flex items-center gap-1 text-xs text-gold">
+              <Check className="size-3" /> Available
+            </p>
+          )}
+          {slugStatus.kind === "adopted" && (
+            <p className="text-xs text-muted-foreground">
+              {slugStatus.base} is taken — using {slugStatus.slug}
+            </p>
+          )}
+          {slugStatus.kind === "taken" && (
+            <p className="text-xs text-destructive">
+              Already in use — try {slugStatus.suggestion}
+            </p>
+          )}
         </RowField>
         <RowField label="Brand" htmlFor="brandId" error={err.brandId}>
           <select
@@ -146,14 +249,13 @@ export function ProductForm({
             />
           </div>
         </RowField>
-        <RowField label="Image URL" htmlFor="imageUrl" error={err.imageUrl}>
-          <Input
-            id="imageUrl"
-            name="imageUrl"
-            defaultValue={str(current.imageUrl)}
-            placeholder="https://…"
-          />
-        </RowField>
+        <ImageUrlField
+          defaultValue={str(current.imageUrl)}
+          error={err.imageUrl}
+          slug={slug}
+          categoryId={category.id}
+          productName={name}
+        />
         <RowField label="Description" htmlFor="description" error={err.description}>
           <Textarea
             id="description"
@@ -211,6 +313,108 @@ export function ProductForm({
             : "Save changes"}
       </button>
     </form>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Image URL + upload                                                 */
+/* ------------------------------------------------------------------ */
+
+/** Only valid https URLs go through next/image (remotePatterns is https-only). */
+function isPreviewableUrl(v: string): boolean {
+  try {
+    return new URL(v).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Controlled Image URL input with an optional direct upload to Vercel Blob
+ * (admin-gated token route, `products/` prefix) that fills the URL in. The
+ * form still saves imageUrl through the normal create/update action.
+ */
+function ImageUrlField({
+  defaultValue,
+  error,
+  slug,
+  categoryId,
+  productName,
+}: {
+  defaultValue: string;
+  error?: string;
+  slug: string;
+  categoryId: string;
+  productName: string;
+}) {
+  const [url, setUrl] = useState(defaultValue);
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  async function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setUploading(true);
+    setUploadError(null);
+    try {
+      const blob = await upload(
+        `products/${slug || "unassigned"}/${file.name}`,
+        file,
+        { access: "public", handleUploadUrl: "/api/blob/upload" },
+      );
+      setUrl(blob.url);
+    } catch (err) {
+      setUploadError(
+        err instanceof Error ? err.message : "Upload failed — try again.",
+      );
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  return (
+    <RowField label="Image URL" htmlFor="imageUrl" error={error}>
+      <div className="flex items-center gap-2">
+        <Input
+          id="imageUrl"
+          name="imageUrl"
+          value={url}
+          onChange={(e) => setUrl(e.target.value)}
+          placeholder="https://…"
+          className="flex-1"
+        />
+        {isPreviewableUrl(url) && (
+          <ProductThumb
+            imageUrl={url}
+            categoryId={categoryId}
+            name={productName || "Product image"}
+          />
+        )}
+      </div>
+      <input
+        ref={fileRef}
+        type="file"
+        accept="image/*"
+        onChange={handleFile}
+        className="hidden"
+      />
+      <button
+        type="button"
+        onClick={() => fileRef.current?.click()}
+        disabled={uploading}
+        className={smallButtonClasses}
+      >
+        {uploading ? (
+          <Loader2 className="size-3.5 animate-spin" />
+        ) : (
+          <ImageUp className="size-3.5" />
+        )}
+        {uploading ? "Uploading…" : "Upload image"}
+      </button>
+      {uploadError && <p className="text-xs text-destructive">{uploadError}</p>}
+    </RowField>
   );
 }
 

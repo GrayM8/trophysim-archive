@@ -12,6 +12,9 @@ const MAX_PHOTOS_PER_BUILD = 6;
  * photo cap is enforced before the upload starts. Row registration happens
  * via the addBuildPhoto server action after the upload completes (works in
  * local dev, where onUploadCompleted callbacks can't reach us).
+ *
+ * Also issues tokens for admin product images under `products/` — admin-only,
+ * no row registration (the product form saves the URL through create/update).
  */
 export async function POST(request: Request) {
   const body = (await request.json()) as HandleUploadBody;
@@ -24,6 +27,18 @@ export async function POST(request: Request) {
           headers: request.headers,
         });
         if (!session) throw new Error("Sign in to upload photos.");
+
+        // Admin product images: products/<slug or "unassigned">/<filename>
+        if (pathname.startsWith("products/")) {
+          if (session.user.role !== "admin") {
+            throw new Error("Only admins can upload product images.");
+          }
+          return {
+            allowedContentTypes: ["image/*"],
+            maximumSizeInBytes: 8 * 1024 * 1024,
+            addRandomSuffix: true,
+          };
+        }
 
         let slug = "";
         try {
