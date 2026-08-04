@@ -1,4 +1,5 @@
 import { formatPrice } from "@/lib/configurator/format";
+import { ChartHover } from "@/components/configurator/chart-hover";
 
 type DailyPrice = { day: string; priceCents: number };
 
@@ -18,10 +19,13 @@ function labelDate(day: string): string {
 export function PriceHistoryChart({
   points,
   caption,
+  markerCents,
 }: {
   points: DailyPrice[];
   /** Overrides the default footnote (e.g. "Build total, best price per day"). */
   caption?: string;
+  /** Draws a dashed horizontal target line (e.g. a price-watch threshold). */
+  markerCents?: number;
 }) {
   if (points.length < 2) {
     const since = points[0] ? labelDate(points[0].day) : null;
@@ -42,8 +46,9 @@ export function PriceHistoryChart({
   const low = Math.min(...values);
   const high = Math.max(...values);
   const current = values[values.length - 1];
-  let min = low;
-  let max = high;
+  // The marker participates in the domain so the target line is always on-chart.
+  let min = markerCents !== undefined ? Math.min(low, markerCents) : low;
+  let max = markerCents !== undefined ? Math.max(high, markerCents) : high;
   if (min === max) {
     min = min * 0.95;
     max = max * 1.05;
@@ -66,14 +71,18 @@ export function PriceHistoryChart({
       <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 text-sm">
         <Stat label="Low" value={formatPrice(low)} />
         <Stat label="High" value={formatPrice(high)} />
+        {markerCents !== undefined && (
+          <Stat label="Target" value={formatPrice(markerCents)} />
+        )}
         <Stat label="Current" value={formatPrice(current)} strong />
       </div>
 
+      <div className="relative mt-3">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
         aria-label={`Best price over time: low ${formatPrice(low)}, high ${formatPrice(high)}, currently ${formatPrice(current)}`}
-        className="mt-3 h-auto w-full"
+        className="h-auto w-full"
       >
         {[0.25, 0.5, 0.75].map((t) => (
           <line
@@ -87,6 +96,28 @@ export function PriceHistoryChart({
             opacity="0.5"
           />
         ))}
+        {markerCents !== undefined && (
+          <>
+            <line
+              x1={PX}
+              x2={W - PX}
+              y1={y(markerCents)}
+              y2={y(markerCents)}
+              className="stroke-gold"
+              strokeWidth="1.5"
+              strokeDasharray="6 4"
+              opacity="0.7"
+            />
+            <text
+              x={W - PX - 2}
+              y={y(markerCents) - 4}
+              textAnchor="end"
+              className="fill-gold text-[10px] uppercase tracking-[0.14em]"
+            >
+              target
+            </text>
+          </>
+        )}
         <path d={area} className="fill-gold" opacity="0.08" />
         <path
           d={line}
@@ -96,19 +127,21 @@ export function PriceHistoryChart({
           strokeLinejoin="round"
           strokeLinecap="round"
         />
-        {points.map((p, i) => (
-          <circle
-            key={p.day}
-            cx={x(i)}
-            cy={y(p.priceCents)}
-            r="8"
-            fill="transparent"
-            className="hover:fill-gold/20"
-          >
-            <title>{`${formatPrice(p.priceCents)} · ${labelDate(p.day)}`}</title>
-          </circle>
-        ))}
       </svg>
+      <ChartHover
+        points={points.map((p, i) => ({
+          day: p.day,
+          priceCents: p.priceCents,
+          x: Number(x(i).toFixed(1)),
+          y: Number(y(p.priceCents).toFixed(1)),
+        }))}
+        w={W}
+        h={H}
+        px={PX}
+        py={PY}
+        markerCents={markerCents}
+      />
+      </div>
 
       <div className="mt-1 flex justify-between text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
         <span>{labelDate(points[0].day)}</span>

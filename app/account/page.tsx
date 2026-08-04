@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { ArrowRight, AtSign, Package } from "lucide-react";
+import { ArrowRight, AtSign, Bell, Package } from "lucide-react";
 import { eq } from "drizzle-orm";
 import { auth } from "@/lib/auth";
 import { db, schema } from "@/lib/db";
@@ -134,6 +134,29 @@ export default async function AccountPage() {
             ))}
           </ul>
         )}
+      </section>
+
+      {/* Price watches */}
+      <section className="mt-6 rounded-sm border border-border/70 bg-card p-6 md:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
+              <Bell className="size-4 text-gold" />
+              Price watches
+            </h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Parts you&rsquo;re watching, current prices against your targets,
+              and the history behind them — all on the Watchlist page.
+            </p>
+          </div>
+          <Link
+            href="/watchlist"
+            className="group inline-flex h-9 items-center gap-2 rounded-sm border border-border px-4 text-xs font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground"
+          >
+            Open watchlist
+            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
       </section>
 
     </main>

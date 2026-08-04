@@ -5,6 +5,8 @@ import { Bell } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { formatPrice } from "@/lib/configurator/format";
 import { getPriceAlertsForEmail } from "@/lib/configurator/queries";
+import { getPriceHistory, toDailyBest } from "@/lib/configurator/price-history";
+import { PriceHistoryChart } from "@/components/configurator/price-history-chart";
 import { ProductThumb } from "@/components/configurator/product-thumb";
 import { RemoveWatchButton } from "@/components/configurator/watchlist-actions";
 
@@ -48,6 +50,13 @@ export default async function WatchlistPage() {
   }
 
   const rows = await getPriceAlertsForEmail(session.user.email);
+  const dailyByProduct = new Map(
+    await Promise.all(
+      [...new Set(rows.map((r) => r.product.id))].map(
+        async (id) => [id, toDailyBest(await getPriceHistory(id))] as const,
+      ),
+    ),
+  );
 
   return (
     <main className="mx-auto w-full max-w-4xl px-6 py-16 md:py-20">
@@ -57,7 +66,15 @@ export default async function WatchlistPage() {
       </h1>
       <p className="mt-3 text-muted-foreground">
         We check prices nightly and email {session.user.email} when a part
-        drops below your target.
+        drops below your target. Watches follow your account email — manage
+        your account on the{" "}
+        <Link
+          href="/account"
+          className="font-medium text-gold underline underline-offset-4 hover:text-gold-soft"
+        >
+          Account
+        </Link>{" "}
+        page.
       </p>
 
       {rows.length === 0 ? (
@@ -83,56 +100,73 @@ export default async function WatchlistPage() {
             const current =
               product.bestOffer?.priceCents ?? product.msrpCents ?? null;
             const below = current !== null && current < alert.thresholdCents;
+            const daily = dailyByProduct.get(product.id) ?? [];
             return (
-              <div
-                key={alert.id}
-                className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 md:px-5"
-              >
-                <ProductThumb
-                  imageUrl={product.imageUrl}
-                  categoryId={product.categoryId}
-                  name={product.name}
-                  size={44}
-                />
-                <div className="min-w-0 flex-1">
-                  <Link
-                    href={`/parts/${product.categoryId}/${product.slug}`}
-                    className="block truncate text-sm font-medium hover:text-gold"
-                  >
-                    {product.name}
-                  </Link>
-                  <p className="text-xs text-muted-foreground">
-                    {product.brand.name} · {product.category.singular}
-                  </p>
-                </div>
-                <div className="text-right text-sm">
-                  <p
-                    className={
-                      below ? "font-medium text-gold" : "text-foreground/90"
-                    }
-                  >
-                    {current !== null ? formatPrice(current) : "—"}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    target {formatPrice(alert.thresholdCents)}
-                  </p>
-                </div>
-                <span
-                  className={`rounded-sm border px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] ${
-                    alert.triggeredAt
-                      ? "border-gold/50 text-gold"
-                      : below
+              <div key={alert.id} className="px-4 py-4 md:px-5">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <ProductThumb
+                    imageUrl={product.imageUrl}
+                    categoryId={product.categoryId}
+                    name={product.name}
+                    size={44}
+                  />
+                  <div className="min-w-0 flex-1">
+                    <Link
+                      href={`/parts/${product.categoryId}/${product.slug}`}
+                      className="block truncate text-sm font-medium hover:text-gold"
+                    >
+                      {product.name}
+                    </Link>
+                    <p className="text-xs text-muted-foreground">
+                      {product.brand.name} · {product.category.singular}
+                    </p>
+                  </div>
+                  <div className="text-right text-sm">
+                    <p
+                      className={
+                        below ? "font-medium text-gold" : "text-foreground/90"
+                      }
+                    >
+                      {current !== null ? formatPrice(current) : "—"}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      target {formatPrice(alert.thresholdCents)}
+                    </p>
+                  </div>
+                  <span
+                    className={`rounded-sm border px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] ${
+                      alert.triggeredAt
                         ? "border-gold/50 text-gold"
-                        : "border-border text-muted-foreground"
-                  }`}
-                >
-                  {alert.triggeredAt ? "Triggered" : below ? "Below target" : "Watching"}
-                </span>
-                <RemoveWatchButton alertId={alert.id} />
+                        : below
+                          ? "border-gold/50 text-gold"
+                          : "border-border text-muted-foreground"
+                    }`}
+                  >
+                    {alert.triggeredAt ? "Triggered" : below ? "Below target" : "Watching"}
+                  </span>
+                  <RemoveWatchButton alertId={alert.id} />
+                </div>
+                <div className="mt-3">
+                  <PriceHistoryChart
+                    points={daily}
+                    markerCents={alert.thresholdCents}
+                    caption="Best price per day — the dashed line is your target."
+                  />
+                </div>
               </div>
             );
           })}
         </div>
+      )}
+
+      {rows.length > 0 && (
+        <Link
+          href="/parts"
+          className="mt-6 inline-flex h-11 items-center gap-2 rounded-sm border border-gold/50 px-5 text-sm font-semibold uppercase tracking-[0.12em] text-gold transition-colors hover:bg-gold hover:text-white"
+        >
+          <Bell className="size-4" />
+          Watch more parts
+        </Link>
       )}
     </main>
   );

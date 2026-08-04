@@ -292,6 +292,12 @@ export async function checkPriceAlerts(): Promise<{ sent: number }> {
         subject: `Price drop: ${product.name} is now ${formatPrice(currentCents)}`,
         html,
         text,
+        // RFC 8058 one-click unsubscribe — required by Gmail/Yahoo bulk-sender
+        // rules; the route accepts both GET (footer link) and POST (one-click).
+        headers: {
+          "List-Unsubscribe": `<${unsubscribeUrl}>`,
+          "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+        },
       });
       await db
         .update(schema.priceAlerts)
