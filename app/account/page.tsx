@@ -10,6 +10,7 @@ import { getBuildsByUser } from "@/lib/configurator/queries";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { UsernameForm } from "@/components/account/username-form";
 import { BuildActions } from "@/components/account/build-actions";
+import { CtaBand } from "@/components/sections/cta-band";
 
 export const metadata: Metadata = {
   title: "Your account | TrophySim",
@@ -31,6 +32,7 @@ export default async function AccountPage() {
   ]);
 
   return (
+    <>
     <main className="mx-auto w-full max-w-3xl px-6 py-12 md:py-16">
       {/* Identity header */}
       <div className="rounded-sm border border-border/70 bg-card p-6 md:p-8">
@@ -134,9 +136,8 @@ export default async function AccountPage() {
         )}
       </section>
 
-      <p className="mt-6 text-center text-xs text-muted-foreground/70">
-        Coming soon: more profile customization and build collections.
-      </p>
     </main>
+    <CtaBand />
+    </>
   );
 }
