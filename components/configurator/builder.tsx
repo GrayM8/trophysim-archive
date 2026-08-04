@@ -8,6 +8,8 @@ import {
   ArrowRight,
   Check,
   PackageCheck,
+  RotateCcw,
+  Save,
   CheckCircle2,
   ChevronDown,
   Copy,
@@ -24,6 +26,10 @@ import type { Platform, Verdict } from "@/lib/configurator/types";
 import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import { evaluateBuild } from "@/lib/configurator/rules";
 import { VerdictMessage } from "@/components/configurator/verdict-message";
+import { site } from "@/lib/site";
+
+/** Canonical host for the spelled-out permalink display. */
+const SITE_HOST = site.url.replace(/^https?:\/\//, "");
 import { formatPrice } from "@/lib/configurator/format";
 import { saveBuild } from "@/lib/configurator/actions";
 import { track } from "@/lib/analytics";
@@ -64,13 +70,28 @@ export function Builder({
 
   const [ids, setIds] = useState<string[]>(() => initialProductIds ?? []);
   const [hydrated, setHydrated] = useState(false);
-  const [savedSlug, setSavedSlug] = useState<string | null>(null);
+  // A saved permalink is only valid for the exact list it captured — editing
+  // the list derives savedSlug back to null so Share can't copy a stale URL.
+  const [saved, setSaved] = useState<{ slug: string; forIds: string } | null>(
+    null,
+  );
+  const savedSlug =
+    saved && saved.forIds === ids.join(",") ? saved.slug : null;
   const [saving, setSaving] = useState(false);
   const [copied, setCopied] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [saveFeedback, setSaveFeedback] = useState<string | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
   const [exportFeedback, setExportFeedback] = useState<string | null>(null);
+  const [confirmNew, setConfirmNew] = useState(false);
   const exportRef = useRef<HTMLDivElement>(null);
+
+  // Auto-disarm the start-new confirm if the user walks away.
+  useEffect(() => {
+    if (!confirmNew) return;
+    const t = setTimeout(() => setConfirmNew(false), 4000);
+    return () => clearTimeout(t);
+  }, [confirmNew]);
 
   const completedFired = useRef(false);
   const seenIncompat = useRef<Set<string>>(new Set());
@@ -161,7 +182,6 @@ export function Builder({
     (id: string) => {
       const product = productById.get(id);
       setIds((prev) => prev.filter((x) => x !== id));
-      setSavedSlug(null);
       if (product) {
         track("part_removed", {
           category: product.categoryId,
@@ -186,7 +206,6 @@ export function Builder({
           : prev.filter((id) => productById.get(id)?.categoryId !== product.categoryId);
         return [...kept, product.id];
       });
-      setSavedSlug(null);
       track("part_added", {
         category: product.categoryId,
         product_slug: product.slug,
@@ -259,9 +278,17 @@ export function Builder({
       setSaveError(result.error);
       return null;
     }
-    setSavedSlug(result.slug);
+    setSaved({ slug: result.slug, forIds: ids.join(",") });
     return result.slug;
   }, [ids, savedSlug]);
+
+  async function handleSave() {
+    const slug = await ensureSaved();
+    if (!slug) return;
+    track("build_saved", { slug, item_count: ids.length });
+    setSaveFeedback("Saved — permalink below");
+    setTimeout(() => setSaveFeedback(null), 2500);
+  }
 
   async function handleShare() {
     const slug = await ensureSaved();
@@ -278,6 +305,17 @@ export function Builder({
     }
   }
 
+  function handleStartNew() {
+    if (!confirmNew) {
+      setConfirmNew(true);
+      return;
+    }
+    setConfirmNew(false);
+    setIds([]);
+    setSaved(null);
+    setSaveError(null);
+  }
+
   async function handleQuote() {
     const slug = await ensureSaved();
     track("quote_requested", { slug, total_cents: totalCents });
@@ -286,7 +324,9 @@ export function Builder({
     router.push(`/contact?${params.toString()}`);
   }
 
-  async function handleExport(format: "text" | "markdown" | "csv") {
+  async function handleExport(
+    format: "text" | "markdown" | "markdown-file" | "csv",
+  ) {
     setExportOpen(false);
     if (selected.length === 0) return;
     const slug = await ensureSaved();
@@ -322,7 +362,7 @@ export function Builder({
       a.click();
       URL.revokeObjectURL(a.href);
       setExportFeedback("CSV downloaded");
-    } else if (format === "markdown") {
+    } else if (format === "markdown" || format === "markdown-file") {
       const md = [
         "# TrophySim rig build",
         "",
@@ -335,11 +375,21 @@ export function Builder({
         "",
         ...(link ? [`[View this build](${link})`] : []),
       ].join("\n");
-      try {
-        await navigator.clipboard.writeText(md);
-        setExportFeedback("Markdown copied");
-      } catch {
-        setExportFeedback("Copy blocked by browser");
+      if (format === "markdown-file") {
+        const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `trophysim-build-${slug ?? "draft"}.md`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        setExportFeedback("Markdown downloaded");
+      } else {
+        try {
+          await navigator.clipboard.writeText(md);
+          setExportFeedback("Markdown copied");
+        } catch {
+          setExportFeedback("Copy blocked by browser");
+        }
       }
     } else {
       const text = [
@@ -378,12 +428,25 @@ export function Builder({
         </button>
         <button
           type="button"
+          onClick={handleSave}
+          disabled={selected.length === 0 || saving || Boolean(savedSlug)}
+          className="inline-flex h-11 items-center gap-2 rounded-sm border border-border px-6 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground disabled:opacity-50"
+        >
+          {savedSlug ? (
+            <Check className="size-4 text-gold" />
+          ) : (
+            <Save className="size-4" />
+          )}
+          {saving ? "Saving…" : savedSlug ? "Saved" : "Save"}
+        </button>
+        <button
+          type="button"
           onClick={handleShare}
           disabled={selected.length === 0 || saving}
           className="inline-flex h-11 items-center gap-2 rounded-sm border border-border px-6 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground disabled:opacity-50"
         >
           {copied ? <Check className="size-4 text-gold" /> : <Link2 className="size-4" />}
-          {saving ? "Saving…" : copied ? "Link copied" : "Save & share"}
+          {copied ? "Link copied" : "Copy link"}
         </button>
         <div ref={exportRef} className="relative">
           <button
@@ -406,25 +469,68 @@ export function Builder({
               <ExportItem onClick={() => handleExport("markdown")} icon={Copy}>
                 Copy as Markdown
               </ExportItem>
+              <ExportItem
+                onClick={() => handleExport("markdown-file")}
+                icon={Download}
+              >
+                Download Markdown
+              </ExportItem>
               <ExportItem onClick={() => handleExport("csv")} icon={Download}>
                 Download CSV
               </ExportItem>
             </div>
           )}
         </div>
+        <button
+          type="button"
+          onClick={handleStartNew}
+          disabled={selected.length === 0}
+          className={`inline-flex h-11 items-center gap-2 rounded-sm border px-5 text-sm font-medium uppercase tracking-[0.12em] transition-colors disabled:opacity-50 ${
+            confirmNew
+              ? "border-destructive/50 text-destructive hover:border-destructive"
+              : "border-border text-foreground/80 hover:border-gold hover:text-foreground"
+          }`}
+        >
+          <RotateCcw className="size-4" />
+          {confirmNew ? "Confirm — clear list" : "Start new"}
+        </button>
+        {saveFeedback && <span className="text-xs text-gold">{saveFeedback}</span>}
         {exportFeedback && (
           <span className="text-xs text-gold">{exportFeedback}</span>
         )}
-        {savedSlug && (
-          <Link
-            href={`/builds/${savedSlug}`}
-            className="text-xs text-gold underline underline-offset-4"
-          >
-            /builds/{savedSlug}
-          </Link>
-        )}
         {saveError && <p className="text-xs text-destructive">{saveError}</p>}
       </div>
+
+      {/* Permalink bar — the full URL, spelled out. */}
+      <Expand show={selected.length > 0}>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-sm border border-border/60 bg-muted/30 px-3 py-2">
+          <Link2 className="size-3.5 shrink-0 text-muted-foreground" />
+          {savedSlug ? (
+            <>
+              <Link
+                href={`/builds/${savedSlug}`}
+                className="font-mono text-xs text-foreground/90 underline-offset-4 hover:text-gold hover:underline"
+              >
+                {SITE_HOST}/builds/{savedSlug}
+              </Link>
+              <button
+                type="button"
+                onClick={handleShare}
+                className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-gold"
+              >
+                {copied ? <Check className="size-3 text-gold" /> : <Copy className="size-3" />}
+                {copied ? "Copied" : "Copy"}
+              </button>
+            </>
+          ) : (
+            <span className="text-xs text-muted-foreground">
+              {saved
+                ? "Edited since last save — Save again for a fresh permalink."
+                : "Unsaved parts list — Save to mint a permanent link."}
+            </span>
+          )}
+        </div>
+      </Expand>
 
       {/* Compatibility banner */}
       <Expand show={selected.length > 0}>
