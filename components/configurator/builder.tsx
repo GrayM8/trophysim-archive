@@ -57,11 +57,13 @@ function readHistory(): HistoryEntry[] {
   }
 }
 
-function appendHistory(entry: HistoryEntry) {
+function appendHistory(entry: Omit<HistoryEntry, "t">) {
   try {
     localStorage.setItem(
       HISTORY_KEY,
-      JSON.stringify([entry, ...readHistory()].slice(0, HISTORY_CAP)),
+      JSON.stringify(
+        [{ t: Date.now(), ...entry }, ...readHistory()].slice(0, HISTORY_CAP),
+      ),
     );
   } catch {
     // Storage full/blocked — history is best-effort.
@@ -166,7 +168,6 @@ export function Builder({
             );
         base = [...kept, product.id];
         appendHistory({
-          t: Date.now(),
           a: "add",
           label: product.name,
           ids: base,
@@ -213,7 +214,7 @@ export function Builder({
   const listCode = useMemo(() => codeForIds(ids), [codeForIds, ids]);
 
   function logHistory(a: HistoryEntry["a"], label: string, next: string[]) {
-    appendHistory({ t: Date.now(), a, label, ids: next });
+    appendHistory({ a, label, ids: next });
     if (historyOpen) setHistoryEntries(readHistory());
   }
 
@@ -283,7 +284,6 @@ export function Builder({
       const next = ids.filter((x) => x !== id);
       setIds(next);
       appendHistory({
-        t: Date.now(),
         a: "remove",
         label: product?.name ?? "part",
         ids: next,
