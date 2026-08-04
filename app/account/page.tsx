@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, AtSign, Package } from "lucide-react";
 import { eq } from "drizzle-orm";
 import { auth } from "@/lib/auth";
 import { db, schema } from "@/lib/db";
@@ -31,62 +31,80 @@ export default async function AccountPage() {
   ]);
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-16 md:py-20">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <span className="label-spaced text-gold">Your account</span>
-          <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight">
-            {session.user.name}
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {session.user.email}
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          {session.user.role === "admin" && (
-            <Link
-              href="/admin"
-              className="inline-flex h-10 items-center rounded-sm border border-gold/50 px-5 text-sm font-medium uppercase tracking-[0.12em] text-gold transition-colors hover:bg-gold hover:text-white"
+    <main className="mx-auto w-full max-w-3xl px-6 py-12 md:py-16">
+      {/* Identity header */}
+      <div className="rounded-sm border border-border/70 bg-card p-6 md:p-8">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <span
+              aria-hidden
+              className="flex size-14 shrink-0 items-center justify-center rounded-sm bg-gold/10 font-display text-2xl font-semibold text-gold"
             >
-              Admin
-            </Link>
-          )}
-          <SignOutButton />
+              {session.user.name?.charAt(0).toUpperCase() ?? "?"}
+            </span>
+            <div>
+              <h1 className="font-display text-2xl font-semibold tracking-tight md:text-3xl">
+                {session.user.name}
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                {session.user.email}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            {session.user.role === "admin" && (
+              <Link
+                href="/admin"
+                className="inline-flex h-10 items-center rounded-sm border border-gold/50 px-5 text-sm font-medium uppercase tracking-[0.12em] text-gold transition-colors hover:bg-gold hover:text-white"
+              >
+                Admin
+              </Link>
+            )}
+            <SignOutButton />
+          </div>
         </div>
       </div>
 
-      <section className="mt-10">
-        <h2 className="font-display text-2xl font-semibold tracking-tight">
+      {/* Public profile */}
+      <section className="mt-6 rounded-sm border border-border/70 bg-card p-6 md:p-8">
+        <h2 className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
+          <AtSign className="size-4 text-gold" />
           Public profile
         </h2>
-        <div className="mt-3">
+        <div className="mt-4">
           <UsernameForm current={me?.username ?? null} />
         </div>
       </section>
 
-      <section className="mt-12">
-        <h2 className="font-display text-2xl font-semibold tracking-tight">
-          Your builds
-        </h2>
+      {/* Builds */}
+      <section className="mt-6 rounded-sm border border-border/70 bg-card p-6 md:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
+            <Package className="size-4 text-gold" />
+            Your builds
+            <span className="text-sm font-normal text-muted-foreground">
+              {builds.length}
+            </span>
+          </h2>
+          <Link
+            href="/builder"
+            className="group inline-flex h-9 items-center gap-2 rounded-sm border border-gold bg-gold px-4 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold"
+          >
+            New build
+            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+
         {builds.length === 0 ? (
-          <div className="mt-4 rounded-sm border border-border/70 bg-card p-8">
-            <p className="text-muted-foreground">
-              No saved builds yet — builds you save while signed in land here.
-            </p>
-            <Link
-              href="/builder"
-              className="group mt-5 inline-flex h-11 items-center gap-2 rounded-sm border border-gold bg-gold px-6 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold"
-            >
-              Start a build
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
+          <p className="mt-4 text-sm text-muted-foreground">
+            No saved builds yet — builds you save while signed in land here.
+          </p>
         ) : (
-          <ul className="mt-4 divide-y divide-border/40 rounded-sm border border-border/70 bg-card">
+          <ul className="mt-4 divide-y divide-border/40 rounded-sm border border-border/60">
             {builds.map((build) => (
               <li
                 key={build.id}
-                className="flex items-center justify-between gap-3 px-5 py-4"
+                className="flex items-center justify-between gap-3 px-4 py-3.5"
               >
                 <Link
                   href={`/builds/${build.slug}`}
@@ -116,9 +134,8 @@ export default async function AccountPage() {
         )}
       </section>
 
-      <p className="mt-12 text-xs text-muted-foreground/70">
-        Coming soon: upload your finished rig with photos, comment on builds,
-        and review parts.
+      <p className="mt-6 text-center text-xs text-muted-foreground/70">
+        Coming soon: more profile customization and build collections.
       </p>
     </main>
   );

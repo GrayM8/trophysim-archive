@@ -13,6 +13,7 @@ import {
   OrDivider,
   OTPField,
   primaryButton,
+  useResendCooldown,
 } from "@/components/auth/login-form";
 import { GoogleButton } from "@/components/auth/google-button";
 
@@ -27,6 +28,7 @@ export function SignupForm({
   const [info, setInfo] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [creds, setCreds] = useState({ email: "", password: "" });
+  const cooldown = useResendCooldown();
 
   async function handleDetails(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -49,6 +51,7 @@ export function SignupForm({
       return;
     }
     // The verification OTP is auto-sent on signup.
+    cooldown.start();
     setStep("verify");
     setInfo(`We emailed a 6-digit code to ${email}.`);
     setPending(false);
@@ -79,11 +82,13 @@ export function SignupForm({
   }
 
   async function handleResend() {
+    if (cooldown.remaining > 0) return;
     setError(null);
     await authClient.emailOtp.sendVerificationOtp({
       email: creds.email,
       type: "email-verification",
     });
+    cooldown.start();
     setInfo(`New code sent to ${creds.email}.`);
   }
 
@@ -104,9 +109,12 @@ export function SignupForm({
         <button
           type="button"
           onClick={handleResend}
-          className="text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-gold"
+          disabled={cooldown.remaining > 0}
+          className="text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-gold disabled:pointer-events-none disabled:opacity-50"
         >
-          Resend code
+          {cooldown.remaining > 0
+            ? `Resend code in ${cooldown.remaining}s`
+            : "Resend code"}
         </button>
       </form>
     );

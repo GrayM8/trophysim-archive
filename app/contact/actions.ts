@@ -8,6 +8,7 @@ import {
 } from "@/lib/schemas";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/seo";
+import { renderEmail } from "@/lib/email";
 
 export type ContactFailureReason = "turnstile" | "validation" | "resend";
 
@@ -120,31 +121,46 @@ export async function submitContact(
     const subjectTag = source ? `[${source}] ` : "";
     const subject = `${subjectTag}New ${data.audience} inquiry — ${data.name}`;
 
-    const internalBody = [
-      `Name: ${data.name}`,
-      `Email: ${data.email}`,
-      `Phone: ${data.phone || "(not provided)"}`,
-      `Audience: ${data.audience}`,
-      `Budget: ${budgetLabels[data.budget]}`,
-      ...(source ? [`Source: ${source}`] : []),
+    const internal = renderEmail({
+      heading: `New ${data.audience} inquiry`,
+      rows: [
+        ["Name", data.name],
+        ["Email", data.email],
+        ["Phone", data.phone || "(not provided)"],
+        ["Audience", data.audience],
+        ["Budget", budgetLabels[data.budget]],
+        ...(source ? [["Source", source] as [string, string]] : []),
+        ...(buildSlug
+          ? [["Build", `${siteUrl}/builds/${buildSlug}`] as [string, string]]
+          : []),
+      ],
+      body: [data.message],
       ...(buildSlug
-        ? [`Build: ${siteUrl}/builds/${buildSlug}`]
-        : []),
-      "",
-      "Message:",
-      data.message,
-    ].join("\n");
+        ? {
+            cta: {
+              label: "View their build",
+              url: `${siteUrl}/builds/${buildSlug}`,
+            },
+          }
+        : {}),
+      footerNote: "Reply directly — Reply-To is set to the lead.",
+    });
 
-    const leadBody = [
-      `Name: ${data.name}`,
-      `Email: ${data.email}`,
-      `Phone: ${data.phone || "(not provided)"}`,
-      `Audience: ${data.audience}`,
-      `Budget: ${budgetLabels[data.budget]}`,
-      "",
-      "Message:",
-      data.message,
-    ].join("\n");
+    const confirmation = renderEmail({
+      heading: `Thanks, ${data.name.split(" ")[0]} — we got your message.`,
+      intro: [
+        "We'll review your inquiry and get back to you within 24 hours with a clear next step.",
+        "Here's what you sent us:",
+      ],
+      rows: [
+        ["Name", data.name],
+        ["Email", data.email],
+        ["Phone", data.phone || "(not provided)"],
+        ["Budget", budgetLabels[data.budget]],
+      ],
+      body: [data.message],
+      cta: { label: "Explore our services", url: `${siteUrl}/services` },
+    });
 
     await resend.emails.send({
       from: fromAddress,
@@ -152,24 +168,16 @@ export async function submitContact(
       cc: site.email.notifyCc as unknown as string[],
       replyTo: data.email,
       subject,
-      text: internalBody,
+      html: internal.html,
+      text: internal.text,
     });
 
     await resend.emails.send({
       from: fromAddress,
       to: data.email,
       subject: `Thanks — we got your message, ${data.name.split(" ")[0]}`,
-      text: [
-        `Thanks for reaching out to TrophySim.`,
-        ``,
-        `We got your inquiry and will be in touch within 24 hours.`,
-        `In the meantime, here's what you sent us:`,
-        ``,
-        leadBody,
-        ``,
-        `— ${site.name}`,
-        site.tagline,
-      ].join("\n"),
+      html: confirmation.html,
+      text: confirmation.text,
     });
 
     return {

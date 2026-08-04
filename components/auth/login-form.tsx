@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertCircle, LogIn, ShieldCheck } from "lucide-react";
@@ -23,6 +23,7 @@ export function LoginForm({
   const [info, setInfo] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [creds, setCreds] = useState({ email: "", password: "" });
+  const cooldown = useResendCooldown();
 
   function finish() {
     router.push(destination);
@@ -52,6 +53,7 @@ export function LoginForm({
         email,
         type: "email-verification",
       });
+      cooldown.start();
       setStep("verify");
       setInfo(`We emailed a 6-digit code to ${email}.`);
       setPending(false);
@@ -86,11 +88,13 @@ export function LoginForm({
   }
 
   async function handleResend() {
+    if (cooldown.remaining > 0) return;
     setError(null);
     await authClient.emailOtp.sendVerificationOtp({
       email: creds.email,
       type: "email-verification",
     });
+    cooldown.start();
     setInfo(`New code sent to ${creds.email}.`);
   }
 
@@ -111,9 +115,12 @@ export function LoginForm({
         <button
           type="button"
           onClick={handleResend}
-          className="text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-gold"
+          disabled={cooldown.remaining > 0}
+          className="text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-gold disabled:pointer-events-none disabled:opacity-50"
         >
-          Resend code
+          {cooldown.remaining > 0
+            ? `Resend code in ${cooldown.remaining}s`
+            : "Resend code"}
         </button>
       </form>
     );
@@ -187,26 +194,97 @@ export function OrDivider({ label }: { label: string }) {
 export const primaryButton =
   "inline-flex h-12 w-full items-center justify-center gap-2 rounded-sm border border-gold bg-gold px-8 text-base font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold disabled:opacity-50";
 
+/** Six distinct digit boxes with auto-advance, backspace nav, and paste. */
 export function OTPField() {
+  const [digits, setDigits] = useState<string[]>(() => Array(6).fill(""));
+  const refs = useRef<(HTMLInputElement | null)[]>([]);
+
+  function fillFrom(start: number, value: string) {
+    setDigits((prev) => {
+      const next = [...prev];
+      for (let i = 0; i < value.length && start + i < 6; i++) {
+        next[start + i] = value[i];
+      }
+      return next;
+    });
+    refs.current[Math.min(start + value.length, 5)]?.focus();
+  }
+
+  function handleChange(index: number, raw: string) {
+    const value = raw.replace(/\D/g, "");
+    if (!value) {
+      setDigits((prev) => {
+        const next = [...prev];
+        next[index] = "";
+        return next;
+      });
+      return;
+    }
+    fillFrom(index, value);
+  }
+
+  function handleKeyDown(index: number, e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === "Backspace" && !digits[index] && index > 0) {
+      e.preventDefault();
+      refs.current[index - 1]?.focus();
+      setDigits((prev) => {
+        const next = [...prev];
+        next[index - 1] = "";
+        return next;
+      });
+    } else if (e.key === "ArrowLeft" && index > 0) {
+      refs.current[index - 1]?.focus();
+    } else if (e.key === "ArrowRight" && index < 5) {
+      refs.current[index + 1]?.focus();
+    }
+  }
+
+  function handlePaste(e: React.ClipboardEvent) {
+    const pasted = e.clipboardData.getData("text").replace(/\D/g, "").slice(0, 6);
+    if (pasted) {
+      e.preventDefault();
+      fillFrom(0, pasted);
+    }
+  }
+
   return (
     <div className="space-y-2">
-      <Label htmlFor="otp" className="label-spaced text-muted-foreground">
-        6-digit code
-      </Label>
-      <Input
-        id="otp"
-        name="otp"
-        type="text"
-        inputMode="numeric"
-        pattern="[0-9]{6}"
-        maxLength={6}
-        required
-        autoComplete="one-time-code"
-        placeholder="000000"
-        className="text-center font-display text-2xl tracking-[0.4em]"
-      />
+      <Label className="label-spaced text-muted-foreground">6-digit code</Label>
+      <div className="flex justify-between gap-2" onPaste={handlePaste}>
+        {digits.map((digit, i) => (
+          <input
+            key={i}
+            ref={(el) => {
+              refs.current[i] = el;
+            }}
+            value={digit}
+            onChange={(e) => handleChange(i, e.target.value)}
+            onKeyDown={(e) => handleKeyDown(i, e)}
+            onFocus={(e) => e.target.select()}
+            type="text"
+            inputMode="numeric"
+            maxLength={6}
+            autoComplete={i === 0 ? "one-time-code" : "off"}
+            aria-label={`Digit ${i + 1}`}
+            className="h-14 w-12 rounded-sm border border-input bg-background text-center font-display text-2xl outline-none transition-colors focus-visible:border-gold focus-visible:ring-3 focus-visible:ring-gold/30"
+          />
+        ))}
+      </div>
+      <input type="hidden" name="otp" value={digits.join("")} />
     </div>
   );
+}
+
+/** Client-side resend gate: 10s between code sends. */
+export function useResendCooldown(seconds = 10) {
+  const [remaining, setRemaining] = useState(0);
+  useEffect(() => {
+    if (remaining <= 0) return;
+    const timer = setTimeout(() => setRemaining((r) => r - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [remaining]);
+  const start = useCallback(() => setRemaining(seconds), [seconds]);
+  return { remaining, start };
 }
 
 export function FormError({ message }: { message: string }) {

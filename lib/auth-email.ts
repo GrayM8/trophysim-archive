@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import { site } from "@/lib/site";
+import { renderEmail } from "@/lib/email";
 
 type OTPType =
   | "sign-in"
@@ -14,11 +15,20 @@ const SUBJECTS: Record<OTPType, (otp: string) => string> = {
   "change-email": (otp) => `${otp} is your TrophySim email change code`,
 };
 
+const HEADINGS: Record<OTPType, string> = {
+  "email-verification": "Verify your email",
+  "forget-password": "Reset your password",
+  "sign-in": "Your sign-in code",
+  "change-email": "Confirm your new email",
+};
+
 const INTROS: Record<OTPType, string> = {
-  "email-verification": "Enter this code to verify your email address:",
-  "forget-password": "Enter this code to reset your password:",
-  "sign-in": "Enter this code to sign in:",
-  "change-email": "Enter this code to confirm your new email address:",
+  "email-verification":
+    "Enter this code on TrophySim to verify your email address:",
+  "forget-password": "Enter this code on TrophySim to reset your password:",
+  "sign-in": "Enter this code on TrophySim to sign in:",
+  "change-email":
+    "Enter this code on TrophySim to confirm your new email address:",
 };
 
 /**
@@ -36,18 +46,19 @@ export async function sendOTPEmail(
     return;
   }
   const resend = new Resend(apiKey);
+  const { html, text } = renderEmail({
+    preheader: `${otp} — expires in 10 minutes`,
+    heading: HEADINGS[type],
+    intro: [INTROS[type]],
+    code: otp,
+    footerNote:
+      "The code expires in 10 minutes. If you didn't request it, you can safely ignore this email.",
+  });
   await resend.emails.send({
     from: `${site.name} <noreply@${site.domains.sending}>`,
     to: email,
     subject: SUBJECTS[type](otp),
-    text: [
-      INTROS[type],
-      "",
-      otp,
-      "",
-      "The code expires in 10 minutes. If you didn't request it, ignore this email.",
-      "",
-      `— ${site.name}`,
-    ].join("\n"),
+    html,
+    text,
   });
 }

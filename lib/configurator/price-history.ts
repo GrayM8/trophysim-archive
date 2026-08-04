@@ -5,6 +5,7 @@ import { db, schema } from "@/lib/db";
 import type { PricePoint } from "@/lib/db/schema";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/seo";
+import { renderEmail } from "@/lib/email";
 import { formatPrice } from "./format";
 
 /** The vendor label used for manufacturer-list-price snapshots. */
@@ -190,24 +191,27 @@ export async function checkPriceAlerts(): Promise<{ sent: number }> {
     const productUrl = `${siteUrl}/parts/${product.categoryId}/${product.slug}`;
     const unsubscribeUrl = `${siteUrl}/api/alerts/unsubscribe?token=${alert.token}`;
     try {
+      const { html, text } = renderEmail({
+        preheader: `${product.name} is now ${formatPrice(currentCents)}`,
+        heading: `Price drop: ${product.name}`,
+        intro: ["A part you're watching just hit your target price."],
+        rows: [
+          [
+            "Current price",
+            `${formatPrice(currentCents)}${best ? ` at ${best.vendor}` : " (MSRP)"}`,
+          ],
+          ["Your target", formatPrice(alert.thresholdCents)],
+        ],
+        cta: { label: "View the part", url: productUrl },
+        footerNote: "Stop watching this product:",
+        footerLink: { label: "unsubscribe", url: unsubscribeUrl },
+      });
       await resend.emails.send({
         from: fromAddress,
         to: alert.email,
         subject: `Price drop: ${product.name} is now ${formatPrice(currentCents)}`,
-        text: [
-          `${product.name} hit your target price.`,
-          ``,
-          `Current price: ${formatPrice(currentCents)}${best ? ` at ${best.vendor}` : " (MSRP)"}`,
-          `Your threshold: ${formatPrice(alert.thresholdCents)}`,
-          ``,
-          `View it: ${productUrl}`,
-          ...(best ? [`Buy it: ${best.url}`] : []),
-          ``,
-          `Want it professionally installed? ${siteUrl}/builder`,
-          ``,
-          `— ${site.name}`,
-          `Stop watching this product: ${unsubscribeUrl}`,
-        ].join("\n"),
+        html,
+        text,
       });
       await db
         .update(schema.priceAlerts)

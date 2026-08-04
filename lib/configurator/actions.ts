@@ -296,21 +296,25 @@ export async function reportContent(input: {
       const { site } = await import("@/lib/site");
       const { siteUrl } = await import("@/lib/seo");
       const resend = new Resend(apiKey);
+      const { renderEmail } = await import("@/lib/email");
+      const { html, text } = renderEmail({
+        heading: `Content reported: ${targetType}`,
+        rows: [
+          ["Where", `${siteUrl}${targetPath}`],
+          ["Target id", targetId],
+          ["Reported by", session.user.email],
+          ["Reason", reason || "(none given)"],
+        ],
+        cta: { label: "Open reported content", url: `${siteUrl}${targetPath}` },
+        footerNote: "Admins can remove it from the page itself.",
+      });
       await resend.emails.send({
         from: `${site.name} <noreply@${site.domains.sending}>`,
         to: site.email.notifyTo,
         cc: site.email.notifyCc as unknown as string[],
         subject: `[report] ${targetType} flagged on ${site.name}`,
-        text: [
-          `A ${targetType} was reported.`,
-          ``,
-          `Where: ${siteUrl}${targetPath}`,
-          `Target id: ${targetId}`,
-          `Reported by: ${session.user.email}`,
-          `Reason: ${reason || "(none given)"}`,
-          ``,
-          `Admins can remove it from the page itself.`,
-        ].join("\n"),
+        html,
+        text,
       });
     } catch (err) {
       console.error("[reports] email failed:", err);

@@ -90,8 +90,9 @@ export function UsernameForm({ current }: { current: string | null }) {
       </div>
       {error && <p className="text-xs text-destructive">{error}</p>}
       <p className="text-xs text-muted-foreground">
-        Claiming a handle makes your published builds and reviews visible on a
-        public profile page.
+        3–30 characters — lowercase letters, numbers, and hyphens; must be
+        unique. Claiming a handle makes your published builds and reviews
+        visible on a public profile page.
       </p>
     </form>
   );
