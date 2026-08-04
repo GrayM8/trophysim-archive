@@ -3,7 +3,6 @@ import { Barlow, Barlow_Condensed } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
-import { BrandsMarquee } from "@/components/sections/brands-marquee";
 import { Grain } from "@/components/effects/grain";
 import { LayoutChrome } from "@/components/layout-chrome";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -108,10 +107,9 @@ export default function RootLayout({
               grain={<Grain />}
               header={<Nav />}
               footer={
-                <>
-                  <BrandsMarquee />
-                  <Footer />
-                </>
+                // BrandsMarquee temporarily removed (Aug 2026, per Gray —
+                // may return); component kept at components/sections/.
+                <Footer />
               }
             >
               {children}

@@ -67,13 +67,16 @@ export function Footer() {
 
           <div className="flex flex-col gap-3">
             <span className="label-spaced text-muted-foreground">Contact</span>
-            <a
-              href={`mailto:${site.email.contact}`}
-              className="inline-flex items-center gap-2 text-sm text-foreground/80 hover:text-foreground"
-            >
-              <Mail className="size-4" />
-              {site.email.contact}
-            </a>
+            {site.email.footerContacts.map((address) => (
+              <a
+                key={address}
+                href={`mailto:${address}`}
+                className="inline-flex items-center gap-2 text-sm text-foreground/80 hover:text-foreground"
+              >
+                <Mail className="size-4" />
+                {address}
+              </a>
+            ))}
             {site.social.length > 0 && (
               <div className="mt-2 flex items-center gap-3">
                 {site.social.map((s) => (

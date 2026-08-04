@@ -16,6 +16,12 @@ export const site = {
     // Contact form notifications: TO Mark, CC Gray and Dylan.
     notifyTo: "mark@trophysim.com",
     notifyCc: ["gray@trophysim.com", "dylan@trophysim.com"],
+    // Founder addresses listed in the footer contact column.
+    footerContacts: [
+      "mark@trophysim.com",
+      "gray@trophysim.com",
+      "dylan@trophysim.com",
+    ],
   },
   nav: [
     { href: "/", label: "Home" },
