@@ -36,6 +36,11 @@ truth for what's done and what's pending. Check items off as they land.
       **Images still missing (10):** Meta Quest 3/3S (signed CDN — upload
       manually), plus the discontinued SKUs above.
 
+- [ ] **Review the 125 draft products from the RSS gap import** (founders,
+      in /admin — filter status draft): each has its source URL + what's
+      unverified in `scripts/import/rss-gap/REVIEW.md`. Fix the row, flip to
+      active (bulk bar works). The other 344 imported products went live
+      directly; 4 spot-check discrepancies were already corrected.
 - [ ] **Decide fate of the seeded test reviews** — `npm run db:seed-reviews`
       created 6 staff reviews under the `trophysim-team` account to test the
       builder-review layout. They're excluded from AggregateRating JSON-LD

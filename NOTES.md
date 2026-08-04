@@ -21,7 +21,14 @@ quote), price history + drop alerts, part reviews, tier-linked guides,
 Texas physical presence. They monetize the buy; we monetize the build.
 (Adapter-aware compat + full category taxonomy: matched Aug 2026.)
 
-**Catalog size (from their sitemap, Aug 2026): 823 products vs our 86.**
+**Catalog gap CLOSED Aug 4 2026** — the RSS gap import (91-agent workflow;
+`scripts/import-rss-gap.ts`, data in `scripts/import/rss-gap/`) took us from
+86 to **555 products / 90 brands** (429 active + 126 draft awaiting founder
+review). Their live sitemap that day: 603 products (their 823 in the earlier
+recon included since-removed listings). All specs/prices/images sourced from
+manufacturers; their site used for name-level inventory only.
+
+**Original recon (Aug 2026): 823 products vs our 86.**
 Per category (theirs → ours): wheel 139→9, cockpit 97→11, pedals 91→10,
 monitor-stand 61→3, wheelbase 48→23, seat 48→2, shifter 26→4, monitor
 24→4, accessory 22→1, motion 13→3, complete-kit 12→(guides), haptic 11→2,
