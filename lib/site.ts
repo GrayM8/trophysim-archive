@@ -40,6 +40,7 @@ export const site = {
         { href: "/about", label: "About" },
         { href: "/contact", label: "Get a quote" },
         { href: "/privacy", label: "Privacy" },
+        { href: "/terms", label: "Terms" },
       ],
     },
     {
@@ -49,6 +50,7 @@ export const site = {
         { href: "/parts", label: "All parts" },
         { href: "/guides", label: "Guides" },
         { href: "/builds", label: "Completed builds" },
+        { href: "/watchlist", label: "Watchlist" },
       ],
     },
   ] as const,
