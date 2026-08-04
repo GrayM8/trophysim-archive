@@ -82,7 +82,7 @@ export default async function WatchlistPage() {
           {rows.map(({ alert, product }) => {
             const current =
               product.bestOffer?.priceCents ?? product.msrpCents ?? null;
-            const below = current !== null && current <= alert.thresholdCents;
+            const below = current !== null && current < alert.thresholdCents;
             return (
               <div
                 key={alert.id}

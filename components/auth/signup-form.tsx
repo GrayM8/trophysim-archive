@@ -28,11 +28,19 @@ export function SignupForm({
   const [info, setInfo] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [creds, setCreds] = useState({ email: "", password: "" });
+  const [agreed, setAgreed] = useState(false);
   const cooldown = useResendCooldown();
+
+  const AGREE_ERROR =
+    "Please agree to the Terms of Service and Privacy Policy to continue.";
 
   async function handleDetails(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError(null);
+    if (!agreed) {
+      setError(AGREE_ERROR);
+      return;
+    }
     setPending(true);
     const form = new FormData(e.currentTarget);
     const name = String(form.get("name") ?? "").trim();
@@ -120,11 +128,56 @@ export function SignupForm({
     );
   }
 
+  const agreeCheckbox = (
+    <label className="flex cursor-pointer items-start gap-2.5">
+      <input
+        type="checkbox"
+        checked={agreed}
+        onChange={(e) => {
+          setAgreed(e.target.checked);
+          if (e.target.checked) setError(null);
+        }}
+        className="mt-0.5 size-4 accent-gold"
+      />
+      <span className="text-sm text-muted-foreground">
+        I agree to the{" "}
+        <Link
+          href="/terms"
+          target="_blank"
+          className="font-medium text-gold underline underline-offset-4 hover:text-gold-soft"
+        >
+          Terms of Service
+        </Link>{" "}
+        and{" "}
+        <Link
+          href="/privacy"
+          target="_blank"
+          className="font-medium text-gold underline underline-offset-4 hover:text-gold-soft"
+        >
+          Privacy Policy
+        </Link>
+        .
+      </span>
+    </label>
+  );
+
   return (
     <form onSubmit={handleDetails} className="space-y-5" noValidate>
+      {agreeCheckbox}
       {googleEnabled && (
         <>
-          <GoogleButton label="Sign up with Google" />
+          {/* Capture-phase gate: Google sign-up also requires the acknowledgment. */}
+          <div
+            onClickCapture={(e) => {
+              if (!agreed) {
+                e.preventDefault();
+                e.stopPropagation();
+                setError(AGREE_ERROR);
+              }
+            }}
+          >
+            <GoogleButton label="Sign up with Google" />
+          </div>
           <OrDivider label="or sign up with email" />
         </>
       )}

@@ -52,7 +52,8 @@ truth for what's done and what's pending. Check items off as they land.
 - [ ] Business phone number (`telephone` in `organizationJsonLd()`).
 - [ ] Founder headshots (`public/founders/*.jpg` + `personJsonLd()` image).
 - [ ] Dylan's title — "Co-founder & CDO" needs Mark's confirmation.
-- [ ] Privacy policy attorney review.
+- [ ] Privacy policy + Terms of Service attorney review (both drafted
+      in-house; ToS liability cap and governing-law sections especially).
 
 ## Projects
 

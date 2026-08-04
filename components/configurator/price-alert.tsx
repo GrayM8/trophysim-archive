@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Bell, CheckCircle2, ChevronDown } from "lucide-react";
 import {
   createPriceAlertAction,
@@ -46,8 +47,17 @@ export function PriceAlert({
     return (
       <p className="mt-3 inline-flex items-start gap-1.5 text-xs text-gold">
         <CheckCircle2 className="mt-0.5 size-3.5 shrink-0" />
-        Watching — we&rsquo;ll email you when it drops below{" "}
-        {formatPrice(state.thresholdCents)}.
+        <span>
+          Watching — we&rsquo;ll email you when it drops below{" "}
+          {formatPrice(state.thresholdCents)}. Manage your watches on the{" "}
+          <Link
+            href="/watchlist"
+            className="font-medium underline underline-offset-4 hover:text-gold-soft"
+          >
+            Watchlist
+          </Link>{" "}
+          page.
+        </span>
       </p>
     );
   }
