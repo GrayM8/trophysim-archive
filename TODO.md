@@ -47,6 +47,36 @@ truth for what's done and what's pending. Check items off as they land.
       (Google policy) but still show in review lists and rating columns.
       Keep as labeled installer notes, or delete before launch.
 
+- [ ] **CAN-SPAM postal address** (founders): commercial email (price-drop
+      alerts) legally needs a valid physical postal address in the footer.
+      City-only "Austin, Texas" doesn't satisfy it — a PO box or the
+      registered agent's address works. One-line change in `lib/email.ts`
+      once decided.
+
+## SEO roadmap (post-launch, to fight in Ready Set Sim's league)
+
+On-page foundation shipped Aug 2026 (category buying guides, keyword
+titles/h1s, live-count descriptions, breadcrumbs, related-category links —
+single source: `lib/configurator/category-copy.ts`). Next, in priority order:
+
+- [ ] Head-to-head comparison pages ("Fanatec CSL DD vs MOZA R9") — indexable
+      editorial on the compare engine with a verdict paragraph. Highest-intent
+      queries; do 5–10 first.
+- [ ] "Best X under $Y" roundups per category/budget on the guides system.
+- [ ] Ecosystem hub pages (Fanatec/MOZA compatibility explained — prose from
+      the `rules.ts` knowledge nobody else renders).
+- [ ] Category-page FAQ blocks + FAQPage schema (single-source per house rule).
+- [ ] E-E-A-T: byline guides to Mark/Gray, link Person schema, dateModified.
+- [ ] Local install landing content (Austin/Dallas/Houston/San Antonio —
+      near-zero competition, converts directly).
+- [ ] Community-build title nudges (descriptive titles at publish time).
+- [ ] Digital PR: a price-trends data piece from `price_points`; pitch to sim
+      racing YouTubers/newsletters for links.
+- [ ] Glossary cluster (direct drive, load cell, FOV …) interlinked with
+      categories.
+- [ ] Search Console: resubmit sitemap post-launch; OG re-screenshots for the
+      parts routes.
+
 ## Polish (not blocking)
 
 - [ ] Business phone number (`telephone` in `organizationJsonLd()`).
