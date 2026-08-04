@@ -304,7 +304,7 @@ function AllPartsInner({
         ref={listTopRef}
         className="scroll-mt-28 overflow-x-auto rounded-sm border border-border/70 bg-card"
       >
-        <table className="w-full min-w-[720px] text-sm">
+        <table className="w-full min-w-[620px] text-xs md:min-w-[720px] md:text-sm">
           <thead>
             <tr className="border-b border-border/60 text-left">
               <SortableTh
@@ -343,7 +343,7 @@ function AllPartsInner({
           <tbody className="divide-y divide-border/40">
             {pageRows.map((p) => (
               <tr key={p.id} className="transition-colors hover:bg-gold/5">
-                <td className="px-4 py-2.5">
+                <td className="px-2.5 py-2 md:px-4 md:py-2.5">
                   <span className="flex items-center gap-3">
                     <ProductThumb
                       imageUrl={p.imageUrl}
@@ -359,10 +359,10 @@ function AllPartsInner({
                     </Link>
                   </span>
                 </td>
-                <td className="px-4 py-3 text-muted-foreground">
+                <td className="px-2.5 py-2 md:px-4 md:py-3 text-muted-foreground">
                   {p.brand.name}
                 </td>
-                <td className="px-4 py-3">
+                <td className="px-2.5 py-2 md:px-4 md:py-3">
                   <Link
                     href={`/parts/${p.categoryId}`}
                     className="text-muted-foreground transition-colors hover:text-gold"
@@ -370,7 +370,7 @@ function AllPartsInner({
                     {p.category.name}
                   </Link>
                 </td>
-                <td className="px-4 py-3">
+                <td className="px-2.5 py-2 md:px-4 md:py-3">
                   {p.ratingCount > 0 && p.ratingAvg !== null ? (
                     <span className="inline-flex items-center gap-1">
                       <Star className="size-3.5 fill-gold stroke-gold" />
@@ -383,7 +383,7 @@ function AllPartsInner({
                     <span className="text-muted-foreground/60">—</span>
                   )}
                 </td>
-                <td className="px-4 py-3 text-right">
+                <td className="px-2.5 py-2 md:px-4 md:py-3 text-right">
                   <span className="font-medium">
                     {formatPrice(displayPriceOf(p))}
                   </span>
@@ -399,7 +399,7 @@ function AllPartsInner({
               <tr>
                 <td
                   colSpan={5}
-                  className="px-4 py-10 text-center text-muted-foreground"
+                  className="px-2.5 py-10 md:px-4 text-center text-muted-foreground"
                 >
                   Nothing matches these filters.
                 </td>
@@ -462,7 +462,7 @@ function SortableTh({
       aria-sort={
         active ? (dir === "asc" ? "ascending" : "descending") : undefined
       }
-      className={`px-4 py-3 text-[11px] font-medium ${align === "right" ? "text-right" : "text-left"}`}
+      className={`px-2.5 py-2 md:px-4 md:py-3 text-[11px] font-medium ${align === "right" ? "text-right" : "text-left"}`}
     >
       <button
         type="button"

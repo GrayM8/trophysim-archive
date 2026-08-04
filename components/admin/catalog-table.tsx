@@ -214,10 +214,10 @@ export function CatalogTable({
       </div>
 
       <div className="overflow-x-auto rounded-sm border border-border/70 bg-card">
-        <table className="w-full min-w-[820px] text-sm">
+        <table className="w-full min-w-[720px] text-xs md:min-w-[820px] md:text-sm">
           <thead>
             <tr className="border-b border-border/70 text-left">
-              <th className="w-10 px-4 py-3">
+              <th className="w-10 px-2.5 py-2 md:px-4 md:py-3">
                 <input
                   ref={allRef}
                   type="checkbox"
@@ -227,22 +227,22 @@ export function CatalogTable({
                   className="size-4 accent-gold"
                 />
               </th>
-              <th className="label-spaced px-4 py-3 text-muted-foreground">
+              <th className="label-spaced px-2.5 py-2 md:px-4 md:py-3 text-muted-foreground">
                 {sortButton("Product", "name")}
               </th>
-              <th className="label-spaced px-4 py-3 text-muted-foreground">
+              <th className="label-spaced px-2.5 py-2 md:px-4 md:py-3 text-muted-foreground">
                 {sortButton("Brand", "brand")}
               </th>
-              <th className="label-spaced px-4 py-3 text-muted-foreground">
+              <th className="label-spaced px-2.5 py-2 md:px-4 md:py-3 text-muted-foreground">
                 {sortButton("Category", "category")}
               </th>
-              <th className="label-spaced px-4 py-3 text-muted-foreground">
+              <th className="label-spaced px-2.5 py-2 md:px-4 md:py-3 text-muted-foreground">
                 {sortButton("Status", "status")}
               </th>
-              <th className="label-spaced px-4 py-3 text-right text-muted-foreground">
+              <th className="label-spaced px-2.5 py-2 md:px-4 md:py-3 text-right text-muted-foreground">
                 {sortButton("MSRP", "msrp")}
               </th>
-              <th className="label-spaced px-4 py-3 text-right text-muted-foreground">
+              <th className="label-spaced px-2.5 py-2 md:px-4 md:py-3 text-right text-muted-foreground">
                 {sortButton("Offers", "offers")}
               </th>
             </tr>
@@ -255,7 +255,7 @@ export function CatalogTable({
                   selected.has(p.id) ? "bg-gold/5" : "hover:bg-gold/5"
                 }`}
               >
-                <td className="px-4 py-2.5">
+                <td className="px-2.5 py-2 md:px-4 md:py-2.5">
                   <input
                     type="checkbox"
                     checked={selected.has(p.id)}
@@ -264,7 +264,7 @@ export function CatalogTable({
                     className="size-4 accent-gold"
                   />
                 </td>
-                <td className="px-4 py-2.5">
+                <td className="px-2.5 py-2 md:px-4 md:py-2.5">
                   <div className="flex items-center gap-3">
                     <ProductThumb
                       imageUrl={p.imageUrl}
@@ -285,24 +285,24 @@ export function CatalogTable({
                     </div>
                   </div>
                 </td>
-                <td className="px-4 py-2.5">{p.brand.name}</td>
-                <td className="px-4 py-2.5">{p.category.singular}</td>
-                <td className="px-4 py-2.5">
+                <td className="px-2.5 py-2 md:px-4 md:py-2.5">{p.brand.name}</td>
+                <td className="px-2.5 py-2 md:px-4 md:py-2.5">{p.category.singular}</td>
+                <td className="px-2.5 py-2 md:px-4 md:py-2.5">
                   <span
                     className={`inline-flex rounded-sm border px-2 py-0.5 text-xs uppercase tracking-[0.12em] ${statusBadgeClasses[p.status] ?? statusBadgeClasses.draft}`}
                   >
                     {p.status}
                   </span>
                 </td>
-                <td className="px-4 py-2.5 text-right">{fmtMsrp(p.msrpCents)}</td>
-                <td className="px-4 py-2.5 text-right">{p.offerCount}</td>
+                <td className="px-2.5 py-2 md:px-4 md:py-2.5 text-right">{fmtMsrp(p.msrpCents)}</td>
+                <td className="px-2.5 py-2 md:px-4 md:py-2.5 text-right">{p.offerCount}</td>
               </tr>
             ))}
             {rows.length === 0 && (
               <tr>
                 <td
                   colSpan={7}
-                  className="px-4 py-12 text-center text-muted-foreground"
+                  className="px-2.5 py-12 md:px-4 text-center text-muted-foreground"
                 >
                   {filtered
                     ? "No products match these filters."

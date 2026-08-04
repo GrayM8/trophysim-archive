@@ -534,7 +534,7 @@ function ChooseInner({
             ref={listTopRef}
             className="scroll-mt-28 overflow-x-auto rounded-sm border border-border/70 bg-card"
           >
-            <table className="w-full min-w-[720px] text-sm">
+            <table className="w-full min-w-[620px] text-xs md:min-w-[720px] md:text-sm">
               <thead>
                 <tr className="border-b border-border/60 text-left">
                   <Th className="w-px whitespace-nowrap text-center">
@@ -559,7 +559,7 @@ function ChooseInner({
               <tbody className="divide-y divide-border/40">
                 {pageRows.map((p) => (
                   <tr key={p.id} className="transition-colors hover:bg-gold/5">
-                    <td className="px-3 py-2.5 text-center">
+                    <td className="px-2 py-2 md:px-3 md:py-2.5 text-center">
                       <input
                         type="checkbox"
                         checked={compareSel.has(p.slug)}
@@ -576,7 +576,7 @@ function ChooseInner({
                         className="size-4 cursor-pointer accent-gold disabled:cursor-not-allowed disabled:opacity-40"
                       />
                     </td>
-                    <td className="px-4 py-2.5">
+                    <td className="px-2.5 py-2 md:px-4 md:py-2.5">
                       <span className="flex items-center gap-3">
                         <ProductThumb
                           imageUrl={p.imageUrl}
@@ -593,11 +593,14 @@ function ChooseInner({
                       </span>
                     </td>
                     {columns.map((field: SpecField) => (
-                      <td key={field.key} className="px-4 py-3 text-muted-foreground">
+                      <td
+                        key={field.key}
+                        className="px-2.5 py-2 md:px-4 md:py-3 text-muted-foreground"
+                      >
                         {formatSpecValue(field, p.specs) || "—"}
                       </td>
                     ))}
-                    <td className="px-4 py-3">
+                    <td className="px-2.5 py-2 md:px-4 md:py-3">
                       {p.ratingCount > 0 && p.ratingAvg !== null ? (
                         <span className="inline-flex items-center gap-1">
                           <Star className="size-3.5 fill-gold stroke-gold" />
@@ -610,7 +613,7 @@ function ChooseInner({
                         <span className="text-muted-foreground/60">—</span>
                       )}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-2.5 py-2 md:px-4 md:py-3">
                       {p.bestOffer ? (
                         p.bestOffer.inStock ? (
                           <span className="text-foreground/90">In stock</span>
@@ -623,10 +626,10 @@ function ChooseInner({
                         <span className="text-muted-foreground/60">—</span>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-right font-medium">
+                    <td className="px-2.5 py-2 md:px-4 md:py-3 text-right font-medium">
                       {formatPrice(displayPriceOf(p))}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-2.5 py-2 md:px-4 md:py-3">
                       <button
                         type="button"
                         onClick={() => handleAdd(p)}
@@ -642,7 +645,7 @@ function ChooseInner({
                   <tr>
                     <td
                       colSpan={columns.length + 6}
-                      className="px-4 py-10 text-center text-muted-foreground"
+                      className="px-2.5 py-10 md:px-4 text-center text-muted-foreground"
                     >
                       Nothing matches these filters
                       {compatOnly && hiddenByCompat > 0
@@ -726,7 +729,7 @@ function Th({
 }) {
   return (
     <th
-      className={`px-4 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground ${className}`}
+      className={`px-2.5 py-2 md:px-4 md:py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground ${className}`}
     >
       {children}
     </th>

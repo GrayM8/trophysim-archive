@@ -59,36 +59,49 @@ export function ConfiguratorSubnav({
       ref={wrapRef}
       className="sticky top-16 z-30 border-b border-border/60 bg-background/95 backdrop-blur"
     >
-      <div className="mx-auto flex h-11 w-full max-w-6xl items-center gap-6 px-6">
-        <Link href="/builder" className={`${tabClass(builderActive)} gap-1.5`}>
-          <Wrench className="size-3.5" />
-          Builder
+      <div className="mx-auto flex h-11 w-full max-w-6xl items-center gap-5 md:gap-6 px-6">
+        <Link
+          href="/builder"
+          aria-label="Builder"
+          className={`${tabClass(builderActive)} gap-1.5`}
+        >
+          <Wrench className="size-5 md:size-3.5" />
+          <span className="hidden md:inline">Builder</span>
         </Link>
 
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
+          aria-label="Products"
           className={`inline-flex h-full items-center gap-1 border-b-2 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
             productsActive
               ? "border-gold text-gold"
               : "border-transparent text-muted-foreground hover:text-foreground"
           }`}
         >
-          <LayoutGrid className="size-3.5" />
-          Products
+          <LayoutGrid className="size-5 md:size-3.5" />
+          <span className="hidden md:inline">Products</span>
           <ChevronDown
             className={`size-3.5 transition-transform ${open ? "rotate-180" : ""}`}
           />
         </button>
 
-        <Link href="/guides" className={`${tabClass(guidesActive)} gap-1.5`}>
-          <BookOpen className="size-3.5" />
-          Guides
+        <Link
+          href="/guides"
+          aria-label="Guides"
+          className={`${tabClass(guidesActive)} gap-1.5`}
+        >
+          <BookOpen className="size-5 md:size-3.5" />
+          <span className="hidden md:inline">Guides</span>
         </Link>
-        <Link href="/builds" className={`${tabClass(buildsActive)} gap-1.5`}>
-          <Trophy className="size-3.5" />
-          Completed Builds
+        <Link
+          href="/builds"
+          aria-label="Completed Builds"
+          className={`${tabClass(buildsActive)} gap-1.5`}
+        >
+          <Trophy className="size-5 md:size-3.5" />
+          <span className="hidden md:inline">Completed Builds</span>
         </Link>
       </div>
 

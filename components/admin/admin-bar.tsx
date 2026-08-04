@@ -62,45 +62,66 @@ export function AdminBar({
       ref={wrapRef}
       className="sticky top-16 z-30 border-b border-border/60 bg-background/95 backdrop-blur"
     >
-      <div className="mx-auto flex h-11 w-full max-w-6xl items-center gap-6 px-6">
+      <div className="mx-auto flex h-11 w-full max-w-6xl items-center gap-3 md:gap-6 px-6">
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-gold">
-          <ShieldCheck className="size-3.5" />
-          Admin
+          <ShieldCheck className="size-5 md:size-3.5" />
+          <span className="sr-only md:not-sr-only">Admin</span>
         </span>
 
-        <Link href="/admin" className={tabClass(catalogActive)}>
-          <Package className="size-3.5" />
-          Catalog
+        <Link
+          href="/admin"
+          aria-label="Catalog"
+          className={tabClass(catalogActive)}
+        >
+          <Package className="size-5 md:size-3.5" />
+          <span className="hidden md:inline">Catalog</span>
         </Link>
 
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
+          aria-label="New Product"
           className={tabClass(newActive)}
         >
-          <Plus className="size-3.5" />
-          New Product
+          <Plus className="size-5 md:size-3.5" />
+          <span className="hidden md:inline">New Product</span>
           <ChevronDown
             className={`size-3.5 transition-transform ${open ? "rotate-180" : ""}`}
           />
         </button>
 
-        <Link href="/admin/brands" className={tabClass(brandsActive)}>
-          <Tag className="size-3.5" />
-          Brands
+        <Link
+          href="/admin/brands"
+          aria-label="Brands"
+          className={tabClass(brandsActive)}
+        >
+          <Tag className="size-5 md:size-3.5" />
+          <span className="hidden md:inline">Brands</span>
         </Link>
-        <Link href="/admin/guides" className={tabClass(guidesActive)}>
-          <BookOpen className="size-3.5" />
-          Guides
+        <Link
+          href="/admin/guides"
+          aria-label="Guides"
+          className={tabClass(guidesActive)}
+        >
+          <BookOpen className="size-5 md:size-3.5" />
+          <span className="hidden md:inline">Guides</span>
         </Link>
-        <Link href="/admin/builds" className={tabClass(galleryActive)}>
-          <Images className="size-3.5" />
-          Gallery
+        <Link
+          href="/admin/builds"
+          aria-label="Gallery"
+          className={tabClass(galleryActive)}
+        >
+          <Images className="size-5 md:size-3.5" />
+          <span className="hidden md:inline">Gallery</span>
         </Link>
-        <Link href="/admin/reports" className={tabClass(reportsActive)}>
-          <Flag className="size-3.5" />
-          Reports
+        <Link
+          href="/admin/reports"
+          aria-label="Reports"
+          className={tabClass(reportsActive)}
+        >
+          <Flag className="size-5 md:size-3.5" />
+          <span className="hidden md:inline">Reports</span>
         </Link>
 
         <div className="ml-auto flex items-center gap-4">
