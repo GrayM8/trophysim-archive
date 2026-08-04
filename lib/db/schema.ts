@@ -4,6 +4,7 @@ import {
   integer,
   jsonb,
   pgTable,
+  serial,
   text,
   primaryKey,
   timestamp,
@@ -44,6 +45,12 @@ export const products = pgTable(
   "products",
   {
     id: text("id").primaryKey(),
+    /**
+     * Compact serial id used ONLY by the deterministic parts-list URL codec
+     * (lib/configurator/list-code.ts) — never rendered or referenced
+     * elsewhere. Stable for the product's lifetime.
+     */
+    numId: serial("num_id"),
     slug: text("slug").notNull(),
     categoryId: text("category_id")
       .notNull()
@@ -70,6 +77,7 @@ export const products = pgTable(
   },
   (t) => [
     uniqueIndex("products_slug_idx").on(t.slug),
+    uniqueIndex("products_num_id_idx").on(t.numId),
     index("products_category_idx").on(t.categoryId),
     index("products_brand_idx").on(t.brandId),
   ],
