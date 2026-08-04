@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   ChevronDown,
   ChevronUp,
@@ -30,11 +31,35 @@ const DEFAULT_DIR: Record<SortKey, SortDir> = {
   price: "asc",
 };
 
+/* -------------------- pagination (mirrors the admin catalog) -------------------- */
+
+const PER_PAGE_OPTIONS = [25, 50, 100];
+const DEFAULT_PER = 25;
+
+function parsePage(raw: string | null): number {
+  const n = Number(raw);
+  return Number.isInteger(n) && n > 1 ? n : 1;
+}
+
+function parsePer(raw: string | null): number {
+  const n = Number(raw);
+  return PER_PAGE_OPTIONS.includes(n) ? n : DEFAULT_PER;
+}
+
+/** Compact secondary button (house style, matches this page's controls). */
+const pagerButtonClasses =
+  "inline-flex h-8 items-center rounded-sm border border-border px-3 text-xs font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground disabled:pointer-events-none disabled:opacity-50";
+
 /**
  * The full-catalog table at /parts — every active product across every
  * category, with client-side search, category + stock filters, and sortable
  * columns. No compare checkboxes here: comparison is same-category-only and
  * lives on the category choose tables.
+ *
+ * Pagination is URL-driven (?page / ?per) like the admin catalog, but slices
+ * client-side over the filtered list so the route stays static (ISR). The
+ * useSearchParams read needs a Suspense boundary — same pattern as
+ * components/contact/contact-form.tsx.
  */
 export function AllPartsClient({
   products,
@@ -43,11 +68,79 @@ export function AllPartsClient({
   products: ProductWithOffers[];
   categories: Category[];
 }) {
+  return (
+    <Suspense
+      fallback={
+        <AllPartsInner
+          products={products}
+          categories={categories}
+          requestedPage={1}
+          per={DEFAULT_PER}
+        />
+      }
+    >
+      <AllPartsWithUrlState products={products} categories={categories} />
+    </Suspense>
+  );
+}
+
+function AllPartsWithUrlState({
+  products,
+  categories,
+}: {
+  products: ProductWithOffers[];
+  categories: Category[];
+}) {
+  const searchParams = useSearchParams();
+  return (
+    <AllPartsInner
+      products={products}
+      categories={categories}
+      requestedPage={parsePage(searchParams.get("page"))}
+      per={parsePer(searchParams.get("per"))}
+    />
+  );
+}
+
+function AllPartsInner({
+  products,
+  categories,
+  requestedPage,
+  per,
+}: {
+  products: ProductWithOffers[];
+  categories: Category[];
+  requestedPage: number;
+  per: number;
+}) {
+  const router = useRouter();
+  const pathname = usePathname();
+
   const [search, setSearch] = useState("");
   const [categoryId, setCategoryId] = useState("all");
   const [inStockOnly, setInStockOnly] = useState(false);
   const [sortKey, setSortKey] = useState<SortKey | null>(null);
   const [sortDir, setSortDir] = useState<SortDir>("asc");
+
+  /** Merge page/per into the current URL, dropping defaults, keeping other params. */
+  const setPageParams = (next: { page?: number; per?: number }) => {
+    const sp = new URLSearchParams(window.location.search);
+    const nextPage = next.page ?? requestedPage;
+    const nextPer = next.per ?? per;
+    if (nextPage > 1) sp.set("page", String(nextPage));
+    else sp.delete("page");
+    if (nextPer !== DEFAULT_PER) sp.set("per", String(nextPer));
+    else sp.delete("per");
+    const s = sp.toString();
+    router.replace(s ? `${pathname}?${s}` : pathname, { scroll: false });
+  };
+
+  /** Any filter/sort change lands back on page 1. */
+  const resetPage = () => {
+    if (new URLSearchParams(window.location.search).has("page")) {
+      setPageParams({ page: 1 });
+    }
+  };
 
   function handleSort(key: SortKey) {
     if (sortKey === key) {
@@ -56,6 +149,7 @@ export function AllPartsClient({
       setSortKey(key);
       setSortDir(DEFAULT_DIR[key]);
     }
+    resetPage();
   }
 
   const filtered = useMemo(() => {
@@ -109,6 +203,24 @@ export function AllPartsClient({
     });
   }, [products, search, categoryId, inStockOnly, sortKey, sortDir]);
 
+  const total = filtered.length;
+  const maxPage = Math.max(1, Math.ceil(total / per));
+  // Clamp during render: if ?page strands past the filtered set, show the last page.
+  const page = Math.min(requestedPage, maxPage);
+  const from = total === 0 ? 0 : (page - 1) * per + 1;
+  const to = Math.min(total, page * per);
+  const pageRows = filtered.slice((page - 1) * per, page * per);
+
+  // Normalize a stranded ?page in the URL to the clamped page.
+  useEffect(() => {
+    if (requestedPage <= maxPage) return;
+    const sp = new URLSearchParams(window.location.search);
+    if (maxPage > 1) sp.set("page", String(maxPage));
+    else sp.delete("page");
+    const s = sp.toString();
+    router.replace(s ? `${pathname}?${s}` : pathname, { scroll: false });
+  }, [requestedPage, maxPage, pathname, router]);
+
   return (
     <div>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -127,7 +239,10 @@ export function AllPartsClient({
             <input
               type="search"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                resetPage();
+              }}
               placeholder="Search parts…"
               className="h-9 w-52 rounded-sm border border-input bg-background pl-9 pr-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 md:w-64"
             />
@@ -135,7 +250,10 @@ export function AllPartsClient({
           <select
             aria-label="Filter by category"
             value={categoryId}
-            onChange={(e) => setCategoryId(e.target.value)}
+            onChange={(e) => {
+              setCategoryId(e.target.value);
+              resetPage();
+            }}
             className="h-9 rounded-sm border border-input bg-background px-2 text-sm outline-none focus-visible:border-ring"
           >
             <option value="all">All categories</option>
@@ -149,17 +267,32 @@ export function AllPartsClient({
             <input
               type="checkbox"
               checked={inStockOnly}
-              onChange={(e) => setInStockOnly(e.target.checked)}
+              onChange={(e) => {
+                setInStockOnly(e.target.checked);
+                resetPage();
+              }}
               className="size-4 accent-gold"
             />
             <span className="text-foreground/90">In stock only</span>
           </label>
+          <span className="label-spaced text-muted-foreground">Per page</span>
+          <select
+            aria-label="Parts per page"
+            value={per}
+            onChange={(e) =>
+              setPageParams({ per: Number(e.target.value), page: 1 })
+            }
+            className="h-9 rounded-sm border border-input bg-background px-2 text-sm outline-none focus-visible:border-ring"
+          >
+            {PER_PAGE_OPTIONS.map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
 
-      <p className="mb-2 text-xs text-muted-foreground">
-        Showing {filtered.length} of {products.length} parts
-      </p>
       <div className="overflow-x-auto rounded-sm border border-border/70 bg-card">
         <table className="w-full min-w-[720px] text-sm">
           <thead>
@@ -198,7 +331,7 @@ export function AllPartsClient({
             </tr>
           </thead>
           <tbody className="divide-y divide-border/40">
-            {filtered.map((p) => (
+            {pageRows.map((p) => (
               <tr key={p.id} className="transition-colors hover:bg-gold/5">
                 <td className="px-4 py-2.5">
                   <span className="flex items-center gap-3">
@@ -252,7 +385,7 @@ export function AllPartsClient({
                 </td>
               </tr>
             ))}
-            {filtered.length === 0 && (
+            {total === 0 && (
               <tr>
                 <td
                   colSpan={5}
@@ -264,6 +397,33 @@ export function AllPartsClient({
             )}
           </tbody>
         </table>
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs text-muted-foreground">
+          {total === 0 ? "0 parts" : `Showing ${from}–${to} of ${total}`}
+        </p>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setPageParams({ page: page - 1 })}
+            disabled={page <= 1}
+            className={pagerButtonClasses}
+          >
+            Prev
+          </button>
+          <span className="text-xs text-muted-foreground">
+            Page {page} of {maxPage}
+          </span>
+          <button
+            type="button"
+            onClick={() => setPageParams({ page: page + 1 })}
+            disabled={page >= maxPage}
+            className={pagerButtonClasses}
+          >
+            Next
+          </button>
+        </div>
       </div>
     </div>
   );
