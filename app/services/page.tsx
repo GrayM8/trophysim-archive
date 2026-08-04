@@ -15,6 +15,12 @@ export const metadata: Metadata = {
   description:
     "Turnkey sim racing builds — consultation, sourcing, delivery, installation, calibration, and post-install support.",
   alternates: { canonical: canonical("/services") },
+  openGraph: {
+    title: "Services",
+    description:
+      "Turnkey sim racing builds — consultation, sourcing, delivery, installation, calibration, and post-install support.",
+    url: canonical("/services"),
+  },
 };
 
 export default function ServicesPage() {

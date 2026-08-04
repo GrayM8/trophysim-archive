@@ -29,10 +29,15 @@ export async function generateMetadata({
   const { slug } = await params;
   const guide = await getGuideBySlug(slug);
   if (!guide || !guide.published) return {};
+  // Root layout template appends "| TrophySim".
+  const title = `${guide.title} — Sim Racing Build Guide`;
+  const description = guide.blurb.slice(0, 160);
+  const url = canonical(`/guides/${guide.slug}`);
   return {
-    title: `${guide.title} — Sim Racing Build Guide | TrophySim`,
-    description: guide.blurb.slice(0, 160),
-    alternates: { canonical: canonical(`/guides/${guide.slug}`) },
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url },
   };
 }
 

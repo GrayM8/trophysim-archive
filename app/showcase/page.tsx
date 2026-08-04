@@ -7,7 +7,8 @@ import { USFlag } from "@/components/footer";
 import { InstagramIcon, LinkedInIcon } from "@/components/icons/social";
 
 export const metadata: Metadata = {
-  title: "TrophySim — Spotted at GT World Challenge COTA",
+  // Absolute: the title already leads with the brand — skip the root template.
+  title: { absolute: "TrophySim — Spotted at GT World Challenge COTA" },
   description:
     "Custom sim racing rigs — designed, built, calibrated, and installed.",
   robots: { index: false, follow: false },

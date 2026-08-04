@@ -11,11 +11,16 @@ import { CtaBand } from "@/components/sections/cta-band";
 
 export const revalidate = 300;
 
+// Root layout template appends "| TrophySim".
+const title = "Sim Racing Build Guides";
+const description =
+  "Curated sim racing rig builds by tier — hand-picked parts lists from the team that installs them professionally. Open any guide in the configurator and make it yours.";
+
 export const metadata: Metadata = {
-  title: "Sim Racing Build Guides | TrophySim",
-  description:
-    "Curated sim racing rig builds by tier — hand-picked parts lists from the team that installs them professionally. Open any guide in the configurator and make it yours.",
+  title,
+  description,
   alternates: { canonical: canonical("/guides") },
+  openGraph: { title, description, url: canonical("/guides") },
 };
 
 export default async function GuidesPage() {

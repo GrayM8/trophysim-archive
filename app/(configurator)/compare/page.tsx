@@ -12,7 +12,7 @@ import { ProductThumb } from "@/components/configurator/product-thumb";
 import { Stars } from "@/components/configurator/reviews";
 
 export const metadata: Metadata = {
-  title: "Compare Parts | TrophySim",
+  title: "Compare Parts",
   robots: { index: false, follow: true },
 };
 

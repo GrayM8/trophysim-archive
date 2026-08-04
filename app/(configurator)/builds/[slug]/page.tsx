@@ -28,14 +28,25 @@ export async function generateMetadata({
   const { slug } = await params;
   const shared = await getBuildBySlug(slug);
   const published = Boolean(shared?.build.publishedAt);
+  // Root layout template appends "| TrophySim".
+  const title = published
+    ? `${shared?.build.name ?? "Completed Build"} — Completed Sim Racing Build`
+    : "Shared Rig Build";
+  const description =
+    shared?.build.description ??
+    "A sim racing rig specced in the TrophySim configurator — parts, compatibility, and pricing.";
+  const url = canonical(`/builds/${slug}`);
+  const cover = shared?.photos[0]?.url;
   return {
-    title: published
-      ? `${shared?.build.name ?? "Completed Build"} | TrophySim Completed Builds`
-      : "Shared Rig Build | TrophySim Configurator",
-    description:
-      shared?.build.description ??
-      "A sim racing rig specced in the TrophySim configurator — parts, compatibility, and pricing.",
-    alternates: { canonical: canonical(`/builds/${slug}`) },
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      ...(cover ? { images: [cover] } : {}),
+    },
     // Published community builds are indexable; private share links are not.
     robots: { index: published, follow: true },
   };

@@ -12,6 +12,12 @@ export const metadata: Metadata = {
   description:
     "TrophySim is built by engineers who race. Mark Yuan and Gray Marshall founded TrophySim to bring real motorsport rigor to sim racing installation.",
   alternates: { canonical: canonical("/about") },
+  openGraph: {
+    title: "About",
+    description:
+      "TrophySim is built by engineers who race. Mark Yuan and Gray Marshall founded TrophySim to bring real motorsport rigor to sim racing installation.",
+    url: canonical("/about"),
+  },
 };
 
 export default function AboutPage() {

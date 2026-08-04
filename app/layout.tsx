@@ -68,16 +68,10 @@ export const metadata: Metadata = {
       },
     ],
   },
+  // Card type only — title/description/image fall back to each page's og:*
+  // so subpages don't inherit the homepage copy on twitter:title.
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | ${site.tagline}`,
-    description: site.description,
-    images: [
-      {
-        url: "/opengraph-image.png",
-        alt: "TrophySim homepage — Championship standard, delivered. Custom sim racing rig with triple monitor setup.",
-      },
-    ],
   },
   alternates: {
     canonical: siteUrl,

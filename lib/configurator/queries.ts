@@ -355,6 +355,23 @@ export async function getPublishedBuilds(): Promise<PublishedBuild[]> {
   }));
 }
 
+/** Slug + publish date for every published build (sitemap). */
+export async function getPublishedBuildSlugs(): Promise<
+  { slug: string; publishedAt: Date }[]
+> {
+  const rows = await db
+    .select({
+      slug: schema.builds.slug,
+      publishedAt: schema.builds.publishedAt,
+    })
+    .from(schema.builds)
+    .where(isNotNull(schema.builds.publishedAt))
+    .orderBy(desc(schema.builds.publishedAt));
+  return rows.filter(
+    (r): r is { slug: string; publishedAt: Date } => r.publishedAt !== null,
+  );
+}
+
 export type PublicProfile = {
   id: string;
   name: string;

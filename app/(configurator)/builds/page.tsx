@@ -13,11 +13,16 @@ import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import type { Platform } from "@/lib/configurator/types";
 import { CtaBand } from "@/components/sections/cta-band";
 
+// Root layout template appends "| TrophySim".
+const title = "Completed Sim Racing Builds";
+const description =
+  "Real rigs specced by the community in the TrophySim configurator — parts lists, prices, and platform support.";
+
 export const metadata: Metadata = {
-  title: "Completed Sim Racing Builds | TrophySim",
-  description:
-    "Real rigs specced by the community in the TrophySim configurator — parts lists, prices, and platform support.",
+  title,
+  description,
   alternates: { canonical: canonical("/builds") },
+  openGraph: { title, description, url: canonical("/builds") },
 };
 
 export default async function CompletedBuildsPage({

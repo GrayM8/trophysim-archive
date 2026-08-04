@@ -197,6 +197,28 @@ export function productJsonLd(
   };
 }
 
+/**
+ * ItemList schema for category (choose) pages — built from the same product
+ * rows the visible table renders, so schema and content never drift.
+ */
+export function itemListJsonLd(
+  name: string,
+  items: { name: string; path: string }[],
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      url: canonical(item.path),
+    })),
+  };
+}
+
 export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",

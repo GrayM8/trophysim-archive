@@ -12,11 +12,16 @@ import {
 import { Builder } from "@/components/configurator/builder";
 import { CtaBand } from "@/components/sections/cta-band";
 
+// Root layout template appends "| TrophySim".
+const title = "Rig Configurator — Build Your Sim Racing Setup";
+const description =
+  "Pick a wheelbase, wheel, pedals, and cockpit — we check compatibility (including PlayStation and Xbox support) and price it live. Then have TrophySim build it for you.";
+
 export const metadata: Metadata = {
-  title: "Rig Configurator — Build Your Sim Racing Setup | TrophySim",
-  description:
-    "Pick a wheelbase, wheel, pedals, and cockpit — we check compatibility (including PlayStation and Xbox support) and price it live. Then have TrophySim build it for you.",
+  title,
+  description,
   alternates: { canonical: canonical("/builder") },
+  openGraph: { title, description, url: canonical("/builder") },
 };
 
 export default async function ConfiguratorPage({

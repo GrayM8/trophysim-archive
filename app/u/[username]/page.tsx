@@ -22,7 +22,7 @@ export async function generateMetadata({
   const profile = await getUserByUsername(username.toLowerCase());
   if (!profile) return {};
   return {
-    title: `${profile.name} (@${profile.username}) | TrophySim`,
+    title: `${profile.name} (@${profile.username})`,
     robots: { index: false, follow: true },
   };
 }

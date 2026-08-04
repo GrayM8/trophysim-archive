@@ -49,13 +49,21 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   if (!product) return {};
+  // Root layout template appends "| TrophySim".
+  const title = `${product.name} — Specs, Compatibility & Price`;
+  const description =
+    product.description ??
+    `${product.name}: specs, console compatibility, and pricing in the TrophySim sim racing parts catalog.`;
+  const url = canonical(`/parts/${product.categoryId}/${product.slug}`);
   return {
-    title: `${product.name} — Specs, Compatibility & Price | TrophySim`,
-    description:
-      product.description ??
-      `${product.name}: specs, console compatibility, and pricing in the TrophySim sim racing parts catalog.`,
-    alternates: {
-      canonical: canonical(`/parts/${product.categoryId}/${product.slug}`),
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      ...(product.imageUrl ? { images: [product.imageUrl] } : {}),
     },
   };
 }

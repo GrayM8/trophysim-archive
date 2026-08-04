@@ -13,7 +13,7 @@ import { BuildActions } from "@/components/account/build-actions";
 import { CtaBand } from "@/components/sections/cta-band";
 
 export const metadata: Metadata = {
-  title: "Your account | TrophySim",
+  title: "Your account",
   robots: { index: false, follow: false },
 };
 

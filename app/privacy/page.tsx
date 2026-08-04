@@ -11,6 +11,12 @@ export const metadata: Metadata = {
     "How TrophySim collects, uses, and protects your information when you visit our website or contact us through our quote form.",
   alternates: { canonical: canonical("/privacy") },
   robots: { index: true, follow: true },
+  openGraph: {
+    title: "Privacy Policy",
+    description:
+      "How TrophySim collects, uses, and protects your information when you visit our website or contact us through our quote form.",
+    url: canonical("/privacy"),
+  },
 };
 
 const LAST_UPDATED = "April 11, 2026";
