@@ -1,0 +1,169 @@
+{
+  "products": [
+    {
+      "name": "PXN VD10 Wheel Base",
+      "brand": "PXN",
+      "categoryId": "wheelbase",
+      "msrpCents": 36900,
+      "imageUrl": "https://us.e-pxn.com/cdn/shop/files/38475adf80f7f19c23b12031dfb0a6f7.webp?v=1784877937",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 12,
+        "qrType": "PXN Quick Release",
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "A servo direct drive base holding 10 Nm constant and peaking at 12 Nm, read by a 24-bit magnetic encoder with a 90-2700 degree adjustable lock. Active thermal management keeps output steady through long stints on PC.",
+      "sourceUrl": "https://us.e-pxn.com/products/pxn-vd10-wheel-base",
+      "status": "draft",
+      "notes": "Required spec `ecosystem` is intentionally unset: PXN uses its own proprietary \"PXN Quick Release\" and ECOSYSTEMS in lib/configurator/specs.ts has no \"pxn\" value. Setting \"universal\" would be wrong (PXN wheels do not use a bare 50.8/70mm bolt pattern) and would break compatibility checking. Add \"pxn\" to ECOSYSTEMS before activating. torqueNm uses the manufacturer's peak figure (12 Nm); constant torque is 10 Nm. mountPattern not published by PXN. Listed Sold Out on the US store at time of research."
+    },
+    {
+      "name": "PXN VD6 Wheel Base",
+      "brand": "PXN",
+      "categoryId": "wheelbase",
+      "msrpCents": 32900,
+      "imageUrl": "https://us.e-pxn.com/cdn/shop/files/VD6_8d84f285-5222-4da8-89c7-5a89b66ab0a4.png?v=1784865214",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 7,
+        "qrType": "PXN Quick Release",
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "Direct drive at an entry price: 6 Nm constant and 7 Nm peak from an ultra-low-inertia servo, tracked by a 24-bit magnetic encoder. PC-only, with PXN's own quick release for fast rim swaps.",
+      "sourceUrl": "https://us.e-pxn.com/products/pxn-vd6-wheel-base",
+      "status": "draft",
+      "notes": "Required spec `ecosystem` is intentionally unset: PXN's spec sheet lists \"Quick Release: PXN Quick Release\" (proprietary), and ECOSYSTEMS in lib/configurator/specs.ts has no \"pxn\" value. \"universal\" would be factually wrong and would break the rules engine. Add \"pxn\" to ECOSYSTEMS before activating. torqueNm uses the manufacturer's peak figure (7 Nm); constant torque is 6 Nm. mountPattern not published by PXN."
+    },
+    {
+      "name": "PXN GT ONE Steering Wheel",
+      "brand": "PXN",
+      "categoryId": "wheel",
+      "msrpCents": 21900,
+      "imageUrl": "https://us.e-pxn.com/cdn/shop/files/bae35e32a2a2bfd6714a4894a4e7dfb5.png?v=1775725515",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "gt",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "A 300 mm GT rim carrying 78 programmable inputs: twelve RGB buttons, two seven-way funky switches, five encoders, and dual-clutch carbon fiber paddles. Runs over a USB coiled cable with SimHub support, and mounts to third-party bases through a 50-70 mm quick release adapter.",
+      "sourceUrl": "https://us.e-pxn.com/products/pxn-gt-one-steering-wheel",
+      "status": "active",
+      "notes": "ecosystem \"universal\" is confirmed by PXN: the wheel is USB-connected and its compatibility list covers PXN VD/V12 bases plus \"third-party wheel bases with compatible quick-release setups\" via the Z QS adapter (50-70 mm bolt spacing). The Z QS adapter is sold separately ($19.99) and is not in the GT ONE box."
+    },
+    {
+      "name": "PXN W CS R2 Steering Wheel",
+      "brand": "PXN",
+      "categoryId": "wheel",
+      "msrpCents": 27900,
+      "imageUrl": "https://us.e-pxn.com/cdn/shop/files/1-WCSR2_e2d87b3c-1ac6-4a47-877e-602b2fa7b615.png?v=1784878619",
+      "platforms": ["pc"],
+      "specs": {
+        "diameterMm": 330,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "A 330 mm rim for PXN's direct drive bases, wrapped in microfiber leather with carbon fiber Hall-effect paddle shifters. Ten RPM LEDs and the RGB lighting are tunable in PXN's software.",
+      "sourceUrl": "https://us.e-pxn.com/products/pxn-w-cs-r2-steering-wheel",
+      "status": "draft",
+      "notes": "Required spec `ecosystem` unset: PXN lists \"Compatible Wheelbase: PXN bases\" and uses a proprietary quick release; ECOSYSTEMS has no \"pxn\" value. `shape` omitted because PXN does not state the rim profile. MSRP is the manufacturer's regular price ($279.00); the store was showing a $229.00 sale."
+    },
+    {
+      "name": "PXN W DS R2 Steering Wheel",
+      "brand": "PXN",
+      "categoryId": "wheel",
+      "msrpCents": 19900,
+      "imageUrl": "https://us.e-pxn.com/cdn/shop/files/1_3089c442-5250-4c92-9d45-3e79f11fee64.jpg?v=1784878813",
+      "platforms": ["pc"],
+      "specs": {
+        "shape": "d-shape",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "A 300 mm flat-bottom D-shape rim for PXN direct drive bases, with twelve programmable buttons, aluminum Hall-effect paddles, and an eleven-LED RPM bar. Quick release mounting keeps rim swaps to seconds.",
+      "sourceUrl": "https://us.e-pxn.com/products/pxn-w-ds-r2-steering-wheel",
+      "status": "draft",
+      "notes": "Required spec `ecosystem` unset: PXN lists \"Compatible Wheelbase: PXN dd bases\" with a proprietary quick release; ECOSYSTEMS has no \"pxn\" value. MSRP is the manufacturer's regular price ($199.00); the store was showing a $179.00 sale."
+    },
+    {
+      "name": "PXN W AS Steering Wheel",
+      "brand": "PXN",
+      "categoryId": "wheel",
+      "msrpCents": 13900,
+      "imageUrl": "https://us.e-pxn.com/cdn/shop/files/1_c3271a7b-1fcb-40ac-9441-fb697c57f0a6.webp?v=1784861057",
+      "platforms": ["pc"],
+      "specs": {
+        "shape": "round",
+        "diameterMm": 280,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "A compact 280 mm round rim for PXN's direct drive bases, wrapped in microfiber leather with aluminum Hall-effect paddles. Two rotary encoders and an eleven-LED RPM strip cover the essentials without adding bulk.",
+      "sourceUrl": "https://us.e-pxn.com/products/pxn-w-as-steering-wheel",
+      "status": "draft",
+      "notes": "Required spec `ecosystem` unset: PXN lists \"Compatible Wheelbase: PXN dd bases\" with a proprietary quick release; ECOSYSTEMS has no \"pxn\" value."
+    },
+    {
+      "name": "PXN PD HM Pedals",
+      "brand": "PXN",
+      "categoryId": "pedals",
+      "msrpCents": 8999,
+      "imageUrl": "https://us.e-pxn.com/cdn/shop/files/PDHM--1.png?v=1784716016",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "2",
+        "loadCell": false
+      },
+      "description": "A two-pedal set on an all-metal carbon steel and aluminum chassis, with Hall-effect sensing on both throttle and brake and a spring-and-damper kit that builds resistance toward roughly 20 kg. Angle, height, and spacing all adjust, and it connects over USB-A, USB-C, or RJ11 into a PXN base.",
+      "sourceUrl": "https://us.e-pxn.com/products/pxn-pd-hm-brake-throttle-pedals",
+      "status": "active",
+      "notes": "MSRP is the manufacturer's regular price ($89.99); the store was showing a $79.99 sale. Brake resistance comes from a spring/damper kit, not a load cell. `mountStyle` omitted — PXN does not describe a baseplate or heel rest."
+    },
+    {
+      "name": "PXN PD HM Clutch Pedal",
+      "brand": "PXN",
+      "categoryId": "pedals",
+      "msrpCents": 4299,
+      "imageUrl": "https://us.e-pxn.com/cdn/shop/files/PDHM-GEN2.png?v=1775719607",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "base",
+        "loadCell": false
+      },
+      "description": "A single all-metal clutch module that joins the PD HM set, using the same Hall-effect magnetic sensing for drift-free travel. Tilt angle and travel are adjustable, and the pedal curve is shaped in PXN's software.",
+      "sourceUrl": "https://us.e-pxn.com/products/pxn-pd-hm-clutch-pedal",
+      "status": "draft",
+      "notes": "Corrected post-import 2026-08-04 and demoted to draft. `connection` was \"usb\", which in our schema means a standalone PC-connected pedal set — the rules engine would have paired this PXN-only module with a Fanatec/MOZA/Simagic build. PXN scopes it to \"Compatible with PXN PD HM Pedals\" and \"major PXN wheel bases (V10 Ultra/Pro, and VD series)\" over \"RJ-11/RJ-12 or USB-C wiring (depending on base)\", and ships only an RJ11 cable, clip, wrench and screws — no USB cable — so `connection` is now \"base\". It still cannot go live: (1) `ecosystem` cannot be recorded because ECOSYSTEMS in lib/configurator/specs.ts has no \"pxn\" value (same blocker as the PXN VD6/VD10 bases and W-series wheels), and (2) it is a one-pedal add-on sitting in the required, single-select `pedals` category, so selecting it alone would satisfy a build's entire pedal requirement (`pedalCount` was omitted precisely because \"1\" is not an allowed option). Fix before activating: add \"pxn\" to ECOSYSTEMS, add an \"extra-pedal\" option to the pedal-addon `addonType` field, then move this row to `pedal-addon` with forEcosystem \"pxn\". Price ($42.99 regular), hall-effect, loadCell:false, platforms [pc] and the image are all confirmed."
+    },
+    {
+      "name": "PXN CB1 Button Box",
+      "brand": "PXN",
+      "categoryId": "button-box",
+      "msrpCents": 12999,
+      "imageUrl": "https://us.e-pxn.com/cdn/shop/files/cb1_racing_simulator_button_box_sim_racing_button_box_pxn_2.png?v=1784885090",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "inputs": 30,
+        "hasDisplay": false,
+        "mount": "desk"
+      },
+      "description": "Thirty programmable inputs - self-resetting buttons, locking toggles, twin rotaries, and a joystick - in a compact carbon-look ABS panel with adjustable RGB backlighting. Plugs in over USB-C and mounts by the included desk clamp or a 100x100 VESA pattern.",
+      "sourceUrl": "https://us.e-pxn.com/products/pxn-cb1-racing-button-box-for-american-truck-simulator-farm-simulation",
+      "status": "active",
+      "notes": "MSRP is the manufacturer's regular price ($129.99); the store was showing a $99.99 sale. `mount` set to \"desk\" for the included clamp; the unit also takes 100x100 VESA for permanent rig mounting, which the single-select field cannot express. PXN explicitly states Windows PC only, no Xbox."
+    }
+  ]
+}

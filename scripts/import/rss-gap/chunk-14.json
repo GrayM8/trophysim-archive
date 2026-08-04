@@ -1,0 +1,164 @@
+{
+  "products": [
+    {
+      "name": "Interlock Base Module + Rim",
+      "brand": "Gomez Sim Industries",
+      "categoryId": "wheel",
+      "msrpCents": 49500,
+      "imageUrl": "https://gomezsimindustries.com/cdn/shop/files/300GT_INTERLOCKL_TILT_BLACKOUT_e85cef74-ceb8-4d9c-9356-04e3c3688569.png?v=1756843290&width=1024",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "gt",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "The modular Interlock core paired with a GSI rim — GT 300 mm, GT 320 mm, or Oval 320 mm — with paddles, clutches, and the LED matrix added as budget allows. 42 mappable inputs on the standard 70 mm bolt pattern.",
+      "sourceUrl": "https://gomezsimindustries.com/products/interlock-base-module-rim-blackout",
+      "status": "active",
+      "notes": "Configurable product: GSI lists it From $495.00 USD (bare module + rim, no paddles/LED matrix); the default configuration shown on the product page (2 aluminum paddles + LED Matrix) is $670.00 and the top configuration is $895.00. msrpCents uses the published starting price. Diameter shown is the default GT 300 mm rim; 320 mm rim options exist. displayIncluded reflects the optional LED Matrix center, which GSI lists under 'Display'."
+    },
+    {
+      "name": "Interlock Ultra",
+      "brand": "Gomez Sim Industries",
+      "categoryId": "wheel",
+      "msrpCents": 69500,
+      "imageUrl": "https://gomezsimindustries.com/cdn/shop/files/INTER_ULTRA_FRONT_TILT_d19c46a2-f598-4d4c-af26-77725212a73e.png?v=1756840099&width=1024",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "gt",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "The top rung of GSI's modular Interlock line: a 300 mm GT rim with the LED matrix built into the face rather than bolted on. 42 mappable inputs, 90 addressable LEDs, universal 70 mm mounting.",
+      "sourceUrl": "https://gomezsimindustries.com/products/interlock-ultra",
+      "status": "active",
+      "notes": "Base price $695.00; paddle/material options run to $925.00."
+    },
+    {
+      "name": "GXL V2",
+      "brand": "Gomez Sim Industries",
+      "categoryId": "wheel",
+      "msrpCents": 87500,
+      "imageUrl": "https://gomezsimindustries.com/cdn/shop/files/GXLV2_PANDA_TILT.png?v=1726787228&width=1024",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "formula",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "The same 55-input carbon-faced platform as the FPE V2 with the touchscreen deleted — 300 mm, 1.31 kg, 62 addressable LEDs. The value pick when a separate dash already handles telemetry.",
+      "sourceUrl": "https://gomezsimindustries.com/products/gxl-v2",
+      "status": "active",
+      "notes": "Base price $875.00; color and paddle options run to $1,287.00."
+    },
+    {
+      "name": "X-29",
+      "brand": "Gomez Sim Industries",
+      "categoryId": "wheel",
+      "msrpCents": 65000,
+      "imageUrl": "https://gomezsimindustries.com/cdn/shop/files/X29_front_tilt_NEW.png?v=1694700702&width=1024",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "formula",
+        "diameterMm": 290,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "GSI's entry point: a 290 mm aluminum-faced formula rim at 1.14 kg with 41 mappable inputs, 10 RGB buttons, and three encoders. Magnetic N52 shifters and HSE dual clutches are optional.",
+      "sourceUrl": "https://gomezsimindustries.com/products/x-29",
+      "status": "active",
+      "notes": "Base price $650.00 with aluminum paddles; carbon-fiber paddle configurations run to $895.00."
+    },
+    {
+      "name": "GT-MAX32 (Rev B)",
+      "brand": "Gomez Sim Industries",
+      "categoryId": "wheel",
+      "msrpCents": 138500,
+      "imageUrl": "https://gomezsimindustries.com/cdn/shop/files/2026GTMAXBLACKOUT_TILT_70fbebc1-8deb-4333-8972-e1460a697208.png?v=1782493864&width=1024",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "gt",
+        "diameterMm": 320,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "GSI's flagship GT wheel: 320 mm, with the face and outer ring laid up as a single continuous carbon piece and silicone grips molded over the handles. Eight RGB buttons, five encoders, and a 24-segment telemetry strip on the universal 70 mm pattern.",
+      "sourceUrl": "https://gomezsimindustries.com/products/gt-max32",
+      "status": "active",
+      "notes": "Listed by GSI as 'GT-MAX32 (Rev B)'. Base price $1,385.00; color and paddle options run to $1,797.00."
+    },
+    {
+      "name": "FPE V2",
+      "brand": "Gomez Sim Industries",
+      "categoryId": "wheel",
+      "msrpCents": 125000,
+      "imageUrl": "https://gomezsimindustries.com/cdn/shop/files/FPEV2_FRONT_TILT_Phantom.png?v=1707512125&width=1024",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "formula",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "A 1.44 kg formula rim with a 5 mm carbon face, overmolded silicone grips, and a 4.3-inch touchscreen driving 66 addressable LEDs. 300 mm across, 55 mappable inputs, universal 70 mm bolt pattern.",
+      "sourceUrl": "https://gomezsimindustries.com/products/formula-pro-elite-v2",
+      "status": "active",
+      "notes": "GSI's current product title is 'FPE V2' (long form: Formula Pro Elite V2). Base price $1,250.00; options run to $1,662.00."
+    },
+    {
+      "name": "Hyper SL",
+      "brand": "Gomez Sim Industries",
+      "categoryId": "wheel",
+      "msrpCents": 129900,
+      "imageUrl": "https://gomezsimindustries.com/cdn/shop/files/HSL_TILT_1B-AscentDark.png?v=1784923473&width=1024",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "formula",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "The Hyper P1 layout minus the LCD — 300 mm, 72 mappable inputs, and an 18-segment RGB telemetry strip in place of a screen. For drivers running their dash on a separate display who want the weight and cost back.",
+      "sourceUrl": "https://gomezsimindustries.com/products/hyper-sl",
+      "status": "active",
+      "notes": "GSI describes it as their screenless flagship; the spec table's Display row is empty. Base price $1,299.00; options run to $1,734.00."
+    },
+    {
+      "name": "Hyper P1",
+      "brand": "Gomez Sim Industries",
+      "categoryId": "wheel",
+      "msrpCents": 165000,
+      "imageUrl": "https://gomezsimindustries.com/cdn/shop/files/HYPER_Ascent_Front_Tilt_NEW_DARK.png?v=1784921433&width=1024",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "formula",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "GSI's halo formula rim: a 300 mm aluminum unibody carrying 72 mappable inputs, five 5-way encoders, and a 4.3-inch 480x800 color touchscreen. Up to six paddles, on the universal 70 mm bolt pattern.",
+      "sourceUrl": "https://gomezsimindustries.com/products/hyper-p1",
+      "status": "active",
+      "notes": "Base price $1,650.00; color and 6-paddle carbon configurations run to $2,085.00."
+    }
+  ]
+}

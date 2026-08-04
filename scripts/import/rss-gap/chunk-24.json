@@ -1,0 +1,88 @@
+{
+  "products": [
+    {
+      "name": "MTC-P Extreme (Gen2) - Seat Haptics Insert",
+      "brand": "Sensit Haptics",
+      "categoryId": "haptics",
+      "msrpCents": 64900,
+      "imageUrl": "https://sensithaptics.com/cdn/shop/files/mtc-p-v2_a8967643-d863-47c6-b67b-cbd23aaa1194.webp?v=1763644515",
+      "platforms": ["pc"],
+      "specs": {
+        "hapticType": "tactile-kit",
+        "units": 14,
+        "powerW": 100,
+        "ampIncluded": true,
+        "mountLocation": ["seat"]
+      },
+      "description": "A drop-in cushion set that turns any bucket seat into an eight-channel tactile surface, driven by fourteen magnetic actuators and its own control unit — no amplifier, no shaker bolts, no rig modification. Runs on Sensit's own 100 Hz telemetry app or SimHub over a single USB connection.",
+      "sourceUrl": "https://sensithaptics.com/en-us/products/mtc-p",
+      "status": "active",
+      "notes": "MSRP is the Regular size; XL variant lists at $699.00."
+    },
+    {
+      "name": "MTC-S1 - SimRacing Seat (M) + MTC-P Extreme (Gen2) Seat Haptics",
+      "brand": "Sensit Haptics",
+      "categoryId": "seat",
+      "msrpCents": 102900,
+      "imageUrl": "https://sensithaptics.com/cdn/shop/files/mtc-s-1-1_4be34c93-1442-4409-b77a-8f41f65dcf77.webp?v=1763559745",
+      "platforms": ["pc"],
+      "specs": {
+        "style": "gt",
+        "recline": false
+      },
+      "description": "Sensit's own fiberglass bucket, sold with the MTC-P Extreme Gen2 haptics already fitted and tuned to the shell. The cheapest way into full-seat tactile feedback without sourcing a race seat separately.",
+      "sourceUrl": "https://sensithaptics.com/en-us/products/mtc-s-1",
+      "status": "active",
+      "notes": "M size only; rated for drivers up to 95 kg / 155-180 cm. Manufacturer does not state side-mount hardware, so sideMountCompatible left unset."
+    },
+    {
+      "name": "Recaro Pole Position + MTC-P Extreme (Gen2) Seat Haptics",
+      "brand": "Sensit Haptics",
+      "categoryId": "seat",
+      "msrpCents": 214900,
+      "imageUrl": "https://sensithaptics.com/cdn/shop/files/Recaro-Seat-1.webp?v=1773833626",
+      "platforms": ["pc"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "A genuine Recaro Pole Position shell shipped with side mounts and the MTC-P Extreme Gen2 haptics integrated at the factory. Motorsport seating and eight-channel tactile feedback arrive as one package.",
+      "sourceUrl": "https://sensithaptics.com/en-us/products/recaro-pole-position-with-integrated-mtc-p-extreme-2-seat-haptics",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Sparco Evo QRT (FIA) + MTC-P Extreme (Gen2) Seat Haptics",
+      "brand": "Sensit Haptics",
+      "categoryId": "seat",
+      "msrpCents": 179900,
+      "imageUrl": "https://sensithaptics.com/cdn/shop/files/sparco-2-L_2.webp?v=1773915010",
+      "platforms": ["pc"],
+      "specs": {
+        "style": "gt",
+        "recline": false
+      },
+      "description": "An FIA-homologated Sparco Evo QRT bucket with Sensit's Gen2 haptics built into the padding rather than bolted underneath. Race-grade support and road-surface detail in the same shell.",
+      "sourceUrl": "https://sensithaptics.com/en-us/products/sparco-evo-simracing-seat-with-integrated-mtc-p-extreme-seat-haptics-gen-2",
+      "status": "active",
+      "notes": "Offered in L and XL at the same price. Manufacturer page does not state side-mount hardware, so sideMountCompatible left unset."
+    },
+    {
+      "name": "Sabelt GT-Pad (FIA) + MTC-P Extreme (Gen2) Seat Haptics",
+      "brand": "Sensit Haptics",
+      "categoryId": "seat",
+      "msrpCents": 162700,
+      "imageUrl": "https://sensithaptics.com/cdn/shop/files/sabelt-gt-pad-2_1.webp?v=1766075474",
+      "platforms": ["pc"],
+      "specs": {
+        "style": "gt",
+        "recline": false
+      },
+      "description": "The FIA-homologated Sabelt GT-Pad shell paired with Sensit's Gen2 haptics and the matching Sabelt padding kit. Fourteen actuators sit inside the cushions, so the seat looks and mounts exactly like the competition original.",
+      "sourceUrl": "https://sensithaptics.com/en-us/products/sabelt-gt-pad-with-integrated-mtc-p-extreme-seat-haptics-gen-2",
+      "status": "active",
+      "notes": "Offered in M, L and XL at the same price. Manufacturer page does not state side-mount hardware, so sideMountCompatible left unset."
+    }
+  ]
+}

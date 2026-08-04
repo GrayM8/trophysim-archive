@@ -1,0 +1,166 @@
+{
+  "products": [
+    {
+      "name": "SimXPro GT - Sim Racing Cockpit",
+      "brand": "SimXPro",
+      "categoryId": "cockpit",
+      "msrpCents": 36022,
+      "imageUrl": "https://simxpro.com/cdn/shop/files/SimXPro_GT.png?v=1784551617",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "torqueRatingNm": 10,
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "SimXPro's entry into real 4040 aluminium profile, with one-side closed slots for a cleaner face than the usual starter rig. Rated for wheelbases up to 10 Nm and load-cell pedals to 150 kg, with wheel and pedal position adjustable across height, angle, and depth.",
+      "sourceUrl": "https://simxpro.com/en-us/products/simxpro-gt-sim-racing-cockpit",
+      "status": "active",
+      "notes": "Price is the base rig variant (no seat, no monitor mount). SimXPro prices in EUR and Shopify converts to USD at a floating rate, so the USD figure drifts; captured at 1 EUR = 1.1737 USD. Wheelbase mounting pattern not stated on the product page, so wheelbaseMount left unset."
+    },
+    {
+      "name": "SimXPro R80 GT Sim Racing Cockpit",
+      "brand": "SimXPro",
+      "categoryId": "cockpit",
+      "msrpCents": 45060,
+      "imageUrl": "https://simxpro.com/cdn/shop/files/R80.png?v=1785069362",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["top-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "A compact 40x80 profile rig that trades footprint for nothing structural — SimXPro uses the same high-density aluminium found further up the range. Ships with a standard pedal deck and shifter profile mount, and takes bottom-mount wheelbases.",
+      "sourceUrl": "https://simxpro.com/en-us/products/simxpro-r80",
+      "status": "active",
+      "notes": "Price is the Anodized Silver finish; Industrial Black is $489.33. USD is Shopify FX conversion from EUR (rate 1.1737) and will drift."
+    },
+    {
+      "name": "SimXPro GT-RS Sim Racing Cockpit",
+      "brand": "SimXPro",
+      "categoryId": "cockpit",
+      "msrpCents": 48933,
+      "imageUrl": "https://simxpro.com/cdn/shop/files/SIMXPRO_GT_RS.png?v=1784548077",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["top-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "A narrow-footprint 40x80 profile cockpit built around a bottom-mount direct drive base, with the profile pedal deck included rather than upsold. Designed to take the dedicated GT-RS monitor mount and the rest of the SimXPro accessory line as the build grows.",
+      "sourceUrl": "https://simxpro.com/en-us/products/simxpro-gt-rs",
+      "status": "active",
+      "notes": "Price is the bare cockpit variant; bundles with monitor mount and seat run higher. USD is Shopify FX conversion from EUR (rate 1.1737) and will drift."
+    },
+    {
+      "name": "SimXPro X80 GT Sim Racing Cockpit",
+      "brand": "SimXPro",
+      "categoryId": "cockpit",
+      "msrpCents": 48933,
+      "imageUrl": "https://simxpro.com/cdn/shop/files/SimXPro_X80_2.png?v=1785066684",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["top-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "High-density 40x80 profile gives the X80 noticeably more stiffness than entry rigs cut from softer extrusion, which matters under hydraulic pedals and heavier direct drive. Offered in black or silver with a choice of standard or profile pedal deck.",
+      "sourceUrl": "https://simxpro.com/en-us/products/simxpro-x80",
+      "status": "active",
+      "notes": "Price is the Silver / Standard Pedal Deck configuration (cheapest); black and profile-deck options add up to $77. Shifter profile mount is a paid add-on. USD is Shopify FX conversion from EUR (rate 1.1737) and will drift."
+    },
+    {
+      "name": "SimXPro XT120 GT Sim Racing Cockpit",
+      "brand": "SimXPro",
+      "categoryId": "cockpit",
+      "msrpCents": 86376,
+      "imageUrl": "https://simxpro.com/cdn/shop/files/XT120_SimXPro.png?v=1785066774",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["front-mount", "top-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "Reinforced 40x120 extrusion aimed squarely at high-torque direct drive, where flex under load is what costs you consistency. Universal front mount, profile pedal deck, a 58 cm shifter arm, and adjustable feet all come in the box.",
+      "sourceUrl": "https://simxpro.com/en-us/products/simxpro-xt120",
+      "status": "active",
+      "notes": "Front mount ships standard; the flat wheeldeck for bottom-mount bases is the alternate variant at the same price. No Nm rating published. USD is Shopify FX conversion from EUR (rate 1.1737) and will drift."
+    },
+    {
+      "name": "SimXPro GT-PRO Sim Racing Cockpit",
+      "brand": "SimXPro",
+      "categoryId": "cockpit",
+      "msrpCents": 128983,
+      "imageUrl": "https://simxpro.com/cdn/shop/files/SimXPro_GT-PRO.png?v=1784551699",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["front-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "The XT160 chassis wearing closed side panels — same 40x160 rigidity, but a smooth exterior that suits a rig kept on display or wrapped in team livery. Extended universal front mount, profile pedal deck, shifter mount, and adjustable feet are all standard.",
+      "sourceUrl": "https://simxpro.com/en-us/products/simxpro-gt-pro",
+      "status": "active",
+      "notes": "Black and White in stock at the same price; Gold listed but unavailable. No Nm rating published. USD is Shopify FX conversion from EUR (rate 1.1737) and will drift."
+    },
+    {
+      "name": "SimXPro FR DD Formula Sim Racing Cockpit",
+      "brand": "SimXPro",
+      "categoryId": "cockpit",
+      "msrpCents": 70882,
+      "imageUrl": "https://simxpro.com/cdn/shop/files/SimXPro_FR_DD_Formula_Simrig.png?v=1770056533",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["front-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "Genuine open-wheel seating geometry on a compact reinforced chassis mixing 4040, 4080, and 40120 profile, finished in satin black. Built specifically around front-mounted direct drive, with the profile pedal deck included for load-cell work.",
+      "sourceUrl": "https://simxpro.com/en-us/products/simxpro-fr-dd",
+      "status": "active",
+      "notes": "Single configuration. Formula seat sold separately (page cites LusoMotors MK 8 2S fitment). USD is Shopify FX conversion from EUR (rate 1.1737) and will drift."
+    },
+    {
+      "name": "SimXPro XFR Formula Racing Cockpit",
+      "brand": "SimXPro",
+      "categoryId": "cockpit",
+      "msrpCents": 107034,
+      "imageUrl": "https://simxpro.com/cdn/shop/files/SimXPro_XFR_Formula_Simrig.png?v=1770056346",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["front-mount", "top-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "A purpose-built single-seater chassis rather than a GT rig with the seat tipped back — low-slung geometry on 40x160 profile, sized for deep-recline Formula shells like the Sparco GP. An extended pedal tray handles angle and depth tuning for heavy load-cell braking.",
+      "sourceUrl": "https://simxpro.com/en-us/products/simxpro-xfr",
+      "status": "active",
+      "notes": "Front mount and universal wheeldeck are same-price variants. Seat not included. No Nm rating published. USD is Shopify FX conversion from EUR (rate 1.1737) and will drift."
+    },
+    {
+      "name": "SimXPro XT160 GT Sim Racing Cockpit",
+      "brand": "SimXPro",
+      "categoryId": "cockpit",
+      "msrpCents": 101869,
+      "imageUrl": "https://simxpro.com/cdn/shop/files/XT160.png?v=1785066845",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["front-mount", "top-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "SimXPro's flagship: 40x160 profile braced with hardened steel, specified for the strongest direct drive bases, hydraulic pedals, and full motion platforms. Extended profile pedal deck, 58 cm shifter mount, and adjustable feet are included.",
+      "sourceUrl": "https://simxpro.com/en-us/products/simxpro-xt160",
+      "status": "active",
+      "notes": "Front mount ships standard; flat wheeldeck is the same-price alternate variant. No Nm rating published. USD is Shopify FX conversion from EUR (rate 1.1737) and will drift."
+    }
+  ]
+}

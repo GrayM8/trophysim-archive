@@ -12,6 +12,7 @@
     "db:seed": "tsx --env-file=.env.local scripts/seed.ts",
     "db:seed-examples": "tsx --env-file=.env.local scripts/seed-examples.ts",
     "db:seed-reviews": "tsx --env-file=.env.local scripts/seed-reviews.ts",
+    "db:import-rss-gap": "tsx --env-file=.env.local scripts/import-rss-gap.ts",
     "admin:create": "tsx --env-file=.env.local scripts/create-admin.ts",
     "price:snapshot": "tsx --env-file=.env.local scripts/snapshot-prices.ts"
   },

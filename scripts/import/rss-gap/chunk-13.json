@@ -1,0 +1,124 @@
+{
+  "products": [
+    {
+      "name": "CSL Steering Wheel 320 Alcantara® V2",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 26499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_320_AL_V2/SW_CSL_320_AL_V2-01.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "round",
+        "diameterMm": 320,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "A 320 mm three-spoke aluminum rim wrapped in genuine suede, paired with the reinforced CSL Universal Hub V2 and its button islands, twin toggles, FunkySwitch, and three-digit telemetry readout. Ships with QR2 Lite wheel-side and mounts to any current Fanatec base.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_csl_320_al_v2_qr2l/csl-steering-wheel-320-alcantara-v2-qr2l",
+      "status": "active",
+      "notes": "Sold as a bundle SKU (SW_CSL_320_AL_V2_QR2L: rim + CSL Universal Hub V2); $264.99 is Fanatec's standard bundled price, components list at $369.98 separately. Fanatec states PC compatible, not Xbox compatible, PS4 functionality limited and PS5 per their compatibility page — so platforms recorded as PC only and psLicensed false."
+    },
+    {
+      "name": "Podium Steering Wheel Porsche 911 GT3 R (Suede)",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 77499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_P_P911_GT3R_S/SW_P_P911_GT3R_S-01.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "round",
+        "diameterMm": 320,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "A full-scale replica of the Porsche 911 GT3 Cup wheel: 320 mm anodized aluminum under premium suede, with a metal Porsche badge and carbon-fronted Podium Button Module Endurance. The 2.7-inch OLED, RGB rev and flag LEDs, and Advanced Paddle Module make it Fanatec's endurance-racing flagship.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_p_p911_gt3r_s/podium-steering-wheel-porsche-911-gt3r-suede",
+      "status": "active",
+      "notes": "Bundle SKU (rim + Podium Button Module Endurance + Advanced Paddle Module + Podium Hub QR2); $774.99 is Fanatec's bundled price against $969.95 for the parts separately. Fanatec lists it as not Xbox compatible with limited PS4 functionality, so platforms recorded as PC only."
+    },
+    {
+      "name": "CSL Steering Wheel GT V2",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 26499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_GT_V2/SW_CSL_GT_V2-01.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "gt",
+        "diameterMm": 330,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "A 330 mm suede-wrapped GT rim on the stiffened CSL Universal Hub V2, which adds 23 percent more rigidity than V1 along with eight buttons, dual toggles, a 7-way FunkySwitch, and a three-digit telemetry display. Race-car sizing for GT3 and touring-car work on any Fanatec base.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_csl_gt_v2_qr2l/csl-steering-wheel-gt-v2-qr2l",
+      "status": "active",
+      "notes": "Bundle SKU (SW_CSL_GT_V2_QR2L: ClubSport Wheel Rim GT + CSL Universal Hub V2); $264.99 bundled vs $369.98 separately. Fanatec lists PC compatible, not Xbox, PS4 limited — platforms recorded as PC only."
+    },
+    {
+      "name": "CSL Steering Wheel 320 V2",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 26499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_320_V2/SW_CSL_320_V2-01.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "round",
+        "diameterMm": 320,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "Smooth genuine leather over a 320 mm three-spoke aluminum rim, mated to the CSL Universal Hub V2 with its full button island, FunkySwitch, and three-digit tuning display. A neutral, do-everything rim that suits GT, touring, and road-car driving equally.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_csl_320_v2_qr2l/csl-steering-wheel-320-v2-qr2l",
+      "status": "active",
+      "notes": "Bundle SKU (SW_CSL_320_V2_QR2L: ClubSport Wheel Rim 320 + CSL Universal Hub V2); $264.99 bundled vs $359.98 separately. Fanatec's page copy is inconsistent on rim size (hero says 320 mm, feature list says 33 cm) — 320 mm used to match the product name and marketing description. PC only per Fanatec's platform notes."
+    },
+    {
+      "name": "ClubSport Steering Wheel SPARCO® GT",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 50499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_SP_GT/SW_CS_SP_GT-01B.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "gt",
+        "diameterMm": 310,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "An officially licensed replica of the SPARCO P310 — 310 mm of Alcantara over brushed, anodized aluminum — on the ClubSport Universal Hub V2 with magnetic paddles and an integrated tuning display. The flat profile keeps the dash in view in GT and single-seater cockpits.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_sp_gt/clubsport-steering-wheel-sparco-gt",
+      "status": "active",
+      "notes": "Bundle SKU (rim + ClubSport Universal Hub V2 + QR2 wheel-side); $504.99 bundled vs $639.97 separately. Fanatec lists it as not Xbox compatible with limited PS4 functionality — platforms recorded as PC only."
+    },
+    {
+      "name": "ClubSport Formula V3",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 34999,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/CRD-9020019-WW/CRD-9020019-WW-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "formula",
+        "diameterMm": 290,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "A 290 mm formula rim built around a 5 mm carbon front plate, a 2.7-inch white OLED, nine RGB rev LEDs, and CNC magnetic paddles, with QR2 wheel-side preinstalled. Three 12-way rotaries, two FunkySwitches, and eleven face buttons give it genuine race-car control density.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/crd-9020019-ww/clubsport-formula-v3",
+      "status": "active",
+      "notes": "Single SKU, no bundle discount — $349.99 is the straight list price. Fanatec states the wheel becomes PlayStation compatible when paired with a PlayStation-licensed Fanatec base (psLicensed set true on that basis); explicitly not Xbox compatible."
+    }
+  ]
+}

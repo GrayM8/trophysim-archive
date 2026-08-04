@@ -1,0 +1,155 @@
+{
+  "products": [
+    {
+      "name": "SlimBox Button Box",
+      "brand": "Ricmotech",
+      "categoryId": "button-box",
+      "msrpCents": 12950,
+      "imageUrl": "https://www.ricmotech.com/assets/images/slimbox-rmt-sb1-front.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "inputs": 12,
+        "hasDisplay": false,
+        "mount": "chassis-mount"
+      },
+      "description": "A deliberately thin USB control panel: nine gloved-friendly push buttons plus three push-and-turn encoders that double up as 21 mappable functions. The 0.75-inch body and rear VESA 100x100 pattern let it sit flush on a rig arm without stealing wheel space.",
+      "sourceUrl": "https://www.ricmotech.com/slimbox",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "SIM LITE",
+      "brand": "Sabelt",
+      "categoryId": "cockpit",
+      "msrpCents": null,
+      "imageUrl": "https://sabeltsimracing.com/wp-content/uploads/2025/10/LISTATO_LIT3-1.jpg",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "Sabelt's entry point into aluminum-profile rigs, built on 80x80 extrusion with a 120x40 wheel deck for stiffness where it counts. Universal wheel and pedal mounts ship in the box; the seat and monitor mount are chosen separately from the S, P, and X ranges.",
+      "sourceUrl": "https://sabeltsimracing.com/product/sim-lite",
+      "status": "draft",
+      "notes": "Sabelt publishes EUR 699.00 (VAT included) only — no USD MSRP. Torque rating and wheelbase mount pattern are not stated on the product page."
+    },
+    {
+      "name": "SRX-1",
+      "brand": "Sabelt",
+      "categoryId": "seat",
+      "msrpCents": null,
+      "imageUrl": "https://sabeltsimracing.com/wp-content/uploads/2023/08/SRX_PRODUCTIMAGE-DEEPBLACK.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true
+      },
+      "description": "A raised-hip, upright-backrest shell developed alongside Sabelt's X Series rigs and cross-compatible with the S Series. Ultralight fiberglass construction with 20 mm high-density pads and side fixing holes for standard bracket hardware.",
+      "sourceUrl": "https://sabeltsimracing.com/product/srx1-deep-black",
+      "status": "draft",
+      "notes": "Priced in EUR only (EUR 729.00, VAT included, Deep Black colorway) — no USD MSRP. Price, image, and specs are from the Deep Black variant page; Sabelt has no generic SRX-1 listing."
+    },
+    {
+      "name": "SRP-1",
+      "brand": "Sabelt",
+      "categoryId": "seat",
+      "msrpCents": null,
+      "imageUrl": "https://sabeltsimracing.com/wp-content/uploads/2023/08/SRP_PRODUCTIMAGE_DEEPBLACK.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "formula",
+        "sideMountCompatible": true
+      },
+      "description": "A laid-back formula shell that puts the driver in single-seater posture, wrapped in reinforced fiberglass for full-body support under load. Side fixing holes make it workable on third-party brackets as well as Sabelt's own P Series rigs.",
+      "sourceUrl": "https://sabeltsimracing.com/product/srp1-deep-black",
+      "status": "draft",
+      "notes": "Priced in EUR only (EUR 609.00, VAT included, Deep Black colorway) — no USD MSRP. Price, image, and specs are from the Deep Black variant page; Sabelt has no generic SRP-1 listing."
+    },
+    {
+      "name": "SRS-1",
+      "brand": "Sabelt",
+      "categoryId": "seat",
+      "msrpCents": null,
+      "imageUrl": "https://sabeltsimracing.com/wp-content/uploads/2023/08/SRS_PRODUCTIMAGE-DBLACK.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true
+      },
+      "description": "The roomiest shell in Sabelt's sim range, sized for long stints without pinch points and padded with 20 mm high-density foam. Ultralight fiberglass with side fixing holes, compatible with Sabelt S and X rigs or third-party brackets.",
+      "sourceUrl": "https://sabeltsimracing.com/product/srs1-deep-black",
+      "status": "draft",
+      "notes": "Priced in EUR only (EUR 609.00, VAT included, Deep Black colorway) — no USD MSRP. Price, image, and specs are from the Deep Black variant page; Sabelt has no generic SRS-1 listing."
+    },
+    {
+      "name": "DK6+ Motion System",
+      "brand": "Sigma Integrale",
+      "categoryId": "motion",
+      "msrpCents": 990000,
+      "imageUrl": "https://www.sigmaintegrale.com/cdn/shop/files/DK6_4_Actuator_Motion_System_2_-_explained.jpg?v=1758315535&width=2048",
+      "platforms": ["pc"],
+      "specs": {
+        "motionType": "actuator-platform",
+        "travelMm": 150,
+        "payloadKg": 363
+      },
+      "description": "Six inches of billet-aluminum actuator stroke, aimed at rally, off-road, and flight where short-travel platforms saturate and flatten out. Rated to 800 lb of payload at a guaranteed acceleration figure rather than a throttled peak.",
+      "sourceUrl": "https://www.sigmaintegrale.com/products/dk6-plus-billet-motion-system",
+      "status": "active",
+      "notes": "Listed price is the Standard bracket configuration; Extended brackets are $10,300. Sigma ships the kit in 3- or 4-actuator form and does not publish a DOF figure, so actuator count and DOF are left unset."
+    },
+    {
+      "name": "DK2+ Motion System",
+      "brand": "Sigma Integrale",
+      "categoryId": "motion",
+      "msrpCents": 746000,
+      "imageUrl": "https://www.sigmaintegrale.com/cdn/shop/files/DSC00134_584e67ab-b596-4bb5-8f6d-eb9ab11dde7a.jpg?v=1768934504&width=2048",
+      "platforms": ["pc"],
+      "specs": {
+        "motionType": "actuator-platform",
+        "travelMm": 50,
+        "payloadKg": 363
+      },
+      "description": "Sigma's 50 mm billet actuator platform, tuned to reproduce vehicle dynamics at true scale instead of exaggerating pitch and roll for effect. A 75-volt drive and in-house controller keep loop latency low across an 800 lb payload.",
+      "sourceUrl": "https://www.sigmaintegrale.com/products/dk2-plus-billet-motion-system",
+      "status": "active",
+      "notes": "Listed price is the Standard bracket configuration; Extended brackets are $7,860. Sigma ships the kit in 3- or 4-actuator form and does not publish a DOF figure, so actuator count and DOF are left unset."
+    },
+    {
+      "name": "Simforge Mark-1 Dark Edition Sim Racing Pedals",
+      "brand": "Simforge",
+      "categoryId": "pedals",
+      "msrpCents": null,
+      "imageUrl": "https://simforge.in/shop/wp-content/uploads/2025/08/0B50CBDE-A63E-4CA0-B10C-AE878FB0EF34-scaled-1-1024x683.jpeg",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "3",
+        "loadCell": true,
+        "mountStyle": ["baseplate"]
+      },
+      "description": "A three-pedal load-cell set cut from 3 mm carbon steel, with an 80 kg brake cell read at 24-bit resolution and hall sensors on throttle and clutch. Fourteen angle positions, swappable polyurethane bumpers, and a 40120 aluminum base plate in the box.",
+      "sourceUrl": "https://simforge.in/shop/product/simforge-mark-1-dark-edition-sim-racing-pedals/",
+      "status": "draft",
+      "notes": "Priced in INR only (INR 39,999.99-42,699.99 depending on elastomer kit) — no USD MSRP published. Currently listed out of stock."
+    },
+    {
+      "name": "VX-PRO Pedals",
+      "brand": "Simgrade",
+      "categoryId": "pedals",
+      "msrpCents": null,
+      "imageUrl": "https://simgrade.fi/wp-content/uploads/2023/01/VX-PRO-LIGHT-01-1024x1024.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "loadCell": true
+      },
+      "description": "Load cells on every pedal, a 200 kg brake cell with independently adjustable dual-stage feel, and stainless ball bearings at every pivot. Built and assembled in Finland, with calibration software for dead zones and non-linear curves.",
+      "sourceUrl": "https://simgrade.fi/product/vx-pro-pedals/",
+      "status": "draft",
+      "notes": "Priced in EUR only (EUR 199-669 by configuration) — no USD MSRP published. Pedal count varies by chosen config (throttle+brake, throttle+brake+clutch, or clutch-only upgrade), so pedalCount is left unset."
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "products": [
+    {
+      "name": "DirectForce Pro Pedals — Throttle & Brake",
+      "brand": "VRS",
+      "categoryId": "pedals",
+      "msrpCents": 64900,
+      "imageUrl": "https://storage.googleapis.com/vrs-media/assets/images/variants/bb4c38104f0d9e22f5664698f0c64e8c56271936-1920.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "universal",
+        "pedalCount": "2",
+        "loadCell": true
+      },
+      "description": "A two-pedal load-cell set cut from 304 stainless and 6061 aluminum, with brake force adjustable anywhere from 0 to 140 kg at the pedal face. Travel, spring rate, linearity and deadzones are all set in software over a 16-bit USB controller.",
+      "sourceUrl": "https://vrs.racing/us/product/pro-pedals",
+      "status": "active",
+      "notes": "Ecosystem recorded as 'universal' — the pedals run over their own USB controller straight to a PC, so they are wheelbase-agnostic. VRS lists platform support as PC only."
+    },
+    {
+      "name": "DirectForce Pro Pedals — 3-Pedal Set Bundle",
+      "brand": "VRS",
+      "categoryId": "pedals",
+      "msrpCents": 84800,
+      "imageUrl": "https://storage.googleapis.com/vrs-media/assets/images/variants/40e9f46624cca70a8a328d603696af6e1ac3dec2-1920.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "universal",
+        "pedalCount": "3",
+        "loadCell": true
+      },
+      "description": "The full throttle, brake and clutch stack, sharing one 16-bit USB controller. Bell-crank load-cell braking scales to 140 kg of pedal face force, and the steel coil springs hold their calibration through long stints.",
+      "sourceUrl": "https://vrs.racing/us/product/pro-pedals",
+      "status": "active",
+      "notes": "Sold by VRS as the 'Throttle, Brake, and Clutch 3-pedal set' (shop label: 3-Pedal Set Bundle). Ecosystem 'universal' — USB controller, PC only."
+    },
+    {
+      "name": "R295 G2 GT & Formula Steering Wheel",
+      "brand": "VRS",
+      "categoryId": "wheel",
+      "msrpCents": 39900,
+      "imageUrl": "https://storage.googleapis.com/vrs-media/assets/images/variants/831ead76b10339b72d05500c7ec9d708a4e628e9-1920.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "diameterMm": 295,
+        "displayIncluded": false,
+        "psLicensed": false,
+        "xboxLicensed": false
+      },
+      "description": "A 295 mm rim carrying ten RGB buttons, two seven-way funky switches, three backlit rotaries and four thumb encoders behind a 5 mm aluminum face plate. The G2 revision adds a magnetic-latch USB connector, so it drives any wheelbase rather than only VRS's own.",
+      "sourceUrl": "https://vrs.racing/us/product/r295-g2-steering-wheel",
+      "status": "active",
+      "notes": "Ecosystem 'universal': VRS ships an NRG-style VRS-QR at a 50 mm bolt pattern and states 70 mm bases need an adapter; VRS is not a listed ECOSYSTEM value. No console licensing — PC only."
+    },
+    {
+      "name": "R295 GT & Formula Steering Wheel",
+      "brand": "VRS",
+      "categoryId": "wheel",
+      "msrpCents": 34900,
+      "imageUrl": "https://storage.googleapis.com/vrs-media/assets/images/variants/644218caf08913477d387c6f3a1486863550eaa1-1920.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "diameterMm": 295,
+        "displayIncluded": false,
+        "psLicensed": false,
+        "xboxLicensed": false
+      },
+      "description": "The original 295 mm VRS rim: magnetic shift paddles, dual clutch paddles, and SimHub-configurable rev and proximity LEDs on a 5 mm aluminum face. Signal runs USB pass-through through the bundled NRG-compatible VRS-QR.",
+      "sourceUrl": "https://vrs.racing/us/product/r295-steering-wheel",
+      "status": "active",
+      "notes": "Ecosystem 'universal' — NRG-style VRS-QR, cross-compatible with third-party bases. VRS is not a listed ECOSYSTEM value. PC only."
+    },
+    {
+      "name": "Upgradable Torque uDFP20 Wheel Base 6Nm",
+      "brand": "VRS",
+      "categoryId": "wheelbase",
+      "msrpCents": 44900,
+      "imageUrl": "https://storage.googleapis.com/vrs-media/assets/images/variants/b7dfa1391767257dfa171887fade300d1b04a6b2-1920.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 6,
+        "ecosystem": "universal",
+        "qrType": "QR Connect / 70mm PCD Hub Adapter",
+        "mountPattern": ["front-mount"],
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "The DFP20 platform sold at its entry torque step — MiGE motor, 22-bit low-noise optical encoder, and a paid upgrade path that walks the same hardware to 9, 12, 15 and finally 20 Nm. Front or bottom mounting, PC only.",
+      "sourceUrl": "https://vrs.racing/us/product/pro-wheel-base-upgradable-torque",
+      "status": "active",
+      "notes": "Ecosystem 'universal': wheel side is OSW-compatible 70 mm PCD via the Hub Adapter, or QR Connect for VRS rims. Bottom mounting (optional bracket) has no equivalent in our mountPattern options, so only front-mount is recorded."
+    },
+    {
+      "name": "Upgradable Torque uDFP20 Wheel Base 9Nm",
+      "brand": "VRS",
+      "categoryId": "wheelbase",
+      "msrpCents": 54900,
+      "imageUrl": "https://storage.googleapis.com/vrs-media/assets/images/variants/b7dfa1391767257dfa171887fade300d1b04a6b2-1920.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 9,
+        "ecosystem": "universal",
+        "qrType": "QR Connect / 70mm PCD Hub Adapter",
+        "mountPattern": ["front-mount"],
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "Same MiGE-driven DFP20 chassis and 22-bit encoder, delivered at 9 Nm with headroom to unlock 12, 15 or the full 20 Nm later without replacing the base. Front or bottom mounting, PC only.",
+      "sourceUrl": "https://vrs.racing/us/product/pro-wheel-base-upgradable-torque",
+      "status": "active",
+      "notes": "Ecosystem 'universal': OSW-compatible 70 mm PCD wheel side via Hub Adapter, QR Connect for VRS rims. Bottom mounting not representable in our mountPattern options."
+    },
+    {
+      "name": "DFP15 Wheel Base",
+      "brand": "VRS",
+      "categoryId": "wheelbase",
+      "msrpCents": 69900,
+      "imageUrl": "https://storage.googleapis.com/vrs-media/assets/images/variants/bdabb2e7d7951df1ef5287f9bfe75e28bfba41f5-1920.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 15,
+        "ecosystem": "universal",
+        "qrType": "Integrated NRG / D1-style QR with USB slip ring",
+        "mountPattern": ["front-mount"],
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "A compact 15 Nm direct-drive base built around a 5-pole motor, 21-bit encoder and 1000 Hz USB polling, in a 160 mm aluminum housing. The NRG/D1-style quick release is integrated with a USB slip ring, and VRS's own R295 rims connect wirelessly.",
+      "sourceUrl": "https://vrs.racing/us/product/dfp15-wheel-base",
+      "status": "active",
+      "notes": "Ecosystem 'universal' — NRG/D1-style QR, VRS publishes a tested-compatibility list spanning Ascher, Cube-class and Simagic rims. Bottom mounting supported but has no mountPattern equivalent; side mount explicitly not supported."
+    },
+    {
+      "name": "DFP20 Wheel Base 20Nm",
+      "brand": "VRS",
+      "categoryId": "wheelbase",
+      "msrpCents": 79900,
+      "imageUrl": "https://storage.googleapis.com/vrs-media/assets/images/variants/b7dfa1391767257dfa171887fade300d1b04a6b2-1920.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 20,
+        "ecosystem": "universal",
+        "qrType": "QR Connect / 70mm PCD Hub Adapter",
+        "mountPattern": ["front-mount"],
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "Twenty newton-metres of direct drive from a small MiGE motor, read by a 22-bit encoder and served over 1000 Hz USB. Ten kilos of aluminum housing bolted through a front flange, with wheels attaching by QR Connect or a 70 mm PCD hub adapter.",
+      "sourceUrl": "https://vrs.racing/us/product/pro-wheel-base-20nm",
+      "status": "active",
+      "notes": "Ecosystem 'universal': OSW-compatible 70 mm PCD wheel side. VRS lists front mounting only for this base. Shares primary product photography with the uDFP20 (same hardware)."
+    }
+  ]
+}

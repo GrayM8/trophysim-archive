@@ -1,0 +1,93 @@
+{
+  "products": [
+    {
+      "name": "D-BOX G5 Haptic System 4250i with Mounting Brackets",
+      "brand": "D-BOX",
+      "categoryId": "motion",
+      "msrpCents": null,
+      "imageUrl": "https://www.d-box.com/hubfs/d-box-g5-actuator.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "motionType": "actuator-platform",
+        "dof": "3",
+        "actuators": 4,
+        "travelMm": 38.1
+      },
+      "description": "Four G5 actuators and a single-USB Haptic Bridge lift the whole rig through pitch, roll and heave, with the mounting brackets needed to bolt them to an aluminium chassis. Each actuator strokes 1.5 in and responds across 0-100 Hz, so kerbs and surface texture arrive as real platform movement rather than shaker buzz.",
+      "sourceUrl": "https://www.d-box.com/en/g5-technology",
+      "status": "draft",
+      "notes": "No manufacturer MSRP: D-BOX sells only through authorised resellers and integrators (d-box.com/en/partners/where-to-try-and-buy lists no prices). Specs (1.5 in / 38.1 mm stroke, 250 lb / 114 kg per actuator, 0-100 Hz, 3 DOF base config) confirmed from D-BOX's own G5 spec sheet and G5 technology page; the '4250i' system designation is reseller shorthand for 4x the 250I actuator, not a name D-BOX publishes on its site. Image is a D-BOX-hosted G5 actuator photo, not a per-SKU shot. Likely the same hardware as the 'D-BOX G5 Haptic System 4250i' entry below (bracket bundle) - dedupe before import."
+    },
+    {
+      "name": "D-BOX G5 Haptic System 3250i with Mounting Brackets",
+      "brand": "D-BOX",
+      "categoryId": "motion",
+      "msrpCents": null,
+      "imageUrl": "https://www.d-box.com/hubfs/d-box-g5-actuator.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "motionType": "actuator-platform",
+        "dof": "3",
+        "actuators": 3,
+        "travelMm": 38.1
+      },
+      "description": "A triangulated three-actuator G5 platform that still delivers pitch, roll and heave, for a smaller footprint than the four-actuator build. Same 1.5 in stroke, 0-100 Hz electromechanical actuators and single-cable Haptic Bridge, brackets included.",
+      "sourceUrl": "https://www.d-box.com/en/g5-technology",
+      "status": "draft",
+      "notes": "No manufacturer MSRP - D-BOX is reseller-only and publishes no prices. Stroke (1.5 in / 38.1 mm), 250 lb / 114 kg per-actuator capacity and 0-100 Hz confirmed from the D-BOX G5 spec sheet; 3 DOF follows from D-BOX's stated base configuration. '3250i' is reseller shorthand, not a name published on d-box.com. Image is a generic D-BOX G5 actuator photo."
+    },
+    {
+      "name": "D-BOX G3 Haptic System 4250i-3",
+      "brand": "D-BOX",
+      "categoryId": "motion",
+      "msrpCents": null,
+      "imageUrl": null,
+      "platforms": ["pc"],
+      "specs": {
+        "motionType": "actuator-platform",
+        "dof": "3",
+        "actuators": 4,
+        "travelMm": 76.2
+      },
+      "description": "D-BOX's long-travel platform: four 250I-3 actuators with a full 3 in stroke, double the range of the 1.5 in G5 hardware. Aimed at high-end and commercial rigs where sheer body movement matters more than a compact install.",
+      "sourceUrl": "https://support.d-box.com/en/knowledge/get-started-with-your-g3-haptic-system",
+      "status": "draft",
+      "notes": "No manufacturer MSRP (reseller-only) and no manufacturer product photo - d-box.com has retired its G3 landing page and the support pages carry only PDF thumbnails. Specs come from D-BOX's own G3 FLEX 3-inch spec sheet: actuator model 250I-3, 3 in / 76.2 mm max stroke, 250 lb / 114 kg lifting capacity per actuator, 0-100 Hz. D-BOX's current documentation calls this family 'G3 FLEX'; '4250i-3' is the reseller designation for four 250I-3 actuators."
+    },
+    {
+      "name": "D-BOX G5 Haptic System 2250i",
+      "brand": "D-BOX",
+      "categoryId": "motion",
+      "msrpCents": null,
+      "imageUrl": "https://www.d-box.com/hubfs/d-box-g5-actuator.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "motionType": "actuator-platform",
+        "actuators": 2,
+        "travelMm": 38.1
+      },
+      "description": "The entry point into D-BOX motion: two G5 actuators and the Haptic Bridge, moving the platform itself instead of vibrating the seat. Electromechanical, silent, and maintenance-free, with 1.5 in of stroke and 0-100 Hz response per actuator.",
+      "sourceUrl": "https://www.d-box.com/en/g5-technology",
+      "status": "draft",
+      "notes": "No manufacturer MSRP (D-BOX sells through resellers only). Stroke and frequency range confirmed from the D-BOX G5 spec sheet; degrees of freedom left blank because D-BOX only publishes a DOF figure for the base 3/4-actuator configuration (3 DOF, expandable to 6 with the Haptic Expander) and never states it for a two-actuator system. '2250i' is reseller shorthand. Image is a generic D-BOX G5 actuator photo."
+    },
+    {
+      "name": "D-BOX G5 Haptic System 4250i",
+      "brand": "D-BOX",
+      "categoryId": "motion",
+      "msrpCents": null,
+      "imageUrl": "https://www.d-box.com/hubfs/d-box-g5-actuator.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "motionType": "actuator-platform",
+        "dof": "3",
+        "actuators": 4,
+        "travelMm": 38.1
+      },
+      "description": "Four FIA-licensed G5 actuators driving pitch, roll and heave under the entire cockpit, managed by one USB Haptic Bridge. Each unit carries 250 lb, strokes 1.5 in and tracks to 100 Hz, and a Haptic Expander takes the platform to six degrees of freedom.",
+      "sourceUrl": "https://www.d-box.com/en/g5-technology",
+      "status": "draft",
+      "notes": "No manufacturer MSRP - reseller/integrator sales only, no prices on d-box.com. Specs confirmed from the D-BOX G5 spec sheet (1.5 in / 38.1 mm stroke, 250 lb / 114 kg per actuator, 100 mm/s, 0-100 Hz) and the G5 technology page (3 DOF base, 6 DOF with Haptic Expander). Duplicate risk: same hardware as the '4250i with Mounting Brackets' entry."
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "products": [
+    {
+      "name": "VNM Lite Pedal",
+      "brand": "VNM Simulation",
+      "categoryId": "pedals",
+      "msrpCents": 37000,
+      "imageUrl": "https://vnmsimulation.com/wp-content/uploads/2026/05/1-13-1024x666.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "3",
+        "loadCell": true
+      },
+      "description": "A pared-back take on VNM's flagship pedal set: all-metal, ball-bearing pivots, contactless throttle and clutch sensors, and the same 200 kg load-cell brake. Pedal angle and height adjust individually, with deadzones and travel curves dialed in through VNM's own controller software.",
+      "sourceUrl": "https://vnmsimulation.com/product/vnm-lite-pedal",
+      "status": "active",
+      "notes": "Sold as a variable product — 2-pedal set (no clutch) $300, 3-pedal set $370. MSRP recorded for the 3-pedal configuration. Connection not stated in prose, but VNM ships a PC controller box and flashes the pedals over USB via VNM SimCenter."
+    },
+    {
+      "name": "VNM Pedal",
+      "brand": "VNM Simulation",
+      "categoryId": "pedals",
+      "msrpCents": 55000,
+      "imageUrl": "https://vnmsimulation.com/wp-content/uploads/2026/05/11-1024x666.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "3",
+        "loadCell": true
+      },
+      "description": "VNM's flagship pedal set — CNC-machined anodized aluminum riding on ball bearings, contactless sensors on throttle and clutch, and a 200 kg load-cell brake. Damper and baseplate kits sit alongside it for racers chasing more brake feel.",
+      "sourceUrl": "https://vnmsimulation.com/product/vnm-pedal-v1",
+      "status": "active",
+      "notes": "Listed by the manufacturer as \"VNM Pedal\" (the RSS name \"VNM 3-Pedal Set - Professional Load Cell Racing Simulator Pedals\" is a reseller title). Variable product: 2-pedal set $450, 3-pedal set $550 — MSRP recorded for the 3-pedal configuration."
+    },
+    {
+      "name": "VNM Direct Drive Xtreme (32 Nm)",
+      "brand": "VNM Simulation",
+      "categoryId": "wheelbase",
+      "msrpCents": 133000,
+      "imageUrl": "https://vnmsimulation.com/wp-content/uploads/2026/05/1-18-1024x666.png",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 32,
+        "qrType": "VNM Quick Release",
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "VNM's flagship direct drive, rated at 32 Nm and layering telemetry-driven force feedback on top of the physics signal in iRacing, Assetto Corsa, ACC, rFactor 2, and Le Mans Ultimate. Wheels mount through VNM's own quick release, included base-side in the box.",
+      "sourceUrl": "https://vnmsimulation.com/product/vnm-direct-drive-xtreme-32-nm",
+      "status": "draft",
+      "notes": "Required spec `ecosystem` unconfirmed: VNM uses a proprietary VNM Quick Release (base-side hardware bundled with the wheelbase, cheap wheel-side adapters), which is not one of our ECOSYSTEMS values, and the manufacturer publishes no 50.8/70mm universal bolt pattern or cross-brand compatibility. Left unset rather than guessing 'universal', which would break compatibility checking."
+    },
+    {
+      "name": "VNM Direct Drive Supreme (25Nm)",
+      "brand": "VNM Simulation",
+      "categoryId": "wheelbase",
+      "msrpCents": 104000,
+      "imageUrl": "https://vnmsimulation.com/wp-content/uploads/2026/05/61-2.png",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 25,
+        "qrType": "VNM Quick Release",
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "25 Nm of direct drive — the point where rig rigidity, not motor detail, becomes the limiting factor. Ships with VNM's base-side quick release and the same telemetry force feedback as the flagship.",
+      "sourceUrl": "https://vnmsimulation.com/product/vnm-direct-drive-supreme-25nm",
+      "status": "draft",
+      "notes": "Required spec `ecosystem` unconfirmed — proprietary VNM Quick Release, no value in our ECOSYSTEMS list and no universal hub pattern published. Manufacturer page also shows the base as out of stock."
+    },
+    {
+      "name": "VNM Direct Drive Elite (18Nm)",
+      "brand": "VNM Simulation",
+      "categoryId": "wheelbase",
+      "msrpCents": 77000,
+      "imageUrl": "https://vnmsimulation.com/wp-content/uploads/2026/05/68.png",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 18,
+        "qrType": "VNM Quick Release",
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "18 Nm of direct drive in a compact housing — enough headroom for serious GT and open-wheel work without committing to a flagship base or the rig needed to hold one still.",
+      "sourceUrl": "https://vnmsimulation.com/product/vnm-direct-drive-elite-18nm",
+      "status": "draft",
+      "notes": "Required spec `ecosystem` unconfirmed — proprietary VNM Quick Release, no value in our ECOSYSTEMS list and no universal hub pattern published. Manufacturer page also shows the base as out of stock."
+    },
+    {
+      "name": "VNM Direct Drive Premier (13 Nm)",
+      "brand": "VNM Simulation",
+      "categoryId": "wheelbase",
+      "msrpCents": 59900,
+      "imageUrl": "https://vnmsimulation.com/wp-content/uploads/2026/05/76.png",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 13,
+        "qrType": "VNM Quick Release",
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "The entry point to VNM's direct-drive range at 13 Nm, carrying the same quick release and telemetry force feedback as the bigger bases. Sized for a first serious rig rather than a load-bearing one.",
+      "sourceUrl": "https://vnmsimulation.com/product/vnm-direct-drive-premier-13-nm",
+      "status": "draft",
+      "notes": "Required spec `ecosystem` unconfirmed — proprietary VNM Quick Release, no value in our ECOSYSTEMS list and no universal hub pattern published. Manufacturer page also shows the base as out of stock."
+    },
+    {
+      "name": "VNM Button Box",
+      "brand": "VNM Simulation",
+      "categoryId": "button-box",
+      "msrpCents": 10000,
+      "imageUrl": "https://vnmsimulation.com/wp-content/uploads/2026/05/1-11-1024x666.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb"
+      },
+      "description": "A compact auxiliary panel for brake bias, pit menus, and ignition — the controls you shouldn't be hunting for mid-stint. Firmware updates through VNM SimCenter alongside the rest of the kit.",
+      "sourceUrl": "https://vnmsimulation.com/product/vnm-button-box",
+      "status": "active",
+      "notes": "MSRP is $100 on the manufacturer site (the RSS feed listed $130). Input count and mounting style are not published, so those optional specs are omitted; connection inferred as USB from VNM's firmware/SimCenter flashing flow with no wireless claim anywhere on the site."
+    },
+    {
+      "name": "VNM SEQ Shifter V2",
+      "brand": "VNM Simulation",
+      "categoryId": "shifter",
+      "msrpCents": 29900,
+      "imageUrl": "https://vnmsimulation.com/wp-content/uploads/2026/05/1-8-1024x666.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pattern": "sequential"
+      },
+      "description": "A full-metal sequential with chrome-plated hardened gear internals and shift force adjustable from 3.9 to 5.0 kg. Bolts directly to aluminum profile without a bracket, and the extended handle option adds up to 50 mm of height.",
+      "sourceUrl": "https://vnmsimulation.com/product/vnm-seq-shifter-v2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "VNM Shifter V1",
+      "brand": "VNM Simulation",
+      "categoryId": "shifter",
+      "msrpCents": 24900,
+      "imageUrl": "https://vnmsimulation.com/wp-content/uploads/2026/05/2-14-1024x666.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pattern": "both"
+      },
+      "description": "One shifter, two gates — the bundle ships with a sequential plate and a 7-speed H-pattern plate (6 plus reverse), along with spherical and cylinder quick-release knobs. All-aluminum with adjustable tension; mounting clamps are sold separately.",
+      "sourceUrl": "https://vnmsimulation.com/product/vnm-shifter-v1",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "VNM Handbrake V1.5",
+      "brand": "VNM Simulation",
+      "categoryId": "handbrake",
+      "msrpCents": 23900,
+      "imageUrl": "https://vnmsimulation.com/wp-content/uploads/2026/05/4-5-1024x666.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "loadCell": true
+      },
+      "description": "A 200 kg load-cell handbrake that reads how hard you pull rather than how far, so a gravel-hairpin nudge and a full-lock drift entry modulate as different inputs. The rally handle indexes in 15-degree steps from vertical to horizontal, with swappable stiffness springs.",
+      "sourceUrl": "https://vnmsimulation.com/product/vnm-handbrake-v1-5",
+      "status": "active",
+      "notes": "Manufacturer lists it as \"VNM Handbrake V1.5\" with no separate rally SKU — the rally-style handle is standard, so the RSS \"Rally version\" suffix was dropped."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "products": [
+    {
+      "name": "BDH H2SQ Shifter",
+      "brand": "BDH Race Sim Hardware",
+      "categoryId": "shifter",
+      "msrpCents": 121000,
+      "imageUrl": "https://bdh-assets.lon1.cdn.digitaloceanspaces.com/images/h2sq-carousel/h2sq--black-red_v2/h2sq-black-red--1.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "universal",
+        "pattern": "both"
+      },
+      "description": "Two independent mechanisms in one billet housing: eight configurable H-pattern gates on one rail, a defined sequential throw on the other, swapped by a mode-selector collar. Contactless hall sensing, USB-C, and a lifetime warranty against manufacturing defects.",
+      "sourceUrl": "https://bdhracesim.com/us/products/h2sq/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "BDH H1",
+      "brand": "BDH Race Sim Hardware",
+      "categoryId": "shifter",
+      "msrpCents": 73900,
+      "imageUrl": "https://bdh-assets.lon1.cdn.digitaloceanspaces.com/images/h1-carousel/h1_black_v3/h1-black--1.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "universal",
+        "pattern": "h-pattern"
+      },
+      "description": "A dedicated H-pattern shifter in the classic bazooka format, machined from HE260 aerospace aluminium with high-tensile steel gate internals and a dual-locking adjustable detent. Eight configurable gates, contactless hall sensors, USB-C powered.",
+      "sourceUrl": "https://bdhracesim.com/us/products/h1/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "BDH S1 Sequential Shifter",
+      "brand": "BDH Race Sim Hardware",
+      "categoryId": "shifter",
+      "msrpCents": 94000,
+      "imageUrl": "https://bdh-assets.lon1.cdn.digitaloceanspaces.com/images/s1-carousel/s1_black_v3/s1_1.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "pattern": "sequential"
+      },
+      "description": "A rally-length sequential built around BDH's weighted inertia mechanism, which returns real momentum through the lever instead of leaning on spring tension alone. A thumb wheel dials shift weight from quick and light to heavy and deliberate without leaving the seat.",
+      "sourceUrl": "https://bdhracesim.com/us/products/s1/",
+      "status": "draft",
+      "notes": "Required spec 'connection' unconfirmed — the S1 is a pre-order item (early-2026 delivery) and BDH has not published a spec sheet for it; USB is likely (every shipping BDH shifter is USB-C) but is not stated on the page. Price US$940 + taxes is the US pre-order list price. No og:image on the site; image is the manufacturer's primary carousel asset. Platform support not stated — PC assumed."
+    },
+    {
+      "name": "BDH Active Shifter",
+      "brand": "BDH Race Sim Hardware",
+      "categoryId": "shifter",
+      "msrpCents": 247000,
+      "imageUrl": "https://bdh-assets.lon1.cdn.digitaloceanspaces.com/images/active-carousel/active-black_v2/active_1.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "pattern": "both"
+      },
+      "description": "BDH's servo-driven flagship layers live SimHub telemetry over a genuinely mechanical shift mechanism, so resistance, gear grind, clutch lock-out, and kickback all track the car you are driving. Gate layouts run from four to six speeds and are re-configured mid-session from a rotary encoder.",
+      "sourceUrl": "https://bdhracesim.com/us/products/active/",
+      "status": "draft",
+      "notes": "Required spec 'connection' unconfirmed — no spec sheet published for this pre-order unit (delivery estimate shown as July 2026 on the product page, March 2026 in the FAQ); SimHub is required, so PC/USB is implied but not stated. Pattern conflict on BDH's own site: the Active product page and title say dual-mode H-pattern + sequential, while the shared FAQ on the S1 page says H-pattern only — 'both' taken from the product's own page. US$2,470 + taxes confirmed. No og:image on the site; image is the manufacturer's primary carousel asset."
+    },
+    {
+      "name": "BDH H1SQ",
+      "brand": "BDH Race Sim Hardware",
+      "categoryId": "shifter",
+      "msrpCents": null,
+      "imageUrl": "https://bdh-assets.lon1.cdn.digitaloceanspaces.com/images/h1sq-carousel/h1sq--1.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "universal",
+        "pattern": "both"
+      },
+      "description": "The dual-mode shifter that preceded the H2SQ: independent H-pattern and sequential mechanisms sharing one billet aluminium chassis, selected by a collar and run over USB-C. Sold now only as a factory-reconditioned unit.",
+      "sourceUrl": "https://bdhracesim.com/us/products/h1sq-refurbished/",
+      "status": "draft",
+      "notes": "Discontinued as a new product — https://bdhracesim.com/us/products/h1sq/ 301-redirects to the H2SQ, so there is no current new-unit MSRP (msrpCents left null). The only live BDH listing is the refurbished unit at US$669 + taxes with a 1-year warranty. Specs (dual-mode H-pattern/sequential, USB-C 5V, 300×200×150mm, 4kg) confirmed from that refurbished page. No og:image on the site; image is the manufacturer's primary carousel asset."
+    }
+  ]
+}

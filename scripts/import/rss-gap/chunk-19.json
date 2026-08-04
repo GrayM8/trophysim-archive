@@ -1,0 +1,245 @@
+{
+  "products": [
+    {
+      "name": "ERS3 Hypercool Ventilated Sim Racing Seat",
+      "brand": "Next Level Racing",
+      "categoryId": "seat",
+      "msrpCents": 39900,
+      "imageUrl": "https://cdn.nlr.sh/wp-content/uploads/2025/07/ers3_hypercool_web_1.png",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "recline": true
+      },
+      "description": "A reclining GT seat with powered ventilation built into the cushions, aimed at the endurance stints where heat — not padding — is the limiting factor. Fits drivers to 210 cm and a 44-inch waist, and ships with sliders that bolt to NLR rigs or most third-party cockpits.",
+      "sourceUrl": "https://nextlevelracing.com/products/ers3-hypercool-sim-racing-seat/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Motion Plus Platform",
+      "brand": "Next Level Racing",
+      "categoryId": "motion",
+      "msrpCents": 299900,
+      "imageUrl": "https://cdn.nlr.sh/wp-content/uploads/2022/03/Motion-Plus-Platform.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "motionType": "actuator-platform",
+        "dof": "2",
+        "payloadKg": 250
+      },
+      "description": "Heave, pitch and roll applied to the whole chassis by purpose-built simulation actuators rather than adapted industrial hardware, driven through NLR's Platform Manager software. A single unit gives 2DOF under a 250 kg payload; pair it or stack it with the V3 and Traction Plus platforms for up to 4DOF.",
+      "sourceUrl": "https://nextlevelracing.com/products/motion-plus-platform/",
+      "status": "active",
+      "notes": "DOF is configuration-dependent (2DOF per single unit, 3DOF with two units, up to 4DOF combined with other NLR platforms); actuator count per unit is not published. Motion software is PC-only."
+    },
+    {
+      "name": "Elite ES1 Sim Racing Seat",
+      "brand": "Next Level Racing",
+      "categoryId": "seat",
+      "msrpCents": 39900,
+      "imageUrl": "https://cdn.nlr.sh/wp-content/uploads/2021/09/Elite-ES1-Sim-Racing-Seat.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "A five-axis rotationally molded fixed-back bucket that removes the flex a reclining frame introduces under heavy braking. Suede-finished PU foam, harness belts in the box, and brass insert points for side brackets and tactile transducers.",
+      "sourceUrl": "https://nextlevelracing.com/products/elite-es1-sim-racing-seat/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ERS3 Elite Reclining Seat",
+      "brand": "Next Level Racing",
+      "categoryId": "seat",
+      "msrpCents": 24900,
+      "imageUrl": "https://cdn.nlr.sh/wp-content/uploads/2024/03/ERS3-Elite-Reclining-Seat.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "recline": true
+      },
+      "description": "The widest, most forgiving seat in NLR's reclining range — PU leather, open through the shoulders, and sized for waists up to 44 inches. Bottom-mount pattern plus a universal rail system covers NLR rigs and most third-party cockpits.",
+      "sourceUrl": "https://nextlevelracing.com/products/ers3/",
+      "status": "active",
+      "notes": "Manufacturer USD MSRP is $249; the RSS source listed $299."
+    },
+    {
+      "name": "ERS5 Elite Reclining Seat",
+      "brand": "Next Level Racing",
+      "categoryId": "seat",
+      "msrpCents": 27900,
+      "imageUrl": "https://cdn.nlr.sh/wp-content/uploads/2025/01/ers5_leather_suede_1.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "recline": true
+      },
+      "description": "The most tightly contoured seat NLR builds that still reclines — race-bucket hold through the shoulders and hips, sized for waists up to 40 inches. Sliders and mounting hardware included.",
+      "sourceUrl": "https://nextlevelracing.com/products/ers5-pu-leather-suede-edition/",
+      "status": "active",
+      "notes": "Sold in two upholstery editions at the same $279 MSRP — PU Leather & Suede (NLR-E055, linked/imaged here) and Fabric & SimAero Mesh (NLR-E056)."
+    },
+    {
+      "name": "ERS4 Elite Reclining Seat",
+      "brand": "Next Level Racing",
+      "categoryId": "seat",
+      "msrpCents": 29900,
+      "imageUrl": "https://cdn.nlr.sh/wp-content/uploads/2024/12/ers4_pu_leather_suede_web_1.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "recline": true
+      },
+      "description": "A reinforced double-recliner mechanism keeps this seat planted under heavy load-cell braking, with a taller backrest than the ERS3 and a 42-inch waist fit. Standard bottom-mount points and a universal rail system suit most sim rigs.",
+      "sourceUrl": "https://nextlevelracing.com/products/ers4-pu-leather-suede-edition/",
+      "status": "active",
+      "notes": "Sold in two upholstery editions at the same $299 MSRP — PU Leather & Suede (NLR-E053, linked/imaged here) and Fabric & SimAero Mesh (NLR-E054)."
+    },
+    {
+      "name": "Elite Freestanding Single Monitor Stand Carbon Grey",
+      "brand": "Next Level Racing",
+      "categoryId": "monitor-mount",
+      "msrpCents": 29900,
+      "imageUrl": "https://cdn.nlr.sh/wp-content/uploads/2021/09/Elite-Freestanding-Single-Monitor-Stand-Carbon-Grey.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxScreens": "1",
+        "maxSizeInches": 65,
+        "vesa": "75×75 up to 800×400"
+      },
+      "description": "Carbon grey aluminium profile stand that carries a single 21–65 inch screen entirely off the rig, so wheel forces never reach the display. Sixteen degrees of tilt and 475 mm of lateral travel to set the screen exactly where your eyeline wants it.",
+      "sourceUrl": "https://nextlevelracing.com/products/elite-freestanding-single-monitor-stand-carbon-grey/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Free Standing Single Monitor Stand",
+      "brand": "Next Level Racing",
+      "categoryId": "monitor-mount",
+      "msrpCents": 19900,
+      "imageUrl": "https://cdn.nlr.sh/wp-content/uploads/2019/12/Freestanding-Single-Monitor-Stand.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxScreens": "1",
+        "maxSizeInches": 85,
+        "vesa": "75×75 up to 450×660"
+      },
+      "description": "The straightforward way to put a large TV in front of a cockpit without loading the frame: 24–85 inch screens up to 70 kg, on lockable casters with cable management included. VESA coverage runs from 75×75 to 450×660 mm.",
+      "sourceUrl": "https://nextlevelracing.com/products/next-level-racing-free-standing-single-monitor-stand/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "GTLite",
+      "brand": "Next Level Racing",
+      "categoryId": "cockpit",
+      "msrpCents": 19900,
+      "imageUrl": "https://cdn.nlr.sh/wp-content/uploads/2020/11/GTLite.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "torqueRatingNm": 10,
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "A folding tube-frame cockpit with a breathable fabric seat that collapses to 30 cm deep and rolls away between sessions. Wheel, pedals and shifter all hard-mount, and the frame takes entry-level direct drive up to 10 Nm.",
+      "sourceUrl": "https://nextlevelracing.com/products/gt-lite/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "GTElite Wheel Plate Edition",
+      "brand": "Next Level Racing",
+      "categoryId": "cockpit",
+      "msrpCents": 69900,
+      "imageUrl": "https://cdn.nlr.sh/wp-content/uploads/2022/04/GTElite-Wheelplate-Edition.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["top-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "Black anodized aluminium profile GT cockpit built around a flat wheel plate deck and a fully enclosed base frame, with tall uprights that open up the driving position for larger drivers. Side-mount seat brackets, shifter and handbrake plate, and a ButtKicker adaptor are included; the seat is not.",
+      "sourceUrl": "https://nextlevelracing.com/products/gtelite-racing-simulator-cockpit-wheel-plate-edition/",
+      "status": "active",
+      "notes": "Torque rating not published by the manufacturer. Wheelbase mounting inferred from the Wheel Plate Edition designation (NLR's alternative SKU is the Front & Side Mount Edition)."
+    },
+    {
+      "name": "GTElite Lite Wheel Plate Edition",
+      "brand": "Next Level Racing",
+      "categoryId": "cockpit",
+      "msrpCents": 59900,
+      "imageUrl": "https://cdn.nlr.sh/wp-content/uploads/2022/11/GTElite-Lite-Wheelplate-Edition-1.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["top-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "The trimmed-down GTElite: same anodized aluminium profile, enclosed base frame and wheel plate deck, without the extra bracketry. Pedal plate adjusts for height, angle and distance, and the Elite motion adaptor kit opens the door to NLR platforms later.",
+      "sourceUrl": "https://nextlevelracing.com/products/gtelite-lite-wheel-plate-edition/",
+      "status": "active",
+      "notes": "Torque rating not published by the manufacturer. Wheelbase mounting inferred from the Wheel Plate Edition designation."
+    },
+    {
+      "name": "GTLite PlayStation Edition",
+      "brand": "Next Level Racing",
+      "categoryId": "cockpit",
+      "msrpCents": 24900,
+      "imageUrl": "https://cdn.nlr.sh/wp-content/uploads/2023/02/GTLite-Playstation-Edition.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "Officially Sony-licensed trim on NLR's folding GTLite frame, with the same breathable fabric seat and hard-mount points for wheel, pedals and shifter. Folds flat on its quick-release hubs when the room has to go back to being a room.",
+      "sourceUrl": "https://nextlevelracing.com/products/gtlite-playstation-edition/",
+      "status": "active",
+      "notes": "Torque rating not published for this edition (the standard GTLite is rated to 10 Nm). PlayStation licensing is branding — the frame accepts any platform's hardware."
+    },
+    {
+      "name": "Go Kart Plus",
+      "brand": "Next Level Racing",
+      "categoryId": "cockpit",
+      "msrpCents": 49900,
+      "imageUrl": "https://cdn.nlr.sh/wp-content/uploads/2023/09/Go-Kart-Plus.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "torqueRatingNm": 13,
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "Legs out, wheel high, hips on the floor — a cockpit that puts you in a genuine kart position rather than approximating one, with a molded kart seat and fabric cover included. Handles wheels from entry level up to 13 Nm direct drive and rolls on lockable casters.",
+      "sourceUrl": "https://nextlevelracing.com/products/go-kart-plus/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Elite Freestanding Single Monitor Stand - Black Edition",
+      "brand": "Next Level Racing",
+      "categoryId": "monitor-mount",
+      "msrpCents": 29900,
+      "imageUrl": "https://cdn.nlr.sh/wp-content/uploads/2023/02/Elite-Freestanding-Single-Monitor-Stand-Black-Edition.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxScreens": "1",
+        "maxSizeInches": 65,
+        "vesa": "75×75 up to 800×400"
+      },
+      "description": "Black anodized version of NLR's Elite single stand — freestanding aluminium profile for one 21–65 inch screen, decoupled from the rig so wheel forces never shake the picture. Sixteen degrees of tilt, 475 mm of lateral travel, and a VESA plate set spanning 75×75 to 400×400.",
+      "sourceUrl": "https://nextlevelracing.com/products/elite-free-standing-single-monitor-stand-black-edition/",
+      "status": "active",
+      "notes": null
+    }
+  ]
+}

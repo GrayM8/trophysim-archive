@@ -1,0 +1,155 @@
+{
+  "products": [
+    {
+      "name": "R100",
+      "brand": "Sparco",
+      "categoryId": "seat",
+      "msrpCents": 42500,
+      "imageUrl": "https://www.sparcousa.com/content/images/thumbs/0003169_r100_550.jpeg",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "recline": true
+      },
+      "description": "Sparco's steel-frame road seat, reclined by a double adjuster lever and trimmed in OEM-grade fabric. The cheapest way into a real Sparco shell for a rig that still gets used as a chair.",
+      "sourceUrl": "https://www.sparcousa.com/product/r100",
+      "status": "active",
+      "notes": "Street seat that Sparco USA also lists under SIM RACING SEATS. Side-mount compatibility is not stated on the product page, so sideMountCompatible was left unset."
+    },
+    {
+      "name": "GP SEAT (GAMING)",
+      "brand": "Sparco",
+      "categoryId": "seat",
+      "msrpCents": 85000,
+      "imageUrl": "https://www.sparcousa.com/content/images/thumbs/0002861_gp-seat-gaming_550.png",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "formula",
+        "recline": false
+      },
+      "description": "A fiberglass shell that puts you in a single-seater's reclined driving position, with repositionable pads for lumbar, shoulder and head fit. The pick for formula rigs where the seating angle is the whole point.",
+      "sourceUrl": "https://www.sparcousa.com/product/gp-seat-non-fia",
+      "status": "active",
+      "notes": "Sparco USA's product page carries name, SKU (008026GNR), price and image but no description block; the formula/single-seater seating position is documented in Sparco's gaming-range copy. Sparco sells a dedicated GP Bracket Kit, and side-mount compatibility is not stated, so sideMountCompatible was left unset."
+    },
+    {
+      "name": "PRO ADV (GAMING)",
+      "brand": "Sparco",
+      "categoryId": "seat",
+      "msrpCents": 105000,
+      "imageUrl": "https://www.sparcousa.com/content/images/thumbs/0004489_pro-adv-gaming_550.jpeg",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "The head-restraint shell Sparco developed with the FIA, reworked with a narrower head surround so it drops into tighter cockpits. Sized for a medium-to-large driver up to a 35-inch waist, in ultralight QRT fiberglass.",
+      "sourceUrl": "https://www.sparcousa.com/product/pro-adv-qrt-non-fia",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "CIRCUIT II (GAMING)",
+      "brand": "Sparco",
+      "categoryId": "seat",
+      "msrpCents": 105000,
+      "imageUrl": "https://www.sparcousa.com/content/images/thumbs/0002841_circuit-ii-gaming_550.jpeg",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "A wide-body version of the Circuit shell in aramid-reinforced fiberglass, with integrated head bolsters and deep lateral containment. Cut for a larger driver, up to a 36-inch waist.",
+      "sourceUrl": "https://www.sparcousa.com/product/circuit-ii-qrt-non-fia",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "CIRCUIT (GAMING)",
+      "brand": "Sparco",
+      "categoryId": "seat",
+      "msrpCents": 105000,
+      "imageUrl": "https://www.sparcousa.com/content/images/thumbs/0004488_circuit-gaming_550.jpeg",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "Sparco's narrow head-restraint shell, aramid-reinforced fiberglass with integrated bolsters wrapping the head. Sized small, up to a 32-inch waist, so it fits rigs that can't swallow a full halo seat.",
+      "sourceUrl": "https://www.sparcousa.com/product/circuit-qrt-non-fia",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "QRT-R (GAMING)",
+      "brand": "Sparco",
+      "categoryId": "seat",
+      "msrpCents": 85000,
+      "imageUrl": "https://www.sparcousa.com/content/images/thumbs/0002840_qrt-r-gaming_550.jpeg",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "The shell that introduced Sparco's QRT ultralight fiberglass process, and still the lightest large-size seat the company builds. Fits a 36-inch waist without the bulk that usually comes with it.",
+      "sourceUrl": "https://www.sparcousa.com/product/qrt-r-non-fia",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "EVO XL (GAMING)",
+      "brand": "Sparco",
+      "categoryId": "seat",
+      "msrpCents": 85000,
+      "imageUrl": "https://www.sparcousa.com/content/images/thumbs/0002838_evo-xl-gaming_550.jpeg",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "The largest non-head-restraint shell Sparco makes, cut for a 38-inch waist in ultralight QRT fiberglass. Keeps the EVO family's laid-back seatback rake for long stints.",
+      "sourceUrl": "https://www.sparcousa.com/product/evo-xl-qrt-non-fia",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "EVO L (GAMING)",
+      "brand": "Sparco",
+      "categoryId": "seat",
+      "msrpCents": 85000,
+      "imageUrl": "https://www.sparcousa.com/content/images/thumbs/0002837_evo-l-gaming_550.jpeg",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "Large-size EVO shell for a 36-inch waist that still tucks into a tight cockpit. Built on Sparco's QRT process, which sheds roughly 30 percent of the weight of a conventional fiberglass seat.",
+      "sourceUrl": "https://www.sparcousa.com/product/evo-l-qrt-non-fia",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "EVO (GAMING)",
+      "brand": "Sparco",
+      "categoryId": "seat",
+      "msrpCents": 85000,
+      "imageUrl": "https://www.sparcousa.com/content/images/thumbs/0004487_evo-gaming_550.jpeg",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "The medium EVO shell, sized to a 34-inch waist and carrying the most seatback rake in Sparco's range. Ultralight QRT fiberglass, fire-retardant trim, non-slip fabric.",
+      "sourceUrl": "https://www.sparcousa.com/product/evo-qrt-non-fia",
+      "status": "active",
+      "notes": null
+    }
+  ]
+}

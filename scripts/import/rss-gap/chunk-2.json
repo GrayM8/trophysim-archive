@@ -1,0 +1,94 @@
+{
+  "products": [
+    {
+      "name": "Downforce Sim Racing Button Box",
+      "brand": "Apex Sim Racing",
+      "categoryId": "button-box",
+      "msrpCents": 28500,
+      "imageUrl": "https://www.apexsimracing.com/cdn/shop/files/31009335312493.jpg?v=1757361935",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "inputs": 21,
+        "hasDisplay": false,
+        "mount": "chassis-mount"
+      },
+      "description": "Apex's widest panel: seven CTS rotary encoders, eight 12mm momentary buttons, three mini toggles and a guarded latching switch behind a 2mm matte twill carbon face. One USB lead to the PC, 100x100 VESA inserts on the back for a permanent rig mount.",
+      "sourceUrl": "https://www.apexsimracing.com/products/downforce-sim-racing-button-box",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Race Deck XL Button Box",
+      "brand": "Apex Sim Racing",
+      "categoryId": "button-box",
+      "msrpCents": 24000,
+      "imageUrl": "https://www.apexsimracing.com/cdn/shop/files/P-HYSi_10.png?v=1730750576",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "inputs": 14,
+        "hasDisplay": false,
+        "mount": "chassis-mount"
+      },
+      "description": "A carbon-faced enclosure that swallows an Elgato Stream Deck XL and rings it with four CTS encoders and ten aluminum push buttons. The Stream Deck is sold separately; everything still leaves the box on a single USB connection.",
+      "sourceUrl": "https://www.apexsimracing.com/products/race-deck-xl-button-box",
+      "status": "active",
+      "notes": "MSRP is the manufacturer's list (compare-at) price of $240.00; the store was showing a $174.99 sale price at time of research. The 14 inputs count the box's own encoders and buttons — the Stream Deck XL's 32 keys are not included in the purchase."
+    },
+    {
+      "name": "Race Deck",
+      "brand": "Apex Sim Racing",
+      "categoryId": "button-box",
+      "msrpCents": 17500,
+      "imageUrl": "https://www.apexsimracing.com/cdn/shop/files/31009271349357.jpg?v=1750963958",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "inputs": 8,
+        "hasDisplay": false,
+        "mount": "chassis-mount"
+      },
+      "description": "The compact Stream Deck housing — three CTS rotary encoders and five 12mm push buttons around a bay that takes an Elgato Stream Deck MK1 or MK2, sold separately. Genuine 2mm carbon plates front and rear, four M5 VESA inserts, one USB run to the PC.",
+      "sourceUrl": "https://www.apexsimracing.com/products/race-deck",
+      "status": "active",
+      "notes": "Stream Deck not included, so hasDisplay is false. Optional 7-way multi-switch replaces the center push button (adds inputs, priced separately)."
+    },
+    {
+      "name": "Black Box Mini Sim Racing Button Box",
+      "brand": "Apex Sim Racing",
+      "categoryId": "button-box",
+      "msrpCents": 12500,
+      "imageUrl": "https://www.apexsimracing.com/cdn/shop/files/Bundle_Transparent_Product_Images_33_80c630fe-42c7-4297-9c03-0df9eea8471d.png?v=1750963506",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "inputs": 14,
+        "hasDisplay": false,
+        "mount": "chassis-mount"
+      },
+      "description": "Two seven-way funky switches in a 105mm carbon-faced shell — fourteen inputs for black boxes and in-game menus without giving up rig real estate. Ships with M4 bolts and t-nuts plus a 6ft USB cable.",
+      "sourceUrl": "https://www.apexsimracing.com/products/sim-racing-button-box-black-box-mini",
+      "status": "active",
+      "notes": "MSRP is the manufacturer's list (compare-at) price of $125.00; the store was showing a $99.99 sale price at time of research."
+    },
+    {
+      "name": "P911 Sim Racing Button Box",
+      "brand": "Apex Sim Racing",
+      "categoryId": "button-box",
+      "msrpCents": null,
+      "imageUrl": "https://www.apexsimracing.com/cdn/shop/files/Apex-Product-Photo-P911-2048x2048.png?v=1724264264",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "inputs": 13,
+        "hasDisplay": false,
+        "mount": "chassis-mount"
+      },
+      "description": "A 911-dash-inspired panel in matte twill carbon: four momentary toggles, three latching toggles, three CTS encoders and an illuminated start button, with a guarded switch and hazard button below. Single USB to the PC, 100x100 VESA inserts on the rear.",
+      "sourceUrl": "http://web.archive.org/web/20251204181215/https://www.apexsimracing.com/products/p911-sim-racing-button-box",
+      "status": "draft",
+      "notes": "Appears discontinued — the product 404s on apexsimracing.com (US and en-ca locales) and is absent from the full 630-product catalog feed. Name, specs and image URL come from a 4 Dec 2025 Wayback snapshot of the manufacturer page (product image still live on the Apex CDN). No current MSRP confirmable: that snapshot listed $150.00 / $175.00 USD variants, which conflicts with the $275 figure in the source list. Confirm with Apex before publishing."
+    }
+  ]
+}

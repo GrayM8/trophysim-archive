@@ -1,0 +1,119 @@
+{
+  "products": [
+    {
+      "name": "Simucube Tahko GT-21 Black Edition",
+      "brand": "Simucube",
+      "categoryId": "wheel",
+      "msrpCents": 85900,
+      "imageUrl": "https://simucube.com/app/uploads/sites/5/2023/09/ST-TAHKOBLACK-1-FRONT-1.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "shape": "gt",
+        "diameterMm": 320,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "Simucube's first wheel: a 320 mm CNC-finished steel GT rim in suede, with ten industrial-grade buttons, a 7-way switch, a rotary encoder, and adjustable magnetic paddles. Runs wireless over the Simucube Wireless Wheel System and ships with a Simucube 2 quick release.",
+      "sourceUrl": "https://simucube.com/en-us/simucube-tahko-gt-21-black-edition/",
+      "status": "draft",
+      "notes": "Required spec `ecosystem` cannot be set: ECOSYSTEMS in lib/configurator/specs.ts has no \"simucube\" option, and this wheel is Simucube-proprietary (Simucube Wireless Wheel + Simucube 2 QR), so \"universal\" would be wrong and would break compatibility checks. Add \"simucube\" to the enum, set ecosystem, then activate. Price $859.00 USD confirmed on the Simucube US store; listed out of stock at time of research."
+    },
+    {
+      "name": "Simucube Valo GT-23 Leather Version",
+      "brand": "Simucube",
+      "categoryId": "wheel",
+      "msrpCents": 94900,
+      "imageUrl": "https://simucube.com/app/uploads/sites/5/2024/05/SC_Valo_Leather_Front.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "shape": "gt",
+        "diameterMm": 320,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "The Valo GT-23 in smooth leather rather than Alcantara — a 320 mm rim carrying 18 programmable RGB LEDs, ten buttons, dual 7-way joysticks, front rotaries, thumb encoders, and clutch paddles. Configured at order for either a Simucube 2 or Simucube 3 quick release.",
+      "sourceUrl": "https://simucube.com/en-us/simucube-valo-gt-23-leather-version/",
+      "status": "draft",
+      "notes": "Required spec `ecosystem` cannot be set: no \"simucube\" value in the ECOSYSTEMS enum (wheel is Simucube-only — Simucube wireless wheel via Link Hub / Simucube QR). Add the enum value before activating. Price is a variable range on the manufacturer page: $949.00 (quick release only) to $1049.00 (+ Simucube Link Hub); recorded the $949.00 base configuration."
+    },
+    {
+      "name": "Simucube Valo GT-23",
+      "brand": "Simucube",
+      "categoryId": "wheel",
+      "msrpCents": 94900,
+      "imageUrl": "https://simucube.com/app/uploads/sites/5/2023/10/VALO-1-FRONT-2048x1366-1.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "shape": "gt",
+        "diameterMm": 320,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "Simucube's all-rounder rim: 320 mm of Alcantara over milled aluminium, with an 18-LED shift strip, ten buttons, two 7-way joysticks, front rotary knobs, thumb encoders, and clutch paddles. Sold in Simucube 2 (battery) or Simucube 3 (wireless power) quick-release configurations.",
+      "sourceUrl": "https://simucube.com/en-us/simucube-valo-gt-23/",
+      "status": "draft",
+      "notes": "Required spec `ecosystem` cannot be set: no \"simucube\" value in the ECOSYSTEMS enum. The rim accepts 70 mm bolt-pattern quick releases mechanically, but data/power run over Simucube's wireless wheel system, so \"universal\" would misreport compatibility. Add the enum value before activating. Price range $949.00–$1049.00 (Link Hub option); recorded the $949.00 base configuration."
+    },
+    {
+      "name": "Simucube Tahko Round Black Edition",
+      "brand": "Simucube",
+      "categoryId": "wheel",
+      "msrpCents": 85900,
+      "imageUrl": "https://simucube.com/app/uploads/sites/5/2023/11/TAHKO-ROUND-1-FRONT-BLACK.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "shape": "round",
+        "diameterMm": 320,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "A 320 mm round leather rim for rally and drift work, where hand-over-hand steering matters more than a flat bottom. Carries the Tahko control set — ten industrial buttons, 7-way switch, rotary encoder, magnetic paddles — over Simucube's wireless wheel link.",
+      "sourceUrl": "https://simucube.com/en-us/simucube-tahko-round-black/",
+      "status": "draft",
+      "notes": "Required spec `ecosystem` cannot be set: no \"simucube\" value in the ECOSYSTEMS enum, and the wheel is Simucube-proprietary (Simucube Wireless Wheel + Simucube 2 QR). Add the enum value before activating. Price $859.00 USD confirmed on the Simucube US store."
+    },
+    {
+      "name": "Simucube Tahko Round Orange Edition",
+      "brand": "Simucube",
+      "categoryId": "wheel",
+      "msrpCents": 85900,
+      "imageUrl": "https://simucube.com/app/uploads/sites/5/2023/11/TAHKO-ROUND-1-FRONT-ORANGE.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "shape": "round",
+        "diameterMm": 320,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "The round-rim Tahko in orange — 320 mm of leather built for rally and drift, with ten industrial buttons, a 7-way switch, a rotary encoder, and adjustable magnetic paddles. Wireless to the base, supplied with a Simucube 2 quick release.",
+      "sourceUrl": "https://simucube.com/en-us/simucube-tahko-round-orange/",
+      "status": "draft",
+      "notes": "Required spec `ecosystem` cannot be set: no \"simucube\" value in the ECOSYSTEMS enum, and the wheel is Simucube-proprietary. Add the enum value before activating. Price $859.00 USD confirmed on the Simucube US store."
+    },
+    {
+      "name": "Simucube 2 Sport",
+      "brand": "Simucube",
+      "categoryId": "wheelbase",
+      "msrpCents": 99900,
+      "imageUrl": "https://simucube.com/app/uploads/sites/5/2023/09/WB-SPORT-1-FRONTRIGHT.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 17,
+        "qrType": "Simucube Quick Release (SQR)",
+        "mountPattern": ["front-mount"],
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "17 Nm of direct drive from a low-torque-ripple motor with a 4.8 Nm/ms slew rate — the accessible entry to Simucube's flagship line without surrendering detail. Front-mounts on four M8 holes across a 145 mm pattern, 280 W supply, 8 kg.",
+      "sourceUrl": "https://simucube.com/en-us/simucube-2-sport/",
+      "status": "draft",
+      "notes": "Required spec `ecosystem` cannot be set: ECOSYSTEMS in lib/configurator/specs.ts has no \"simucube\" option. The base takes Simucube Quick Release wheels only, so tagging it \"universal\" would let the rules engine pass invalid cross-brand builds. Add \"simucube\" to the enum, set ecosystem, then activate. Price $999.00 USD, torque 17 Nm, and mounting pattern all confirmed on the Simucube US product page."
+    }
+  ]
+}

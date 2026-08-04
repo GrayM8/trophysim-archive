@@ -1,0 +1,175 @@
+{
+  "products": [
+    {
+      "name": "C1 Series 55'' 4K Smart OLED TV (OLED55C1PUB)",
+      "brand": "LG",
+      "categoryId": "display",
+      "msrpCents": null,
+      "imageUrl": null,
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "tv",
+        "sizeInches": 55,
+        "resolution": "3840x2160",
+        "refreshHz": 120
+      },
+      "description": "A 55-inch self-lit OLED panel running 4K at 120Hz, so blacks stay black in night races and motion holds together in traffic. The single-screen answer for drivers who would rather have contrast than width.",
+      "sourceUrl": "https://www.lg.com/us/support/product/lg-OLED55C1PUB",
+      "status": "draft",
+      "notes": "LG retired the C1 marketing page (2021 model) — https://www.lg.com/us/tvs/lg-oled55c1pub-oled-4k-tv now redirects to the TV category, so no manufacturer MSRP and no product og:image could be confirmed. Only the LG support page remains, and it confirms the model (OLED55C1PUB.AUS) but publishes no panel specs in page HTML; the 4K/120Hz values are the documented C1 spec and were not re-verified on a live LG product page."
+    },
+    {
+      "name": "UltraGear 27'' QHD Gaming Monitor",
+      "brand": "LG",
+      "categoryId": "display",
+      "msrpCents": null,
+      "imageUrl": null,
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "single-monitor",
+        "sizeInches": 27,
+        "resolution": "2560x1440"
+      },
+      "description": "A 27-inch 1440p UltraGear panel — the size and resolution most sim racers settle on, single or tripled, where refresh rate and pixel density beat raw screen area.",
+      "sourceUrl": "https://www.lg.com/us/monitors",
+      "status": "draft",
+      "notes": "Source listing carries no LG model number. LG's current US lineup has several 27-inch UltraGear QHD SKUs (27G521B-B, 27G550B-B, 27G523B-B and others) at different prices and refresh rates, so MSRP, refresh rate, and og:image cannot be pinned to a specific model without one. Size and QHD resolution are the only safely inferable specs."
+    },
+    {
+      "name": "Racing Simulator Cockpit Stand with Elite Series Racing Seats",
+      "brand": "Likeem",
+      "categoryId": "cockpit",
+      "msrpCents": null,
+      "imageUrl": null,
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "seatIncluded": true
+      },
+      "description": "An entry-level cockpit stand that ships with its own racing seat, with adjustable wheel height and pedal angle. Aimed at consumer Logitech, Thrustmaster, and Fanatec wheels rather than high-torque direct drive.",
+      "sourceUrl": "https://www.amazon.com/dp/B0DNJRZG6V",
+      "status": "draft",
+      "notes": "Likeem has no manufacturer website — likeem.com is a parked HugeDomains listing and no alternate domain resolves. The brand sells only through Amazon, so there is no manufacturer MSRP, no manufacturer og:image, and no published frame-construction spec (the required construction field is therefore left empty rather than guessed). Seat inclusion is confirmed from the listing title."
+    },
+    {
+      "name": "Sequential Shifter EVO2",
+      "brand": "MME Simsport",
+      "categoryId": "shifter",
+      "msrpCents": null,
+      "imageUrl": "https://www.mme-motorsport.com/en/imagelib/og/default/simsport/products/seq/evo2/sim-seq-02-internal.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "universal",
+        "pattern": "sequential"
+      },
+      "description": "A genuine mechanical sequential gate built by a real-world motorsport paddle-shift manufacturer, CNC-cut from 7075 aluminum with shift force adjustable from 35 to 65 N. Integrated USB cable, chrome-plated hardened gears, lifetime warranty.",
+      "sourceUrl": "https://www.mme-motorsport.com/en/sim-racing/products/sequential-shifter-evo2",
+      "status": "draft",
+      "notes": "MME publishes EUR pricing only (450 EUR + VAT, ref. SIM-SEQ-02-BLK) with no USD MSRP anywhere on the manufacturer site, so msrpCents is null. Everything else is confirmed from the manufacturer page."
+    },
+    {
+      "name": "Sim Racing Mouse Plate",
+      "brand": "ModdedSim",
+      "categoryId": "accessory",
+      "msrpCents": 1499,
+      "imageUrl": "https://www.moddedsim.com/cdn/shop/files/3_fef9b3f9-21f2-49d5-9a66-d74554430dd5.png?v=1740351330",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "accessoryType": "other",
+        "connection": "none"
+      },
+      "description": "A 6x6-inch carbon-fiber-infused PLA mouse deck that clamps straight onto aluminum profile, with a textured tracking surface. Keeps a mouse in reach without surrendering rail space to a full tray. Made in the USA.",
+      "sourceUrl": "https://www.moddedsim.com/products/sim-racing-mouse-plate",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Aluminum Profile Cable Ties (Qty 5)",
+      "brand": "ModdedSim",
+      "categoryId": "accessory",
+      "msrpCents": 499,
+      "imageUrl": "https://www.moddedsim.com/cdn/shop/files/6_0e99bb6b-0f91-437a-bb31-2ffded008d65.png?v=1740351351",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "accessoryType": "cable-management",
+        "connection": "none"
+      },
+      "description": "Five carbon-fiber-infused PLA anchors that drop into aluminum extrusion channels, each with a hook-and-loop strap. Routes wheelbase and pedal harnesses along the frame instead of across the floor.",
+      "sourceUrl": "https://www.moddedsim.com/products/aluminum-profile-cable-ties",
+      "status": "active",
+      "notes": "Priced from the 5-count variant on the manufacturer's page ($4.99); other quantities exist as separate variants."
+    },
+    {
+      "name": "Sim Racing Gloves Holder",
+      "brand": "ModdedSim",
+      "categoryId": "accessory",
+      "msrpCents": 799,
+      "imageUrl": "https://www.moddedsim.com/cdn/shop/files/3_05fb8d7b-172b-4a46-8380-5f2e8a2759a4.png?v=1740351357",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "accessoryType": "other",
+        "connection": "none"
+      },
+      "description": "A carbon-fiber-infused PLA hook that bolts into aluminum profile and gives driving gloves a home on the rig. Mounting hardware included; made in the USA.",
+      "sourceUrl": "https://www.moddedsim.com/products/sim-racing-gloves-holder",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Sim Racing Cup Holder",
+      "brand": "ModdedSim",
+      "categoryId": "accessory",
+      "msrpCents": 1199,
+      "imageUrl": "https://www.moddedsim.com/cdn/shop/files/9.png?v=1740351375",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "accessoryType": "other",
+        "connection": "none"
+      },
+      "description": "A rigid carbon-infused PLA holder sized for standard cups and bottles, mounting flush to aluminum extrusion. Hydration for endurance stints without parking a side table next to the rig.",
+      "sourceUrl": "https://www.moddedsim.com/products/sim-racing-cup-holder",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "MOZA Vision GS Wheel",
+      "brand": "MOZA Racing",
+      "categoryId": "wheel",
+      "msrpCents": 69900,
+      "imageUrl": "https://us.mozaracing.com/cdn/shop/files/MOZA_Vision_GS_Wheel-1_01656252-f534-4832-8b84-e1a3a3af7f89.webp?v=1767606124",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "moza",
+        "shape": "gt",
+        "diameterMm": 310,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "MOZA's screen-first GT rim: a 310mm aluminum and carbon wheel built around a 2.85-inch circular touchscreen driven by a 1.3GHz quad-core processor, with a gyroscope that keeps the dash level mid-corner. 72 programmable inputs, magnetic dual-clutch paddles, and a top-mounted RPM bar.",
+      "sourceUrl": "https://us.mozaracing.com/products/vision-gs-wheel",
+      "status": "active",
+      "notes": "MOZA US lists $699.00 (regular price $749.00); msrpCents uses the $699 selling price shown in the page's product data. Fits any MOZA base natively and third-party bases via the MOZA Universal Hub Kit. Shape 'gt' taken from MOZA's own GT product tag."
+    },
+    {
+      "name": "MOZA RS V2 Steering Wheel",
+      "brand": "MOZA Racing",
+      "categoryId": "wheel",
+      "msrpCents": 36900,
+      "imageUrl": "https://us.mozaracing.com/cdn/shop/files/RS_V2_Steering_Wheel-1_38297113-b77e-4179-b35b-18ff772a98f9.webp?v=1752745275",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "moza",
+        "shape": "round",
+        "diameterMm": 330,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "A 13-inch leather-wrapped touring rim on a forged carbon faceplate, with magnetic dual-clutch paddles, two joysticks, twin encoders, and a 10-LED RPM strip. The versatile everyday wheel across MOZA's direct drive range.",
+      "sourceUrl": "https://us.mozaracing.com/products/rs-v2-wheel",
+      "status": "active",
+      "notes": "MOZA US lists $369.00 (regular price $439.00); msrpCents uses the $369 selling price shown in the page's product data. MOZA classifies the RS V2 under Touring & Rally — hence shape 'round'."
+    }
+  ]
+}

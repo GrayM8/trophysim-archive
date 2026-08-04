@@ -1,0 +1,260 @@
+{
+  "products": [
+    {
+      "name": "P700 Pedals",
+      "brand": "Simagic",
+      "categoryId": "pedals",
+      "msrpCents": 18900,
+      "imageUrl": "https://simagic.com/cdn/shop/files/P700.png?v=1784530760&width=2048",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "simagic",
+        "pedalCount": "2",
+        "loadCell": true
+      },
+      "description": "Simagic's entry into load-cell braking: a two-pedal high-strength steel set with a 150 kg load cell, adjustable spring rates, and height- and angle-adjustable faces. The C-P700 clutch and haptic reactors bolt on later.",
+      "sourceUrl": "https://simagic.com/products/simagic-p700-pedal",
+      "status": "active",
+      "notes": "Base P700 style is the two-pedal set at $189; the P700-C style ($209) adds the C-P700 clutch module. Specs from https://simagic.com/pages/detail-simagic-p700-pedal-page (dual angle + load-cell sensors, 150 kg range, 12-bit, PC / Simagic Alpha + Alpha EVO wheelbase). Mount style left blank — the manufacturer page lists floor use and an optional P700-WM wall mount but does not name a plate type."
+    },
+    {
+      "name": "GTS Steering Wheel",
+      "brand": "Simagic",
+      "categoryId": "wheel",
+      "msrpCents": 23900,
+      "imageUrl": "https://simagic.com/cdn/shop/files/GTS-transparent_base.png?v=1766651306&width=2048",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "simagic",
+        "shape": "round",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "A 300 mm round rim in magnesium-aluminium alloy, wrapped in leather or suede, with a nine-segment RGB rev strip, seven backlit buttons and two 7-way rotaries. Ships on Simagic's QR50 quick release.",
+      "sourceUrl": "https://simagic.com/products/gts",
+      "status": "active",
+      "notes": "Simagic lists $239.00 with a $289.00 regular price; msrpCents uses the current manufacturer price. Leather and suede variants are the same price. The S-ray RGB strip is a rev-light bar, not a screen, so displayIncluded is false. Simagic is PC-only — no PlayStation or Xbox licensing."
+    },
+    {
+      "name": "FX Formula Steering Wheel",
+      "brand": "Simagic",
+      "categoryId": "wheel",
+      "msrpCents": 23900,
+      "imageUrl": "https://simagic.com/cdn/shop/files/FX-transparent_base.png?v=1766651541&width=2048",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "simagic",
+        "shape": "formula",
+        "diameterMm": 290,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "A 290 mm carbon-fibre formula rim with silicone grips, twelve backlit buttons, three rotary encoders and four thumb encoders. Hall-effect shift paddles are included; dual clutch paddles are an option.",
+      "sourceUrl": "https://simagic.com/products/fx-formula",
+      "status": "active",
+      "notes": "Simagic lists $239.00 with a $359.00 regular price; msrpCents uses the current manufacturer price. Specs from https://simagic.com/pages/details-fx (carbon fibre, 1550 g, QR50 included). S-ray RGB light is a rev indicator, not a display."
+    },
+    {
+      "name": "P500 Pedal",
+      "brand": "Simagic",
+      "categoryId": "pedals",
+      "msrpCents": 14900,
+      "imageUrl": "https://simagic.com/cdn/shop/files/P500.png?v=1784530814&width=2048",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "simagic",
+        "pedalCount": "2",
+        "loadCell": true,
+        "mountStyle": ["baseplate"]
+      },
+      "description": "A two-pedal CNC aluminium set with a 100 kg load-cell brake and 12-bit sensing — the cheapest way out of potentiometer pedals without leaving the Simagic software stack. The C-P500 module adds a clutch when you need one.",
+      "sourceUrl": "https://simagic.com/products/simagic-p500-pedals",
+      "status": "active",
+      "notes": "Specs from https://simagic.com/pages/details-p500 (12-bit, 100 kg load cell on the brake, floor mounting supported, 3.8 kg). Base P500 style is $149; the P500 + C-P500 bundle is $179."
+    },
+    {
+      "name": "Q1S Sequential Shifter (Q1S-P)",
+      "brand": "Simagic",
+      "categoryId": "shifter",
+      "msrpCents": null,
+      "imageUrl": null,
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "simagic",
+        "pattern": "sequential"
+      },
+      "description": "The Q1S sequential fitted with Simagic's extended handle, trading the compact throw for a longer, more physical lever.",
+      "sourceUrl": "https://simagic.com/products/sequential-shifter-q1s",
+      "status": "draft",
+      "notes": "No Q1S-P SKU on simagic.com — the Q1S product page offers a single style (Q1S, $239) and the detail page lists the extended handle only as 'Optional' (sold separately as P-Q1-P, Q1 Long Handle, $24.90). MSRP and a product-specific image could not be confirmed from the manufacturer; do not reuse the plain Q1S photo. Needs confirmation of whether Simagic still bundles a Q1S-P."
+    },
+    {
+      "name": "Q1S Sequential Shifter",
+      "brand": "Simagic",
+      "categoryId": "shifter",
+      "msrpCents": 23900,
+      "imageUrl": "https://simagic.com/cdn/shop/files/Q1S_transparent_base.png?v=1766649338&width=2048",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "simagic",
+        "pattern": "sequential"
+      },
+      "description": "A planetary-gear sequential with a softer, quieter throw than the Q1, a twist-adjustable damper and an assignable N-gear trigger. Reversible mounting, USB to a PC or a Simagic base.",
+      "sourceUrl": "https://simagic.com/products/sequential-shifter-q1s",
+      "status": "active",
+      "notes": "Specs from https://simagic.com/pages/details-g1s (aluminium alloy, 1.25 kg, 158 x 63 x 261.4 mm, reverse installation, extended handle optional)."
+    },
+    {
+      "name": "Q1 Sequential Shifter (Q1-P)",
+      "brand": "Simagic",
+      "categoryId": "shifter",
+      "msrpCents": 24900,
+      "imageUrl": "https://simagic.com/cdn/shop/files/Q1_transparent_base.png?v=1766649236&width=2048",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "simagic",
+        "pattern": "sequential"
+      },
+      "description": "The Q1 sequential supplied with Simagic's extended handle — same planetary-gear detent and twist-adjustable damper, with a longer lever for a heavier, more deliberate shift.",
+      "sourceUrl": "https://simagic.com/products/sequential-shifter-q1",
+      "status": "active",
+      "notes": "Q1-P is a style variant of the Q1 Sequential Shifter product page, $249.00 (regular $279.00) versus $239.00 for the plain Q1. Shared product photo — the manufacturer does not publish a variant-specific image."
+    },
+    {
+      "name": "Q1 Sequential Shifter",
+      "brand": "Simagic",
+      "categoryId": "shifter",
+      "msrpCents": 23900,
+      "imageUrl": "https://simagic.com/cdn/shop/files/Q1_transparent_base.png?v=1766649236&width=2048",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "simagic",
+        "pattern": "sequential"
+      },
+      "description": "Simagic's flagship sequential: a planetary-gear mechanism with a sharp mechanical detent, twist-adjustable damping, four RGB buttons and reversible mounting for left- or right-hand rigs.",
+      "sourceUrl": "https://simagic.com/products/sequential-shifter-q1",
+      "status": "active",
+      "notes": "Specs from https://simagic.com/pages/details-q1 (aluminium alloy, 1.65 kg, 180 x 63 x 269 mm, 4 RGB buttons, USB to PC or Simagic wheelbase). Listed $239.00 with a $269.00 regular price."
+    },
+    {
+      "name": "DS-8X Shifter",
+      "brand": "Simagic",
+      "categoryId": "shifter",
+      "msrpCents": 29900,
+      "imageUrl": "https://simagic.com/cdn/shop/files/DS-8X_transparent_base.png?v=1766649384&width=2048",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "simagic",
+        "pattern": "both"
+      },
+      "description": "A hybrid gate that flips between H-pattern and sequential with one lever — 6+2+R with a pull-out lock so seventh, eighth and reverse stay out of the way. CNC aluminium over a reinforced steel core, no drivers.",
+      "sourceUrl": "https://simagic.com/products/ds-8x-shifter",
+      "status": "active",
+      "notes": "Specs from https://simagic.com/pages/details-ds-8x (8F+1R, dual-mode H-pattern/sequential switching, 2.0 kg, USB Type-A). Listed $299.00 with a $329.00 regular price."
+    },
+    {
+      "name": "TB-1 Handbrake",
+      "brand": "Simagic",
+      "categoryId": "handbrake",
+      "msrpCents": 13900,
+      "imageUrl": "https://simagic.com/cdn/shop/files/TB-1_transparent_base.png?v=1766649428&width=2048",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "simagic",
+        "loadCell": true
+      },
+      "description": "A compact CNC handbrake reading to 100 kg through a load cell, with Simagic's two-stage resistance stack, swappable rubber compounds and a lever that switches between street and track feel. USB-C, no drivers.",
+      "sourceUrl": "https://simagic.com/products/tb-1-handbrake",
+      "status": "active",
+      "notes": "Specs from https://simagic.com/pages/details-tb1 (100 kg load cell, 2-stage resistance, 1.3 kg, 190.5 x 66 x 371 mm, removable 22 mm handle). Listed $139.00 with a $189.00 regular price."
+    },
+    {
+      "name": "P2000 Pedal (P2000-L200RF)",
+      "brand": "Simagic",
+      "categoryId": "pedals",
+      "msrpCents": 63900,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0764/6756/8943/files/P2000-L_series-11-12.png?v=1768457980",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "simagic",
+        "pedalCount": "2",
+        "loadCell": true,
+        "mountStyle": ["baseplate"]
+      },
+      "description": "The dual-pedal P2000 in long-throttle-plate trim: a genuine dual-pump hydraulic brake on braided steel lines, a 200 kg load cell, and travel, damping and spring rate all adjustable by hand.",
+      "sourceUrl": "https://simagic.com/products/p2000-r",
+      "status": "active",
+      "notes": "Simagic sells the P2000 as one product with eight Style variants. Decoded from variant images and weights: S = standard throttle plate, L = long throttle plate; 100/200 = brake load-cell rating in kg; R = tri-pedal, RF = dual-pedal. This entry is the P2000-L200RF at $639.00. Cheapest dual-pedal configuration is the P2000-S200RF at $519.00. Common specs from https://simagic.com/pages/details-p2000-r (12-bit, USB to PC or Simagic wheelbase, load cells on all axes, 6.1 kg)."
+    },
+    {
+      "name": "P2000 Pedal (P2000-S100R)",
+      "brand": "Simagic",
+      "categoryId": "pedals",
+      "msrpCents": 67900,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0764/6756/8943/files/P2000-R.png?v=1784530567",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "simagic",
+        "pedalCount": "3",
+        "loadCell": true,
+        "mountStyle": ["baseplate"]
+      },
+      "description": "Simagic's three-pedal hydraulic flagship — a dual-pump brake circuit, a patented concave clutch that gives you a real bite point, and load cells on throttle, brake and clutch. Everything adjusts without tools.",
+      "sourceUrl": "https://simagic.com/products/p2000-r",
+      "status": "active",
+      "notes": "Style variant P2000-S100R (standard throttle plate, 100 kg brake load cell, tri-pedal) at $679.00 — the entry three-pedal configuration of the single P2000 Pedal product page. Specs from https://simagic.com/pages/details-p2000-r."
+    },
+    {
+      "name": "P2000 Pedal (P2000-L100R)",
+      "brand": "Simagic",
+      "categoryId": "pedals",
+      "msrpCents": 82900,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0764/6756/8943/files/P2000-L200R-2026-1-15.png?v=1768457980",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "simagic",
+        "pedalCount": "3",
+        "loadCell": true,
+        "mountStyle": ["baseplate"]
+      },
+      "description": "The three-pedal hydraulic P2000 with the tall throttle plate for proper heel-and-toe work, backed by the dual-pump brake circuit and load cells on all three axes.",
+      "sourceUrl": "https://simagic.com/products/p2000-r",
+      "status": "active",
+      "notes": "Style variant P2000-L100R (long throttle plate, 100 kg brake load cell, tri-pedal) at $829.00. Currently shown as unavailable/sold out on simagic.com. Specs from https://simagic.com/pages/details-p2000-r."
+    },
+    {
+      "name": "GT4 Formula Wheel",
+      "brand": "Simagic",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": null,
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "simagic",
+        "shape": "formula",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "A 300 mm carbon-fibre formula rim with silicone grips, twelve backlit buttons and two 7-way rotaries, mounted on Simagic's QR50 release.",
+      "sourceUrl": "https://simagic.com/pages/details-gt4",
+      "status": "draft",
+      "notes": "Discontinued — the GT4 spec page is still live at /pages/details-gt4 but there is no GT4 product page in simagic.com's product sitemap, so no manufacturer USD price and no product og:image could be confirmed. Specs (Formula/GT type, carbon fibre, silicone grip, 300 mm, 1.3 kg, 12 RGB buttons, 2x 7-way rotary, QR50, clutch paddles optional) come from that spec page. Needs a price and an image before it can go active."
+    }
+  ]
+}

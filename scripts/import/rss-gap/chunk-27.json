@@ -1,0 +1,257 @@
+{
+  "products": [
+    {
+      "name": "Simucube 3 Sport",
+      "brand": "Simucube",
+      "categoryId": "wheelbase",
+      "msrpCents": 139900,
+      "imageUrl": "https://simucube.com/app/uploads/sites/5/2025/10/SC3SPORT-1-1.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 15,
+        "ecosystem": "universal",
+        "qrType": "Link Quick Release for Simucube 3 (sold separately)",
+        "mountPattern": ["front-mount", "top-mount"],
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "The entry point into Simucube's third generation: 15 Nm from a direct-drive-optimized SPM motor, read by a 23-bit absolute encoder, in an 8.7 kg housing. Front or bottom mounting and a contactless Link quick release keep the rig side clean.",
+      "sourceUrl": "https://simucube.com/en-us/simucube-3-sport/",
+      "status": "active",
+      "notes": "$1,399 is the list price excluding the Simucube Link hub, which the base requires to operate; the bundled variant is $1,499. Ecosystem recorded as 'universal' — Simucube's quick release takes standard 50.8/70 mm wheels via first-party adapters — because ECOSYSTEMS has no 'simucube' value. Manufacturer states front and bottom mounting; 'bottom' mapped to top-mount."
+    },
+    {
+      "name": "Simucube 3 Pro",
+      "brand": "Simucube",
+      "categoryId": "wheelbase",
+      "msrpCents": 159900,
+      "imageUrl": "https://simucube.com/app/uploads/sites/5/2025/10/SC3PRO-1-1.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 25,
+        "ecosystem": "universal",
+        "qrType": "Link Quick Release for Simucube 3 (sold separately)",
+        "mountPattern": ["front-mount", "top-mount"],
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "Twenty-five newton-metres of direct drive backed by a 450 W peak supply and 23-bit position sensing — the volume choice in the Simucube 3 range. At 11 kg it wants a rigid aluminium-profile rig underneath it.",
+      "sourceUrl": "https://simucube.com/en-us/simucube-3-pro/",
+      "status": "active",
+      "notes": "$1,599 excludes the required Simucube Link hub; the with-Link variant is $1,699. Ecosystem recorded as 'universal' (standard 50.8/70 mm wheel side) because ECOSYSTEMS has no 'simucube' value."
+    },
+    {
+      "name": "Simucube 3 Ultimate",
+      "brand": "Simucube",
+      "categoryId": "wheelbase",
+      "msrpCents": 329900,
+      "imageUrl": "https://simucube.com/app/uploads/sites/5/2025/10/SC3ULT-1-1.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 35,
+        "ecosystem": "universal",
+        "qrType": "Link Quick Release for Simucube 3 (sold separately)",
+        "mountPattern": ["front-mount", "top-mount"],
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "Thirty-five newton-metres from a purpose-built spoke-type IPM motor, with the fastest response and coolest thermals Simucube has shipped. This is the ceiling of the range, aimed at drivers who never want the base to be the limiting factor.",
+      "sourceUrl": "https://simucube.com/en-us/simucube-3-ultimate/",
+      "status": "active",
+      "notes": "$3,299 excludes the required Simucube Link hub; the with-Link variant is $3,399. Ecosystem recorded as 'universal' (standard 50.8/70 mm wheel side) because ECOSYSTEMS has no 'simucube' value."
+    },
+    {
+      "name": "Simucube 2 Pro",
+      "brand": "Simucube",
+      "categoryId": "wheelbase",
+      "msrpCents": 129900,
+      "imageUrl": "https://simucube.com/app/uploads/sites/5/2023/09/WB-PRO-1-FRONTRIGHT.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 25,
+        "ecosystem": "universal",
+        "qrType": "SQR (Simucube Quick Release) — base-side pin included, wheel-side kit sold separately",
+        "mountPattern": ["front-mount"],
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "The 25 Nm base that set the enthusiast direct-drive benchmark, with an 8 Nm/ms torque slew rate and a 22-bit absolute encoder still holding up against far newer hardware. Bolts front-face through a 145 mm M8 pattern.",
+      "sourceUrl": "https://simucube.com/en-us/simucube-2-pro/",
+      "status": "active",
+      "notes": "Ecosystem recorded as 'universal' — the SQR wheel side takes standard-pattern rims — because ECOSYSTEMS has no 'simucube' value. Note that Simucube's own wireless wheels (Savu, Tahko) pair only with Simucube bases."
+    },
+    {
+      "name": "Simucube Savu Pro",
+      "brand": "Simucube",
+      "categoryId": "wheel",
+      "msrpCents": 129900,
+      "imageUrl": "https://simucube.com/app/uploads/sites/5/2025/09/SAVUPRO-1.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "shape": "gt",
+        "displayIncluded": false,
+        "psLicensed": false,
+        "xboxLicensed": false
+      },
+      "description": "Simucube's flagship GT rim: a full metal frame carrying twelve RGB-backlit buttons, four shifters and two clutch paddles, plus a telemetry LED strip. On a Simucube 3 it takes power contactlessly through the Link quick release — no batteries, no cables.",
+      "sourceUrl": "https://simucube.com/en-us/simucube-savu-pro/",
+      "status": "draft",
+      "notes": "Ecosystem left unset: the Savu Pro is a Simucube wireless wheel that only pairs with Simucube 2/3 bases via the Link hub, and ECOSYSTEMS has no 'simucube' option — 'universal' would wrongly imply it bolts onto other brands' bases. $1,299 is the Simucube 2 or Simucube 3 QR variant; $1,399 adds a Link hub. Manufacturer publishes overall dimensions (295 × 155 × 125 mm) rather than a rim diameter."
+    },
+    {
+      "name": "Simucube Savu Sport",
+      "brand": "Simucube",
+      "categoryId": "wheel",
+      "msrpCents": 98900,
+      "imageUrl": "https://simucube.com/app/uploads/sites/5/2025/09/SAVUSPORT-1.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "shape": "gt",
+        "displayIncluded": false,
+        "psLicensed": false,
+        "xboxLicensed": false
+      },
+      "description": "A high-pressure die-cast GT wheel with two shifters, dual clutch paddles, twelve RGB buttons, two thumb encoders and a pair of seven-way switches. The Savu control layout at 1.7 kg, wireless through the Simucube Link hub.",
+      "sourceUrl": "https://simucube.com/en-us/simucube-savu-sport/",
+      "status": "draft",
+      "notes": "Ecosystem left unset — Simucube wireless wheel, works only on Simucube 2/3 bases, and ECOSYSTEMS has no 'simucube' option. $989 covers both the Simucube 2 and Simucube 3 QR variants; $1,089 adds a Link hub. No rim diameter published (overall 295 × 155 × 125 mm)."
+    },
+    {
+      "name": "Simucube Tahko GT-21 Wireless Wheel",
+      "brand": "Simucube",
+      "categoryId": "wheel",
+      "msrpCents": 85900,
+      "imageUrl": "https://simucube.com/app/uploads/sites/5/2023/09/ST-TAHKOORANGE-1-FRONT.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "shape": "gt",
+        "diameterMm": 320,
+        "displayIncluded": false,
+        "psLicensed": false,
+        "xboxLicensed": false
+      },
+      "description": "A 320 mm flat GT rim in suede over an aluminium frame, with two adjustable magnetic paddles, a seven-way switch and ten industrial-grade buttons. Ships with the Simucube Quick Release wheel side and runs wireless on Simucube 2 bases.",
+      "sourceUrl": "https://simucube.com/en-us/tahko/",
+      "status": "draft",
+      "notes": "Ecosystem left unset — Simucube Wireless Wheel System, Simucube 2 bases only, and ECOSYSTEMS has no 'simucube' option. Manufacturer page states Simucube 2 compatibility; Simucube 3 fitment is covered by separate documentation and was not confirmed here."
+    },
+    {
+      "name": "Simucube ActivePedal Pro",
+      "brand": "Simucube",
+      "categoryId": "pedals",
+      "msrpCents": 184900,
+      "imageUrl": "https://simucube.com/app/uploads/sites/5/2024/10/APP-THROTTLE-BASEPLATE-LINK.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "loadCell": true
+      },
+      "description": "A servo-driven brake that generates force instead of merely resisting it — 110 kg peak, 74 mm of travel, and telemetry effects like ABS pulse, RPM and G-force delivered straight through your foot. Fifty adjustable points make the pedal curve genuinely yours.",
+      "sourceUrl": "https://simucube.com/en-us/simucube-activepedal-pro/",
+      "status": "active",
+      "notes": "Single-pedal 'ActivePedal Pro (No Link Hub)' variant at $1,849; the +Link Hub variant is $1,949. Connection recorded as 'usb' because the pedal runs over Ethernet into the Simucube Link hub, which attaches to the PC by a single USB port — it never plugs into a wheelbase. pedalCount omitted: this is one pedal and our options are only 2 or 3."
+    },
+    {
+      "name": "Simucube ActivePedal Pro + Co-Pedal",
+      "brand": "Simucube",
+      "categoryId": "pedals",
+      "msrpCents": 244800,
+      "imageUrl": "https://simucube.com/app/uploads/sites/5/2024/10/APP-THROTTLE-BASEPLATE-LINK.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "2",
+        "loadCell": true
+      },
+      "description": "The Pro active brake paired with a passive Co-Pedal set up as a throttle: force feedback where it changes lap time, mechanical adjustment where it doesn't. The Co-Pedal daisy-chains off the ActivePedal, so it's still one hub connection.",
+      "sourceUrl": "https://simucube.com/en-us/simucube-activepedal-pro/",
+      "status": "active",
+      "notes": "Maps to the manufacturer's 'ActivePedal Pro + Co-Pedal' variant at $2,448. Related bundles: +Baseplate +Link Hub $2,737, Co-Pedal + Pro + Co-Pedal + Link Hub $2,947, Pro Set of 2 $3,817. Connection recorded as 'usb' (Ethernet into the Link hub, USB into the PC — no wheelbase involved)."
+    },
+    {
+      "name": "Simucube ActivePedal Ultimate",
+      "brand": "Simucube",
+      "categoryId": "pedals",
+      "msrpCents": 249900,
+      "imageUrl": "https://simucube.com/app/uploads/sites/5/2023/05/APU-1.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "loadCell": true
+      },
+      "description": "1700 N of servo-generated pedal force with configurable travel, curves, damping and friction, and profiles that switch themselves between cars and simulators. The reference active pedal, and priced like it.",
+      "sourceUrl": "https://simucube.com/en-us/simucube-activepedal/",
+      "status": "active",
+      "notes": "$2,499 is the 'ActivePedal Ultimate' primary-set variant; an add-on unit for an existing rig is $2,059, a set of 2 is $4,334.10 and a set of 3 is $6,290.50. Connection recorded as 'usb' (Ethernet into the Simucube Link hub, which takes one PC USB port). pedalCount omitted: single pedal, our options are only 2 or 3."
+    },
+    {
+      "name": "Simucube Pedals — Co-Pedal + ActivePedal Ultimate + Co-Pedal + Baseplate",
+      "brand": "Simucube",
+      "categoryId": "pedals",
+      "msrpCents": 378600,
+      "imageUrl": "https://simucube.com/app/uploads/sites/5/2023/05/CoPedal_Bundle_03.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "3",
+        "loadCell": true,
+        "mountStyle": ["baseplate", "heel-rest"]
+      },
+      "description": "Two Co-Pedals flanking an ActivePedal Ultimate on Simucube's own baseplate — force feedback on the brake, swappable springs and arc profiles on clutch and throttle. A finished three-pedal box rather than parts to assemble.",
+      "sourceUrl": "https://simucube.com/en-us/simucube-pedals/",
+      "status": "active",
+      "notes": "Manufacturer variant 'Co-Pedal + ActivePedal Ultimate + Co-Pedal + Baseplate' at $3,786; without the baseplate it is $3,497. Connection recorded as 'usb' (Link hub over Ethernet, one PC USB port). Baseplate provides a vertically adjustable heel rest."
+    },
+    {
+      "name": "Simucube Pedals — ActivePedal Ultimate + Co-Pedal",
+      "brand": "Simucube",
+      "categoryId": "pedals",
+      "msrpCents": 299800,
+      "imageUrl": "https://simucube.com/app/uploads/sites/5/2023/05/CoPedal_Bundle_03.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "2",
+        "loadCell": true
+      },
+      "description": "An ActivePedal Ultimate brake with a single Co-Pedal throttle — the shortest route into servo-driven pedal force without committing to a full three-pedal set. Add the second Co-Pedal later when a clutch matters.",
+      "sourceUrl": "https://simucube.com/en-us/simucube-pedals/",
+      "status": "active",
+      "notes": "Manufacturer variant 'ActivePedal Ultimate + Co-Pedal' at $2,998; adding the Simucube Baseplate takes it to $3,287. The source listing priced its '2 Pedal Set' at $3,786, which is actually the 3-pedal + baseplate variant. Connection recorded as 'usb' (Link hub over Ethernet, one PC USB port)."
+    },
+    {
+      "name": "Simucube Co-Pedal",
+      "brand": "Simucube",
+      "categoryId": "pedals",
+      "msrpCents": 49900,
+      "imageUrl": "https://simucube.com/app/uploads/sites/5/2025/11/CoPedal_Product_Take3.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "loadCell": false
+      },
+      "description": "A passive companion pedal that configures as either throttle or clutch through swappable arc profiles and springs, with 30, 50 or 70 mm of travel and 0–13 mm of preload. Everything adjusts with the tools in the box.",
+      "sourceUrl": "https://simucube.com/en-us/simucube-co-pedal/",
+      "status": "draft",
+      "notes": "Required 'connection' spec left unset: the Co-Pedal connects by RJ25 to an ActivePedal Pro or Ultimate and cannot run standalone, so neither 'usb' nor 'base' describes it — it may belong in the pedal-addon category instead. Uses a Hall angle sensor, not a load cell. Manufacturer states shipping from January 2026."
+    },
+    {
+      "name": "Simucube Throttle",
+      "brand": "Simucube",
+      "categoryId": "pedals",
+      "msrpCents": null,
+      "imageUrl": null,
+      "platforms": ["pc"],
+      "specs": {
+        "loadCell": true
+      },
+      "description": "The adjustable load-cell throttle that partnered the original ActivePedal, tunable for angle, travel and preload without tools coming off the rig. Superseded in Simucube's line-up by the dual-role Co-Pedal.",
+      "sourceUrl": "https://docs.simucube.com/Simucube%20Throttle/index.html",
+      "status": "draft",
+      "notes": "Discontinued — simucube.com/en-us/simucube-throttle/ now 301-redirects to the Throttle Damper accessory, so there is no current manufacturer MSRP or og:image, and the source listing's $419 could not be confirmed. Replaced by the $499 Simucube Co-Pedal. Only Simucube's own docs site still describes the product; 'connection' left unset because it attached to an ActivePedal rather than USB or a wheelbase."
+    }
+  ]
+}

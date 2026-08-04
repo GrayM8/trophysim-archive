@@ -1,0 +1,177 @@
+{
+  "products": [
+    {
+      "name": "Freestanding Quad (4) Monitor Stand – Up to 45\" Displays for Sim Racing, Flight Simulation & Truck Simulators",
+      "brand": "Trak Racer",
+      "categoryId": "monitor-mount",
+      "msrpCents": 57900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/MS-FM-QD2_06_f0452cc7-9d47-4585-9a81-822303de7a80_1200x1200.png?v=1746416559",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxSizeInches": 45,
+        "vesa": "75mm to 400mm"
+      },
+      "description": "A floor-standing aluminium frame that carries three 45-inch screens plus an overhead fourth, decoupled from the rig so screen position never depends on cockpit geometry. Height, leg width and depth all adjust for a properly measured FOV.",
+      "sourceUrl": "https://trakracer.com/products/aluminum-quad-monitor-stand",
+      "status": "active",
+      "notes": "Trak Racer USA listing (USD). Product was formerly marketed as \"Large Freestanding Quad Monitor Stand - Up to 45\\\" Displays\"; SKU MS-FM-QD-US confirms continuity."
+    },
+    {
+      "name": "Freestanding Quad (4) Monitor Stand with Extra Leg Supports – Up to 55\" Displays for Sim Racing, Flight Simulation & Truck Simulators",
+      "brand": "Trak Racer",
+      "categoryId": "monitor-mount",
+      "msrpCents": 74900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/MS-FM-QD2-FM_06-min_1200x1200.png?v=1730338213",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxSizeInches": 55
+      },
+      "description": "The reinforced version of Trak Racer's freestanding quad stand: 80x40mm profile with added support legs, rated to 170kg across three 55-inch panels and a 45-inch overhead. Side monitors swivel up to 90 degrees for a true wrap-around field of view.",
+      "sourceUrl": "https://trakracer.com/products/large-freestanding-quad-monitor-stand-1200mm-47-25-wide-1",
+      "status": "active",
+      "notes": "Trak Racer USA listing (USD). Previously sold as \"Large Freestanding Quad Monitor Stand - 1200mm / 47.25\\\" Wide\" (product handle still carries that name). VESA range not stated on the current page, so the vesa spec is omitted."
+    },
+    {
+      "name": "FS3 V2 Wheel Stand",
+      "brand": "Trak Racer",
+      "categoryId": "cockpit",
+      "msrpCents": 22900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/FS3-03_s03-min_1200x1200.png?v=1736474426",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "stand",
+        "wheelbaseMount": ["front-mount", "top-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "A folding wheel stand stiff enough for direct drive, with three-stage height adjustment, a 30mm sliding wheel mount and a 100mm sliding pedal tray. Pre-drilled for the major brands and it collapses flat when the room has to go back to being a room.",
+      "sourceUrl": "https://trakracer.com/products/fs3-steering-wheel-stand-simulator",
+      "status": "active",
+      "notes": "Trak Racer USA listing (USD). Seed name \"FS3 Steering Wheel Stand/Simulator V2\" corresponds to the current \"FS3 V2 Wheel Stand\" (SKU FS3-03). No published wheelbase torque rating, so torqueRatingNm is omitted."
+    },
+    {
+      "name": "TR120S V2 Racing Simulator with Seat Slider Kit",
+      "brand": "Trak Racer",
+      "categoryId": "cockpit",
+      "msrpCents": 57000,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/TR120S-BLKe02-min_1200x1200.png?v=1735332033",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["front-mount", "top-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "A 120x40mm anodised T-slot chassis with side-mounted wheel uprights and Trak Racer's signature corner brackets, built to stay flat under direct drive load. Ships with seat sliders and rides on the TR One wheel-mount system, so a wheelbase upgrade doesn't mean a new front plate.",
+      "sourceUrl": "https://trakracer.com/products/tr120s-v2-racing-simulator-new",
+      "status": "active",
+      "notes": "Trak Racer USA listing (USD). Seat and monitor mount are sold separately; no published torque rating for this frame."
+    },
+    {
+      "name": "Alpine Racing TRX V2 Racing Simulator",
+      "brand": "Trak Racer",
+      "categoryId": "cockpit",
+      "msrpCents": 99900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/TRX-V2-ALP24_eHero_6f515fc4-ae08-459c-b043-199ec1250111_1200x1200.webp?v=1763514318",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "torqueRatingNm": 30,
+        "wheelbaseMount": ["front-mount", "top-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "Co-developed with Alpine F1 engineers, the TRX converts between GT and formula driving positions in minutes without tearing the rig down. An 89kg aluminium chassis rated to 30Nm of wheelbase torque, with front direct-drive mounting for the heavy bases.",
+      "sourceUrl": "https://trakracer.com/products/alpine-trx-v2",
+      "status": "active",
+      "notes": "Trak Racer USA listing (USD). Seed name \"Trak Racer Alpine Racing TRX\" maps to the current V2 (SKU TRX-ALP24-US); seat sold separately per the product page."
+    },
+    {
+      "name": "Cockpit-Mounted Single Monitor Stand (Lite) — Compact Monitor Mount for Sim Racing & Flight Sim Rigs",
+      "brand": "Trak Racer",
+      "categoryId": "monitor-mount",
+      "msrpCents": 13900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/MS-CM-SML2-5_351df759-9aac-4cc4-a071-6f31a88a032d_1200x1200.png?v=1730355367",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "integrated",
+        "maxScreens": "1",
+        "maxSizeInches": 60,
+        "vesa": "75mm–400mm"
+      },
+      "description": "A 580mm centre-mounted bracket in 40x40mm extrusion that bolts straight to a T-slot rig and carries a single display up to 60 inches. Height, depth and tilt adjust; it is deliberately not upgradeable to triples.",
+      "sourceUrl": "https://trakracer.com/products/budget-cockpit-mounted-single-monitor-stand-580mm-22-8-wide",
+      "status": "active",
+      "notes": "Trak Racer USA listing (USD). The seeded \"Small Cockpit-Mounted Single Monitor Stand - 800mm / 31.5\\\" Wide\" is no longer listed on the US, EU or AU stores; this is its successor in the same SKU line (MS-CM-SML2) and is now 580mm wide rather than 800mm — worth a human check before merging with any existing 800mm row."
+    },
+    {
+      "name": "Cockpit-Mounted Single Monitor Stand for Sim Racing & Flight Sim — Supports Displays up to 80\"",
+      "brand": "Trak Racer",
+      "categoryId": "monitor-mount",
+      "msrpCents": 22900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/MS-CM-SIN2_05-min_1_1200x1200.png?v=1764196220",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "integrated",
+        "maxScreens": "1",
+        "maxSizeInches": 80
+      },
+      "description": "Trak Racer's full-size cockpit-mounted single stand, rigid enough for an 80-inch panel or a 49-inch super ultrawide and adjustable in height, depth and angle. Bolts to TR200, TRA, TR160, TR120, TR80S, TR40S and TRK frames, and expands to triple or quad later.",
+      "sourceUrl": "https://trakracer.com/products/tr8020-single-monitor-stand-2",
+      "status": "active",
+      "notes": "Trak Racer USA listing (USD). Seeded as \"Large Cockpit-Mounted Single Monitor Stand - 1200mm / 47.25\\\" Wide\"; the EU store still carries that handle for the same MS-CM-SIN SKU line, which Trak Racer has since revised and renamed. VESA range not published on the current page."
+    },
+    {
+      "name": "Cockpit-Mounted Dual (2) Monitor Stand – Up to 80\" Display for Sim Racing, Flight Simulation & Truck Simulators",
+      "brand": "Trak Racer",
+      "categoryId": "monitor-mount",
+      "msrpCents": 37900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/MS-CM-DL2_eTR120S_1200x1200.png?v=1764196321",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "integrated",
+        "maxSizeInches": 80
+      },
+      "description": "The middle ground between one screen and three: two displays mounted directly to the cockpit for a wider field of view without triple-monitor setup work. Moves with the rig, so alignment to the seating position never drifts.",
+      "sourceUrl": "https://trakracer.com/products/copy-of-cockpit-mounted-quad-monitor-stand-up-to-45-displays",
+      "status": "active",
+      "notes": "Trak Racer USA listing (USD), SKU MS-CM-DL-US; formerly \"Large Cockpit-Mounted Dual Monitor Stand - 1200mm / 47.25\\\" Wide\". maxScreens omitted — our spec allows only \"1\" or \"3\". VESA range not published."
+    },
+    {
+      "name": "RS6 Racing Simulator",
+      "brand": "Trak Racer",
+      "categoryId": "cockpit",
+      "msrpCents": null,
+      "imageUrl": "https://trakracer.eu/cdn/shop/products/RS6.1_1_c624d378-b80a-49e4-ab28-6fee5c806e2a_1200x1200.png?v=1694779506",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "A 2-inch iron tube chassis with an unobstructed footwell and no wheel side supports, shipped with a fibreglass GT-style seat and premium sliders. Cable runs hide inside the tubing and the wheel mount adjusts for angle, slide and height.",
+      "sourceUrl": "https://trakracer.eu/products/rs6-racing-simulator",
+      "status": "draft",
+      "notes": "No USD MSRP: trakracer.com (Trak Racer USA) 301-redirects /products/rs6-racing-simulator to the TR5, and trakracer.com.au redirects to the TR5 Hybrid — the RS6 is discontinued in those regions. Only Trak Racer EU still lists it, priced in EUR (€449.10), so msrpCents is null. Image and specs are from the EU page."
+    },
+    {
+      "name": "Cockpit-Mounted Quad (4) Monitor Stand – Up to 45\" Displays for Sim Racing, Flight Simulation & Truck Simulators",
+      "brand": "Trak Racer",
+      "categoryId": "monitor-mount",
+      "msrpCents": 52900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/MS-CM-QD2_06_6e70184c-30ae-413f-b6d8-fc80dc173a29_1200x1200.png?v=1760640933",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "integrated",
+        "maxSizeInches": 45,
+        "vesa": "75x75 to 400x400"
+      },
+      "description": "Triples plus an overhead fourth screen, all bolted to 80x40mm aluminium profile that ties into the rig rather than the floor — so the panorama stays locked to the seat under heavy braking or motion. Height, bracket width, depth and per-screen angle are all adjustable.",
+      "sourceUrl": "https://trakracer.com/products/black-cockpit-mounted-monitor-stand-with-quad-monitor-mount",
+      "status": "active",
+      "notes": "Trak Racer USA listing (USD), SKU MS-CM-QD-US; the EU store still uses the old handle cockpit-mounted-quad-monitor-stand-1200mm-profile, confirming this is the seeded \"Large Cockpit-Mounted Quad Monitor Stand - 1200mm / 47.25\\\" Wide\". maxScreens omitted — our spec allows only \"1\" or \"3\"."
+    }
+  ]
+}

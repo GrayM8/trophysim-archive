@@ -1,0 +1,252 @@
+{
+  "products": [
+    {
+      "name": "TRX V2 Racing Simulator - BULL BLUE",
+      "brand": "Trak Racer",
+      "categoryId": "cockpit",
+      "msrpCents": 99900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/TRX-V2-BullBlue_eHero_1200x1200.webp?v=1759351960",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "torqueRatingNm": 30,
+        "wheelbaseMount": ["front-mount", "top-mount", "side-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "Trak Racer's 2-inch tubular flagship in Bull Blue, rated for direct-drive bases up to 30 Nm and switchable between Formula and GT positions in minutes. Sold as a frame — seat, wheel deck hardware and monitor stand are configured separately.",
+      "sourceUrl": "https://trakracer.com/products/racing-trx-bull-blue",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "TRX V2 Racing Simulator - Black",
+      "brand": "Trak Racer",
+      "categoryId": "cockpit",
+      "msrpCents": 99900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/TRXNew-Black_01-min_1200x1200.webp?v=1748998851",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "torqueRatingNm": 30,
+        "wheelbaseMount": ["front-mount", "top-mount", "side-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "The blacked-out TRX V2: a 2-inch tubular steel chassis that swallows 30 Nm of direct drive without complaint and converts between Formula and GT seating in about five minutes. Frame only — pick your own seat and peripherals.",
+      "sourceUrl": "https://trakracer.com/products/alpine-racing-trx-black-new",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "TRX V2 Racing Simulator - SUNSET ORANGE",
+      "brand": "Trak Racer",
+      "categoryId": "cockpit",
+      "msrpCents": 99900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/TRX-New-Orange-e_01-min_1200x1200.webp?v=1748999987",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "torqueRatingNm": 30,
+        "wheelbaseMount": ["front-mount", "top-mount", "side-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "Same 30 Nm-rated tubular TRX V2 chassis, finished in Sunset Orange. Wheel deck, pedal plate and seat position all adjust tool-free between Formula and GT layouts; seat sold separately.",
+      "sourceUrl": "https://trakracer.com/products/racing-trx-sunset-orange",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Carbon Fibre TRX Racing Simulator",
+      "brand": "Trak Racer",
+      "categoryId": "cockpit",
+      "msrpCents": 399900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/Image1_1200x1200.webp?v=1760680106",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "Trak Racer's TRX platform rebuilt in laid carbon fibre with a zero-flex direct-drive mounting structure and tool-free Formula/GT conversion. The halo version of the range, and priced accordingly.",
+      "sourceUrl": "https://trakracer.com/products/carbon-fibre-trx-racing-simulator",
+      "status": "draft",
+      "notes": "Required spec 'construction' unconfirmed: Trak Racer describes a 'Full Carbon Fibre Chassis', which does not map cleanly to our aluminum-profile/tube-frame options, and the page carries no frame-material or torque-rating spec table. Also listed as pre-order with stock expected November 2026."
+    },
+    {
+      "name": "BWT Alpine Formula One™ Team TRA Hybrid Racing Simulator",
+      "brand": "Trak Racer",
+      "categoryId": "cockpit",
+      "msrpCents": 139900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/TRAPDPHero_3000x2000_91f89d40-1c33-4753-8fcb-2c59e17c0990_1200x1200.webp?v=1773898509",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["front-mount", "top-mount", "side-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "An aluminium-extrusion rig built under Trak Racer's BWT Alpine F1 Team partnership, with a multi-orientation wheel mount that flips between flat and upright and a hybrid Formula/GT pedal deck on sliders. Ships with seat rails, brackets and the full accessory shelf — seat itself is a separate choice.",
+      "sourceUrl": "https://trakracer.com/products/alpine-racing-tra-hybrid-extrusion-simulator",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Porsche 91XTR Hybrid Racing Simulator",
+      "brand": "Trak Racer",
+      "categoryId": "cockpit",
+      "msrpCents": 199999,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/91XTR-White-FrontRight-Web_1200x1200.webp?v=1778550960",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "wheelbaseMount": ["front-mount", "top-mount", "side-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "Officially licensed by Porsche and built on Trak Racer's reinforced 2-inch tubular TRX platform, wrapped in ABS body fairing and full factory livery. Hybrid Formula/GT geometry with a flex-free steel pedal plate; offered in white, yellow or black.",
+      "sourceUrl": "https://trakracer.com/products/porsche-91xtr-hybrid-racing-simulator",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Hot Wheels HW5 Racing Simulator Cockpit",
+      "brand": "Trak Racer",
+      "categoryId": "cockpit",
+      "msrpCents": 69900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/HW5OrangeAccessories_1200x1200.png?v=1776652652",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "A licensed Hot Wheels take on Trak Racer's tubular carbon-steel cockpit, shipping complete with a faux leather and micro-suede seat plus a shifter/handbrake mount. Wheel deck, pedal plate and shifter angle all adjust without tools.",
+      "sourceUrl": "https://trakracer.com/products/hot-wheels-hw5-racing-simulator-cockpit",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "TRK Truck Driving Simulator",
+      "brand": "Trak Racer",
+      "categoryId": "cockpit",
+      "msrpCents": 99800,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/TR80_TruckSeat_BackRight_2_208173da-6842-4fe0-b418-c13190127441_1200x1200.webp?v=1782173437",
+      "platforms": ["pc"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["front-mount", "top-mount", "side-mount"],
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "Purpose-built for Euro/American Truck Simulator and farm sims: 80×40 mm anodised T-slot extrusion paired with the TS1 truck seat and its integrated suspension for a genuine high-cab driving position. Motion-ready, with the TR One Pro wheel system and pre-drilled pedal mounting.",
+      "sourceUrl": "https://trakracer.com/products/trk-truck-driving-simulator",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "BWT Alpine Formula One™ Team A525 REPLICA Sim Racing Steering Wheel",
+      "brand": "Trak Racer",
+      "categoryId": "wheel",
+      "msrpCents": 199900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/ALP-REP1_04_1200x1200.webp?v=1760495900",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "formula",
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "A 1:1 replica of the BWT Alpine A525 wheel co-engineered with the F1 team: carbon fibre enclosure, eight paddles, dual Hall-sensor clutches with five modes, and a 4.3-inch touch display flanked by 21 RGB LEDs. Wired USB with Trak Racer Device Manager and SimHub support, and mounting for Simucube, Fanatec, Moza, Simagic, Asetek and VRS bases.",
+      "sourceUrl": "https://trakracer.com/products/bwt-alpine-formula-onetm-team-a525-replica-steering-wheel",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "HCF Hybrid Formula Pro Racing Bucket Seat - Full Dry Carbon Fiber",
+      "brand": "Trak Racer",
+      "categoryId": "seat",
+      "msrpCents": 89900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/TRX-SCF_HCF_Hero_1200x1200.webp?v=1776327195",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "hybrid",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "A genuine dry carbon fibre shell with an aggressive single-seater recline that still works in a GT position, sized for a 28–48 inch waist. Removable Velcro cushions, a repositionable headrest and integrated harness slots; brackets are an optional add.",
+      "sourceUrl": "https://trakracer.com/products/carbon-fibre-hybrid-bucket-seat",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "TRS TR Series GT Pro Racing Bucket Seat - Full Dry Carbon Fiber",
+      "brand": "Trak Racer",
+      "categoryId": "seat",
+      "msrpCents": 89900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/SA-16_Hero_0_1200x1200.webp?v=1776135406",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "Motorsport-grade dry carbon fibre in a fixed-back GT shell, with deep bolsters, fire-retardant trim and a 200 kg capacity. Standard M8 side mounting at 29.5 mm spacing and slots for 4-, 5- or 6-point harnesses.",
+      "sourceUrl": "https://trakracer.com/products/carbon-fibre-tr-series-bucket-seat",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "RS GT Rally-Pro Racing Bucket Seat - Carbon Fiber Finish",
+      "brand": "Trak Racer",
+      "categoryId": "seat",
+      "msrpCents": 54900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/SA-14_Hero_0_1200x1200.webp?v=1776134702",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "A rigid fibreglass rally shell in a hydro-dipped carbon fibre finish, sitting the driver upright for visibility with deep bolsters for quick direction changes. Fits waists to roughly 46 inches, rated to 160 kg, harness-ready.",
+      "sourceUrl": "https://trakracer.com/products/rally-style-fixed-carbon-fiber-seat",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "GT Pro Racing Bucket Seat - Carbon Fiber Finish",
+      "brand": "Trak Racer",
+      "categoryId": "seat",
+      "msrpCents": 54900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/SA-15_Hero_0_1200x1200.webp?v=1776135045",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "A lightweight fibreglass GT bucket with a carbon-texture hydro-dip finish, deep side bolsters and high-density foam for long stints. M8 side mounting at 29.5 mm spacing; sliders sold separately.",
+      "sourceUrl": "https://trakracer.com/products/gt-style-fixed-carbon-fibre-texture-hydro-dipped-seat",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "HSX Hybrid Formula Pro Racing Bucket Seat - BWT Alpine Formula One™ Team Edition",
+      "brand": "Trak Racer",
+      "categoryId": "seat",
+      "msrpCents": 44900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/SA-HSX_Alpine_Tilted_Hero_21_1_1200x1200.webp?v=1777863999",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "hybrid",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "Developed with Alpine F1 engineers, this ultra-rigid fibreglass shell holds both a Formula and a GT seating position and wears official BWT Alpine blue-and-black cushions. Recommended for a 28–44 inch waist; side-mount brackets optional.",
+      "sourceUrl": "https://trakracer.com/products/hsx-hybrid-formula-pro-racing-seat-bwt-alpine-formula-one-team-edition",
+      "status": "active",
+      "notes": null
+    }
+  ]
+}

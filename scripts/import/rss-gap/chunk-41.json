@@ -1,0 +1,186 @@
+{
+  "products": [
+    {
+      "name": "HS80 RGB WIRELESS Premium Gaming Headset with Spatial Audio — Carbon",
+      "brand": "Corsair",
+      "categoryId": "accessory",
+      "msrpCents": 15999,
+      "imageUrl": "https://assets.corsair.com/image/upload/c_pad,q_85,h_1100,w_1100,f_auto/products/Gaming-Headsets/CA-9011235-NA/Gallery/HS80_RGB_WIRELESS_BLACK_01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "accessoryType": "other",
+        "connection": "usb"
+      },
+      "description": "Slipstream wireless headset on 50mm drivers with a flip-to-mute broadcast mic, tuned to stay comfortable across a full stint. Runs on PC and PlayStation off the bundled USB receiver, or wired over USB.",
+      "sourceUrl": "https://www.corsair.com/us/en/p/gaming-headsets/ca-9011235-na/hs80-rgb-wireless-premium-gaming-headset-with-spatial-audio-carbon-ca-9011235-na",
+      "status": "active",
+      "notes": "MSRP is Corsair's struck-through list price ($159.99); the page is currently discounted to $89.99. Corsair lists PC/Mac/PS4/PS5 only — no Xbox support."
+    },
+    {
+      "name": "Dell 32 Curved Gaming Monitor - S3222DGM",
+      "brand": "Dell",
+      "categoryId": "display",
+      "msrpCents": 32999,
+      "imageUrl": "https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/peripherals/monitors/s-series/s3222dgm/pdp/monitors-dell-gaming-32-s3222dgm-pdp-design-gallery504x350.jpg?fmt=jpg&wid=504&hei=350",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "single-monitor",
+        "sizeInches": 31.5,
+        "resolution": "2560×1440",
+        "refreshHz": 165
+      },
+      "description": "A 31.5-inch VA panel curved at 1800R, running 1440p at 165 Hz with FreeSync Premium and 99% sRGB coverage. The sane single-screen answer when a triple array is more rig than the room allows.",
+      "sourceUrl": "https://www.dell.com/en-us/shop/dell-32-curved-gaming-monitor-s3222dgm/apd/210-azzr/monitors-monitor-accessories",
+      "status": "active",
+      "notes": "Dell's page currently shows the SKU as out of stock; price is Dell's listed $329.99. og:image is a 504×350 render — swap for a larger asset if the card looks soft."
+    },
+    {
+      "name": "CSW Panels - Standard Type",
+      "brand": "Derek Speare Designs",
+      "categoryId": "button-box",
+      "msrpCents": 16500,
+      "imageUrl": "https://derekspearedesigns.com/uploads/3/5/2/8/35282814/5349907.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "hasDisplay": false
+      },
+      "description": "Machined side panels that bolt onto a Fanatec ClubSport base and put toggles, buttons and two-way encoders within thumb reach of the rim. Each side is an independent USB controller — order left, right or both, in three face layouts.",
+      "sourceUrl": "http://derekspearedesigns.com/csw-panels---standard.html",
+      "status": "active",
+      "notes": "Input count varies by face style (A/B/C), so the `inputs` spec is left unset. Fits ClubSport V1/V2/V2.5 and Forza Elite bases — not CSL Elite. Price is $165 per single panel."
+    },
+    {
+      "name": "Facecam 4K",
+      "brand": "Elgato",
+      "categoryId": "accessory",
+      "msrpCents": 19999,
+      "imageUrl": "https://images.ctfassets.net/h50kqpe25yx1/23VWaoowVpxy8TtIDGC1zR/dd18168f86415304a7673a2ba265e5ad/Facecam_4K_Open_Graph.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "accessoryType": "other",
+        "connection": "usb"
+      },
+      "description": "Ultra HD capture at 60 fps with uncompressed output, HDR, and manual exposure and white balance held in Camera Hub. Threaded for 49mm lens filters — overkill for a video call, correct for a race broadcast.",
+      "sourceUrl": "https://www.elgato.com/us/en/p/facecam-4k",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Facecam MK.2",
+      "brand": "Elgato",
+      "categoryId": "accessory",
+      "msrpCents": 13999,
+      "imageUrl": "https://images.ctfassets.net/h50kqpe25yx1/1kVWitZu78LIOZLKNqVZwu/e945a20ac7946a195a3224647c24f325/Facecam-Social-Graph.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "accessoryType": "other",
+        "connection": "usb"
+      },
+      "description": "1080p60 through a Sony sensor with HDR, better low-light behaviour than the original, and a physical privacy shutter. Fixed-focus optics mean it never hunts mid-session.",
+      "sourceUrl": "https://www.elgato.com/us/en/p/facecam-mk2",
+      "status": "active",
+      "notes": "Elgato now labels this page simply \"Facecam\"; SKU 10WAC9901 and the /facecam-mk2 URL confirm it is the MK.2. Elgato also sells an older Facecam (SKU 10WAA9901) at $129.99 under the same display name."
+    },
+    {
+      "name": "Facecam Pro",
+      "brand": "Elgato",
+      "categoryId": "accessory",
+      "msrpCents": 29999,
+      "imageUrl": "https://images.ctfassets.net/h50kqpe25yx1/6c9X3K1j89Jfs4ifY5g5IS/4e92d99af2eead834e07bce77e820a1d/facecam-pro.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "accessoryType": "other",
+        "connection": "usb"
+      },
+      "description": "Elgato's flagship webcam: 4K at 60 fps with uncompressed output and full manual camera control in Camera Hub. Built for streamers who grade their own picture rather than accept the driver's.",
+      "sourceUrl": "https://www.elgato.com/us/en/p/facecam-pro",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Stream Deck MK.2",
+      "brand": "Elgato",
+      "categoryId": "accessory",
+      "msrpCents": 14999,
+      "imageUrl": "https://images.ctfassets.net/h50kqpe25yx1/7Cwo01eNtXbhr1fsum2248/28c5f862966fa0c48353d3a80ff33c99/Stream-Deck-Social-Graph.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "accessoryType": "other",
+        "connection": "usb"
+      },
+      "description": "Fifteen LCD keys mapped to whatever a race night needs — replay clips, overlay states, comms, lighting, pit tools. USB-C, swappable faceplate, and profiles that follow the app in focus.",
+      "sourceUrl": "https://www.elgato.com/us/en/p/stream-deck-mk2-black",
+      "status": "active",
+      "notes": "Elgato's store now titles the page simply \"Stream Deck\"; SKU 10GBA9901 and the /stream-deck-mk2-black URL confirm the MK.2 hardware."
+    },
+    {
+      "name": "EXTREME SIMRACING CHASSIS 4.0",
+      "brand": "Extreme Simracing",
+      "categoryId": "cockpit",
+      "msrpCents": 79900,
+      "imageUrl": "https://extremesimracing.com/cdn/shop/files/EXTREME-SIMRACING-CHASSIS-4-0-Extreme-Simracing-34690985820418_1200x1200.png?v=1773733056",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "torqueRatingNm": 32,
+        "wheelbaseMount": ["front-mount", "side-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "Aluminium-profile chassis stiffened with reinforced steel plates, rated by Extreme Simracing for direct drive beyond 32 Nm and load-cell braking past 200 kg. The wheel deck mounts frontal or horizontal, and the integrated metal floor keeps the whole thing planted.",
+      "sourceUrl": "https://extremesimracing.com/products/extreme-simracing-chassis-4-0",
+      "status": "active",
+      "notes": "MSRP is the manufacturer's list price ($799); the store currently sells at $699. Base configuration is seat-less — seat options (Retractable, P1, XL, XT Premium, GTX) are paid upgrades. Black variants show as out of stock."
+    },
+    {
+      "name": "SPRINT Folding Cockpit",
+      "brand": "GT Omega",
+      "categoryId": "cockpit",
+      "msrpCents": 41463,
+      "imageUrl": "https://www.gtomega.com/cdn/shop/files/Cockpit_Sprint_sc-1a.webp?v=1784876475",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "A complete seat-and-frame rig that folds flat when the room has to go back to being a room. Quick-release wheel deck, folding pedal tray, and a shifter or handbrake mount included in the box.",
+      "sourceUrl": "https://www.gtomega.com/products/sprint-folding-cockpit",
+      "status": "draft",
+      "notes": "Required spec `construction` unconfirmed — GT Omega's page states no frame material and the spec table lists dimensions only (unlike the ART, tagged Steel Frame, and HYBRID, tagged Aluminium Profile). Price is GT Omega's USD list ($414.63, geo-converted from GBP so it drifts); currently on sale at $373.17."
+    },
+    {
+      "name": "HYBRID Cockpit",
+      "brand": "GT Omega",
+      "categoryId": "cockpit",
+      "msrpCents": 125345,
+      "imageUrl": "https://www.gtomega.com/cdn/shop/files/Cockpit_Hybrid_F_hc-1_8e69d572-e7d5-4387-878a-0e45e24876fa.webp?v=1784878751",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "monitorMountIncluded": false
+      },
+      "description": "40×80mm anodised aluminium profile braced by carbon-steel sandwich plates, shipping with GT Omega's PRIME pedal tray and seat adjustment system as standard. Pick formula or hybrid pedal geometry at checkout and set the driving position from there.",
+      "sourceUrl": "https://www.gtomega.com/products/hybrid-cockpit",
+      "status": "active",
+      "notes": "`seatIncluded` left unset — GT Omega neither confirms nor denies a seat in the listing, though it upsells the RS12 seat alongside it. Price is the USD list ($1,253.45, geo-converted from GBP); Formula variant currently on sale at $1,128.11, Hybrid variant at $1,152.56."
+    },
+    {
+      "name": "ART Cockpit",
+      "brand": "GT Omega",
+      "categoryId": "cockpit",
+      "msrpCents": 28268,
+      "imageUrl": "https://www.gtomega.com/cdn/shop/files/art-elec.png?v=1784809585",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "Powder-coated heavy-duty steel frame with adjustment at the wheel deck, pedal plate angle, shifter mount and seat position — 200 kg capacity across a 152–193cm driver range. Two bolts split it in half for storage, and GT Omega's ART accessory line bolts straight on.",
+      "sourceUrl": "https://www.gtomega.com/products/art-racing-cockpit",
+      "status": "active",
+      "notes": "Frame-only; GT Omega sells the seat separately (or as the Cockpit Starter Bundle with the RS12). Price is the USD list ($282.68, geo-converted from GBP); currently on sale at $254.41."
+    }
+  ]
+}

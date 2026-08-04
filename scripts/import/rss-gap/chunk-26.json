@@ -1,0 +1,152 @@
+{
+  "products": [
+    {
+      "name": "DDS39 TorqueSync™ Direct-Drive Wheelbase",
+      "brand": "Sim-Lab",
+      "categoryId": "wheelbase",
+      "msrpCents": 199900,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/8657/0464/files/DDS1.png?v=1785498692",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 39,
+        "ecosystem": "universal",
+        "qrType": "Xero-Play Quick Release V2 (70mm x M5 wheel interface)",
+        "mountPattern": ["front-mount", "top-mount", "side-mount"],
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "Sim-Lab's flagship direct drive: 39 Nm from an industrial AC brushless servo on a 350 VDC bus, with a 2,500 W supply built into the housing so there is no external brick. TorqueSync signal translation runs past 100,000 updates per second, and USB 2.0 passthrough carries any 70 mm wheel's data straight to the PC.",
+      "sourceUrl": "https://sim-lab.us/products/dds-torquesync",
+      "status": "active",
+      "notes": "Sold as the DDS39 variant of the 'DDS TorqueSync™ Founders Edition' listing; currently pre-order on the official US store. Wheel side is an open 70mm x M5 bolt pattern, hence ecosystem 'universal'. No console licensing mentioned, so psReady/xboxReady set false."
+    },
+    {
+      "name": "DDS26 TorqueSync™ Direct-Drive Wheelbase",
+      "brand": "Sim-Lab",
+      "categoryId": "wheelbase",
+      "msrpCents": 149900,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/8657/0464/files/DDS1.png?v=1785498692",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 26,
+        "ecosystem": "universal",
+        "qrType": "Xero-Play Quick Release V2 (70mm x M5 wheel interface)",
+        "mountPattern": ["front-mount", "top-mount", "side-mount"],
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "The 26 Nm DDS shares the DDS39's 350 VDC servo architecture, 24-bit encoder and integrated power supply — rated 1,500 W here — in a shorter 380 mm housing. Enough authority for GT and open-wheel work without the desk-clearing footprint of the larger base.",
+      "sourceUrl": "https://sim-lab.us/products/dds-torquesync",
+      "status": "active",
+      "notes": "Sold as the DDS26 variant of the 'DDS TorqueSync™ Founders Edition' listing; currently pre-order on the official US store. Wheel side is an open 70mm x M5 bolt pattern, hence ecosystem 'universal'."
+    },
+    {
+      "name": "P1X Ultimate Simracing cockpit",
+      "brand": "Sim-Lab",
+      "categoryId": "cockpit",
+      "msrpCents": 99900,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/8657/0464/files/PX1_Ultimate_FrontMount_Sim-LabBlue_VarioSingle.jpg?v=1763040390",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["front-mount", "top-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "Sim-Lab's flagship chassis, rebuilt on proprietary quad-slotted profiles with the straight uprights the community kept asking for — four slots per side means accessories go anywhere. Choose front-mount, wheeldeck, or Fanatec DD wheel mounting; seat, brackets and monitor mount are configured on top.",
+      "sourceUrl": "https://sim-lab.us/products/p1x-ultimate-simracing-cockpit",
+      "status": "active",
+      "notes": "MSRP is the base configuration (front mount / no monitor mount / no seat), matching the page's og:price. Seat brackets and slider are not included. All variants currently show sold out on the US store."
+    },
+    {
+      "name": "GT1 Pro Simracing Cockpit",
+      "brand": "Sim-Lab",
+      "categoryId": "cockpit",
+      "msrpCents": 64900,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/8657/0464/files/GT1_Pro_Sim-LabBlue_VarioSingle_0302e4d8-a467-4f63-b370-aa2dbe2a029c.jpg?v=1763040644",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["front-mount", "top-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "A single-piece aluminum wheel deck and bracket-free profile joints make the GT1 Pro stiff enough for the strongest direct drive bases while cutting assembly to pre-drilled bolt-up work. Side rails take a shifter and handbrake without extra hardware, and front-mount brackets ship in the box.",
+      "sourceUrl": "https://sim-lab.us/products/gt1-pro-simracing-cockpit",
+      "status": "active",
+      "notes": "MSRP is the base configuration (no monitor mount / no seat / no seat mounting), matching the page's og:price. All variants currently show sold out on the US store."
+    },
+    {
+      "name": "Pedal Set XP1 Loadcell (Throttle + Brake)",
+      "brand": "Sim-Lab",
+      "categoryId": "pedals",
+      "msrpCents": 49900,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/8657/0464/files/xp1_2_ebee5fb1-a0cf-42db-b3f9-f66f32b619b2.jpg?v=1766601854",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "universal",
+        "pedalCount": "2",
+        "loadCell": true
+      },
+      "description": "A 200 kg in-line load cell read at 16-bit resolution translates to roughly 100 kg of brake pressure, with swappable elastomers and an adjustable preload spring to move the feel from street-soft to formula-firm. Full aluminum construction, hall-sensor throttle, and per-axis tuning in RaceDirector.",
+      "sourceUrl": "https://sim-lab.us/products/pedal-set-xp1-loadcell-sim-racing",
+      "status": "active",
+      "notes": "msrpCents is the manufacturer's regular list price ($499); the US store is currently running a $399 promotional price. Variant sold out at time of research."
+    },
+    {
+      "name": "Pedal Set XP1 Loadcell (Throttle + Brake + Clutch)",
+      "brand": "Sim-Lab",
+      "categoryId": "pedals",
+      "msrpCents": 59900,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/8657/0464/files/xp1_2_ebee5fb1-a0cf-42db-b3f9-f66f32b619b2.jpg?v=1766601854",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "universal",
+        "pedalCount": "3",
+        "loadCell": true
+      },
+      "description": "The full XP1 set: 200 kg load-cell brake, hall-sensor throttle with swappable tension springs, and a clutch with adjustable bite point. Every pedal adjusts for face height, angle and maximum travel, and the set bolts to effectively any pedal deck.",
+      "sourceUrl": "https://sim-lab.us/products/pedal-set-xp1-loadcell-sim-racing",
+      "status": "active",
+      "notes": "msrpCents is the manufacturer's regular list price ($599); the US store is currently running a $549 promotional price. A Black Edition of the same 3-pedal set lists at $649. Variant sold out at time of research."
+    },
+    {
+      "name": "Freestanding Vario™ monitor mount",
+      "brand": "Sim-Lab",
+      "categoryId": "monitor-mount",
+      "msrpCents": 25901,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/8657/0464/files/TriplestandVARIO2_5fc4c950-909c-4842-a258-fa32afe0edec.jpg?v=1752590761",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxScreens": "1",
+        "vesa": "75x75 or 100x100; 200x200 / 200x300 via optional VESA plate"
+      },
+      "description": "Heavy-cast freestanding stand built around Sim-Lab's Vario-Vesa adjusters, whose micrometre-level screws square each panel's position, tilt and angle into one distortion-free view. Fused pivot arms take the sag out of the arm, and a single unit upgrades to triple later.",
+      "sourceUrl": "https://sim-lab.us/products/vario-triple-monitor-mount-sim-racing",
+      "status": "active",
+      "notes": "Priced as the 'Freestanding Vario™ Single' configuration ($259.01, the page's displayed price and the one matching the source row). The Triple configuration is $429 and supports three screens up to 43\" 16:9; a single-to-triple upgrade kit is $159. Single takes any screen size, so maxSizeInches is omitted."
+    },
+    {
+      "name": "Sim racing bucket seats",
+      "brand": "Sim-Lab",
+      "categoryId": "seat",
+      "msrpCents": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/8657/0464/files/SPEED1BlackWS-1_1_2b3622b9-037f-4b05-8acd-6f3230e8c95e.jpg?v=1762810869",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "Sim-Lab's seat program collects FIA-style buckets — Sparco Circuit II, Sparco Grid Q, and the wide-body Speed 1 XXL — sized to drop into a P1X or GT1 chassis on the side-mount bracket set.",
+      "sourceUrl": "https://sim-lab.us/products/speed-1-xxl",
+      "status": "draft",
+      "notes": "No single MSRP: this is a seat-picker listing whose options range $499 (Speed 1 XXL) to $599 (Sparco Circuit II), and the page's displayed price is $0.00 because every actual seat option is sold out and only 'Without seat' is purchasable. The seats are third-party Sparco/Speed 1 shells resold by Sim-Lab, so brand attribution should be reviewed before publishing."
+    }
+  ]
+}

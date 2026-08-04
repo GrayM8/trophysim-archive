@@ -1,0 +1,106 @@
+{
+  "products": [
+    {
+      "name": "Playseat® TV Stand - Triple",
+      "brand": "Playseat",
+      "categoryId": "monitor-mount",
+      "msrpCents": 27900,
+      "imageUrl": "https://www.playseat.com/cdn/shop/files/playseat-tv-stand-triple-package.png?v=1764746742&width=1200",
+      "platforms": ["pc"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxScreens": "3",
+        "maxSizeInches": 43
+      },
+      "description": "Freestanding triple stand that puts peripheral vision back in the cockpit without bolting anything to the rig. Takes three panels up to 43 inches — 40 inches if they're curved — with height and angle adjustment on each wing.",
+      "sourceUrl": "https://www.playseat.com/en-us/products/playseat-tv-stand-triple",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Playseat® TV Stand - PRO",
+      "brand": "Playseat",
+      "categoryId": "monitor-mount",
+      "msrpCents": 19900,
+      "imageUrl": "https://www.playseat.com/cdn/shop/files/playseat-tv-stand-procopy.png?v=1751528455&width=1200",
+      "platforms": ["pc"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxScreens": "1",
+        "maxSizeInches": 65
+      },
+      "description": "Playseat's single-screen floor stand, sized for anything from a 15-inch monitor to a 65-inch TV (48 inches curved). Height and tilt adjust independently so the display lines up with your seating position rather than the other way round.",
+      "sourceUrl": "https://www.playseat.com/en-us/products/playseat-tv-stand-pro",
+      "status": "active",
+      "notes": "MSRP confirmed at $199 on playseat.com/en-us (MPN R.AC.00088); the competitor listing showed $299.99. Playseat publishes no VESA range for this model."
+    },
+    {
+      "name": "Playseat® TV Stand XL - Single",
+      "brand": "Playseat",
+      "categoryId": "monitor-mount",
+      "msrpCents": 29900,
+      "imageUrl": "https://www.playseat.com/cdn/shop/files/playseat-tv-stand-xl-single-04.png?v=1749724339&width=1200",
+      "platforms": ["pc"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxScreens": "1",
+        "vesa": "50×50, 75×75, 100×100"
+      },
+      "description": "The heavier single-screen stand in Playseat's line, on an 89 cm leg spread with an integrated shelf for a PC or console. Height-adjustable, VESA 50/75/100 out of the box and adapter-plate friendly for larger patterns.",
+      "sourceUrl": "https://www.playseat.com/en-us/products/playseat-tv-stand-xl-single",
+      "status": "active",
+      "notes": "Playseat does not publish a maximum screen size for this model, so maxSizeInches is omitted."
+    },
+    {
+      "name": "Playseat® TV Stand XL - Multi",
+      "brand": "Playseat",
+      "categoryId": "monitor-mount",
+      "msrpCents": 49900,
+      "imageUrl": "https://www.playseat.com/cdn/shop/files/playseat-tv-stand-xl-triple-01.png?v=1749711094&width=1200",
+      "platforms": ["pc"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxSizeInches": 32,
+        "vesa": "50×50, 75×75, 100×100"
+      },
+      "description": "A 48 kg steel array that carries up to four panels — three across plus a data screen — for drivers who want telemetry in view without giving up the wrap-around. Caps out at 32-inch displays on VESA 50/75/100.",
+      "sourceUrl": "https://www.playseat.com/en-us/products/playseat-tv-stand-xl-multi",
+      "status": "active",
+      "notes": "Playseat rates this stand for up to four screens; our maxScreens spec only offers \"1\" or \"3\", so the field is left unset rather than recorded incorrectly."
+    },
+    {
+      "name": "Playseat® Formula Intelligence Black",
+      "brand": "Playseat",
+      "categoryId": "cockpit",
+      "msrpCents": 249900,
+      "imageUrl": "https://www.playseat.com/cdn/shop/files/IntelligenceBlack-1.png?v=1778138341&width=1200",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "seatIncluded": true,
+        "monitorMountIncluded": true
+      },
+      "description": "Playseat's single-seater flagship, developed alongside F1 teams and built on an aluminum and flow-formed steel frame with pre-drilled plates for direct-drive bases. Ships with the racing PU leather seat and an integrated monitor mount (VESA up to 200×100).",
+      "sourceUrl": "https://www.playseat.com/en-us/products/playseat-formula-intelligence-black",
+      "status": "active",
+      "notes": "MSRP confirmed at $2,499 on playseat.com/en-us (MPN PFI.00234); the competitor listing showed $2,384.90. Playseat publishes no torque rating or wheelbase mounting pattern, so those specs are omitted."
+    },
+    {
+      "name": "Playseat® Challenge X - Logitech G Edition",
+      "brand": "Playseat",
+      "categoryId": "cockpit",
+      "msrpCents": 29900,
+      "imageUrl": "https://www.playseat.com/cdn/shop/files/ChallengeX-1.png?v=1778136625&width=1200",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "The folding Challenge frame rebuilt with Logitech G, adding six reclining positions and a rigid gearshift mount to the 11.6 kg package. Sets up and stores in seconds, works with any wheel and pedal set, and fits drivers from 120 to 220 cm.",
+      "sourceUrl": "https://www.playseat.com/en-us/products/playseat-challenge-x",
+      "status": "active",
+      "notes": "MSRP confirmed at $299 on playseat.com/en-us (MPN G.00248); the competitor listing showed $249. Playseat publishes no torque rating or wheelbase mounting pattern, so those specs are omitted. Possible duplicate of the \"Logitech Playseat® Challenge X\" entry in the logitech chunk — same SKU, sold under both brands."
+    }
+  ]
+}

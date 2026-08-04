@@ -1,0 +1,162 @@
+{
+  "products": [
+    {
+      "name": "VIVE Focus Vision",
+      "brand": "HTC",
+      "categoryId": "vr",
+      "msrpCents": 99900,
+      "imageUrl": "https://www.vive.com/media/filer_public/fed-assets/vive-focus-vision/images/vive-focus-vision-vr-headset-social-share-1200.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "resolutionPerEye": "2448x2448",
+        "refreshHz": 120,
+        "fovDegrees": 120,
+        "tracking": "inside-out",
+        "connection": "displayport"
+      },
+      "description": "A standalone 5K headset that switches into a wired DisplayPort mode at 120 Hz when you want the PC doing the work. Eye tracking and inside-out cameras mean no base stations cluttering the rig.",
+      "sourceUrl": "https://www.vive.com/us/product/vive-focus-vision/specs/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "HyperX Cloud Alpha",
+      "brand": "HyperX",
+      "categoryId": "accessory",
+      "msrpCents": 9999,
+      "imageUrl": "https://hyperx.com/cdn/shop/files/hyperx_cloud_alpha_blackred_1_main.jpg?v=1763563198",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "accessoryType": "other"
+      },
+      "description": "Wired dual-chamber headset on an aluminum frame, built for endurance stints with no battery to manage. The 3.5 mm plug moves it between a PC rig and a console wheel without adapters.",
+      "sourceUrl": "https://hyperx.com/products/hyperx-cloud-alpha",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "HyperX QuadCast 2 S",
+      "brand": "HyperX",
+      "categoryId": "accessory",
+      "msrpCents": 19999,
+      "imageUrl": "https://hyperx.com/cdn/shop/files/hyperx_quadcast_2_s_9a273aa_main_1.jpg?v=1784821570",
+      "platforms": ["pc"],
+      "specs": {
+        "accessoryType": "other",
+        "connection": "usb"
+      },
+      "description": "A 32-bit/192 kHz USB condenser with four selectable polar patterns and a single knob for gain and monitor mix. Overkill for team comms, exactly right if you also stream or commentate.",
+      "sourceUrl": "https://hyperx.com/products/hyperx-quadcast-2-s-usb-microphone",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "HyperX QuadCast",
+      "brand": "HyperX",
+      "categoryId": "accessory",
+      "msrpCents": 13999,
+      "imageUrl": "https://hyperx.com/cdn/shop/files/hyperx_quadcast_01_main_9ef081ae-4cc5-402b-93f8-d442e34edc6d.jpg?v=1763563139",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "accessoryType": "other",
+        "connection": "usb"
+      },
+      "description": "USB condenser with the shock mount, pop filter and tap-to-mute sensor already built in — plug it in and league comms sound broadcast-clean. Four polar patterns cover everything from solo racing to a two-seat rig.",
+      "sourceUrl": "https://hyperx.com/products/hyperx-quadcast-usb-microphone",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "IMS AMV-30 V2",
+      "brand": "Immersim",
+      "categoryId": "wheel",
+      "msrpCents": 99900,
+      "imageUrl": null,
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "gt"
+      },
+      "description": "Molded carbon and CNC aluminum GT3 rim patterned on Aston Martin's endurance car, with 43 inputs inside arm's reach. Bolts to any 50.8/70 mm direct-drive base or quick release.",
+      "sourceUrl": "https://immersim-tw.com/product/ims-amv-30/",
+      "status": "draft",
+      "notes": "Immersim's site is down — immersim-tw.com returns HTTP 500 (WordPress plugin fatal error) with an expired TLS certificate, and there is no Wayback snapshot of this product page. Price ($999), the 50.8/70 mm bolt pattern and PC-only support come from the search engine's index of the manufacturer page, not a live fetch. No manufacturer image or og:image available; diameter and display specs unconfirmed. Re-verify everything when the site is back up."
+    },
+    {
+      "name": "Insta360 Link 2C",
+      "brand": "Insta360",
+      "categoryId": "accessory",
+      "msrpCents": 14999,
+      "imageUrl": "https://res.insta360.com/dynamic/store/65fde9d41f84929c02526411c4c9fb5e/2300_5592ad3f-54f0-4ebe-b426-639f03e93c7f.png",
+      "platforms": ["pc"],
+      "specs": {
+        "accessoryType": "other",
+        "connection": "usb"
+      },
+      "description": "4K AI webcam with subject tracking and gesture control — a driver cam for streams and coaching reviews without a capture card in the chain. The magnetic mount clamps to a monitor or a rig upright.",
+      "sourceUrl": "https://store.insta360.com/product/link-2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "XGT Pro",
+      "brand": "Leoxz",
+      "categoryId": "wheel",
+      "msrpCents": 46100,
+      "imageUrl": "https://img.staticdj.com/e27249c076879923028811a514962aa4.png",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "gt",
+        "diameterMm": 295,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "295 mm GT rim in 3K carbon with a 0.96-inch SimHub dashboard, 14 RGB buttons and magnetic Hall-effect paddles. The 70 mm bolt pattern takes optional powered quick releases for Fanatec, Simagic and Moza bases.",
+      "sourceUrl": "https://www.leoxz.com/products/xgt-pro",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "XGT Ultimate",
+      "brand": "Leoxz",
+      "categoryId": "wheel",
+      "msrpCents": 57600,
+      "imageUrl": "https://img.staticdj.com/9daa81967ee8d06449798e61ebca722c.png",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "gt",
+        "diameterMm": 295,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "Leoxz's flagship 295 mm GT rim, carrying a 4.3-inch SimHub dashboard, 40 configurable RGB LEDs and an optional 2.4 GHz wireless kit. Universal 70 mm mounting, with powered QR options for Fanatec, Simagic, Moza, Simucube and Asetek bases.",
+      "sourceUrl": "https://www.leoxz.com/products/xgt-ultimate",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "XF1 Ultimate",
+      "brand": "Leoxz",
+      "categoryId": "wheel",
+      "msrpCents": 57600,
+      "imageUrl": "https://img.staticdj.com/27be3b846bd4511c71c8b1732b4c90a4.png",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "formula",
+        "diameterMm": 295,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "Formula-pattern rim in 3K carbon with a 4.3-inch SimHub dashboard, magnetic shifter paddles and optional clutch and option paddles. Universal 70 mm mounting; low-latency 2.4 GHz wireless is available as a separate kit.",
+      "sourceUrl": "https://www.leoxz.com/products/xf1-ultimate",
+      "status": "draft",
+      "notes": "Source list called this 'XF1 Pro-3K' at $576, but Leoxz sells no XF1 Pro — leoxz.com/products/xf1-pro is a 404 and the current wheels collection is XGT Ultimate, XGT Pro, XF1 Ultimate, XGT Metal Kit and QR2. Mapped to XF1 Ultimate because the price ($576.00) and the 3K carbon front panel match exactly. Every field here is taken from the live XF1 Ultimate page; confirm the mapping before publishing."
+    }
+  ]
+}

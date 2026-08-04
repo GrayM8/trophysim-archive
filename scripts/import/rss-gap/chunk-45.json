@@ -1,0 +1,186 @@
+{
+  "products": [
+    {
+      "name": "PT Active Belt Tensioner Pro + Tower",
+      "brand": "PT Actuator",
+      "categoryId": "haptics",
+      "msrpCents": 149900,
+      "imageUrl": "https://www.pt-actuator.com/wp-content/uploads/2023/09/%E7%BB%84%E5%90%88-380x380-1.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "hapticType": "tactile-kit",
+        "ampIncluded": true,
+        "mountLocation": ["chassis"]
+      },
+      "description": "Two servo channels pull 12 kg each across a 381 mm stroke, turning braking and lateral load into real pressure on the harness instead of another rumble effect. Arrives as a complete kit: tower, 5-point belts, dual 24 V supplies and Sim Racing Studio integration.",
+      "sourceUrl": "https://www.pt-actuator.com/product/pt-active-belt-tensioner-2/",
+      "status": "active",
+      "notes": "MSRP $1,499.00, specs and og:image all taken from PT Actuator's own product page, read via the Internet Archive snapshot of 2026-05-13 because pt-actuator.com is currently serving a site-wide 503 maintenance page (the image URL itself still resolves). Manufacturer page listed the item as out of stock with a 'Gen2 coming soon' banner. hapticType is an approximation: our haptics options have no belt-tensioner value, so 'tactile-kit' was used; ampIncluded set true because the unit is self-powered and needs no external amplifier."
+    },
+    {
+      "name": "QS-H13",
+      "brand": "Qubic System",
+      "categoryId": "motion",
+      "msrpCents": null,
+      "imageUrl": "https://qubicsystem.b-cdn.net/wp-content/uploads/2024/12/QS-H13_R12_product_04b.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "motionType": "seat-mover",
+        "dof": "2",
+        "payloadKg": 130
+      },
+      "description": "A 2DOF pitch-and-roll seat mover with the pivot set deliberately close to the driver, so weight transfer registers as g-force rather than platform travel. Runs under 58 dB(A) with 100 Hz haptics built in and carries riders up to 130 kg.",
+      "sourceUrl": "https://qubicsystem.com/product/qs-h13/",
+      "status": "draft",
+      "notes": "No USD price: Qubic sells through distributors and lists EUR only (€3,165 excl. tax/duty), so msrpCents is null. Actuator count and travel are not published. og:image on the page is the Qubic logo, so the manufacturer CDN product photo is used instead. PC only — the FAQ states consoles are unsupported. Source listing called this 'Qubic System QS-H13'; manufacturer name is simply QS-H13 (marketed as the 'QS-H13 Challenger')."
+    },
+    {
+      "name": "QS-210",
+      "brand": "Qubic System",
+      "categoryId": "motion",
+      "msrpCents": null,
+      "imageUrl": "https://qubicsystem.b-cdn.net/wp-content/uploads/2023/06/QS-210_3dof_product_00.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "motionType": "actuator-platform",
+        "dof": "3",
+        "actuators": 4,
+        "travelMm": 60,
+        "payloadKg": 250
+      },
+      "description": "Four 60 mm linear actuators, two power cabinets and a QS-MC6 controller — a compact 3DOF set that brackets onto most aluminum-profile cockpits without custom fabrication. Sub-8 ms latency keeps surface texture and weight transfer locked to the telemetry.",
+      "sourceUrl": "https://qubicsystem.com/product/qs-210/",
+      "status": "draft",
+      "notes": "No USD price — manufacturer lists a EUR range of €3,515–€6,680 across the 2DOF / 2.5DOF / 3DOF configurations and sells via distributors; per-configuration pricing is not published on the page, so msrpCents is null. Specs recorded are for the 3DOF configuration named in the source listing (four 60 mm-stroke actuators). Max payload 250 kg is quoted for the platform as a whole. og:image on the page is the Qubic logo, so the CDN product photo is used."
+    },
+    {
+      "name": "QS-220",
+      "brand": "Qubic System",
+      "categoryId": "motion",
+      "msrpCents": null,
+      "imageUrl": "https://qubicsystem.b-cdn.net/wp-content/uploads/2019/12/QS-220_3dof_product_00.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "motionType": "actuator-platform",
+        "dof": "3",
+        "actuators": 4,
+        "travelMm": 100,
+        "payloadKg": 350
+      },
+      "description": "Qubic's flagship actuator set: four 100 mm-stroke linear units driving a 3DOF platform rated to 350 kg in heavy-duty mode. Industrial-grade hardware, near-silent operation, and modular enough to grow from 2DOF to 3DOF without replacing the controller.",
+      "sourceUrl": "https://qubicsystem.com/product/qs-220/",
+      "status": "draft",
+      "notes": "No USD price — manufacturer lists a EUR range of €4,615–€8,880 across configurations and sells through distributors, with no per-configuration breakdown on the page, so msrpCents is null. Specs are for the 3DOF configuration referenced in the source listing (four 100 mm-stroke actuators). og:image on the page is the Qubic logo, so the CDN product photo is used."
+    },
+    {
+      "name": "QS-BT1",
+      "brand": "Qubic System",
+      "categoryId": "haptics",
+      "msrpCents": null,
+      "imageUrl": "https://qubicsystem.b-cdn.net/wp-content/uploads/2023/12/QS-BT1_R3_product_01b.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "hapticType": "tactile-kit",
+        "ampIncluded": true,
+        "mountLocation": ["chassis"]
+      },
+      "description": "Dual-channel direct-drive belt tensioner delivering 200 N per shoulder for braking, lateral load, wheel lock and traction-loss cues. Runs standalone over USB or in lockstep with a Qubic motion platform.",
+      "sourceUrl": "https://qubicsystem.com/product/qs-bt1/",
+      "status": "draft",
+      "notes": "No USD price — manufacturer lists €1,390 excl. tax/duty and sells via distributors, so msrpCents is null. Source listing name was 'QS BT1'; manufacturer writes QS-BT1. hapticType is an approximation — our options have no belt-tensioner value, so 'tactile-kit' was used; ampIncluded true because the unit ships with its own power supply and needs no amplifier. Windows PC only. og:image on the page is the Qubic logo, so the CDN product photo is used."
+    },
+    {
+      "name": "RCP Cockpit PRO + Racing Seat (BUNDLE)",
+      "brand": "Racing Cockpits",
+      "categoryId": "cockpit",
+      "msrpCents": 142900,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0536/3548/1798/products/RCP-Cockpit-PRO-NRG-seat-DD1-wheel-deck2_8a9be76b-77e1-49e1-81e8-a9cd2f32607d.jpg?v=1617400123",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["top-mount", "side-mount", "front-mount"],
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "The Pro chassis ordered as one package with the racing seat of your choice — 8020 extrusion frame, seat rails, hardened steel pedal plate and your pick of wheel-base mount. One decision instead of three.",
+      "sourceUrl": "https://racingcockpits.com/products/rcp-cockpit-pro-racing-seat-bundle",
+      "status": "active",
+      "notes": "msrpCents uses the manufacturer's list price of $1,429.00; the site's standing sale price is $1,095.00. Monitor mounts are sold separately (PRO Series single/triple). Platform list reflects that the rig is hardware-agnostic — it mounts console-compatible bases as readily as PC ones. Torque rating is not published for the PRO."
+    },
+    {
+      "name": "RCP Cockpit Sport",
+      "brand": "Racing Cockpits",
+      "categoryId": "cockpit",
+      "msrpCents": 72900,
+      "imageUrl": "https://racingcockpits.com/cdn/shop/products/RCP-Cockpit-Sport-wheel-deck-side-shifter-back-right.jpg?v=1617052420",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "torqueRatingNm": 8,
+        "wheelbaseMount": ["top-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "The budget-minded 8020 extrusion rig on a 28 x 50 inch footprint, engineered around wheelbases up to 8 Nm. Steel pedal plate and shifter rails are included; seat rails, risers and monitor mounts are options.",
+      "sourceUrl": "https://racingcockpits.com/products/rcp-cockpit-sport-sim-racing-chassis",
+      "status": "draft",
+      "notes": "Discontinued: the Sport no longer appears in racingcockpits.com's live catalog (product URL 404s and it is absent from products.json). Name, price ($729.00 list / $595.00 sale, marked sold out), 8 Nm rating and image come from the manufacturer's own page via the Internet Archive snapshot of 2025-07-10; the image URL still resolves on the live CDN. Verify availability before publishing."
+    },
+    {
+      "name": "RCP Cockpit PRO",
+      "brand": "Racing Cockpits",
+      "categoryId": "cockpit",
+      "msrpCents": 102900,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0536/3548/1798/products/RCP-Cockpit-PRO-wheel-deck-side-shifter-back-right.jpg?v=1628654587",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["top-mount", "side-mount", "front-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "An 8020 aluminum extrusion chassis on a 28 x 55 inch footprint, with a hardened steel wheel deck, Fanatec side mounts or a Simucube front mount depending on what drives it. Built to stay rigid and be reconfigured indefinitely.",
+      "sourceUrl": "https://racingcockpits.com/products/rcp-cockpit-pro-sim-racing-chassis",
+      "status": "active",
+      "notes": "msrpCents uses the manufacturer's list price of $1,029.00; the site's standing sale price is $875.00. Seat, monitor mount, risers and the DD1/DD2 side or Simucube front mounts are selectable options, not included in the base configuration. No published torque rating for the PRO (the Sport is rated to 8 Nm and the PRO is positioned above it). Platform list reflects the rig being hardware-agnostic."
+    },
+    {
+      "name": "REXING GT STEERING WHEEL \"TIMUN\" v1.1",
+      "brand": "Rexing",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://rexing.eu/wp-content/uploads/2022/07/GT-2022-Timun-1.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "gt",
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "Hand-laid carbon GT rim with a 4.3-inch USBD480 display behind tempered glass, Apem push-buttons, Elma encoders and magnetic paddles. The aluminium hub takes 50.8 and 70 mm patterns, so Simucube, Fanatec Podium and other standard quick releases all bolt straight on.",
+      "sourceUrl": "https://rexing.eu/product/rexing-gt-steering-wheel-timun/",
+      "status": "draft",
+      "notes": "No USD price — Rexing (Kompozit d.o.o., Croatia) lists €1,420.00 excl. VAT only, so msrpCents is null. Ecosystem 'universal' is confirmed by the manufacturer: 50.8 mm and 70 mm bolt patterns with a non-proprietary connector. Diameter is not published (overall dimensions 35.5 x 33 x 13.5 cm). Currently shown as out of stock on rexing.eu."
+    },
+    {
+      "name": "REXING FORMULA STEERING WHEEL \"MAYARIS 2\"",
+      "brand": "Rexing",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://rexing.eu/wp-content/uploads/2024/01/Mayaris_2-10.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "formula",
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "Formula rim in hand-made carbon with a 5-inch touchscreen, three OLED function displays and 123 inputs, including hall-sensor clutch paddles with six saved bite points. Mounts to any 50.8 or 70 mm hub, with an Asetek quick release available pre-fitted.",
+      "sourceUrl": "https://rexing.eu/product/rexing-formula-steering-wheel-mayaris-2/",
+      "status": "draft",
+      "notes": "No USD price — manufacturer lists €1,360.00 excl. VAT only, so msrpCents is null. Ecosystem 'universal' is confirmed (aluminium hub accepts 50.8 mm and 70 mm bases, non-proprietary connector). Diameter not published (dimensions 36 x 24 x 15 cm). The product page is live but no longer in rexing.eu's product sitemap, so confirm it is still in production before publishing."
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "products": [
+    {
+      "name": "Podium DD (25 Nm)",
+      "brand": "Fanatec",
+      "categoryId": "wheelbase",
+      "msrpCents": 119999,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Wheel-Bases/CRD-9020022/CRD-9020022-05.webp",
+      "platforms": ["pc", "xbox"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 25,
+        "ecosystem": "fanatec",
+        "qrType": "QR2 Base-Side (Type-F)",
+        "mountPattern": ["side-mount", "top-mount"],
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "Fanatec's flagship direct drive base, holding a true 25 Nm through a second-generation German-built servo with reinforced electronics and passive cooling that keeps the torque honest under load. FullForce layers high-frequency detail onto the force feedback signal, and a 10 cm shaft extension ships in the box for tighter monitor placement.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/wheel-bases/crd-9020022-us/podium-dd-us",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Podium Wheel Base DD1 QR2",
+      "brand": "Fanatec",
+      "categoryId": "wheelbase",
+      "msrpCents": null,
+      "imageUrl": "https://d1nzm2nlurbj16.cloudfront.net/images/P_WB_DD1_QR2-01.width-1500.format-webp.webp",
+      "platforms": ["pc", "xbox"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 20,
+        "ecosystem": "fanatec",
+        "qrType": "QR2",
+        "mountPattern": ["side-mount", "top-mount"],
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "The base that made consumer direct drive credible: 20 Nm from a custom outrunner motor, with an onboard display for live tuning and telemetry. Superseded by Podium DD, and now only in circulation on the used and refurbished market.",
+      "sourceUrl": "https://www.fanatec.com/us/en/explorer/products/racing-wheels-wheel-bases/podium-wheel-base-dd1-qr2/",
+      "status": "draft",
+      "notes": "Discontinued as new — no live Fanatec shop page in the US or EU catalog (only Certified Refurbished listings remain), so no current manufacturer USD MSRP could be confirmed. Specs (20 Nm, direct drive, QR2, bottom/side hard-mounting, PC + Xbox via an Xbox-licensed Fanatec wheel) confirmed from Fanatec's official product manual page; image is Fanatec's own og:image on that page."
+    },
+    {
+      "name": "CSL Cockpit V1.5",
+      "brand": "Fanatec",
+      "categoryId": "cockpit",
+      "msrpCents": 29999,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Cockpits/CRD-9010009-WW/CRD-9010009-WW-01.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "wheelbaseMount": ["side-mount", "top-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "A compact aluminium-tube and steel-bracket trapeze chassis that takes any Fanatec direct drive base without complaint, including the 25 Nm Podium DD. Three base heights, stepless angle and reach adjustment, and an invertible bracket set that drops you into a karting position.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/cockpits/crd-9010009-ww/csl-cockpit-v1-5",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport GT Cockpit (Black)",
+      "brand": "Fanatec",
+      "categoryId": "cockpit",
+      "msrpCents": 100000,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Cockpits/CS_GT_C_BLK/CS_GT_C_BLK-01.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "wheelbaseMount": ["top-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": true
+      },
+      "description": "A 50 mm round-steel triangulated rig in matte black, with tool-free seat, wheelbase and pedal adjustment that swings between upright road-car and semi-reclined formula positions. The onboard 100x100 VESA arm carries screens from 32\" up to 49\" ultrawide.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/cockpits/cs_gt_c_blk/clubsport-gt-cockpit-black",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport GT Cockpit (White)",
+      "brand": "Fanatec",
+      "categoryId": "cockpit",
+      "msrpCents": 100000,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Cockpits/CS_GT_C_W/CS_GT_C_W-01.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "wheelbaseMount": ["top-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": true
+      },
+      "description": "The white-finish ClubSport GT Cockpit: 50 mm round-steel tubing braced on a triangle, with tool-free seat, wheelbase and pedal adjustment across road-car to formula seating. Includes an onboard VESA monitor arm rated for ultrawides to 49\".",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/cockpits/cs_gt_c_w/clubsport-gt-cockpit-white",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Podium Steering Wheel BMW M4 GT3",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 159999,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/P_SW_BMW_GT3_H/P_SW_BMW_GT3_H-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "gt",
+        "diameterMm": 308,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "The FIA-homologated wheel BMW M Motorsport runs in the real M4 GT3, built in eight-layer forged carbon with a 1\" OLED, three 12-way switches and dual-action magnetic shifters. QR2 Pro billet quick release preinstalled; PC and PlayStation only.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/p_sw_bmw_gt3_h/podium-steering-wheel-bmw-m4-gt3",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Podium Steering Wheel Bentley GT3",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 199995,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/P_SW_BENT/P_SW_BENT-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "gt",
+        "diameterMm": 310,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "Modelled on the Continental GT3 Pikes Peak car, with a green-weave carbon faceplate over a magnesium core and a self-levelling 3.4\" touchscreen at the hub. Ships with a travel case and a USB desk mount that turns the display into a clock or circuit-telemetry piece off-track.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/p_sw_bent/podium-steering-wheel-bentley-gt3",
+      "status": "active",
+      "notes": "Listed on Fanatec's US store as out of stock at the time of research; price is the current manufacturer list price."
+    },
+    {
+      "name": "CSL Steering Wheel GT3",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 22999,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/CRD-9020021-WW/CRD-9020021-WW-01.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "gt",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": true,
+        "displayIncluded": true
+      },
+      "description": "Full-size 300 mm GT3 rim that carries Xbox licensing to the whole Fanatec stack it is attached to, with a 1\" OLED, two 12-position switches and a FunkySwitch. Aluminium rocker paddles plus dual analogue paddles with bite-point, handbrake and brake/throttle modes.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/crd-9020021-ww/csl-steering-wheel-gt3",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "CSL Elite Steering Wheel Porsche Vision GT",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 34999,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/CSL_E_SW_PVGT/CSL_E_SW_PVGT-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "gt",
+        "diameterMm": 310,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "Porsche's Vision Gran Turismo concept wheel rendered as working hardware — cast aluminium structure, Tactaris grips, and seven rotary encoders worked into the spokes and rim. An OLED handles tuning and telemetry, and QR2 Lite comes preinstalled.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/csl_e_sw_pvgt/csl-elite-steering-wheel-porsche-vision-gt",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel Porsche 911 GT3 R V2 for Xbox (Suede)",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 73499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_P911_GT3R_S_X/SW_CS_P911_GT3R_S_X-01.webp",
+      "platforms": ["pc", "xbox"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "gt",
+        "diameterMm": 320,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "A 320 mm Porsche 911 GT3 Cup rim paired with the carbon-fronted Podium Button Module Endurance and the Xbox-licensed ClubSport Universal Hub V2. The 2.7\" OLED carries telemetry, tuning and clutch bite-point readout; RevLEDs and FlagLEDs are programmable in FanaLab.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_p911_gt3r_s_x_qr2/clubsport-steering-wheel-porsche-911-gt3r-v2-xbox-suede-qr2",
+      "status": "active",
+      "notes": "Matches the RSS entry \"Podium Steering Wheel Porsche 911 GT3 R V2 For Xbox Suede\" ($734.99); Fanatec's official name for this SKU (SW_CS_P911_GT3R_S_X_QR2) is the ClubSport one used here. xboxLicensed left false because the Xbox licensing lives in the bundled Universal Hub V2 for Xbox rather than the rim; treat the assembly as Xbox-capable via `platforms`."
+    },
+    {
+      "name": "ClubSport Steering Wheel SPARCO® GT for Xbox",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 53499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_SP_GT_X/SW_CS_SP_GT_X-01.webp",
+      "platforms": ["pc", "xbox"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "gt",
+        "diameterMm": 310,
+        "psLicensed": false,
+        "xboxLicensed": true,
+        "displayIncluded": true
+      },
+      "description": "A licensed replica of Sparco's P310 in Alcantara, mounted on the ClubSport Universal Hub V2 for Xbox so the entire connected Fanatec stack gains Xbox Series X|S support. Magnetic paddles, 16 hub buttons, FunkySwitch and a three-digit telemetry LED.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_sp_gt_x_qr2/clubsport-steering-wheel-sparco-gt-xbox-qr2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel Round 1 V2 for Xbox",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 53499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_R1_V2_X/SW_CS_R1_V2_X-01.webp",
+      "platforms": ["pc", "xbox"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "round",
+        "diameterMm": 270,
+        "psLicensed": false,
+        "xboxLicensed": true,
+        "displayIncluded": true
+      },
+      "description": "A compact 270 mm smooth-leather aluminium rim on the Xbox-licensed ClubSport Universal Hub V2, which extends Xbox Series X|S support to every Fanatec peripheral downstream of it. Magnetic paddle module, 16 hub buttons and a three-digit telemetry LED come preinstalled.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_r1_v2_x_qr2/clubsport-steering-wheel-round1-v2-xbox-qr2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel Round 1 V2",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 51499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_R1_V2/SW_CS_R1_V2-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "round",
+        "diameterMm": 270,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "The 270 mm leather Round 1 rim on the ClubSport Universal Hub V2 — a small-diameter wheel that suits drift, rally and open-wheel work. The hub also accepts any 6x70 mm or 3x50 mm third-party rim, so it doubles as an upgrade path.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_r1_v2/clubsport-steering-wheel-round1-v2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel Rally Sweden for XBOX",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 68499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_RSW_X/SW_CS_RSW_X-01.webp",
+      "platforms": ["pc", "xbox"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "round",
+        "diameterMm": 330,
+        "psLicensed": false,
+        "xboxLicensed": true,
+        "displayIncluded": true
+      },
+      "description": "Fanatec's rally build: a 330 mm Alcantara Sparco R383 replica behind the M-Sport-licensed Podium Button Module Rally, with nine backlit buttons, three 12-way switches and a 1\" OLED. The Xbox Universal Hub V2 carries console licensing to the rest of the rig.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_rsw_x_qr2/clubsport-steering-wheel-rally-sweden-xbox-qr2",
+      "status": "active",
+      "notes": null
+    }
+  ]
+}

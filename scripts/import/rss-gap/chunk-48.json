@@ -1,0 +1,159 @@
+{
+  "products": [
+    {
+      "name": "G-Belt Dual Axis Active Seat Belt Tensioning System",
+      "brand": "SimXperience",
+      "categoryId": "haptics",
+      "msrpCents": 99900,
+      "imageUrl": "https://www.simxperience.com/web/image/product.template/712/image_1920",
+      "platforms": ["pc"],
+      "specs": {
+        "hapticType": "tactile-kit",
+        "mountLocation": ["seat"]
+      },
+      "description": "Dual-axis harness tensioning that pulls against a 2- or 3-inch racing belt so braking and cornering load land on your torso instead of only your hands. Plugs in over USB and tunes per car through SimXperience Commander.",
+      "sourceUrl": "https://www.simxperience.com/shop/g-belt-dual-axis-active-seat-belt-tensioning-system-712",
+      "status": "draft",
+      "notes": "SimXperience lists the product as 'Not Available For Sale' at the moment, so availability needs confirming before it goes live. Also, none of our required hapticType options (bass-shaker / tactile-transducer / tactile-kit) describe an active belt tensioner; provisionally mapped to 'tactile-kit'."
+    },
+    {
+      "name": "AccuForce Xtreme Complete (28Nm)",
+      "brand": "SimXperience",
+      "categoryId": "wheelbase",
+      "msrpCents": 179900,
+      "imageUrl": "https://www.simxperience.com/web/image/product.template/1187/image_1920",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 28,
+        "qrType": "AccuForce ball-lock quick release",
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "A 28 Nm direct drive package that arrives complete: base, 500 W supply, 320 mm Alcantara rim, and a 22-function wireless button box with machined aluminum paddles. Sim Commander carries the tuning, cloud profiles, and telemetry analytics.",
+      "sourceUrl": "https://www.simxperience.com/shop/accuforce-xtreme-complete-28nm-1187",
+      "status": "draft",
+      "notes": "Required 'ecosystem' spec left empty — SimXperience is not one of our ECOSYSTEMS values and the manufacturer does not publish the rim-side bolt pattern of the AccuForce quick release, so 'universal' could not be confirmed. Mounting pattern (front/side/top) also not published."
+    },
+    {
+      "name": "Spectra LT",
+      "brand": "SOELPEC",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0707/6154/6013/files/SOELPEC-SpectraLTNeon_1280px.png?v=1768152979",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "diameterMm": 302,
+        "displayIncluded": false
+      },
+      "description": "The screenless Spectra: a 302 mm billet aluminium rim built around illuminated switchgear, configurable LED bars, dual clutch paddles, and magnetic ball-bearing shifters. The included 42 mm hub drops it onto any 70 mm six-bolt direct drive base.",
+      "sourceUrl": "https://soelpec.com/products/soelpec-spectra-lt",
+      "status": "draft",
+      "notes": "SOELPEC prices only in EUR (EUR 1,199.00) with no US storefront or USD variant, so msrpCents is null pending a USD list price. Shape (gt/round/formula) is not stated on the product page. 'displayIncluded: false' is inferred from SOELPEC describing the LT as the screenless model — the spec sheet's LED copy is ambiguous and should be double-checked."
+    },
+    {
+      "name": "Spectra XR",
+      "brand": "SOELPEC",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0707/6154/6013/files/SOELPEC-SpectraXRArctic_1280px.png?v=1683706033",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "diameterMm": 302,
+        "displayIncluded": true
+      },
+      "description": "SOELPEC's flagship 302 mm rim with a 5-inch touchscreen for live telemetry, RGB-lit buttons, dual clutches, and magnetic paddle shifters. Ships with the 42 mm hub for any 70 mm six-bolt direct drive base.",
+      "sourceUrl": "https://soelpec.com/products/soelpec-spectra-xr",
+      "status": "draft",
+      "notes": "SOELPEC prices only in EUR (EUR 1,499.00) with no USD storefront, so msrpCents is null pending a USD list price. Shape (gt/round/formula) is not stated on the product page."
+    },
+    {
+      "name": "PlayStation VR2",
+      "brand": "Sony",
+      "categoryId": "vr",
+      "msrpCents": 39900,
+      "imageUrl": "https://media.direct.playstation.com/is/image/sierialto/PS-VR2-Hero",
+      "platforms": ["ps"],
+      "specs": {
+        "resolutionPerEye": "2000×2040",
+        "refreshHz": 120,
+        "fovDegrees": 110,
+        "tracking": "inside-out",
+        "connection": "usb-c"
+      },
+      "description": "Sony's OLED headset for PS5 — 2000×2040 per eye at up to 120 Hz across a 110-degree field of view, with four onboard cameras handling tracking. One cable to the console, no base stations and no PC required.",
+      "sourceUrl": "https://direct.playstation.com/en-us/buy-consoles/playstationvr2",
+      "status": "active",
+      "notes": "MSRP taken from the struck-through list price on PlayStation Direct ($399.00); it was on promotion at $299.00 when checked. Image is Sony's own product hero asset — PlayStation's pages did not expose a readable og:image tag."
+    },
+    {
+      "name": "Valve Index VR Kit",
+      "brand": "Valve",
+      "categoryId": "vr",
+      "msrpCents": 99900,
+      "imageUrl": "https://cdn.akamai.steamstatic.com/valvesoftware/images/index/HP_kit.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "resolutionPerEye": "1440×1600",
+        "refreshHz": 144,
+        "tracking": "base-station",
+        "connection": "displayport"
+      },
+      "description": "Dual 1440×1600 LCDs running 80, 90, 120, or 144 Hz over DisplayPort 1.2, tracked by SteamVR 1.0 or 2.0 base stations. Still a reference point for low-persistence clarity when you are reading apexes instead of watching a screen.",
+      "sourceUrl": "https://store.steampowered.com/valveindex",
+      "status": "active",
+      "notes": "Listed as out of stock on Steam when checked — worth confirming supply before promoting it. Horizontal FOV omitted: Valve only describes it relatively ('20 degrees more than the HTC Vive') rather than giving a figure. Image is Valve's own hero asset; no og:image tag was readable."
+    },
+    {
+      "name": "Legend Add-On",
+      "brand": "Vero Motion",
+      "categoryId": "motion",
+      "msrpCents": 1100000,
+      "imageUrl": null,
+      "platforms": ["pc"],
+      "specs": {
+        "motionType": "actuator-platform",
+        "dof": "6",
+        "travelMm": 180
+      },
+      "description": "A 6-DOF add-on that layers 180 mm of surge and traction-loss travel onto an existing Champion platform, on an aluminium extrusion base with its own controllers, E-stop, and SimHub integration. The Champion motion system is required and sold separately.",
+      "sourceUrl": "https://vero-motion.com/products/legend",
+      "status": "draft",
+      "notes": "No image: vero-motion.com renders its media client-side and exposes no og:image or static image URLs. Actuator count is ambiguous on the page (it lists '4 Champion actuators' alongside 1 surge + 2 traction-loss units), and the 80 kg figure is per-actuator force rather than platform payload, so both fields were left empty. Product is an add-on to the Champion system, not a standalone rig."
+    },
+    {
+      "name": "Rival",
+      "brand": "Vero Motion",
+      "categoryId": "motion",
+      "msrpCents": 220000,
+      "imageUrl": null,
+      "platforms": ["pc"],
+      "specs": {},
+      "description": "Two rotary motors pull a combined 60 kg through a five-point harness with 150 mm of belt travel, putting braking and lateral load through your body rather than the rig. Integrated power supply, mounts to 80, 120, and 160 series extrusion, driven by SimHub.",
+      "sourceUrl": "https://vero-motion.com/products/rival",
+      "status": "draft",
+      "notes": "Required 'motionType' left empty — the Rival is a harness/belt tensioner, which matches none of our options (actuator-platform / seat-mover / traction-loss / integrated-cockpit). It is arguably a 'haptics' product like the SimXperience G-Belt; recommend recategorizing before publishing. No image (site renders media client-side, no og:image). Manufacturer lists USD 2,200, well below the $9,500 figure in the source list — verify whether that referred to a different configuration."
+    },
+    {
+      "name": "Champion GT",
+      "brand": "Vero Motion",
+      "categoryId": "motion",
+      "msrpCents": 650000,
+      "imageUrl": null,
+      "platforms": ["pc"],
+      "specs": {
+        "motionType": "actuator-platform",
+        "dof": "3",
+        "actuators": 4,
+        "travelMm": 100,
+        "payloadKg": 320
+      },
+      "description": "A 3-DOF platform on four actuators, each good for 250 mm/s and 100 mm of stroke, carrying up to 320 kg. Enough headroom to move a fully loaded aluminium rig with the driver, screens, and pedals still bolted on.",
+      "sourceUrl": "https://vero-motion.com/products/champion-gt",
+      "status": "draft",
+      "notes": "No image: vero-motion.com renders its media client-side and exposes no og:image or static image URLs. Everything else (name, USD 6,500, 3 DOF, 4 actuators, 100 mm stroke, 320 kg capacity) is confirmed from the manufacturer page."
+    }
+  ]
+}

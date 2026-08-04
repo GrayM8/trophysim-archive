@@ -1,0 +1,245 @@
+{
+  "products": [
+    {
+      "name": "Recliner Sim Racing Seat — Premium Leather/Alcantara-Style Adjustable Seat",
+      "brand": "Trak Racer",
+      "categoryId": "seat",
+      "msrpCents": 29900,
+      "imageUrl": "https://trakracer.com/cdn/shop/products/SEAT-6.1_1200x1200.png?v=1758100898",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "recline": true
+      },
+      "description": "A reclining GT-position seat wrapped in leather and Alcantara-style upholstery, aimed at drivers who log endurance stints rather than five-lap sprints. Sold seat-only or with mounting brackets.",
+      "sourceUrl": "https://trakracer.com/products/recliner-seat",
+      "status": "active",
+      "notes": "MSRP is the seat-only variant; seat-with-brackets is $369. Trak Racer does not state whether the shell is side-mount compatible, so that spec is omitted."
+    },
+    {
+      "name": "RS GT Rally-Pro Racing Bucket Seat - Fiberglass",
+      "brand": "Trak Racer",
+      "categoryId": "seat",
+      "msrpCents": 34900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/SA-09-MC_Hero_2_1200x1200.webp?v=1781692046",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "A fixed-back rally-derived bucket in a rigid fiberglass shell, with deep bolsters that hold a driver still through fast direction changes. Harness-ready and side-mounted; sliders are a separate purchase.",
+      "sourceUrl": "https://trakracer.com/products/rs-rally-pro-sim-racing-seat-fiberglass-black",
+      "status": "active",
+      "notes": "MSRP is the seat-only variant; seat-with-bracket is $399. Listed by the source under its former name, \"Rally Style Fixed Fiberglass Seat\" — Trak Racer's own URL redirect confirms the rename."
+    },
+    {
+      "name": "GT Pro Racing Bucket Seat - Fiberglass",
+      "brand": "Trak Racer",
+      "categoryId": "seat",
+      "msrpCents": 34900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/SA-15-B_Hero_1_1200x1200.webp?v=1780371125",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "Trak Racer's core GT bucket: a lightweight, ultra-rigid fiberglass shell in a locked-in fixed-back driving position. Rated for direct drive and motion rigs, and side-mounted for precise angle setup.",
+      "sourceUrl": "https://trakracer.com/products/gt-pro-racing-seat-fiberglass-black",
+      "status": "active",
+      "notes": "MSRP is the seat-only variant; seat-with-brackets is $399. Formerly listed as \"GT Style Fixed Fiberglass Seat\"."
+    },
+    {
+      "name": "HSX Hybrid Formula Pro Racing Bucket Seat - Fiberglass Black | Alpine F1 Engineered Design",
+      "brand": "Trak Racer",
+      "categoryId": "seat",
+      "msrpCents": 39900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/image_17_1200x1200.png?v=1695994283",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "hybrid",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "One shell, two driving positions — the HSX takes a formula-style laid-back posture or a conventional GT seating angle depending on how it is bracketed. Ergonomics were developed alongside Alpine F1 engineers.",
+      "sourceUrl": "https://trakracer.com/products/trx-hybrid-fixed-fiberglass-seat-all-black",
+      "status": "active",
+      "notes": "MSRP is the seat-only variant; seat-with-brackets is $489. Formerly listed as \"TRX Hybrid Fixed Seat - All Black\"."
+    },
+    {
+      "name": "TRS TR Series GT Pro Racing Bucket Seat - Fiberglass Black",
+      "brand": "Trak Racer",
+      "categoryId": "seat",
+      "msrpCents": 41900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/SA-11-UPDATE_02_1200x1200.png?v=1737422000",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "The wider TR Series GT shell in high-gloss black, cut for drivers up to a 46-inch waist and rated to 200 kg. Pre-formed high-density padding and a side-mount pattern suited to direct drive and motion platforms.",
+      "sourceUrl": "https://trakracer.com/products/gt-style-fixed-fiberglass-seat-2",
+      "status": "active",
+      "notes": "MSRP is the seat-only variant; seat-with-bracket is $449. Formerly listed as \"Black GT Style TR Series Fiberglass Seat\"."
+    },
+    {
+      "name": "HSX Hybrid Formula Pro Racing Bucket Seat - BWT Alpine Formula One™ Team Edition",
+      "brand": "Trak Racer",
+      "categoryId": "seat",
+      "msrpCents": 44900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/SA-HSX_Alpine_Tilted_Hero_21_1_1200x1200.webp?v=1777863999",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "hybrid",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "The dual-position HSX shell in official BWT Alpine Formula One Team colours, with blue and black colour-coded cushions. Same fiberglass construction and formula-or-GT mounting flexibility as the black car.",
+      "sourceUrl": "https://trakracer.com/products/hsx-hybrid-formula-pro-racing-seat-bwt-alpine-formula-one-team-edition",
+      "status": "active",
+      "notes": "MSRP is the seat-only variant; seat-with-brackets is $539. Formerly listed as \"TRX Hybrid Fixed Fiberglass Seat - Alpine 2023 Livery\" (confirmed via Trak Racer URL redirect); current price is $449, up from the $399 the source listing showed."
+    },
+    {
+      "name": "TRS TR Series GT Pro Racing Bucket Seat - Fiberglass Grey",
+      "brand": "Trak Racer",
+      "categoryId": "seat",
+      "msrpCents": 41900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/SA-12_02_93692c59-9771-4d10-919d-c0f301393f60_1200x1200.png?v=1780660217",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "The wide TR Series GT shell finished in high-gloss grey — a quieter look for rigs that don't want a black-on-black cockpit. Fits drivers to a 46-inch waist and carries the same 200 kg rating.",
+      "sourceUrl": "https://trakracer.com/products/gt-style-fixed-fiberglass-seat-3",
+      "status": "active",
+      "notes": "MSRP is the seat-only variant; seat-with-bracket is $449. Formerly listed as \"Grey GT Style TR Series Fiberglass Seat\"."
+    },
+    {
+      "name": "Freestanding Single Monitor Stand - Supports up to 80\" Display",
+      "brand": "Trak Racer",
+      "categoryId": "monitor-mount",
+      "msrpCents": 27900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/1_54ffbf55-56a9-47a7-be66-1dd37b9bfff0_1200x1200.png?v=1706846420",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxScreens": "1",
+        "maxSizeInches": 80,
+        "vesa": "75mm to 400mm"
+      },
+      "description": "A 2-inch steel tube floor stand that carries a single screen up to 80 inches without touching the rig, so wheelbase vibration never reaches the picture. Side arms and an overhead mount convert it to triple or quad later.",
+      "sourceUrl": "https://trakracer.com/products/large-freestanding-single-monitor-stand",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "1500MM Freestanding Single Monitor Stand - Supports up to 80\" Display",
+      "brand": "Trak Racer",
+      "categoryId": "monitor-mount",
+      "msrpCents": 27900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/MS-FS-SIN6_06-min_25ae6a4b-8f25-448f-b8b7-59b16dae80e9_1200x1200.png?v=1746416495",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxScreens": "1",
+        "maxSizeInches": 80,
+        "vesa": "75mm to 400mm"
+      },
+      "description": "The wide-track version of Trak Racer's freestanding single stand, sized for large-format TVs up to 80 inches. Upgradeable with side arms for triples and an overhead mount for a fourth screen.",
+      "sourceUrl": "https://trakracer.com/products/tr8020-single-monitor-stand-3",
+      "status": "draft",
+      "notes": "Mapping uncertain: the source listed a \"1200mm / 47.25\\\" Wide\" single stand, which Trak Racer no longer publishes. Matched to this 1500mm SKU on an exact price match ($279) — confirm the frame width before publishing, and check it is not a duplicate of the other freestanding single stand in this batch."
+    },
+    {
+      "name": "Freestanding Dual (2) Monitor Stand, Upgradeable to Triple – Up to 80\" Display for Sim Racing, Flight Simulation & Truck Simulators",
+      "brand": "Trak Racer",
+      "categoryId": "monitor-mount",
+      "msrpCents": 41900,
+      "imageUrl": "https://trakracer.com/cdn/shop/products/MS-BDL.6_1200x1200.png?v=1700827901",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxSizeInches": 80,
+        "vesa": "75mm to 400mm"
+      },
+      "description": "A two-screen floor stand that pairs an 80-inch primary with a 45-inch secondary, useful when a telemetry or dash display sits alongside the main view. Add side arms and it becomes a triple.",
+      "sourceUrl": "https://trakracer.com/products/copy-of-freestanding-dual-monitor-stand-up-to-80-display",
+      "status": "active",
+      "notes": "maxScreens omitted — our spec only allows \"1\" or \"3\" and this is a dual. Primary display up to 80\", secondary up to 45\"."
+    },
+    {
+      "name": "Freestanding Triple (3) Monitor Stand – 22\" to 32\" Displays for Sim Racing, Flight Simulation & Truck Simulators",
+      "brand": "Trak Racer",
+      "categoryId": "monitor-mount",
+      "msrpCents": 35900,
+      "imageUrl": "https://trakracer.com/cdn/shop/products/TM-B5-37-KIT.1_5791be70-2e87-4940-8a77-43ddd6f4484e_1200x1200.png?v=1700836936",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxScreens": "3",
+        "maxSizeInches": 32,
+        "vesa": "75mm and 100mm"
+      },
+      "description": "The compact triple: a 2-inch steel tube floor stand with adjustable width and angle for three 22-to-32-inch panels. Takes an overhead mount if a fourth screen is ever needed.",
+      "sourceUrl": "https://trakracer.com/products/floor-stand-holds-22-33",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Freestanding Triple (3) Monitor Stand – 32\" to 45\" Displays for Sim Racing, Flight Simulation & Truck Simulators",
+      "brand": "Trak Racer",
+      "categoryId": "monitor-mount",
+      "msrpCents": 35900,
+      "imageUrl": "https://trakracer.com/cdn/shop/products/TM-B5-37-KIT.1_1200x1200.png?v=1701083403",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxScreens": "3",
+        "maxSizeInches": 45,
+        "vesa": "75mm and 100mm"
+      },
+      "description": "Same 2-inch steel tube architecture as the compact triple, widened for three 32-to-45-inch displays and the wrap-around field of view that comes with them. Quad-upgradeable via the overhead mount.",
+      "sourceUrl": "https://trakracer.com/products/triple-floor-mounting-stand",
+      "status": "active",
+      "notes": "Source listed the display range as 30\"–45\"; Trak Racer now states 32\"–45\"."
+    },
+    {
+      "name": "Freestanding Dual (2) Monitor Stand – Up to 80\" Display for Sim Racing, Flight Simulation & Truck Simulators",
+      "brand": "Trak Racer",
+      "categoryId": "monitor-mount",
+      "msrpCents": 42900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/MS-FM-DL2_09-min_b75e8992-6f75-4649-b849-b4ca93129cf9_1200x1200.png?v=1746416556",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxSizeInches": 80,
+        "vesa": "75mm to 400mm"
+      },
+      "description": "A heavy freestanding dual mount for an 80-inch primary plus a 45-inch secondary, positioned side by side or stacked. Fully independent of the cockpit, so screen placement survives a rig change.",
+      "sourceUrl": "https://trakracer.com/products/copy-of-freestanding-dual-monitor-stand-up-to-45-displays",
+      "status": "draft",
+      "notes": "Mapping uncertain: the source listed a \"1200mm / 47.25\\\" Wide\" dual stand, a width Trak Racer no longer publishes. Matched on an exact price match ($429) and distinguished from the other dual stand in this batch ($419) by price alone — confirm before publishing. maxScreens omitted (our spec allows only \"1\" or \"3\")."
+    },
+    {
+      "name": "Freestanding Triple (3) Monitor Stand – Up to 45\" Displays for Sim Racing, Flight Simulation & Truck Simulators",
+      "brand": "Trak Racer",
+      "categoryId": "monitor-mount",
+      "msrpCents": 43900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/MS-CM-SIN-TR2_06_81ed3728-9855-47ba-9ab6-e9c8f617e571_1200x1200.png?v=1746416521",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxScreens": "3",
+        "maxSizeInches": 45
+      },
+      "description": "Trak Racer's large-format triple stand, carrying three displays up to 45 inches on a floor frame that stays clear of the cockpit. Monitor angle and distance adjust without touching the rig.",
+      "sourceUrl": "https://trakracer.com/products/floor-triple-monitor-stand",
+      "status": "draft",
+      "notes": "Mapping uncertain: the source listed a \"1200mm / 47.25\\\" Wide\" triple stand, a width Trak Racer no longer publishes; matched on an exact price match ($439). VESA range is not stated on the current product page, so that spec is omitted."
+    }
+  ]
+}

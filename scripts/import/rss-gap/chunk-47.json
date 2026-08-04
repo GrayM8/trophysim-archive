@@ -1,0 +1,212 @@
+{
+  "products": [
+    {
+      "name": "SIMJACK UT Pedals (UT-P3-H1)",
+      "brand": "SimJack",
+      "categoryId": "pedals",
+      "msrpCents": 18000,
+      "imageUrl": "https://www.sim-jack.com/wp-content/uploads/2024/07/UTP3H1.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "3",
+        "loadCell": true
+      },
+      "description": "A 3mm stainless-steel three-pedal set with a load-cell brake and a single hydraulic damper, tuned for repeatable threshold braking. Plug-and-play over USB with curve, deadzone, and profile control in SimJack's own software.",
+      "sourceUrl": "https://www.sim-jack.com/product/simjack-ut-pedals/",
+      "status": "active",
+      "notes": "MSRP is the manufacturer's USD price for the UT-P3-H1 variant ($180.00); the landing page only shows an aggregate $75–$230 range. Image is the manufacturer's variant-specific photo rather than the generic og:image. Manufacturer states PC only (not PS/Xbox/Mac). Mounting style not specified on the product page."
+    },
+    {
+      "name": "Simline WRC/TCR wheel",
+      "brand": "Simline",
+      "categoryId": "wheel",
+      "msrpCents": 54045,
+      "imageUrl": "https://cdn.simline.eu/4604-large_default/simline-wrctcr-wheel.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "round",
+        "diameterMm": 320,
+        "displayIncluded": false
+      },
+      "description": "A rally-bred rim that doubles as a touring-car wheel, with 12 backlit MEC buttons and four ELMA encoders in a machined aluminium housing. Standard 6x70 PCD mounts to Simucube, Simagic, MOZA and other direct-drive quick releases.",
+      "sourceUrl": "https://simline.eu/en/simline-wheels/simline-wrctcr-wheel",
+      "status": "active",
+      "notes": "USD price is the manufacturer store's own USD currency setting, FX-converted from PLN, so it drifts. Price/specs reflect the base configuration (USB, no shifters, round 320mm suede); 330/350mm and D-shape rims are configurable at extra cost."
+    },
+    {
+      "name": "Simline 720s GT3",
+      "brand": "Simline",
+      "categoryId": "wheel",
+      "msrpCents": 64587,
+      "imageUrl": "https://cdn.simline.eu/1195-thickbox_default/simline-720s-gt3.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "gt",
+        "diameterMm": 300,
+        "displayIncluded": false
+      },
+      "description": "An open-face replica of the McLaren 720S GT3 wheel in aluminium and carbon, with 12 buttons, four encoders and magnetic carbon shift paddles. Ships with both 3x50.8 and 6x70 bolt patterns, so it drops onto Simucube, Simagic, MOZA, Fanatec and Conspit quick releases.",
+      "sourceUrl": "https://simline.eu/en/simline-wheels/simline-720s-gt3",
+      "status": "active",
+      "notes": "USD price is the manufacturer store's own USD currency setting, FX-converted from PLN, so it drifts. Price reflects the base configuration (artificial leather, USB, twill carbon, 2022 layout)."
+    },
+    {
+      "name": "Simline GT3 Cup",
+      "brand": "Simline",
+      "categoryId": "wheel",
+      "msrpCents": 38992,
+      "imageUrl": "https://cdn.simline.eu/2389-thickbox_default/simline-gt3-cup.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "round",
+        "diameterMm": 320,
+        "displayIncluded": false
+      },
+      "description": "A stripped-back Porsche Cup-style wheel in carbon and epoxy with eight momentary buttons and magnetic aluminium paddles. Standard 6x70 PCD, ordered in round or D-shape 320mm with suede or leather.",
+      "sourceUrl": "https://simline.eu/en/simline-wheels/simline-gt3-cup",
+      "status": "active",
+      "notes": "USD price is the manufacturer store's own USD currency setting, FX-converted from PLN, so it drifts. Price/specs reflect the base configuration (USB, round 320mm suede); the D-shape 320mm rim is a configurable option."
+    },
+    {
+      "name": "Simline GT3-R",
+      "brand": "Simline",
+      "categoryId": "wheel",
+      "msrpCents": 44196,
+      "imageUrl": "https://cdn.simline.eu/2411-thickbox_default/simline-gt3-r.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "d-shape",
+        "diameterMm": 320,
+        "displayIncluded": false
+      },
+      "description": "Modelled on the 2018 Porsche 911 GT3 R wheel, with 10 momentary buttons, two CTS288 encoders and magnetic paddles on a real carbon faceplate. Standard 6x70 PCD with optional wireless and funky switch.",
+      "sourceUrl": "https://simline.eu/en/simline-wheels/simline-gt3-r",
+      "status": "active",
+      "notes": "USD price is the manufacturer store's own USD currency setting, FX-converted from PLN, so it drifts. Price/specs reflect the base configuration (USB, D-shape 320mm leather)."
+    },
+    {
+      "name": "SRP GT-R Sim Racing Pedals",
+      "brand": "SimRacing Pro",
+      "categoryId": "pedals",
+      "msrpCents": null,
+      "imageUrl": "https://simracing-pro.com/wp-content/uploads/2025/11/gt-r_srp_home_simracing.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "2",
+        "mountStyle": ["baseplate"]
+      },
+      "description": "A two-pedal set built around SRP's pneumatic R-Piston brake, which uses sealed air compression instead of springs or elastomers for a firm, fade-free pressure curve. Stroke is adjustable from 15 to 45mm on a monocoque baseplate, with a clutch kit available to make it a three-pedal set.",
+      "sourceUrl": "https://simracing-pro.com/product/srp-gt-r-sim-racing-pedal/",
+      "status": "draft",
+      "notes": "No USD price: the manufacturer store prices only in EUR (2P Gray Edition EUR 805.35), so msrpCents is null pending a USD figure. The competitor's $805.35 appears to be the EUR number reused as USD. Brake sensing technology is pneumatic; whether a load cell is used for measurement is not stated, so loadCell is left unset. Console use only via a third-party DriveHub adapter, so platforms is PC."
+    },
+    {
+      "name": "SBR165 Chassis Kit",
+      "brand": "Sims by Racers",
+      "categoryId": "cockpit",
+      "msrpCents": 316650,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0846/4036/6881/files/sbr165-chassis-kit-5478568.jpg?v=1778087121",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["front-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "A 1560-extrusion chassis engineered for zero flex and motion-platform duty, with quarter-inch steel mounting plates, ratcheting locking handles and an integrated electronics pan. Universal pedal and seat mounting covers formula and touring positions across more than ten driver adjustments.",
+      "sourceUrl": "https://simsbyracers.com/products/sims-by-racers-chassis-kit",
+      "status": "active",
+      "notes": "Price is the listed configuration (front mount + SBR Adjustable Feet Kit), the only variant offered. Seat, monitor mounts and pedals are separate SBR kits. Torque rating is not published. Platform-agnostic chassis, so all three platforms are listed."
+    },
+    {
+      "name": "SimShield V3 (Formula Edition)",
+      "brand": "SimShield",
+      "categoryId": "accessory",
+      "msrpCents": 2699,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0698/1196/2091/files/1_b39eb2d3-1c2a-4272-85d7-12ea1c911623.png?v=1743731405",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "accessoryType": "other",
+        "connection": "none"
+      },
+      "description": "A tailored fabric cover for formula, D-shape and U-shape rims that keeps dust and debris off buttons, encoders and grip material between sessions. Flexible enough to fit a wide range of wheel profiles.",
+      "sourceUrl": "https://www.sim-shield.com/products/simshield-formula",
+      "status": "active",
+      "notes": "The manufacturer now lists the Formula-edition cover as V3, not V2 (the on-page copy still reads 'V2 Formula-Edition'); the V2 Formula SKU is no longer sold separately. Category has no cover/protection option, so accessoryType is 'other'."
+    },
+    {
+      "name": "Newest Simsonn Pedal Pro X Ultra with Haptics and RGB Feedback",
+      "brand": "Simsonn",
+      "categoryId": "pedals",
+      "msrpCents": 47900,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0770/0008/1722/files/newest-simsonn-pedal-pro-x-ultra-with-haptics-and-rgb-feedback-4295662.png?v=1770382693",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "3",
+        "loadCell": true
+      },
+      "description": "The Pro X Ultra pedal set shipped with haptic reactors and telemetry-driven RGB already fitted. A 4mm laser-cut steel frame on ball bearings carries a progressive hydraulic brake buffer and swappable 60/70/80HA elastomers for rally, GT3 or F1 feel.",
+      "sourceUrl": "https://www.simsonn.com/products/simsonn-pro-x-ultra-pedal-with-haptics",
+      "status": "active",
+      "notes": "MSRP is the three-pedal P3-H3 configuration without baseplate ($479.00); P2-H2 starts at $387.00 and adding the baseplate is $60 more. Platform is not restated on this page, but Simsonn lists the Plus X/Pro X line as PC only."
+    },
+    {
+      "name": "Newest Simsonn Plus X Simracing Load Cell Pedal with Haptics Reactor",
+      "brand": "Simsonn",
+      "categoryId": "pedals",
+      "msrpCents": 41900,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0770/0008/1722/files/simsonn-plus-x-hydraulic-pedal-black-set-7404690.png?v=1770382696",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "3",
+        "loadCell": true
+      },
+      "description": "The Plus X load-cell set with Simsonn's haptic reactor modules installed from the factory. Dual-stage elastomer braking reads up to 200kg of pressure, and a hydraulic buffer damps brake and clutch travel in both directions.",
+      "sourceUrl": "https://www.simsonn.com/products/simsonn-plus-x-pedal-for-racing-simulator",
+      "status": "active",
+      "notes": "MSRP is the three-pedal P3-H3 silver configuration ($419.00); black is $423.90 and the two-pedal P2-H2 starts at $309.00. Manufacturer states PC only (not PS/Xbox/Mac)."
+    },
+    {
+      "name": "Simsonn Pro X Ultra Sim Racing Pedal with Haptic Reactor Optional",
+      "brand": "Simsonn",
+      "categoryId": "pedals",
+      "msrpCents": 31790,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0770/0008/1722/files/simsonn-pro-x-ultra-sim-racing-pedal-with-haptic-reactor-optional-2055748.png?v=1770382701",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "3",
+        "loadCell": true
+      },
+      "description": "Simsonn's flagship pedal set in its standard trim: 4mm laser-cut stainless steel, ball-bearing pivots, a progressive hydraulic brake buffer and interchangeable 60/70/80HA elastomers. A 32-bit controller handles curve and deadzone tuning in Simsonn Manager, with haptic reactors available as an add-on.",
+      "sourceUrl": "https://www.simsonn.com/products/simsonn-racing-sim-pedal-pro-x-ultra",
+      "status": "active",
+      "notes": "MSRP is the three-pedal P3-H3 configuration without baseplate ($317.90); the baseplate build is $379.00 and P2-H2 starts at $265.90. Platform is not restated on this page, but Simsonn lists the Plus X/Pro X line as PC only."
+    },
+    {
+      "name": "Simsonn Plus X Racing Simulation Pedal with Haptic Reactor Optional",
+      "brand": "Simsonn",
+      "categoryId": "pedals",
+      "msrpCents": 25700,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0770/0008/1722/files/simsonn-plus-x-hydraulic-pedal-black-set-3384727.png?v=1770382695",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "3",
+        "loadCell": true
+      },
+      "description": "A 200kg load-cell set in 3.5-4mm laser-cut steel, with dual-stage elastomer braking and a hydraulic buffer on brake and clutch. Pedal angle, travel and force curves all adjust, and the haptic reactor module is an optional add-on.",
+      "sourceUrl": "https://www.simsonn.com/products/simsonn-plus-x-pedals",
+      "status": "active",
+      "notes": "MSRP is the three-pedal P3-H3 silver configuration without baseplate ($257.00); black is $261.90, baseplate builds start at $304.90 and P2-H2 starts at $191.59. Manufacturer states PC only (not PS/Xbox/Mac)."
+    }
+  ]
+}

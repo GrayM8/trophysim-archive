@@ -1,0 +1,264 @@
+{
+  "products": [
+    {
+      "name": "ClubSport Steering Wheel RS",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 36999,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/CS_SW_RS/cs_sw_rs-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "round",
+        "diameterMm": 320,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "A 320 mm round rim built from metal and carbon fibre under automotive-grade leather, with the ClubSport magnetic paddle module and an LED telemetry readout already fitted. Ships with the QR2 wheel side pre-installed and drops onto any current Fanatec base.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/crd-9020011-ww/clubsport-steering-wheel-rs",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel R330 V2",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 51499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_R330_V2/SW_CS_R330_V2-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "round",
+        "diameterMm": 330,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "A fully round 330 mm leather rim bolted to the ClubSport Universal Hub V2, which brings sixteen hub buttons, a 7-way FunkySwitch and a three-digit tuning display. The neutral diameter suits rally, drift and road cars equally well.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_r330_v2/clubsport-steering-wheel-r330-v2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel R330 V2 for Xbox",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 53499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_R330_V2_X/SW_CS_R330_V2_X-01.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "round",
+        "diameterMm": 330,
+        "psLicensed": true,
+        "xboxLicensed": true,
+        "displayIncluded": true
+      },
+      "description": "The 330 mm round leather rim carried on the Xbox-licensed ClubSport Universal Hub V2, which is what unlocks Xbox One and Series X|S on a compatible Fanatec base. Magnetic paddles, removable button clusters and a three-digit tuning display are all standard.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_r330_v2_x_qr2/clubsport-steering-wheel-r330-v2-xbox-qr2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel R300 V2 for Xbox",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 53499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_R300_V2_X/SW_CS_R300_V2_X-01.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "round",
+        "diameterMm": 300,
+        "psLicensed": true,
+        "xboxLicensed": true,
+        "displayIncluded": true
+      },
+      "description": "A tighter 300 mm round rim for the quick hands rally and drift work demands, mounted on the Xbox-licensed ClubSport Universal Hub V2. The hub adds Xbox One and Series X|S support to any compatible Fanatec wheel base.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_r300_v2_x_qr2/clubsport-steering-wheel-r300-v2-xbox-qr2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel GT V2",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 51499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_GT_V2/SW_CS_GT_V2-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "gt",
+        "diameterMm": 330,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "A 330 mm suede GT rim on the ClubSport Universal Hub V2 — magnetic paddles, repositionable button clusters and a three-digit display for tuning force feedback mid-stint. The default pick for GT3 and endurance seat time.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_gt_v2/clubsport-steering-wheel-gt-v2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel GT V2 for XBOX",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 53499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_GT_V2_X/SW_CS_GT_V2_X-01.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "gt",
+        "diameterMm": 330,
+        "psLicensed": true,
+        "xboxLicensed": true,
+        "displayIncluded": true
+      },
+      "description": "The 330 mm suede GT rim paired with the Xbox-licensed ClubSport Universal Hub V2, which carries Xbox One and Series X|S clearance to whatever Fanatec base sits behind it. Button caps ship in both Xbox-labelled and plain racing sets.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_gt_v2_x_qr2/clubsport-steering-wheel-gt-v2-xbox-qr2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel GT Alcantara® V2",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 51499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_GTAL_V2/SW_CS_GTAL_V2-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "gt",
+        "diameterMm": 330,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "The same 330 mm GT geometry as the suede model, wrapped instead in genuine Alcantara for a drier, more forgiving grip across long runs. Built on the ClubSport Universal Hub V2 with magnetic paddles and an integrated tuning display.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_gtal_v2/clubsport-steering-wheel-gt-alcantara-v2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel GT Alcantara® V2 for Xbox",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 53499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_GTAL_V2_X/SW_CS_GTAL_V2_X-01.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "gt",
+        "diameterMm": 330,
+        "psLicensed": true,
+        "xboxLicensed": true,
+        "displayIncluded": true
+      },
+      "description": "An Alcantara-wrapped 330 mm GT rim on the Xbox-licensed ClubSport Universal Hub V2 — console access without surrendering the hub's button clusters, FunkySwitch or tuning display.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_gtal_v2_x_qr2/clubsport-steering-wheel-gt-alcantara-v2-xbox-qr2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel Flat 2 V2",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 51499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_FL2_V2/SW_CS_FL2_V2-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "formula",
+        "diameterMm": 275,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "A flat, suede-wrapped 275 mm open-wheel rim sized for the small, fast inputs formula cars reward. Mounts to the ClubSport Universal Hub V2 with magnetic paddles and a three-digit tuning display.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_fl2_v2/clubsport-steering-wheel-flat2-v2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel Flat 2 V2 for Xbox",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 54499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_FL2_V2_X/SW_CS_FL2_V2_X-01.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "formula",
+        "diameterMm": 275,
+        "psLicensed": true,
+        "xboxLicensed": true,
+        "displayIncluded": true
+      },
+      "description": "The 275 mm flat formula rim on the Xbox-licensed ClubSport Universal Hub V2, which extends Xbox One and Series X|S support to a compatible Fanatec base. Full ClubSport controls, no compromise on the console side.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_fl2_v2_x_qr2/clubsport-steering-wheel-flat2-v2-xbox-qr2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel Flat 1 V2",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 51499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_FL1_V2/SW_CS_FL1_V2-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "formula",
+        "diameterMm": 275,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "Fanatec's suede 275 mm flat-profile formula rim, paired with the ClubSport Universal Hub V2 and its magnetic paddle module. Compact enough that the hub's buttons and FunkySwitch stay inside thumb reach.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_fl1_v2/clubsport-steering-wheel-flat1-v2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel Flat 1 V2 for Xbox",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 53499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_FL1_V2_X/SW_CS_FL1_V2_X-01.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "formula",
+        "diameterMm": 275,
+        "psLicensed": true,
+        "xboxLicensed": true,
+        "displayIncluded": true
+      },
+      "description": "The 275 mm flat formula rim built onto the Xbox-licensed ClubSport Universal Hub V2 — the full ClubSport control set plus Xbox One and Series X|S support on any compatible Fanatec base.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_fl1_v2_x_qr2/clubsport-steering-wheel-flat1-v2-xbox-qr2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel F1® Esports V2",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 26999,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/CS_SW_F1_ESPORT_V2/CS_SW_F1_ESPORT_V2-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "formula",
+        "diameterMm": 270,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "An officially licensed Formula 1 replica at a compact 270 mm, with Alcantara grips, RevLEDs, flag LEDs and vibration motors built into the handles. Arrives with the CSL Elite magnetic paddle module fitted and a QR2 wheel side in the box.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/crd-9020010-ww/clubsport-steering-wheel-f1-esports-v2",
+      "status": "active",
+      "notes": null
+    }
+  ]
+}

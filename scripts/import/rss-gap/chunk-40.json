@@ -1,0 +1,180 @@
+{
+  "products": [
+    {
+      "name": "MOBIUZ EX3410R 34\" Ultrawide Curved Gaming Monitor",
+      "brand": "BenQ",
+      "categoryId": "display",
+      "msrpCents": null,
+      "imageUrl": "https://image.benq.com/is/image/benqco/ex3410r-right45-4?$ResponsivePreset$",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "ultrawide",
+        "sizeInches": 34,
+        "resolution": "3440×1440",
+        "refreshHz": 144
+      },
+      "description": "A 1000R ultrawide that wraps 3440×1440 at 144 Hz around a single-seat cockpit, with HDRi tone mapping that keeps night races legible. The built-in 2.1 speaker array with 5 W woofer makes it a one-box alternative to a triple-screen wall.",
+      "sourceUrl": "https://www.benq.com/en-us/monitor/gaming/ex3410r.html",
+      "status": "draft",
+      "notes": "No USD MSRP available: BenQ's US product and buy pages render price client-side through a Magento API that returns 401 to direct requests, and no JSON-LD offer is published. Size, resolution and 144 Hz (DisplayPort; 120 Hz over HDMI) are confirmed on the manufacturer page, as is 1440p120 on PS5 and VRR on Xbox Series X/S."
+    },
+    {
+      "name": "TactSuit Pro",
+      "brand": "bHaptics",
+      "categoryId": "haptics",
+      "msrpCents": 52900,
+      "imageUrl": "https://cdn.bhaptics.com/images/tactsuit/tactsuit-pro/cover-desktop@2x.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "hapticType": "tactile-kit",
+        "units": 32
+      },
+      "description": "A 32-point haptic vest that turns game audio and telemetry into torso-level feedback — kerb strikes, gear changes and contact land in your ribs rather than the room. Self-powered and wireless, so nothing bolts to the rig.",
+      "sourceUrl": "https://www.bhaptics.com/shop/buy-tactsuit/tactsuit-pro/",
+      "status": "active",
+      "notes": "MSRP $529.00 confirmed from bHaptics' own Product JSON-LD offer (originalAmount and displayAmount both 529 USD, no discount). Mapped to hapticType 'tactile-kit' — a worn vest is not a bass shaker or seat transducer, so mountLocation is intentionally omitted."
+    },
+    {
+      "name": "X1 EVO Simracing Button Box",
+      "brand": "Box One Racing",
+      "categoryId": "button-box",
+      "msrpCents": 29400,
+      "imageUrl": "https://boxoneracing.com/cdn/shop/files/X1_Button_Box_Listing_Englisch_87e408f9-3b3d-423c-8da2-199ad6aff618.png?v=1762307551&width=2048",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "inputs": 20,
+        "hasDisplay": false,
+        "mount": "chassis-mount"
+      },
+      "description": "A hand-built control panel behind a real carbon plate, with 20 mappable inputs and two weighted rotary encoders. Forty addressable RGBs run SimHub presets for flags, gear and pit limiter, and VESA 75 threads drop it anywhere on the rig.",
+      "sourceUrl": "https://boxoneracing.com/en-na/products/x1-button-box",
+      "status": "active",
+      "notes": "Price is the North America storefront's USD figure ($294.00, base 'No Add-Ons' variant). Manufacturer tech specs state 20 mappable inputs — not the 26 quoted by resellers. The 40 RGB LEDs are indicators, not a screen, so hasDisplay is false. Brand states explicitly: PC only, no PS5/Xbox."
+    },
+    {
+      "name": "ButtKicker Gamer PRO",
+      "brand": "ButtKicker",
+      "categoryId": "haptics",
+      "msrpCents": 34995,
+      "imageUrl": "https://thebuttkicker.com/cdn/shop/products/bk-gamer-pro-2000x2000-1_1024x.jpg?v=1654195555",
+      "platforms": ["pc"],
+      "specs": {
+        "hapticType": "tactile-transducer",
+        "units": 1,
+        "powerW": 250,
+        "ampIncluded": true,
+        "mountLocation": ["chassis", "seat"]
+      },
+      "description": "A 5–200 Hz tactile transducer with a 1 lb piston, shipped with its own 150 W RMS amplifier and wireless remote. It moves mass rather than air, so surface texture and engine load arrive through the frame instead of the room.",
+      "sourceUrl": "https://thebuttkicker.com/products/buttkicker-gamer-pro",
+      "status": "active",
+      "notes": "powerW uses the manufacturer's maximum power handling (75 W min / 250 W max); the included BKA-PRO amp is rated 150 W RMS at 2 ohms. Universal clamp fits round or square tube from ~1\" to 1.77\", plus a 4080 extrusion post — mapped to chassis and seat. Console use needs a third-party HDMI/optical audio extractor, so only PC is listed."
+    },
+    {
+      "name": "CAMMUS DDWB 15Nm Wheelbase Racing Simulator Direct Drive",
+      "brand": "Cammus",
+      "categoryId": "wheelbase",
+      "msrpCents": 55900,
+      "imageUrl": "https://cammusracing.com/wp-content/uploads/2022/12/CAMMUS-DDWB15Nm-2025-New-9.png",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 15
+      },
+      "description": "A servo-motor direct drive base putting 15 Nm through an aluminium housing with an active rear cooling fan. Four buttons, two rotaries and two switches sit on the base itself, so plain rims still get pit controls.",
+      "sourceUrl": "https://cammusracing.com/product/cammus-wheelbase-gt1-ddwb-15nm/",
+      "status": "draft",
+      "notes": "Draft because the required 'ecosystem' value is not stated anywhere on Cammus' own page — independent reviews report a 70 mm PCD shaft (which would make it 'universal'), but that is unconfirmed by the manufacturer, so the key is deliberately left unset rather than guessed. Cammus also publishes no platform support on the listing; PC is the widely reported answer. MSRP $559.00 USD is confirmed (WooCommerce Product JSON-LD, priceCurrency USD)."
+    },
+    {
+      "name": "Sim Racing Ultra Ryzen 7 RTX 5080 PC",
+      "brand": "Chillblast",
+      "categoryId": "compute",
+      "msrpCents": null,
+      "imageUrl": "https://www.chillblast.com/images/shopblocks/CB-GAM-CORE-015_01_LOGO.png",
+      "platforms": ["pc"],
+      "specs": {
+        "kind": "gaming-pc",
+        "cpu": "AMD Ryzen 7 9800X3D",
+        "gpu": "NVIDIA GeForce RTX 5080 16GB",
+        "ramGb": 64,
+        "tripleReady": true
+      },
+      "description": "The top of Chillblast's racing line: a 9800X3D under a 360 mm AIO, paired with an RTX 5080 and 64 GB of DDR5 on an X870 board. Built for triple 1440p or high-resolution headsets without thermal throttling on long stints.",
+      "sourceUrl": "https://www.chillblast.com/pcs/chillblast-sim-racing-ultra-ryzen-7-rtx-5080-pc",
+      "status": "draft",
+      "notes": "UK-only build; Chillblast lists GBP only (£3,639.99, priceCurrency GBP in their Product JSON-LD), so msrpCents is null. Stock code CB-GAM-RS-003. No og:image tag on the page — imageUrl is the first entry of the manufacturer's JSON-LD image array. tripleReady is our editorial call, not a manufacturer claim."
+    },
+    {
+      "name": "Ryzen 5 9600X RTX 5070 Pre-built Gaming PC",
+      "brand": "Chillblast",
+      "categoryId": "compute",
+      "msrpCents": null,
+      "imageUrl": "https://www.chillblast.com/images/shopblocks/CB-GAM-CORE-015_01_LOGO%20(1).png",
+      "platforms": ["pc"],
+      "specs": {
+        "kind": "gaming-pc",
+        "cpu": "AMD Ryzen 5 9600X",
+        "gpu": "NVIDIA GeForce RTX 5070 12GB",
+        "ramGb": 32,
+        "tripleReady": true
+      },
+      "description": "The middle rung of Chillblast's racing sim range — a 9600X on a B850 board with an RTX 5070, 32 GB of DDR5 and a 2 TB Crucial NVMe drive, all under a 360 mm liquid cooler. Comfortable at triple 1080p and single-screen 1440p.",
+      "sourceUrl": "https://www.chillblast.com/pcs/chillblast-sim-racing-pro-ryzen-5-rtx-5070-pc",
+      "status": "draft",
+      "notes": "Listed as 'Sim Racing Pro Ryzen 5 RTX 5070 PC' by resellers, but Chillblast has renamed it — the sim-racing-pro URL now serves 'Ryzen 5 9600X RTX 5070 Pre-built Gaming PC' (stock code CB-GAM-RS-002-ND), and that manufacturer name is used here. UK-only, GBP only (£2,099.99), so msrpCents is null. No og:image; imageUrl taken from the page's JSON-LD image array (filename contains a space, URL-encoded)."
+    },
+    {
+      "name": "Sim Racing Core Ryzen 5 RTX 5060 PC",
+      "brand": "Chillblast",
+      "categoryId": "compute",
+      "msrpCents": null,
+      "imageUrl": "https://www.chillblast.com/images/shopblocks/CB-GAM-CORE-015_01_LOGO.png",
+      "platforms": ["pc"],
+      "specs": {
+        "kind": "gaming-pc",
+        "cpu": "AMD Ryzen 5 8400F",
+        "gpu": "NVIDIA GeForce RTX 5060 8GB",
+        "ramGb": 32,
+        "tripleReady": false
+      },
+      "description": "Chillblast's entry racing build: a Ryzen 5 8400F and RTX 5060 with 32 GB of DDR5 and a 2 TB NVMe drive, liquid-cooled rather than air-cooled at this price. Sized for one high-refresh display.",
+      "sourceUrl": "https://www.chillblast.com/pcs/chillblast-sim-racing-core-ryzen-5-rtx-5060-pc",
+      "status": "draft",
+      "notes": "UK-only build priced in GBP only (£1,699.99), so msrpCents is null. Stock code CB-GAM-RS-001. No og:image tag; imageUrl is the first JSON-LD image. tripleReady set false as an editorial judgement on an 8 GB RTX 5060, not a manufacturer statement."
+    },
+    {
+      "name": "PW1",
+      "brand": "Conspit",
+      "categoryId": "wheel",
+      "msrpCents": 179900,
+      "imageUrl": "https://oss.conspit.com/image/a/f/e9/1750997871455.png?imageView2/2/format/webp",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "formula",
+        "displayIncluded": true
+      },
+      "description": "A formula-pattern rim in carbon fibre and aluminium carrying a 4.3-inch colour dash and 27 RGB indicators. Fourteen buttons, six encoders, six 12-position rotaries and dual-mode Hall clutch paddles put a full race strategy inside the driver's reach.",
+      "sourceUrl": "https://conspit.com/product?id=168",
+      "status": "active",
+      "notes": "Conspit's storefront is a JS app; name, $1,799.00 top-of-range price, images and the full spec sheet were read from their own store API (api.conspit.com/pcshop/goods/goods_index) — the English locale prices in USD. Manufacturer specs list Platform: Windows PC and Connection: 'USB direct, CONSPIT CAN', and quote net weight 'excluding QR/adapter', so the rim ships without a hub — mapped to ecosystem 'universal'. Diameter omitted: Conspit publishes overall dimensions (280×175×160 mm), not a rim diameter."
+    },
+    {
+      "name": "Trailcat",
+      "brand": "Corbeau",
+      "categoryId": "seat",
+      "msrpCents": 96900,
+      "imageUrl": "https://corbeau.com/cdn/shop/files/44912PR_PLP.jpg?v=1775561605",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "recline": true
+      },
+      "description": "A reclining bucket with low thigh bolsters for easy entry and aggressive kidney bolsters that hold you through sustained load. Cut for 3-, 4- and 5-point harnesses and rated to a 40-inch waist, at 24 lb per seat.",
+      "sourceUrl": "https://corbeau.com/products/trailcat",
+      "status": "draft",
+      "notes": "Draft on price semantics: Corbeau's page shows $969.00 for every trim but labels the product 'Priced Per Pair' (part number 44912PR), with a Single Seat / Pair of Seats selector — confirm the single-seat MSRP before publishing, since a pair price would double the cost of any build using it. Seat 'style' left unset: this is an automotive reclining seat, not a GT or formula shell, and Corbeau publishes no side-mount data (they ship vehicle-specific brackets)."
+    }
+  ]
+}

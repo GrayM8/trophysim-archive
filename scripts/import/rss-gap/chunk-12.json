@@ -1,0 +1,284 @@
+{
+  "products": [
+    {
+      "name": "ClubSport Steering Wheel Drift V2 for Xbox",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 55499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_%20DRIFT_V2_X/SW_CS__DRIFT_V2_X-01.webp",
+      "platforms": ["pc", "xbox"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "round",
+        "diameterMm": 320,
+        "psLicensed": false,
+        "xboxLicensed": true,
+        "displayIncluded": true
+      },
+      "description": "A 320 mm deep-dish leather rim built for opposite lock, mounted on the Xbox-licensed ClubSport Universal Hub V2. The hub is what unlocks Xbox Series X|S on any compatible Fanatec base.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_drift_v2_x_qr2/clubsport-steering-wheel-drift-v2-xbox-qr2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel Drift V2",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 51499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_%20DRIFT_V2/SW_CS__DRIFT_V2-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "round",
+        "diameterMm": 320,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "Deep-dish 320 mm leather rim sized for drift and rally work, paired with the ClubSport Universal Hub V2 and its magnetic paddles, FunkySwitch and three-digit telemetry display.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_drift_v2/clubsport-steering-wheel-drift-v2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel Classic 2 V2",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 51499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_C2_V2/SW_CS_C2_V2-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "round",
+        "diameterMm": 350,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "A thin 350 mm polished-aluminium and smooth-leather rim that reads like a vintage road car, shipped on the ClubSport Universal Hub V2 with magnetic shifters and removable button clusters.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_c2_v2/clubsport-steering-wheel-classic2-v2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel BMW M3 GT2 V2 + QR2 Wheel-side",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 36999,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/CS_SW_BMW_V2/cs_sw_bmw_v2-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "gt",
+        "diameterMm": 320,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "BMW-licensed 320 mm Alcantara touring-car replica with nine RevLEDs and a three-digit telemetry readout, rebuilt 30 percent lighter for sharper force feedback detail. Includes the QR2 wheel-side.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/wheel-cs-bmw-m3-gt2-v2-qr-2/clubsport-steering-wheel-bmw-m3-gt2-v2-qr2-wheel-side",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel 320 for Xbox",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 53499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_320_X/SW_CS_320_X-01.webp",
+      "platforms": ["pc", "xbox"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "round",
+        "diameterMm": 320,
+        "psLicensed": false,
+        "xboxLicensed": true,
+        "displayIncluded": true
+      },
+      "description": "Three-spoke 320 mm leather rim on the Xbox-licensed ClubSport Universal Hub V2 — a do-everything diameter that also brings Xbox Series X|S support to any compatible Fanatec base.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_320_x_qr2/clubsport-steering-wheel-320-xbox-qr2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ClubSport Steering Wheel 320 Alcantara®",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 51499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_320_AL/SW_CS_320_AL-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "round",
+        "diameterMm": 320,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "Three-spoke 320 mm rim wrapped in genuine Alcantara, on the ClubSport Universal Hub V2 with magnetic paddles, a 7-way FunkySwitch and an LED tuning display. Middle-of-the-road diameter that suits almost any discipline.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_cs_320_al/clubsport-steering-wheel-320-alcantara",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "CSL Steering Wheel SPARCO® GT",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 26499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_SP_GT/SW_CSL_SP_GT-01B.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "gt",
+        "diameterMm": 310,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "Licensed replica of the SPARCO P310 — a 310 mm Alcantara-wrapped GT rim on the CSL Universal Hub V2, flat enough to suit single-seaters as well as GT cars.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_csl_sp_gt_qr2l/csl-steering-wheel-sparco-gt-qr2l",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "CSL Steering Wheel Round 1 V2",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 26499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_R1_V2/SW_CSL_R1_V2-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "round",
+        "diameterMm": 270,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "Compact 270 mm smooth-leather round rim on the CSL Universal Hub V2, with integrated button islands, toggles and a three-digit LED tuning display.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_csl_r1_v2_qr2l/csl-steering-wheel-round1-v2-qr2l",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "CSL Steering Wheel R330 V2",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 26499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_R330_V2/SW_CSL_R330_V2-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "round",
+        "diameterMm": 330,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "Large 330 mm three-spoke leather rim with neon stripe and stitching, mounted on the CSL Universal Hub V2. The extra diameter buys precision in road, touring and rally cars.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_csl_r330_v2_qr2l/csl-steering-wheel-r330-v2-qr2l",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "CSL Steering Wheel R300 V2",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 26499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_R300_V2/SW_CSL_R300_V2-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "round",
+        "diameterMm": 300,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "The Podium Wheel Rim R300 — 300 mm of premium smooth leather with gold stitching and anodised bolts — paired with the CSL Universal Hub V2 at a CSL price.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_csl_r300_v2_qr2l/csl-steering-wheel-r300-v2-qr2l",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "CSL Steering Wheel GT Alcantara® V2",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 26499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_GTAL_V2/SW_CSL_GTAL_V2-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "gt",
+        "diameterMm": 330,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "330 mm Alcantara GT rim with lime-green stripe and cross stitching, on the CSL Universal Hub V2. Shaped and sized for GT3-class cars.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_csl_gtal_v2_qr2l/csl-steering-wheel-gt-alcantara-v2-qr2l",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "CSL Steering Wheel Flat 2 V2",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 26499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_FL2_V2/SW_CSL_FL2_V2-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "d-shape",
+        "diameterMm": 275,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "275 mm flat-bottom rim in red synthetic suede with a polished silver three-spoke frame, on the CSL Universal Hub V2 and its expanding, stiffened chassis.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_csl_fl2_v2_qr2l/csl-steering-wheel-flat2-v2-qr2l",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "CSL Steering Wheel Flat 1 V2",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 26499,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_FL1_V2/SW_CSL_FL1_V2-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "d-shape",
+        "diameterMm": 275,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "Suede-wrapped 275 mm flat-bottom rim on the CSL Universal Hub V2 — small and quick-turning, with integrated buttons, toggles and an LED tuning display.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/sw_csl_fl1_v2_qr2l/csl-steering-wheel-flat1-v2-qr2l",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "CSL Steering Wheel BMW",
+      "brand": "Fanatec",
+      "categoryId": "wheel",
+      "msrpCents": 18999,
+      "imageUrl": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/CSL_SW_BMW/CSL_SW_BMW-01.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "fanatec",
+        "shape": "round",
+        "diameterMm": 300,
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "BMW-licensed 300 mm round rim with a rubberised grip, a multi-colour RevStripe and a three-digit telemetry display, with the QR2 Lite wheel-side pre-installed. The cheapest way into Fanatec's BMW line and a natural first wheel for a CSL DD.",
+      "sourceUrl": "https://www.fanatec.com/us/en/p/steering-wheels/crd-9020018-ww/csl-steering-wheel-bmw-qr2l",
+      "status": "active",
+      "notes": null
+    }
+  ]
+}

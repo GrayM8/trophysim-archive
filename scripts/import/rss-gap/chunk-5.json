@@ -1,0 +1,90 @@
+{
+  "products": [
+    {
+      "name": "ROG Bezel Free Kit ABF01",
+      "brand": "ASUS",
+      "categoryId": "accessory",
+      "msrpCents": 10900,
+      "imageUrl": "https://dlcdnwebimgs.asus.com/gain/D319D772-EDC3-45C9-A2F6-11C89E7D402A",
+      "platforms": ["pc"],
+      "specs": {
+        "accessoryType": "other",
+        "connection": "none"
+      },
+      "description": "Optical lenses that sit in the seams of a triple-screen setup and bend light around the bezels, so the three panels read as one continuous image. Passive, no power or cabling — four clips, two lenses, and an angle gauge for a 120–130 degree array.",
+      "sourceUrl": "https://rog.asus.com/us/monitors/accessories/rog-bezel-free-kit-abf01-model/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "TUF Gaming VG32VQ1B",
+      "brand": "ASUS",
+      "categoryId": "display",
+      "msrpCents": 28900,
+      "imageUrl": "https://www.asus.com/media/global/gallery/3kwniwkh9dcjf51k_setting_xxx_0_90_end_2000.png",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "single-monitor",
+        "sizeInches": 31.5,
+        "resolution": "2560×1440",
+        "refreshHz": 165
+      },
+      "description": "A 31.5-inch 1500R curved VA panel running WQHD at 165Hz with FreeSync Premium and HDR10. The aggressive curve wraps a single-screen cockpit without the cost or GPU load of a triple array.",
+      "sourceUrl": "https://www.asus.com/us/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg32vq1b/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ROG Strix XG49VQ",
+      "brand": "ASUS",
+      "categoryId": "display",
+      "msrpCents": 84900,
+      "imageUrl": "https://eshop.asus.com/media/catalog/product/p/i/picture2.png?format=auto&optimize=medium&bg-color=255%2C255%2C255&fit=bounds&height=1000&width=1000&canvas=1000%3A1000",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "ultrawide",
+        "sizeInches": 49,
+        "resolution": "3840×1080",
+        "refreshHz": 144
+      },
+      "description": "A 49-inch 32:9 super-ultrawide with an 1800R curve, 144Hz refresh, and DisplayHDR 400 — the field of view of two 27-inch panels with no seam down the middle. The natural single-screen answer for drivers who don't want to manage a triple setup.",
+      "sourceUrl": "https://shop.asus.com/us/90lm04h0-b011b0-rog-strix-xg49vq.html",
+      "status": "active",
+      "notes": "The rog.asus.com product/spec pages for this model currently return HTTP 500; name, $849 USD list price, specs, and image were taken from the ASUS eShop USA listing (SKU 90LM04H0-B011B0). Image is the eShop catalog og:image (visually verified as the 32:9 XG49VQ)."
+    },
+    {
+      "name": "TUF Gaming VG34VQL1B",
+      "brand": "ASUS",
+      "categoryId": "display",
+      "msrpCents": 29900,
+      "imageUrl": "https://dlcdnwebimgs.asus.com/gain/90102e86-2f0b-4b0f-aba3-fe826b2401d6/",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "ultrawide",
+        "sizeInches": 34,
+        "resolution": "3440×1440",
+        "refreshHz": 165
+      },
+      "description": "A 34-inch 21:9 curved ultrawide at 3440×1440 and 165Hz with DisplayHDR 400. Wide enough to put the apex in peripheral vision, and modest enough that a mid-range GPU still holds frame rate.",
+      "sourceUrl": "https://www.asus.com/us/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg34vql1b/",
+      "status": "active",
+      "notes": "Corrected post-import 2026-08-04: msrpCents was $259.00, which is the promotional price. ASUS eShop US (eshop.asus.com/us/90lm06f0-b011b3-tuf-gaming-vg34vql1b.html) returns price_info {\"final_price\":259,\"regular_price\":299}, so list is $299.00. $259.00 belongs in an offer / price_points row, matching how the Apex Race Deck XL record was handled."
+    },
+    {
+      "name": "TUF Gaming 27\" 2K HDR Gaming Monitor",
+      "brand": "ASUS",
+      "categoryId": "display",
+      "msrpCents": null,
+      "imageUrl": null,
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "single-monitor",
+        "sizeInches": 27
+      },
+      "description": "A 27-inch QHD panel from the ASUS TUF Gaming line — the practical middle ground for a single-screen rig, where pixel density and frame rate both stay within reach of one GPU.",
+      "sourceUrl": "https://www.asus.com/us/displays-desktops/monitors/all-series/filter?Series=TUF-Gaming",
+      "status": "draft",
+      "notes": "Model number unidentified — ASUS sells many 27-inch QHD HDR TUF Gaming monitors (VG27AQ, VG27AQ1A, VG27AQL1A, VG27AQ3A, VG27AQ5A, VG27AQM5A, etc.) and the source listing gives no SKU, so MSRP, refresh rate, resolution, and image could not be confirmed against a specific manufacturer page. Needs a model number before it can go active."
+    }
+  ]
+}

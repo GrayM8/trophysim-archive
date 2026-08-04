@@ -1,0 +1,61 @@
+{
+  "products": [
+    {
+      "name": "Porsche 911 Cup",
+      "brand": "VPG Sim",
+      "categoryId": "wheel",
+      "msrpCents": 167814,
+      "imageUrl": "https://vpgsim.co.uk/image/cache/catalog/Porsche/VPGSim73953-1600x1800.png",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "gt",
+        "diameterMm": 309,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "Developed with Porsche and laid up in the same facility as the 992 Cup car's own wheel, this 309 mm carbon rim carries 76 mappable inputs and 88 individually addressable LEDs at just 1,030 g. Standard 50.8 mm PCD mounting drops it onto any direct-drive base with the right hub.",
+      "sourceUrl": "https://vpgsim.co.uk/sim-racing-wheels/porsche-992-cup-sim-wheel",
+      "status": "active",
+      "notes": "Manufacturer lists GBP 1,199.00 exc VAT; the USD figure recorded here (1,678.14) is VPG's own on-site currency switcher conversion and will drift with FX. Page has no og:image or JSON-LD, so imageUrl is the primary product shot from the manufacturer's catalog image cache. Ecosystem 'universal' confirmed from the spec sheet: 50.8 mm PCD and 70 mm PCD QR compatible (70 mm requires VPG hub + adaptor, sold separately). No console licensing stated — PC only."
+    },
+    {
+      "name": "Mustang GT3",
+      "brand": "VPG Sim",
+      "categoryId": "wheel",
+      "msrpCents": 181811,
+      "imageUrl": "https://vpgsim.co.uk/image/cache/catalog/gt3%20mustang/gt3-glow-1920x1080.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "gt",
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "Ford-licensed and pulled from the same moulds as the Mustang GT3's race wheel, with a carbon body, magnetic paddles, a hall-sensor analog clutch, and 76 mappable inputs lit by 76 addressable LEDs. Mounts 50.8 mm PCD, so it fits any direct-drive base with a matching hub.",
+      "sourceUrl": "https://vpgsim.co.uk/sim-racing-wheels/ford-mustang-gt3",
+      "status": "active",
+      "notes": "Manufacturer lists GBP 1,299.00 exc VAT; the USD figure recorded here (1,818.11) comes from VPG's own on-site currency switcher and will drift with FX. Page has no og:image or JSON-LD, so imageUrl is the manufacturer's hero product shot from its catalog image cache. Ecosystem 'universal' confirmed from the spec sheet (50.8 mm PCD and 70 mm PCD QR compatible; 70 mm needs the VPG hub + adaptor). Rim diameter not published. No console licensing stated — PC only."
+    },
+    {
+      "name": "VSDinside Stream Dock M18",
+      "brand": "VSDinside",
+      "categoryId": "button-box",
+      "msrpCents": 5499,
+      "imageUrl": "https://www.vsdinside.com/cdn/shop/files/6391ace427ade714b70fb966024ae804.jpg?v=1755584416",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "inputs": 18,
+        "hasDisplay": true,
+        "mount": "desk"
+      },
+      "description": "Eighteen assignable keys — fifteen LCD, three physical — on a USB-C desk unit that puts pit strategy, radio, and overlay toggles one press away. Custom key art and an RGB surround keep the layout readable at a glance mid-stint.",
+      "sourceUrl": "https://www.vsdinside.com/products/vsd-stream-dock-m18",
+      "status": "active",
+      "notes": "Price confirmed from the manufacturer's og:price:amount (54.99 USD); the store also shows a 85.00 USD compare-at list price. Full SEO title on the page is 'VSDinside Stream Dock M18 - Programmable Macro Keypad, Stream Deck Alternative for PC & Mac'; recorded the product name proper. General-purpose macro keypad (Windows 11+/macOS 14+) rather than a sim-specific button box — mapped to button-box per the source taxonomy."
+    }
+  ]
+}

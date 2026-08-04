@@ -1,0 +1,143 @@
+{
+  "products": [
+    {
+      "name": "One",
+      "brand": "Heusinkveld",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://cdn.heusinkveld.com/wp-content/uploads/2025/12/Heusinkveld4711-BEW-1024x768-2.png",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "diameterMm": 270,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "Heusinkveld's first steering wheel: a 1,024 g fiber-reinforced composite rim, 270 mm across the grips, running on the brand's own low-latency wireless link. Dual clutch paddles, push-pull shifters, 14 repositionable buttons and nine telemetry LEDs, all mapped in SmartControl.",
+      "sourceUrl": "https://heusinkveld.com/shop/wheel/one/",
+      "status": "draft",
+      "notes": "Manufacturer publishes EUR only (EUR 499.00 ex VAT, SKU HE-SW1) with no USD list price, so msrpCents is unset. Ecosystem confirmed universal: integrated 50.8 mm threaded hub, optional Heusinkveld adapter converts to 70 mm. Shape left unset — the spec sheet does not classify the rim as round/GT/formula. PC only; Heusinkveld states it does not work correctly on Xbox or PlayStation."
+    },
+    {
+      "name": "MagShift Mini",
+      "brand": "Heusinkveld",
+      "categoryId": "shifter",
+      "msrpCents": null,
+      "imageUrl": "https://cdn.heusinkveld.com/wp-content/uploads/2025/04/Magshift-Mini-Heusinkveld1323_1024x768.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pattern": "sequential"
+      },
+      "description": "A palm-sized sequential shifter with a patented magnetic detent tunable from 4 to 8 kg, with upshift and downshift force set independently. Powder-coated stainless steel with opto-electronic sensing, so there is nothing inside to wear out.",
+      "sourceUrl": "https://heusinkveld.com/shop/handbrake-shifters/magshift-mini/",
+      "status": "draft",
+      "notes": "Manufacturer publishes EUR only (EUR 214.00 ex VAT, SKU HE-MAGMINI) with no USD list price, so msrpCents is unset. Connection confirmed USB (controller integrated in the shifter); ecosystem spec omitted since it is USB rather than base-connected. PC (Windows 10+) only."
+    },
+    {
+      "name": "MagShift",
+      "brand": "Heusinkveld",
+      "categoryId": "shifter",
+      "msrpCents": null,
+      "imageUrl": "https://cdn.heusinkveld.com/wp-content/uploads/2024/12/8719689204419-1-Heusinkveld-MagShift-1-1.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pattern": "sequential"
+      },
+      "description": "Full-size sequential shifter built around a patented magnetic shift mechanism rated to a million cycles, with peak force adjustable from 4.5 to 11 kg. Upshift and downshift resistance are set separately, plus height, tilt and yaw adjustment on the included bracket.",
+      "sourceUrl": "https://heusinkveld.com/shop/handbrake-shifters/magshift/",
+      "status": "draft",
+      "notes": "Manufacturer publishes EUR only (EUR 329.00 ex VAT, SKU HE-MAGSHIFT) with no USD list price, so msrpCents is unset. Connection confirmed USB (controller integrated in the base); ecosystem spec omitted since it is USB rather than base-connected. PC (Windows 10+) only."
+    },
+    {
+      "name": "Handbrake",
+      "brand": "Heusinkveld",
+      "categoryId": "handbrake",
+      "msrpCents": null,
+      "imageUrl": "https://cdn.heusinkveld.com/wp-content/uploads/2025/01/8719689204402-1-Handbrake-standing-lever_1024x768.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "loadCell": true
+      },
+      "description": "A force-sensitive 120 kg load cell behind a two-stage spring and elastomer stack, so the pull loads progressively instead of switching on and off. Mounts with the lever horizontal or vertical, with adjustable angle, yaw, preload and three swappable elastomer rates.",
+      "sourceUrl": "https://heusinkveld.com/shop/handbrake-shifters/handbrake/",
+      "status": "draft",
+      "notes": "Manufacturer publishes EUR only (EUR 279.00 ex VAT, SKU HE-HBV2B) with no USD list price, so msrpCents is unset. Source list called this 'Handbrake Black' — Heusinkveld's official product name is simply 'Handbrake' (powder-coated black is the only finish shown). Connection confirmed USB with integrated controller; PC (Windows 10+) only."
+    },
+    {
+      "name": "Sprint 2-pedal set",
+      "brand": "Heusinkveld",
+      "categoryId": "pedals",
+      "msrpCents": null,
+      "imageUrl": "https://cdn.heusinkveld.com/wp-content/uploads/2025/02/8719689204334-2-Sprint-2-pedal-set_1024x768.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "2",
+        "loadCell": true,
+        "mountStyle": ["baseplate"]
+      },
+      "description": "Throttle and brake in powder-coated stainless steel, with a force-sensitive 120 kg load cell delivering up to 65 kg of real braking force across six resistance settings. Preload, angle, travel and plate height are all mechanical; curves and deadzones live in SmartControl.",
+      "sourceUrl": "https://heusinkveld.com/shop/sprint-pedals/sprint/",
+      "status": "draft",
+      "notes": "Manufacturer publishes EUR only (EUR 449.00 ex VAT, SKU HE-SPS2B) with no USD list price, so msrpCents is unset. Connection confirmed USB with the controller integrated in the brake pedal; ecosystem spec omitted since it is USB rather than base-connected. Mounts to a full-frame rig or the optional Sprint Baseplate. PC (Windows 10+) only."
+    },
+    {
+      "name": "Sprint 3-pedal set",
+      "brand": "Heusinkveld",
+      "categoryId": "pedals",
+      "msrpCents": null,
+      "imageUrl": "https://cdn.heusinkveld.com/wp-content/uploads/2025/02/8719689204341-1-Sprint-3-pedal-set_1024x768.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "3",
+        "loadCell": true,
+        "mountStyle": ["baseplate"]
+      },
+      "description": "The Sprint set with a clutch added: a 120 kg force-sensitive load cell brake good for 65 kg of actual braking force, six resistance settings, and position-sensitive throttle and clutch. Everything bolts to a rig floor and tunes in SmartControl.",
+      "sourceUrl": "https://heusinkveld.com/shop/sprint-pedals/sprint-3-pedal-set/",
+      "status": "draft",
+      "notes": "Manufacturer publishes EUR only (EUR 539.00 ex VAT, SKU HE-SPS3B) with no USD list price, so msrpCents is unset. Connection confirmed USB with the controller integrated in the brake pedal; ecosystem spec omitted since it is USB rather than base-connected. PC (Windows 10+) only."
+    },
+    {
+      "name": "Ultimate+ 2-pedal set Black",
+      "brand": "Heusinkveld",
+      "categoryId": "pedals",
+      "msrpCents": null,
+      "imageUrl": "https://cdn.heusinkveld.com/wp-content/uploads/2025/02/8719689204365-1-Ultimate-BLACK-2-pedal-set-1024x768-1-1.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "2",
+        "loadCell": true,
+        "mountStyle": ["baseplate"]
+      },
+      "description": "Professional-tier brake and throttle: a 200 kg force-sensitive load cell delivering 140 kg of actual braking force, nine resistance settings, and adjustable two-way hydraulic damping on the brake. Runs through an external controller box into SmartControl.",
+      "sourceUrl": "https://heusinkveld.com/shop/pedals/ultimate-2-pedal-set-black/",
+      "status": "draft",
+      "notes": "Manufacturer publishes EUR only (EUR 974.00 ex VAT, SKU HE-SPU2SCB) with no USD list price, so msrpCents is unset. Source list said 'Ultimate+ (2 Pedal Set)' without a finish; the Black variant is used here (a Silver variant exists at /shop/pedals-2/). Connection confirmed USB via external controller box; ecosystem spec omitted since it is USB rather than base-connected. PC (Windows 10+) only."
+    },
+    {
+      "name": "Ultimate+ 3-pedal set Black",
+      "brand": "Heusinkveld",
+      "categoryId": "pedals",
+      "msrpCents": null,
+      "imageUrl": "https://cdn.heusinkveld.com/wp-content/uploads/2025/02/8719689204372-1-Ultimate-BLACK-3-pedal-set-1024x768-1-1.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "3",
+        "loadCell": true,
+        "mountStyle": ["baseplate"]
+      },
+      "description": "Heusinkveld's flagship three-pedal set: 200 kg load cell brake, 140 kg of usable braking force, nine resistance settings, and adjustable hydraulic damping on brake, clutch and throttle. Built for pedal loads on par with real GT and F1 cars.",
+      "sourceUrl": "https://heusinkveld.com/shop/pedals/ultimate-3-pedal-set-black/",
+      "status": "draft",
+      "notes": "Manufacturer publishes EUR only (EUR 1199.00 ex VAT, SKU HE-SPU3SCB) with no USD list price, so msrpCents is unset. Source list said 'Ultimate+ (3 Pedal Set)' without a finish; the Black variant is used here (a Silver variant exists at /shop/pedals-2/). Connection confirmed USB via external controller box; ecosystem spec omitted since it is USB rather than base-connected. PC (Windows 10+) only."
+    }
+  ]
+}
