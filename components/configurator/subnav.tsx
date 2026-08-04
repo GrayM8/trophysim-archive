@@ -6,9 +6,11 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowRight,
   BookOpen,
   ChevronDown,
   LayoutGrid,
+  List,
   Package,
   Trophy,
   Wrench,
@@ -99,7 +101,22 @@ export function ConfiguratorSubnav({
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-x-0 top-full overflow-hidden border-b border-border bg-popover shadow-lg"
           >
-            <div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-2 px-6 py-4 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="mx-auto w-full max-w-6xl px-6 py-4">
+            <Link
+              href="/parts"
+              onClick={() => setOpen(false)}
+              className="group flex items-center justify-between gap-3 rounded-sm border border-border/60 bg-card px-4 py-2.5 transition-colors hover:border-gold/60"
+            >
+              <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] transition-colors group-hover:text-gold">
+                <List className="size-3.5" />
+                All parts
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors group-hover:text-gold">
+                Browse the full catalog
+                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
             {categories.map((category) => {
               const Icon = CATEGORY_ICONS[category.id] ?? Package;
               return (
@@ -131,6 +148,7 @@ export function ConfiguratorSubnav({
                 </Link>
               );
             })}
+            </div>
             </div>
           </motion.div>
         )}
