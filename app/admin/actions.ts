@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { eq } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
@@ -385,6 +385,44 @@ export async function deleteProduct(
 
   revalidatePath("/", "layout");
   redirect("/admin");
+}
+
+const BULK_ACTIONS = ["activate", "draft", "discontinue", "delete"] as const;
+export type BulkProductAction = (typeof BULK_ACTIONS)[number];
+
+export async function bulkProductAction(
+  ids: string[],
+  action: BulkProductAction,
+): Promise<{ ok: boolean; error?: string; affected?: number }> {
+  if (!(await isAdmin())) return { ok: false, error: "Not authorized. Please sign in again." };
+  if (!BULK_ACTIONS.includes(action)) return { ok: false, error: "Unknown action." };
+  const clean = Array.isArray(ids)
+    ? [...new Set(ids.filter((id) => typeof id === "string" && id.length > 0 && id.length < 100))]
+    : [];
+  if (clean.length === 0) return { ok: false, error: "Nothing selected." };
+  if (clean.length > 200) return { ok: false, error: "Select at most 200 products at once." };
+
+  try {
+    if (action === "delete") {
+      // Offers, reviews, price points, and alerts cascade via FKs. Build
+      // items reference products by id inside jsonb — same trade-off the
+      // single-product delete already accepts.
+      await db.delete(schema.products).where(inArray(schema.products.id, clean));
+    } else {
+      const status =
+        action === "activate" ? "active" : action === "draft" ? "draft" : "discontinued";
+      await db
+        .update(schema.products)
+        .set({ status, updatedAt: new Date() })
+        .where(inArray(schema.products.id, clean));
+    }
+  } catch (err) {
+    console.error("[configurator-admin] bulkProductAction failed:", err);
+    return { ok: false, error: "Something went wrong applying the bulk action." };
+  }
+
+  revalidatePath("/", "layout");
+  return { ok: true, affected: clean.length };
 }
 
 /* ------------------------------------------------------------------ */

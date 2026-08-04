@@ -1,4 +1,4 @@
-import { asc, count, eq } from "drizzle-orm";
+import { and, asc, count, desc, eq, ilike, or, sql, type SQL } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import type { Brand, Category, Product } from "@/lib/db/schema";
 
@@ -14,31 +14,109 @@ export type AdminProductRow = Product & {
   offerCount: number;
 };
 
-export async function getAdminProducts(categoryId?: string): Promise<AdminProductRow[]> {
-  const rows = await db
-    .select({
-      product: schema.products,
-      brand: schema.brands,
-      category: schema.categories,
-      offerCount: count(schema.offers.id),
-    })
-    .from(schema.products)
-    .innerJoin(schema.brands, eq(schema.products.brandId, schema.brands.id))
-    .innerJoin(schema.categories, eq(schema.products.categoryId, schema.categories.id))
-    .leftJoin(schema.offers, eq(schema.offers.productId, schema.products.id))
-    .where(categoryId ? eq(schema.products.categoryId, categoryId) : undefined)
-    .groupBy(schema.products.id, schema.brands.id, schema.categories.id)
-    .orderBy(
-      asc(schema.categories.sortOrder),
-      asc(schema.brands.name),
-      asc(schema.products.name),
+export const ADMIN_PRODUCT_SORTS = [
+  "name",
+  "brand",
+  "category",
+  "status",
+  "msrp",
+  "offers",
+] as const;
+export type AdminProductSort = (typeof ADMIN_PRODUCT_SORTS)[number];
+
+export type AdminProductQuery = {
+  categoryId?: string;
+  q?: string;
+  sort?: AdminProductSort;
+  dir?: "asc" | "desc";
+  page?: number;
+  per?: number;
+};
+
+export async function getAdminProducts({
+  categoryId,
+  q,
+  sort = "category",
+  dir = "asc",
+  page = 1,
+  per = 25,
+}: AdminProductQuery = {}): Promise<{ rows: AdminProductRow[]; total: number }> {
+  const filters: SQL[] = [];
+  if (categoryId) filters.push(eq(schema.products.categoryId, categoryId));
+  if (q) {
+    const like = `%${q}%`;
+    const match = or(
+      ilike(schema.products.name, like),
+      ilike(schema.products.slug, like),
+      ilike(schema.brands.name, like),
     );
-  return rows.map((r) => ({
-    ...r.product,
-    brand: r.brand,
-    category: r.category,
-    offerCount: r.offerCount,
-  }));
+    if (match) filters.push(match);
+  }
+  const where = filters.length ? and(...filters) : undefined;
+
+  const d = dir === "desc" ? desc : asc;
+  const orderCols: SQL[] = (() => {
+    switch (sort) {
+      case "name":
+        return [d(schema.products.name)];
+      case "brand":
+        return [d(schema.brands.name), asc(schema.products.name)];
+      case "status":
+        return [d(schema.products.status), asc(schema.products.name)];
+      case "msrp":
+        return [
+          dir === "desc"
+            ? sql`${schema.products.msrpCents} DESC NULLS LAST`
+            : sql`${schema.products.msrpCents} ASC NULLS LAST`,
+        ];
+      case "offers":
+        return [
+          dir === "desc"
+            ? sql`count(${schema.offers.id}) DESC`
+            : sql`count(${schema.offers.id}) ASC`,
+        ];
+      default:
+        return [
+          d(schema.categories.sortOrder),
+          asc(schema.brands.name),
+          asc(schema.products.name),
+        ];
+    }
+  })();
+
+  const [rows, totals] = await Promise.all([
+    db
+      .select({
+        product: schema.products,
+        brand: schema.brands,
+        category: schema.categories,
+        offerCount: count(schema.offers.id),
+      })
+      .from(schema.products)
+      .innerJoin(schema.brands, eq(schema.products.brandId, schema.brands.id))
+      .innerJoin(schema.categories, eq(schema.products.categoryId, schema.categories.id))
+      .leftJoin(schema.offers, eq(schema.offers.productId, schema.products.id))
+      .where(where)
+      .groupBy(schema.products.id, schema.brands.id, schema.categories.id)
+      .orderBy(...orderCols, asc(schema.products.id))
+      .limit(per)
+      .offset((page - 1) * per),
+    db
+      .select({ value: count() })
+      .from(schema.products)
+      .innerJoin(schema.brands, eq(schema.products.brandId, schema.brands.id))
+      .where(where),
+  ]);
+
+  return {
+    rows: rows.map((r) => ({
+      ...r.product,
+      brand: r.brand,
+      category: r.category,
+      offerCount: r.offerCount,
+    })),
+    total: totals[0]?.value ?? 0,
+  };
 }
 
 export async function getAdminProduct(
