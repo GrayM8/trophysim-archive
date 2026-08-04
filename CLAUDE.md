@@ -67,6 +67,10 @@ Server action in `app/contact/actions.ts`. Zod-validated. Two email paths:
 
 Form preserves user input on validation error via `values` field in the action return + `key` prop on the form element to force remount with `defaultValue`.
 
+## Email Branding
+
+**Every outbound email goes through `renderEmail()` in `lib/email.ts`** — one branded, table-based, inline-styled template (carbon header + logo, gold rule, white card, ivory backdrop, footer with legal name + tagline) producing both HTML and plain-text. Current senders: auth OTPs (`lib/auth-email.ts`), contact notifications + lead confirmation (`app/contact/actions.ts`), price-drop alerts (`lib/configurator/price-history.ts`), content reports (`lib/configurator/actions.ts`). New emails must use it — never send raw text-only emails.
+
 ## Glow Pattern
 
 Radial gradient glow divs for atmospheric warmth. In **light mode** they're hidden (sections use `bg-ivory` instead). In **dark mode** they use `rgba(250,247,239,...)` (brand-ivory) at 9–20% opacity. Don't reintroduce gold (`rgba(186,117,23,...)`) glows per Mark's design feedback.
