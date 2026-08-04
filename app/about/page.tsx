@@ -26,7 +26,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About"
         title="Engineers who race."
-        intro="TrophySim was founded by two University of Texas engineers who spent more time around real cars and real telemetry than around catalogs and forum threads — and decided sim racing deserved the same standard."
+        intro="TrophySim was founded by three University of Texas engineers who spent more time around real cars and real telemetry than around catalogs and forum threads — and decided sim racing deserved the same standard."
         backgroundImage="/gal_05.JPG"
       />
 

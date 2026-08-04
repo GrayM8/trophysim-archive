@@ -85,14 +85,14 @@ export default async function ComparePage({
       </header>
 
       <div className="overflow-x-auto rounded-sm border border-border/70 bg-card">
-        <table className="w-full min-w-[640px] text-sm">
+        <table className="w-full min-w-[560px] text-xs md:min-w-[640px] md:text-sm">
           <thead>
             <tr className="border-b border-border/60">
-              <th className="w-40 px-4 py-4 text-left align-bottom text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+              <th className="w-40 px-2.5 py-3 text-left align-bottom text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground md:px-4 md:py-4">
                 {category.singular}
               </th>
               {products.map((prod) => (
-                <th key={prod.id} className="px-4 py-4 text-left align-bottom">
+                <th key={prod.id} className="px-2.5 py-3 text-left align-bottom md:px-4 md:py-4">
                   <ProductThumb
                     imageUrl={prod.imageUrl}
                     categoryId={prod.categoryId}
@@ -115,7 +115,7 @@ export default async function ComparePage({
           <tbody className="divide-y divide-border/40">
             <CompareRow label="Price" highlight={false}>
               {products.map((prod) => (
-                <td key={prod.id} className="px-4 py-3 font-medium">
+                <td key={prod.id} className="px-2.5 py-2 font-medium md:px-4 md:py-3">
                   {formatPrice(displayPriceOf(prod))}
                   {prod.bestOffer && (
                     <span className="block text-xs font-normal text-muted-foreground">
@@ -127,7 +127,7 @@ export default async function ComparePage({
             </CompareRow>
             <CompareRow label="Rating" highlight={false}>
               {products.map((prod) => (
-                <td key={prod.id} className="px-4 py-3">
+                <td key={prod.id} className="px-2.5 py-2 md:px-4 md:py-3">
                   {prod.ratingCount > 0 && prod.ratingAvg !== null ? (
                     <span className="flex items-center gap-1.5">
                       <Stars value={prod.ratingAvg} className="size-3.5" />
@@ -143,7 +143,7 @@ export default async function ComparePage({
             </CompareRow>
             <CompareRow label="Availability" highlight={false}>
               {products.map((prod) => (
-                <td key={prod.id} className="px-4 py-3">
+                <td key={prod.id} className="px-2.5 py-2 md:px-4 md:py-3">
                   {prod.bestOffer ? (
                     prod.bestOffer.inStock ? (
                       "In stock"
@@ -163,7 +163,7 @@ export default async function ComparePage({
                 highlight={differs(field.key)}
               >
                 {products.map((prod) => (
-                  <td key={prod.id} className="px-4 py-3 text-foreground/90">
+                  <td key={prod.id} className="px-2.5 py-2 text-foreground/90 md:px-4 md:py-3">
                     {formatSpecValue(field, prod.specs) || (
                       <span className="text-muted-foreground/60">—</span>
                     )}
@@ -180,7 +180,8 @@ export default async function ComparePage({
                     className="inline-flex h-9 items-center gap-1.5 rounded-sm border border-gold bg-gold px-4 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold"
                   >
                     <Plus className="size-3.5" />
-                    Add to build
+                    <span className="md:hidden">Add</span>
+                    <span className="hidden md:inline">Add to build</span>
                   </Link>
                 </td>
               ))}
@@ -210,7 +211,7 @@ function CompareRow({
 }) {
   return (
     <tr className={highlight ? "bg-gold/5" : undefined}>
-      <td className="px-4 py-3 text-muted-foreground">
+      <td className="px-2.5 py-2 text-muted-foreground md:px-4 md:py-3">
         <span className="inline-flex items-center gap-1.5">
           {highlight && (
             <span aria-hidden className="size-1.5 rounded-full bg-gold" />
