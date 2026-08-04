@@ -68,10 +68,8 @@ export function UsernameForm({ current }: { current: string | null }) {
       </div>
       {error && <p className="text-xs text-destructive">{error}</p>}
       <p className="text-xs text-muted-foreground">
-        3–30 characters — lowercase letters, numbers, and hyphens; must be
-        unique. <strong>Choose carefully: handles are permanent</strong> (your
-        display name can change, your handle can&rsquo;t). It makes your
-        published builds and reviews visible on a public profile page.
+        3–30 lowercase letters, numbers, or hyphens.{" "}
+        <strong>Permanent once claimed</strong> — choose carefully.
       </p>
     </form>
   );
