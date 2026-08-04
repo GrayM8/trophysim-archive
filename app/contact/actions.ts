@@ -18,6 +18,7 @@ export type ContactSuccessEvent = {
   phone?: string;
   audience: ContactInput["audience"];
   budget: ContactInput["budget"];
+  company?: string;
   source: string;
 };
 
@@ -39,6 +40,8 @@ export async function submitContact(
     email: formData.get("email"),
     phone: formData.get("phone"),
     audience: formData.get("audience"),
+    company: formData.get("company"),
+    address: formData.get("address"),
     budget: formData.get("budget"),
     message: formData.get("message"),
   };
@@ -63,6 +66,8 @@ export async function submitContact(
           email: String(raw.email ?? ""),
           phone: String(raw.phone ?? ""),
           audience: String(raw.audience ?? ""),
+          company: String(raw.company ?? ""),
+          address: String(raw.address ?? ""),
           budget: String(raw.budget ?? ""),
           message: String(raw.message ?? ""),
         },
@@ -87,6 +92,8 @@ export async function submitContact(
         email: String(raw.email ?? ""),
         phone: String(raw.phone ?? ""),
         audience: String(raw.audience ?? ""),
+        company: String(raw.company ?? ""),
+        address: String(raw.address ?? ""),
         budget: String(raw.budget ?? ""),
         message: String(raw.message ?? ""),
       },
@@ -100,6 +107,7 @@ export async function submitContact(
     ...(data.phone ? { phone: data.phone } : {}),
     audience: data.audience,
     budget: data.budget,
+    ...(data.company ? { company: data.company } : {}),
     source,
   };
   const apiKey = process.env.RESEND_API_KEY;
@@ -128,6 +136,14 @@ export async function submitContact(
         ["Email", data.email],
         ["Phone", data.phone || "(not provided)"],
         ["Audience", data.audience],
+        ...(data.audience === "enterprise"
+          ? [
+              ["Company", data.company || "(not provided)"] as [string, string],
+              ...(data.address
+                ? [["Address", data.address] as [string, string]]
+                : []),
+            ]
+          : []),
         ["Budget", budgetLabels[data.budget]],
         ...(source ? [["Source", source] as [string, string]] : []),
         ...(buildSlug

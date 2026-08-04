@@ -1,17 +1,18 @@
 "use client";
 
-import { Suspense, useActionState, useEffect, useRef } from "react";
+import { Suspense, useActionState, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Script from "next/script";
 import { useSearchParams } from "next/navigation";
 import { usePostHog } from "posthog-js/react";
-import { CheckCircle2, AlertCircle, Mail } from "lucide-react";
+import { CheckCircle2, AlertCircle, Mail, Wrench } from "lucide-react";
 import { submitContact, type ContactState } from "@/app/contact/actions";
 import { budgetLabels, audienceValues, budgetValues } from "@/lib/schemas";
 import { site } from "@/lib/site";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Expand } from "@/components/motion/expand";
 
 const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
@@ -50,6 +51,9 @@ function ContactFormInner({
   );
   const ph = usePostHog();
   const captured = useRef(false);
+  const [audience, setAudience] = useState<(typeof audienceValues)[number]>(
+    () => (state.values?.audience === "enterprise" ? "enterprise" : "individual"),
+  );
 
   useEffect(() => {
     if (!ph) return;
@@ -110,7 +114,7 @@ function ContactFormInner({
     <form key={state.status === "error" ? JSON.stringify(val) : "idle"} action={formAction} className="space-y-6" noValidate>
       <input type="hidden" name="source" value={source} />
       <input type="hidden" name="build" value={build} />
-      {build && (
+      {build ? (
         <p className="rounded-sm border border-gold/40 bg-gold/5 px-4 py-3 text-sm text-muted-foreground">
           Your configurator build{" "}
           <Link
@@ -122,6 +126,21 @@ function ContactFormInner({
           </Link>{" "}
           will be attached to this inquiry.
         </p>
+      ) : (
+        <div className="flex items-start gap-3 rounded-sm border border-border/70 bg-card px-4 py-3">
+          <Wrench className="mt-0.5 size-4 shrink-0 text-gold" />
+          <p className="text-sm text-muted-foreground">
+            Already know exactly what you want?{" "}
+            <Link
+              href="/builder"
+              className="font-medium text-gold underline underline-offset-4 hover:text-gold-soft"
+            >
+              Spec it in the parts builder
+            </Link>{" "}
+            and hit &ldquo;Get this built&rdquo; — the parts list attaches to
+            your quote automatically.
+          </p>
+        </div>
       )}
       <div className="grid gap-5 md:grid-cols-2">
         <Field label="Name" htmlFor="name" error={err.name}>
@@ -164,7 +183,8 @@ function ContactFormInner({
                 value={v}
                 required
                 className="size-4 accent-gold"
-                defaultChecked={val.audience ? val.audience === v : v === "individual"}
+                checked={audience === v}
+                onChange={() => setAudience(v)}
               />
               <span className="text-sm font-medium">{audienceLabels[v]}</span>
             </label>
@@ -172,6 +192,33 @@ function ContactFormInner({
         </div>
         {err.audience && <FieldError>{err.audience}</FieldError>}
       </fieldset>
+
+      <Expand show={audience === "enterprise"}>
+        <div className="space-y-5 pb-1">
+          <Field label="Company" htmlFor="company" error={err.company}>
+            <Input
+              id="company"
+              name="company"
+              autoComplete="organization"
+              defaultValue={val.company}
+              placeholder="Circuit of the Americas"
+            />
+          </Field>
+          <Field
+            label="Company address (optional)"
+            htmlFor="address"
+            error={err.address}
+          >
+            <Input
+              id="address"
+              name="address"
+              autoComplete="street-address"
+              defaultValue={val.address}
+              placeholder="9201 Circuit of the Americas Blvd, Austin, TX"
+            />
+          </Field>
+        </div>
+      </Expand>
 
       <Field label="Rough budget" htmlFor="budget" error={err.budget}>
         <select
