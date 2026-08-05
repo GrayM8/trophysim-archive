@@ -4,11 +4,18 @@ The MVP is competent-marketing-template territory. These are the levers to pull
 when we want the site to feel like *TrophySim* and not "another startup brochure."
 Roughly ranked by payoff-to-effort.
 
+> **Status (Aug 2026):** shipped since this was written — grain overlay (#4),
+> brands marquee (#5), page-header background photos, and a full-bleed photo
+> hero with rig cutout (#1/#7, the Aug 2026 hero redesign). Still open:
+> typography extremes (#2), motorsport component vocabulary (#3), mechanical
+> motion identity (#5), layout asymmetry (#6).
+
 ## 1. Bring real hardware into the page
 
-The single biggest gap: there isn't a single image of a rig anywhere. Sim racing
-is *physical*. Even a few sharp photos — a wheelbase close-up, pedals from the
-side, a cockpit silhouette — would change the entire vibe.
+Largely addressed: the hero now runs a full-bleed cockpit photo + rig cutout,
+and page headers carry photography. Remaining upside: sharp close-up hardware
+shots (wheelbase, pedals from the side) in body sections, or the mid/bold
+options below.
 
 - **Cheap:** drop in 4–6 hardware photos (close-ups, hard crops, duotone gold/carbon).
 - **Mid:** a hero loop video — slow pan across an installed cockpit.

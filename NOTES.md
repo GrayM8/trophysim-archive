@@ -1,5 +1,44 @@
 # TrophySim site — open assumptions & follow-ups
 
+## Competitor watch: Ready Set Sim (readysetsim.com) — recon Aug 2026
+
+Self-described "The PCPartPicker for sim racing" and "The Original Sim Rig
+Builder." Claims ~194K rigs configured. Surface: Sim Rig Builder (17 part
+slots incl. Motion/Haptics/VR/Complete Kits; multi-vendor price dropdowns
+incl. Amazon; adapter-aware compatibility warnings; "Find best prices"
+summary; multi-region), Simfigurator™ (AI quiz → recommended build), MySim
+(community builds w/ likes/comments), Resources guides, Sim Center Finder,
+SimRacing Expo 2026 promo. Monetization is evolving fast: affiliate →
+**own store + "New USA Distributor"** (VRS et al., branded prebuilt PCs) →
+**"RSS Used Marketplace" coming soon** (preowned gear, seller fees). Their
+about page still claims "We don't sell hardware" — stale since the store
+launch. Community posts on homepage were ~1y old.
+
+What they have that we don't: AI quiz, multi-vendor best-price comparison,
+used marketplace (soon), scale/brand. What we have that they can't easily
+copy: **the install/calibration service layer** ("Get this built" → local
+quote), price history + drop alerts, part reviews, tier-linked guides,
+Texas physical presence. They monetize the buy; we monetize the build.
+(Adapter-aware compat + full category taxonomy: matched Aug 2026.)
+
+**Catalog gap CLOSED Aug 4 2026** — the RSS gap import (91-agent workflow;
+`scripts/import-rss-gap.ts`, data in `scripts/import/rss-gap/`) took us from
+86 to **555 products / 90 brands** (429 active + 126 draft awaiting founder
+review). Their live sitemap that day: 603 products (their 823 in the earlier
+recon included since-removed listings). All specs/prices/images sourced from
+manufacturers; their site used for name-level inventory only.
+
+**Original recon (Aug 2026): 823 products vs our 86.**
+Per category (theirs → ours): wheel 139→9, cockpit 97→11, pedals 91→10,
+monitor-stand 61→3, wheelbase 48→23, seat 48→2, shifter 26→4, monitor
+24→4, accessory 22→1, motion 13→3, complete-kit 12→(guides), haptic 11→2,
+button-box 10→1, handbrake 6→2, VR 5→3, PC 3→2. Biggest gaps by likely
+build impact: wheels, pedals, cockpits, seats, monitor mounts. Their
+product pages are server-rendered (name/brand/price/specs in HTML), so a
+polite name-level inventory pass is feasible on demand — but source our
+own catalog data from MANUFACTURERS (specs/images/prices), never copy
+their descriptions/database wholesale.
+
 A working scratchpad. Each item is something I (Claude) made an assumption about
 or left for Mark/Gray to revisit. Trim entries as they're resolved.
 
@@ -9,17 +48,21 @@ or left for Mark/Gray to revisit. Trim entries as they're resolved.
 - The "Most popular" badge is on Trophy Max (was on Podium, same slot).
 - Mark's docs position primarily B2B but we're keeping dual audience on the
   site for now — confirm with Mark later.
-- Mark mentioned an Instagram page is live and a logo redesign is in progress.
+- Instagram page is live. Logo is settled — no redesign incoming; the current
+  hex-cup mark + wordmark lockup is the brand for the foreseeable future
+  (Gray, Aug 2026).
 - Price ranges from Mark's spec sheet are **NOT** shown on the site (per the
   Website Vision exclusion of pricing) — internal only.
 
 ## SEO follow-ups (need from Mark/Gray)
 
 - **Real street address.** LocalBusiness schema currently uses Austin city only
-  (no street). Once we have a real address (a virtual mailbox like Earth Class
-  Mail / Anytime Mailbox at ~$20/mo, or a real office) update
-  `lib/seo.ts` → `organizationJsonLd()` → `address.streetAddress`. This
-  unlocks Google Business Profile and substantially boosts local SEO.
+  (no street). Once there's a usable address, update `lib/seo.ts` →
+  `organizationJsonLd()` → `address.streetAddress`. Caution: Google Business
+  Profile rejects PO boxes and unstaffed virtual offices/mailboxes — the
+  earlier virtual-mailbox idea would risk GBP suspension. The right shape for
+  us is a Service-Area Business listing (real address for verification, hidden
+  from public). See TODO.md for the plan.
 - **Business phone.** No phone yet. Add `telephone` field to the same schema
   once provisioned. Could be a Google Voice number to start.
 - **Founder headshots.** Person schema `image` field currently uses the
@@ -27,11 +70,10 @@ or left for Mark/Gray to revisit. Trim entries as they're resolved.
   `public/founders/mark.jpg` and `public/founders/gray.jpg` and update the
   `image` field in `lib/seo.ts` → `personJsonLd()`. Real face photos are a
   significant E-E-A-T trust signal.
-- **OG images need a visual upgrade.** Current per-page OG cards in
-  `lib/og.tsx` use the simple gradient + type template (no photo). When real
-  install photography or rig screenshots exist, revisit `lib/og.tsx` to
-  layer them in so the social previews match the rest of the site
-  aesthetic.
+- **OG images** are now static hero screenshots per route
+  (`app/**/opengraph-image.png`); the old dynamic `lib/og.tsx` template is
+  gone. Regenerate the screenshots when the hero design changes materially —
+  the Aug 2026 hero redesign qualifies once it ships (tracked in TODO.md).
 - **Person `knowsAbout`.** Could enrich each founder schema with topical
   expertise tags (sim racing, force-feedback calibration, telemetry, etc.)
   in `lib/founders.ts`. Helps niche topical relevance.
@@ -44,43 +86,33 @@ or left for Mark/Gray to revisit. Trim entries as they're resolved.
 - **Photo**: Person schema `image` field defaults to the favicon until
   headshots exist (applies to all founders).
 
-## URGENT — TrophySim company LinkedIn page
-
-The footer LinkedIn icon currently links to **Mark's personal profile** as a
-placeholder. We need to create the TrophySim company LinkedIn page ASAP and
-swap the URL in `lib/site.ts` (`social` array). Look for the TODO comment
-next to the LinkedIn entry.
-
 ## Brand assets
 
-- **Logo SVG is missing.** I'm rendering the logo as a pure-type wordmark
-  (`components/brand/logo.tsx`) until a vector lands. When the SVG is ready,
-  drop it at `public/logo.svg` and swap the wordmark internals to render it.
-  Same for the nav and footer.
-- **Favicon** is generated dynamically by `app/icon.tsx` — a simple gold "T"
-  on carbon. Replace with a real mark from the SVG when available (drop a
-  static `app/icon.png` or update `icon.tsx` to render the mark).
-- **OG image** is generated dynamically by `app/opengraph-image.tsx` from
-  type only — no logo art yet. Refresh once the SVG lands.
+- **Logo is settled.** The hex-cup raster mark (`public/logo_ch.png`) + type
+  wordmark lockup in `components/brand/logo.tsx` is the brand for the
+  foreseeable future — no redesign incoming. A vector/SVG version would still
+  be nice for crispness at large sizes, but nothing is blocked on it.
+- **Favicon** is the static `app/icon.png` (same hex-cup mark).
+- **OG images** are static per-route hero screenshots (see SEO follow-ups).
 
 ## Copy
 
-- **Headline / value prop wording** on the home hero is my draft in TrophySim
-  voice. Bless it or rewrite it.
+- **Hero headline** (Aug 2026 redesign): "Turnkey racing simulators,
+  delivered." — approved by Gray. "Championship standard, delivered." remains
+  the brand tagline elsewhere (e.g. /showcase).
 - **Differentiators** — I lean lightly on "LSR pedigree." Mark, confirm how
   publicly we want to invoke LSR (Longhorn Sim Racing?) on a marketing page.
-- **Package tier names** — I propose `Contender · Podium · Championship`. Open
-  to alternatives (`Apex · Apex Pro · Apex Elite`, etc).
-- **FAQ answers** — service area, brand-agnostic claim, install duration are
-  all drafted conservatively. Fact-check before launch.
+- **FAQ answers** — service area, brand-agnostic claim, install duration were
+  drafted conservatively; worth a periodic fact-check as ops mature.
 - **Two-audience copy** — I refer to enterprise clients as "teams, training
   facilities, and enterprise clients." Edit if there's a preferred phrasing.
 
 ## Infrastructure
 
-- **Resend** is not yet provisioned. The contact server action is wired but
-  short-circuits to a "logged locally" success path when `RESEND_API_KEY` is
-  unset. Drop the key in `.env.local` to turn on real delivery.
+- **Resend** is provisioned and verified in production — the form was tested
+  end-to-end and delivered the first real lead (Aug 2026). Without
+  `RESEND_API_KEY` the action still degrades to a "logged locally" success
+  path for local dev.
 - **Zoho** is configured for `@trophysim.com` per Gray. Resend sends via the
   `notify.trophysim.com` subdomain with `noreply@notify.trophysim.com` as
   the from address.
@@ -90,7 +122,8 @@ next to the LinkedIn entry.
   - `email.notifyTo` is the primary form recipient (Mark).
   - `email.notifyCc` includes Gray and Dylan Foley (`dylan@trophysim.com`,
     business side, joined April 2026).
-- **Vercel** project + DNS cutover deferred until you're ready to ship.
+- **Vercel** is live on `www.trophysim.com`; `trophysimsolutions.com` 301s to
+  it, and the sitemap is submitted in Google Search Console.
 
 ## Brand logos in the marquee
 
@@ -122,8 +155,8 @@ next to the LinkedIn entry.
 - The contact form uses **native** `<select>` and `<input type="radio">`
   elements rather than the shadcn `Select`. That keeps the form data
   posting cleanly to the server action without extra client wiring.
-- No dark-mode toggle yet — currently keyed off `prefers-color-scheme`. Add a
-  toggle later if desired.
+- Dark-mode toggle lives in the nav (`components/theme-toggle.tsx`), layered
+  on a `prefers-color-scheme` SSR fallback.
 - `next/font` loads Barlow and Barlow Condensed at the layout level and
   exposes them as `--font-sans` and `--font-display`. Heading elements pick
   up the display font globally via `app/globals.css`.
@@ -132,8 +165,8 @@ next to the LinkedIn entry.
 
 - `npx next build` → clean, all routes static.
 - `npx eslint .` → 0 errors, 0 warnings.
-- All seven routes return 200 from `next dev`:
-  `/`, `/services`, `/contact`, `/sitemap.xml`, `/robots.txt`, `/icon`,
-  `/opengraph-image`.
+- All routes return 200 from `next dev`:
+  `/`, `/services`, `/about`, `/contact`, `/privacy`, `/showcase`,
+  `/sitemap.xml`, `/robots.txt`.
 - Homepage HTML contains `application/ld+json`, `og:title`, `og:image`,
   `og:description`, `twitter:card`.

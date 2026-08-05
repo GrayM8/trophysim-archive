@@ -1,15 +1,45 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
+import {
+  NavAccount,
+  NavAccountMobile,
+} from "@/components/auth/nav-account";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+const ease = [0.22, 1, 0.36, 1] as const;
+
+function subscribeScroll(cb: () => void) {
+  window.addEventListener("scroll", cb, { passive: true });
+  window.addEventListener("resize", cb);
+  return () => {
+    window.removeEventListener("scroll", cb);
+    window.removeEventListener("resize", cb);
+  };
+}
+
+/**
+ * True once the user scrolls past the first viewport — the hero (and its
+ * signature underline) is out of view, so the nav one can take over
+ * without two curved underlines on screen at once (per Gray).
+ */
+function usePastFold(): boolean {
+  return useSyncExternalStore(
+    subscribeScroll,
+    () => window.scrollY > window.innerHeight * 0.9,
+    () => false,
+  );
+}
+
 export function Nav() {
   const [open, setOpen] = useState(false);
+  const pastFold = usePastFold();
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
@@ -23,9 +53,33 @@ export function Nav() {
             <Link
               key={item.href}
               href={item.href}
-              className="label-spaced text-foreground/80 transition-colors hover:text-foreground"
+              className="relative label-spaced text-foreground/80 transition-colors hover:text-foreground"
             >
               {item.label}
+              {item.href === "/builder" && (
+                <svg
+                  aria-hidden
+                  viewBox="0 0 300 14"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute inset-x-0 -bottom-1.5 h-1 w-full overflow-visible text-gold"
+                >
+                  <AnimatePresence>
+                    {pastFold && (
+                      <motion.path
+                        d="M 4 11 Q 150 1 296 11"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                        strokeLinecap="round"
+                        initial={{ pathLength: 0, opacity: 1 }}
+                        animate={{ pathLength: 1, opacity: 1 }}
+                        exit={{ opacity: 0, transition: { duration: 0.18 } }}
+                        transition={{ duration: 0.7, ease }}
+                      />
+                    )}
+                  </AnimatePresence>
+                </svg>
+              )}
             </Link>
           ))}
           <ThemeToggle />
@@ -36,6 +90,7 @@ export function Nav() {
             Get a quote
             <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
           </Link>
+          <NavAccount />
         </nav>
 
         <div className="flex items-center gap-3 md:hidden">
@@ -69,6 +124,7 @@ export function Nav() {
               {item.label}
             </Link>
           ))}
+          <NavAccountMobile onNavigate={() => setOpen(false)} />
         </nav>
       </div>
     </header>

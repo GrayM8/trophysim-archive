@@ -1,0 +1,106 @@
+{
+  "products": [
+    {
+      "name": "Aluminum Freestanding Monitor Stand",
+      "brand": "GTR Simulators",
+      "categoryId": "monitor-mount",
+      "msrpCents": 59999,
+      "imageUrl": "https://gtrsimulator.com/cdn/shop/files/FR-TV-QUAD-BLK.jpg?v=1684885613",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxSizeInches": 40,
+        "vesa": "100 x 100"
+      },
+      "description": "A standalone aluminum screen tower that carries the displays independently of the rig, so wheelbase and pedal vibration never reaches the picture. Width and angle adjust across the array, and it takes screens up to 40 inches on standard 100 x 100 VESA.",
+      "sourceUrl": "https://gtrsimulator.com/products/freestanding-quad-monitor-stand",
+      "status": "active",
+      "notes": "GTR's own title is \"Aluminum Freestanding Monitor Stand\"; the Ergo Quad name comes from third-party/marketplace listings. Sold in two variants: Triple $399.99, Quad $599.99 — MSRP recorded is the Quad. maxScreens omitted because our spec options are only 1 or 3 and this is a 4-screen stand; GTR's own copy contradicts itself (\"Quad Monitor Stand\" vs \"fits up to 3 x 40in\")."
+    },
+    {
+      "name": "GTA™ Triple Monitor Stand",
+      "brand": "GTR Simulators",
+      "categoryId": "monitor-mount",
+      "msrpCents": 22999,
+      "imageUrl": "https://gtrsimulator.com/cdn/shop/products/GTA-TV-TRI-BLK.jpg?v=1677174903",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "integrated",
+        "maxScreens": "3",
+        "maxSizeInches": 24,
+        "vesa": "100 x 100 (small arm) / 200 x 100 (large arm)"
+      },
+      "description": "Bolts straight onto the GTA, GTA-Pro, or GTM chassis so the screens move with the rig instead of standing apart from it. Width is adjustable across all three panels, and the frame is powder coated to match the cockpit.",
+      "sourceUrl": "https://gtrsimulator.com/products/triple-monitor-stand",
+      "status": "active",
+      "notes": "MSRP is the small-arm configuration (3 x 24in, 100 x 100 VESA) at $229.99; the large-arm configuration is $249.99 and takes 3 x 39in on 200 x 100 VESA. Frame colors: Majestic Black, Diamond Silver, Alpine White."
+    },
+    {
+      "name": "GTA™ Model Racing Simulator",
+      "brand": "GTR Simulators",
+      "categoryId": "cockpit",
+      "msrpCents": 37999,
+      "imageUrl": "https://gtrsimulator.com/cdn/shop/files/GTA-BLK-S105LBK.jpg?v=1751568647",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "A steel-framed entry cockpit that ships complete with a racing seat, seat slider, and an adjustable wheel plate. Frame length, pedal angle, and steering height all adjust, and the whole rig measures just 23 inches wide.",
+      "sourceUrl": "https://gtrsimulator.com/products/gta-model-racing-simulator",
+      "status": "active",
+      "notes": "MSRP is the Speciale seat configuration ($379.99). Frame-only is $299.99 and the Pista seat option is $529.99. GTR lists Frame Material: Alloy Steel and \"Included in the Box: GTA Frame Base, Racing Seat.\" Monitor mount is an optional add-on. No torque rating published, so torqueRatingNm and wheelbaseMount were left unset. Description corrected post-import 2026-08-04: it claimed the rig \"folds into a 23-inch footprint\", but 23 inches is GTR's Width spec (alongside Length 42-56in, Total heights 40-44in) and GTR publishes no folded dimension — nor any folding claim at all for the GTA Model (the only folding copy on that page comes from review widgets for the GTA Compact V2 Foldable and FS-16C)."
+    },
+    {
+      "name": "GTA™ Pro Model Racing Simulator",
+      "brand": "GTR Simulators",
+      "categoryId": "cockpit",
+      "msrpCents": 59999,
+      "imageUrl": "https://gtrsimulator.com/cdn/shop/products/GTAP-BLK-S105LBKRD.jpg?v=1677182411",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "The heavier, longer-travel version of the GTA: 45 to 65 inches of frame length, four locking pivot joints, and a control deck that adjusts in height, angle, and depth for wheel, HOTAS, or yoke. Ships with the racing seat and pedal slider, pre-drilled for direct-drive bases.",
+      "sourceUrl": "https://gtrsimulator.com/products/gta-pro",
+      "status": "active",
+      "notes": "MSRP is the Majestic Black / Speciale seat configuration ($599.99). Frame-only is $449.99, Pista seat $729.99, Alpine White frame carries a premium. Frame Material: Alloy Steel per GTR's spec block. Triple monitor stand is an upgrade, not included. No published Nm rating, so torqueRatingNm left unset."
+    },
+    {
+      "name": "GTA™ Revolution 80/120/160",
+      "brand": "GTR Simulators",
+      "categoryId": "cockpit",
+      "msrpCents": 89999,
+      "imageUrl": "https://gtrsimulator.com/cdn/shop/files/GTAR80Bk.34Front.png?v=1775257095",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "GTR's thick-walled aluminum profile chassis, sold in three lengths and built to take direct drive without flex. Ships as frame, wheel mount, pedal mount, and shifter mount — seat, monitor stand, and motion base are yours to choose.",
+      "sourceUrl": "https://gtrsimulator.com/products/gta%E2%84%A2-revolution-160",
+      "status": "active",
+      "notes": "The source listing name \"GTA Revolution Racing Simulator\" at $649.98 does not exist on gtrsimulator.com; GTR now sells this as GTA™ Revolution 80/120/160. MSRP recorded is the 80 variant ($899.99); 120 is $999.99 and 160 is $1,099.99. A Saleen Edition is listed separately at $1,304.99. wheelbaseMount left unset — GTR says \"Bottom Wheel Mount\" included with an optional Side Wheel Mount, which doesn't map cleanly to our front/top/side options."
+    },
+    {
+      "name": "GTS-F Model Racing Simulator",
+      "brand": "GTR Simulators",
+      "categoryId": "cockpit",
+      "msrpCents": 43999,
+      "imageUrl": "https://gtrsimulator.com/cdn/shop/products/GTSF-BLK-S105LBKRD.jpg?v=1677182439",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "GTR's mid-tier cockpit, built around a contoured adjustable racing seat aimed at long stints. Shares the GTA accessory ecosystem — armrest, keyboard tray, and the GTSF large monitor stand all bolt on.",
+      "sourceUrl": "https://gtrsimulator.com/products/gtsf-model-racing-simulator",
+      "status": "draft",
+      "notes": "Draft: the required `construction` spec is not stated anywhere in GTR's own copy for this model (the GTA and GTA-Pro pages publish a Frame Material line, the GTS-F page does not), and the only steel references are customer reviews, not the manufacturer. Also currently sold out in every frame/seat variant. MSRP is the Speciale seat configuration ($439.99); frame-only is $339.99 and Pista seat is $539.99."
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "products": [
+    {
+      "name": "Integrated Single Monitor Stand",
+      "brand": "Advanced SimRacing",
+      "categoryId": "monitor-mount",
+      "msrpCents": 22499,
+      "imageUrl": "https://www.advancedsimracing.com/cdn/shop/files/ASR_integrated_single_Front_a9d10010-de4b-40d8-a91d-cbd467c595cd.jpg?v=1745927864",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "integrated",
+        "maxScreens": "1",
+        "maxSizeInches": 55,
+        "vesa": "75/100mm"
+      },
+      "description": "Bolts onto an Advanced SimRacing chassis so the screen moves with the rig instead of drifting around on a desk. Carries a single display up to 55 inches, or a 49-inch ultrawide, on a steel 75/100mm VESA plate.",
+      "sourceUrl": "https://www.advancedsimracing.com/products/integrated-single-monitor-stand",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Freestanding Single Heavy Duty TV & Monitor Stand [Up to 65\" TV or 57\" Ultrawide]",
+      "brand": "Advanced SimRacing",
+      "categoryId": "monitor-mount",
+      "msrpCents": 30999,
+      "imageUrl": "https://www.advancedsimracing.com/cdn/shop/files/ASR_Single_65_mount.StraightFrontView_24bf8754-d04d-4137-b8a7-15aea355a6e3.jpg",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxScreens": "1",
+        "maxSizeInches": 65,
+        "vesa": "75/100mm or TV 200/300/400/600mm"
+      },
+      "description": "A standalone aluminum-profile tower built around one very large screen — a 65-inch TV or a 57-inch ultrawide. Choose the 75/100mm plate or the universal 200-600mm TV VESA at checkout.",
+      "sourceUrl": "https://www.advancedsimracing.com/products/free-standing-single-heavy-duty-tv-monitor-stand-up-to-65-or-57-ultrawide",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Freestanding Triple Monitor Stand [Up to 32\" Monitor]",
+      "brand": "Advanced SimRacing",
+      "categoryId": "monitor-mount",
+      "msrpCents": 35999,
+      "imageUrl": "https://www.advancedsimracing.com/cdn/shop/files/ASR_Triple_32.Main34FrontView_bb22999b-3dac-4a46-9813-6fbe995447ff.jpg",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxScreens": "3",
+        "maxSizeInches": 32,
+        "vesa": "75/100mm (Advanced VESA optional)"
+      },
+      "description": "A standalone triple for monitors up to 32 inches: 40 inches tall, 40-inch center beam, 24-inch wings. The optional Advanced VESA plates add micro-adjustment so the three bezels actually line up.",
+      "sourceUrl": "https://www.advancedsimracing.com/products/free-standing-triple-monitor-stand-up-to-32",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Freestanding Triple Monitor Stand [Up to 43\" Monitor]",
+      "brand": "Advanced SimRacing",
+      "categoryId": "monitor-mount",
+      "msrpCents": 48999,
+      "imageUrl": "https://www.advancedsimracing.com/cdn/shop/files/ASR_Triple_43_ADV_VESA.Main34FrontView_a671a7bc-6f88-4923-86b9-65c78a109466.jpg",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxScreens": "3",
+        "maxSizeInches": 43,
+        "vesa": "75/100mm (Advanced VESA optional)"
+      },
+      "description": "Scales the freestanding triple up to 43-inch panels — 47.5 inches tall and adjustable out to 80 inches wide on 3 x 1.5-inch aluminum beams. Optional micro-adjustable VESA plates take the guesswork out of angling three screens.",
+      "sourceUrl": "https://www.advancedsimracing.com/products/free-standing-triple-monitor-stand-up-to-43",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Freestanding Triple TV Stand [Up to 65\" TV]",
+      "brand": "Advanced SimRacing",
+      "categoryId": "monitor-mount",
+      "msrpCents": 102999,
+      "imageUrl": "https://www.advancedsimracing.com/cdn/shop/files/ASR_Triple_65_frontview_e60e827f-1f1d-4fe4-8842-e769af3ce042.jpg?v=1745927374",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxScreens": "3",
+        "maxSizeInches": 65,
+        "vesa": "TV 200/300/400/600mm (75/100mm optional)"
+      },
+      "description": "Four vertical uprights and 3 x 1.5-inch North American aluminum carrying three 65-inch televisions. Universal 200-600mm TV VESA is the standard fitment; the 75/100mm Advanced VESA option is monitor-only.",
+      "sourceUrl": "https://www.advancedsimracing.com/products/free-standing-triple-tv-stand-up-to-65gen2",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Advanced Premium Bucket Seat",
+      "brand": "Advanced SimRacing",
+      "categoryId": "seat",
+      "msrpCents": 54999,
+      "imageUrl": "https://www.advancedsimracing.com/cdn/shop/files/AdvancedSimRacing-ASRPremiumBucketSeat_1_104f6dae-9aa8-4711-8955-31f2b567a289.jpg?v=1745926242",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "A fiberglass shell with suede facings, removable padding, and side-mount brackets in the box. Sized large — 35-inch backrest, 25 inches across the shoulders — and slider-ready.",
+      "sourceUrl": "https://www.advancedsimracing.com/products/advanced-premium-bucket-seat-infinite-black-large",
+      "status": "active",
+      "notes": "Manufacturer lists this simply as \"Advanced Premium Bucket Seat\"; the Infinite Black / Large designation in the source feed is not part of the current product title."
+    },
+    {
+      "name": "Advanced Premium Recliner Seat (Suede)",
+      "brand": "Advanced SimRacing",
+      "categoryId": "seat",
+      "msrpCents": 41999,
+      "imageUrl": "https://www.advancedsimracing.com/cdn/shop/files/AdvancedSimRacing-ASRReclinerSeatSuede_1_11a37162-a48a-437f-9d7a-ade8c9aa5090.jpg",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": false,
+        "recline": true
+      },
+      "description": "Breathable suede over tall side bolsters, riding on sliding rails that bolt to 22-inch chassis profiles. Reclines, so the same rig covers a hunched GT stance and a laid-back endurance position.",
+      "sourceUrl": "https://www.advancedsimracing.com/products/asr-recliner-seat",
+      "status": "active",
+      "notes": "Suede is a variant of the \"Advanced Premium Recliner Seat\" product; $419.99 USD is the Suede price. Note corrected 2026-08-04: the two variants are NOT the same price — Vinyl is $434.99 in the US market view. Suede's own MSRP is unchanged."
+    },
+    {
+      "name": "Advanced Premium Recliner Seat (Vinyl)",
+      "brand": "Advanced SimRacing",
+      "categoryId": "seat",
+      "msrpCents": 43499,
+      "imageUrl": "https://www.advancedsimracing.com/cdn/shop/files/Advanced_SimRacing_-_ASR_Recliner_Seat_Vinyl_1.png",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": false,
+        "recline": true
+      },
+      "description": "The same reclining shell and sliding rails as the suede car, wrapped in wipe-clean vinyl. High bolsters hold you in place through long stints without the upkeep of fabric.",
+      "sourceUrl": "https://www.advancedsimracing.com/products/asr-recliner-seat",
+      "status": "active",
+      "notes": "Vinyl is a variant of the \"Advanced Premium Recliner Seat\" product. Corrected post-import 2026-08-04: the US variant JSON on advancedsimracing.com/products/asr-recliner-seat?country=US prices Vinyl at $434.99 and Suede at $419.99 — the original $419.99 here was the Suede price copied across. (The store defaults to CAD; both figures come from the US market view.)"
+    },
+    {
+      "name": "Advanced Recliner Seat",
+      "brand": "Advanced SimRacing",
+      "categoryId": "seat",
+      "msrpCents": 24999,
+      "imageUrl": "https://www.advancedsimracing.com/cdn/shop/files/AdvancedReclinerSeatVinyl-Front_ff9a3af9-bf5e-4e44-98b5-8c22ff68e302.jpg?v=1751980454",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": false,
+        "recline": true
+      },
+      "description": "Sport-style PVC leather over medium bolsters, with sliding rails included. The value entry into a proper reclining sim seat without dropping back to office-chair ergonomics.",
+      "sourceUrl": "https://www.advancedsimracing.com/products/advanced-recliner-seat-vinyl",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Advanced Formula Seat",
+      "brand": "Advanced SimRacing",
+      "categoryId": "seat",
+      "msrpCents": 59999,
+      "imageUrl": "https://www.advancedsimracing.com/cdn/shop/files/formulaseat-1_23031ed2-7bbe-4cf7-b500-6dfa3436cd66.jpg?v=1754501226",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "formula",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "A laid-back single-seater shell in suede and leatherette, mounted on side brackets or rails for a true formula driving angle. 32-inch backrest, 21.5 inches at the shoulders, 14.25-inch rail spacing.",
+      "sourceUrl": "https://www.advancedsimracing.com/products/advanced-formula-seat",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Advanced Bucket Seat",
+      "brand": "Advanced SimRacing",
+      "categoryId": "seat",
+      "msrpCents": 39999,
+      "imageUrl": "https://www.advancedsimracing.com/cdn/shop/files/AdvancedSimRacing-ASRBucketSeat_1_dc5633dd-6a68-476d-901a-152a9fc4518b.jpg",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "Fiberglass bucket with breathable facings, removable padding, and side brackets included. The large shell runs a 35-inch backrest and 25-inch shoulder width, with a 21-inch opening.",
+      "sourceUrl": "https://www.advancedsimracing.com/products/asr-bucket-seat",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "ASR K Chassis",
+      "brand": "Advanced SimRacing",
+      "categoryId": "cockpit",
+      "msrpCents": 61999,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0457/1987/9831/files/ASR_K_no_shadow.Main34FrontView_0f230961-56e0-447c-a674-3441b709b873.png?v=1750944132",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["top-mount", "front-mount", "side-mount"],
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "A scaled-down 3 x 1.5-inch aluminum profile rig for drivers roughly 4 to 12 years old, up to 5 feet and 110 pounds. The wheel deck and pedal plate adjust across that whole range, and it takes belt or direct-drive bases.",
+      "sourceUrl": "https://www.advancedsimracing.com/products/asr-k-generation-2",
+      "status": "active",
+      "notes": "$619.99 is the default With Seat / Standard wheel deck configuration; without the karting seat it starts at $519.99. Torque rating is not published by the manufacturer."
+    },
+    {
+      "name": "ASR 4 Chassis [Flat Face]",
+      "brand": "Advanced SimRacing",
+      "categoryId": "cockpit",
+      "msrpCents": 84999,
+      "imageUrl": "https://www.advancedsimracing.com/cdn/shop/files/ASR_4_Transparent_no_shadow.Main34FrontView_ed5ca6b9-045d-4d42-80b5-316774418af1.png",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["top-mount", "front-mount", "side-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "A 4.5-inch flat-face aluminum profile chassis that lands at 116 pounds assembled — mass exactly where a high-torque direct drive needs it. Wheel decks and base plates configure for standard, Fanatec side-mount, Simucube/MiGE, or Asetek.",
+      "sourceUrl": "https://www.advancedsimracing.com/products/asr-4-flat-face",
+      "status": "active",
+      "notes": "The ASR 4 ships in Flat Face and Open Face bodies at the same $849.99 starting price; this entry covers the in-stock Flat Face. Manufacturer publishes no Nm torque rating."
+    },
+    {
+      "name": "ASR 1 Chassis",
+      "brand": "Advanced SimRacing",
+      "categoryId": "cockpit",
+      "msrpCents": null,
+      "imageUrl": null,
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "The entry point of the Advanced SimRacing chassis line: a 1.5-inch flat-face aluminum profile frame in matte black, sized for drivers up to 6'6\". Sold with the standard wheel deck for entry and mid-range Fanatec, Thrustmaster, and Logitech hardware.",
+      "sourceUrl": "https://www.advancedsimracing.com/collections/asr-chassis",
+      "status": "draft",
+      "notes": "Appears discontinued: advancedsimracing.com/products/asr-1 now returns 404 and no ASR 1 appears in the current chassis collection or on-site search, so no current USD MSRP and no manufacturer image could be confirmed. Construction and fitment taken from the manufacturer's own indexed product copy."
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "products": [
+    {
+      "name": "Nitro XV272U",
+      "brand": "Acer",
+      "categoryId": "display",
+      "msrpCents": null,
+      "imageUrl": null,
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "single-monitor",
+        "sizeInches": 27,
+        "resolution": "2560×1440"
+      },
+      "description": "Acer's 27-inch WQHD gaming panel in the Nitro XV2 line — the practical middle ground between a 1080p screen and a triple-monitor budget. A sensible single-screen starting point for a first serious rig.",
+      "sourceUrl": "https://www.acer.com/us-en/monitors/gaming/nitro-xv2/pdp/UM.HX2AA.301",
+      "status": "draft",
+      "notes": "acer.com and store.acer.com timed out on every fetch attempt (curl and WebFetch), so no USD MSRP, product image, or full tech-spec table could be pulled from the manufacturer. \"XV272U\" also spans several SKUs (V3 / W2 / F3 / X variants at 170, 240 and 300 Hz), so refresh rate and the exact model name are unconfirmed."
+    },
+    {
+      "name": "ASR 3 Chassis",
+      "brand": "Advanced Sim Racing",
+      "categoryId": "cockpit",
+      "msrpCents": 54999,
+      "imageUrl": "https://www.advancedsimracing.com/cdn/shop/files/ASR_3_Transparent_no_shadow.4_23dbe397-0569-4a82-9151-372345f1b10a.png?v=1750944143",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["front-mount", "top-mount", "side-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "Advanced SimRacing's mid-tier rig, built from 3\" flat-face aluminum profile and shipped as a chassis you configure around your hardware. Four wheel-deck options cover top-mount, Fanatec side-mount, and Simucube or Asetek front-mount bases.",
+      "sourceUrl": "https://www.advancedsimracing.com/products/asr-3",
+      "status": "active",
+      "notes": "USD price read from the manufacturer's US market storefront (?country=US); the default site currency is CAD. Price is the base Generation 2 configuration — wheel-deck choice and powder-coat color can add cost."
+    },
+    {
+      "name": "ASR Pro Chassis",
+      "brand": "Advanced Sim Racing",
+      "categoryId": "cockpit",
+      "msrpCents": 114999,
+      "imageUrl": "https://www.advancedsimracing.com/cdn/shop/files/ASR_PRO_Transparent_No_shadow.Main34FrontView_7e586e55-7ba8-4ea3-b341-76bad42c30f5.png?v=1750944136",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "torqueRatingNm": 30,
+        "wheelbaseMount": ["front-mount", "top-mount", "side-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "Advanced SimRacing's flagship chassis, built on a reinforced 6\" aluminum base with integrated cable channels and a tool-free adjustable wheel deck. Specified to stay flex-free under wheelbases past 30 Nm and hydraulic pedal sets.",
+      "sourceUrl": "https://www.advancedsimracing.com/products/asr-pro",
+      "status": "active",
+      "notes": "USD price read from the manufacturer's US market storefront (?country=US); site default currency is CAD. Price is the entry configuration (Classic Wheel Deck, no backplate, stock powder coat)."
+    },
+    {
+      "name": "Aiologs H-pattern Shifter",
+      "brand": "Aiologs",
+      "categoryId": "shifter",
+      "msrpCents": 49000,
+      "imageUrl": "https://shop.aiologs.net/new/wp-content/uploads/2024/01/1-3.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "universal",
+        "pattern": "h-pattern"
+      },
+      "description": "A full-steel H-pattern gate in an 86 mm cube — one of the most compact serious shifters made. Four independent tension and progression adjustments plus contactless magnetic sensing let you dial the throw to the car rather than the other way round.",
+      "sourceUrl": "https://shop.aiologs.net/new/product/h-pattern-shifter/",
+      "status": "active",
+      "notes": "Listed out of stock at time of research, and the page links to a newer revision. Console use only via a third-party DriveHub adapter, so platforms are PC-only."
+    },
+    {
+      "name": "Alienware 27 360Hz QD-OLED Gaming Monitor - AW2725DF",
+      "brand": "Alienware",
+      "categoryId": "display",
+      "msrpCents": 64999,
+      "imageUrl": "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/peripherals/monitors/alienware/aw2725df/pdp/monitor-alienware-aw2725df-pdp-hero.psd?fmt=png-alpha&wid=3000&hei=2198",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "single-monitor",
+        "sizeInches": 27,
+        "resolution": "2560×1440",
+        "refreshHz": 360
+      },
+      "description": "A 27-inch QD-OLED running QHD at 360 Hz — per-pixel black levels and near-instant response in the size and resolution that triple-screen builds are actually specced around. The reference single panel for drivers who care about clarity in traffic.",
+      "sourceUrl": "https://www.dell.com/en-us/shop/alienware-27-360hz-qd-oled-gaming-monitor-aw2725df/apd/210-bljd/monitors-monitor-accessories",
+      "status": "active",
+      "notes": "Dell publishes no separate list price; $649.99 is the current Dell.com USD price. The page has no og:image tag — image URL taken from Dell's own Product JSON-LD on the same page."
+    },
+    {
+      "name": "C32G2ZE/BK",
+      "brand": "AOC",
+      "categoryId": "display",
+      "msrpCents": null,
+      "imageUrl": "https://cdn.sanity.io/images/hf5b3axp/production/d949bc0bb1a569e0a05c915aceeadc1c0f7e46f0-3840x3840.png?w=1920&fit=max&auto=format",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "single-monitor",
+        "sizeInches": 31.5,
+        "resolution": "1920×1080",
+        "refreshHz": 240
+      },
+      "description": "A 31.5-inch 1500R curved VA panel running 1080p at 240 Hz with FreeSync Premium — frame rate and immersion prioritised over pixel density. The frameless border makes it a workable candidate for a triple setup.",
+      "sourceUrl": "https://www.aoc.com/uk/gaming/monitors/c32g2ze_bk",
+      "status": "draft",
+      "notes": "No USD MSRP available: AOC does not sell direct and the US site (aoc.com/us) returns 404 for this SKU, so specs and imagery come from AOC's international/UK product page. The page's og:image is a generic AGON share graphic — image URL taken from the preloaded product hero on AOC's own CDN instead."
+    },
+    {
+      "name": "Delta PRO",
+      "brand": "BavarianSimTec",
+      "categoryId": "wheel",
+      "msrpCents": 154900,
+      "imageUrl": "https://www.bavariansimtec.com/cdn/shop/files/DeltaPROFront.png?v=1760023190",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "diameterMm": 295,
+        "displayIncluded": true
+      },
+      "description": "A 295 mm two-shell aluminum and carbon rim with a 4.3\" high-res dash built in, wired over USB-C so it runs on essentially any wheelbase. MultiLink expands the thumb encoders to 24 inputs and AdaptiveBeamTec puts live ABS and TC state around the encoder rings.",
+      "sourceUrl": "https://www.bavariansimtec.com/products/delta-pro",
+      "status": "active",
+      "notes": "USD price from BavarianSimTec's US market storefront (?country=US). Listed sold out at time of research. A Simucube-specific variant (Delta PRO SC) is sold as a separate SKU."
+    },
+    {
+      "name": "Delta PULSE",
+      "brand": "BavarianSimTec",
+      "categoryId": "wheel",
+      "msrpCents": 138800,
+      "imageUrl": "https://www.bavariansimtec.com/cdn/shop/files/Delta_PULSE_Front.png?v=1759917622",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "diameterMm": 295,
+        "displayIncluded": false
+      },
+      "description": "The Delta chassis without the dash screen — same 295 mm carbon and aluminum shell, same 13-degree slope-cut grips, same MultiLink thumb-encoder expansion to 90-plus inputs. For drivers already running a separate dash display.",
+      "sourceUrl": "https://www.bavariansimtec.com/products/delta-pulse",
+      "status": "active",
+      "notes": "USD price from BavarianSimTec's US market storefront (?country=US)."
+    },
+    {
+      "name": "OmegaPRO v2",
+      "brand": "BavarianSimTec",
+      "categoryId": "wheel",
+      "msrpCents": 217300,
+      "imageUrl": "https://www.bavariansimtec.com/cdn/shop/files/OmegaPROv2_Front_37da968b-4cb2-44f1-a621-e81ec51e20ce.png?v=1731420526",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal"
+      },
+      "description": "BavarianSimTec's flagship rim: carbon over machined aluminum, 100-plus inputs routed through MultiLink, and AdaptiveBeamTec encoder rings that read out live ABS and TC mapping. Hand-built in Bavaria and priced accordingly.",
+      "sourceUrl": "https://www.bavariansimtec.com/products/omegapro-v2",
+      "status": "active",
+      "notes": "USD price from BavarianSimTec's US market storefront (?country=US); base OmegaPRO variant (the Custom colorway is $2,253). Rim diameter and built-in-display status are not published on the product page, so those spec fields were left unset."
+    },
+    {
+      "name": "Alpha",
+      "brand": "BavarianSimTec",
+      "categoryId": "wheel",
+      "msrpCents": 108600,
+      "imageUrl": "https://www.bavariansimtec.com/cdn/shop/files/Alpha_Front_Standard_133a479a-35eb-4c53-a668-4a7e416add73.png?v=1782461761",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "gt",
+        "diameterMm": 295,
+        "displayIncluded": false
+      },
+      "description": "BavarianSimTec's 295 mm GT-shaped all-rounder in aerospace aluminum and carbon, with 12 illuminated buttons, dual funky switches and AdaptiveBeamTec encoders reaching 80-plus inputs. The 60A silicone grips hold with or without gloves.",
+      "sourceUrl": "https://www.bavariansimtec.com/products/alpha",
+      "status": "active",
+      "notes": "USD price from BavarianSimTec's US market storefront (?country=US), for the Standard [Shifter only] variant; the Advanced [ShifterPull & Clutch] build costs more."
+    }
+  ]
+}

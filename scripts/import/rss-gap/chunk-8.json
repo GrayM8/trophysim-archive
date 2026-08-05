@@ -1,0 +1,278 @@
+{
+  "products": [
+    {
+      "name": "ASTRA (Base)",
+      "brand": "Cube Controls",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://www.cubecontrols.com/wp-content/uploads/2025/07/base-gallery01.avif",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "diameterMm": 295,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "Cube Controls' entry point into their own hardware: a full-aluminium chassis with carbon-fibre shifter paddles, ten RGB buttons and two integrated clutches with launch control, running to the PC over a magnetic Q-CONN cable. The Base build ships without a hub.",
+      "sourceUrl": "https://www.cubecontrols.com/product/astra/",
+      "status": "draft",
+      "notes": "No USD MSRP — Cube Controls prices in EUR only (€399.00 for the Base version, confirmed via their WooCommerce Store API). 'Base' is a variation of the single ASTRA product page (standard switch knobs and thumb encoders, no hub included). 'shape' omitted: Cube Controls files ASTRA in its own nav category rather than their GT or Formula lines and publishes only a grip-to-grip figure (29.50 cm, used here as diameterMm). Page og:image is a stale F-PRO photo, so the WooCommerce gallery image is used instead; ASTRA imagery is AVIF-only."
+    },
+    {
+      "name": "ASTRA (Premium)",
+      "brand": "Cube Controls",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://www.cubecontrols.com/wp-content/uploads/2025/07/prmblk-gallery01.avif",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "diameterMm": 295,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "The Premium ASTRA adds CNC-machined aluminium seven-way switch knobs and thumb encoders and includes the wheel hub, on the same full-aluminium chassis with carbon paddles and twin launch-control clutches. Q-CONN magnetic cable to USB, SimHub-ready.",
+      "sourceUrl": "https://www.cubecontrols.com/product/astra/",
+      "status": "draft",
+      "notes": "No USD MSRP — EUR only (€449.00 for Premium Black / Premium Blue). Premium is a variation of the single ASTRA product page, not a separate SKU. 'shape' omitted for the same reason as the Base version; diameterMm is the published 29.50 cm grip-to-grip figure. Page og:image is a stale F-PRO photo, so the WooCommerce gallery image is used; ASTRA imagery is AVIF-only."
+    },
+    {
+      "name": "F-CORE EVO GT Red",
+      "brand": "Cube Controls",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://www.cubecontrols.com/wp-content/uploads/2025/03/evo_red2_2.png",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "formula",
+        "diameterMm": 290,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "A 290 mm formula body with a 4 mm pure carbon front plate over die-cast aluminium, twelve momentary buttons, four encoders and a multi-directional joystick. The GT build carries motorsport-grade standard shifters and runs USB or Bluetooth over the magnetic Q-CONN cable.",
+      "sourceUrl": "https://www.cubecontrols.com/product/f-core-evo-gt-red/",
+      "status": "draft",
+      "notes": "No USD MSRP — EUR only (list €409.00). Ecosystem confirmed universal: 'compatible with all formula-style quick release hubs (3 bolts, 1-inch and 70mm PCD)', hub sold separately. Shape set to formula from the manufacturer's own product photo — on the F-CORE EVO line 'GT' vs 'Formula' denotes the shifter mechanism (standard vs R-Spec), not the rim shape."
+    },
+    {
+      "name": "F-CORE EVO GT Black",
+      "brand": "Cube Controls",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://www.cubecontrols.com/wp-content/uploads/2025/03/evo-formula-black.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "formula",
+        "diameterMm": 290,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "The blacked-out F-CORE EVO GT: 290 mm formula body, 4 mm carbon front plate, twelve buttons, two front and two thumb encoders, and motorsport-grade standard shifters. USB or Bluetooth dual mode through the magnetic Q-CONN connector.",
+      "sourceUrl": "https://www.cubecontrols.com/product/f-core-evo-gt-black/",
+      "status": "draft",
+      "notes": "No USD MSRP — EUR only (list €409.00). Cube Controls reuses the same primary photo for this listing and for F-CORE EVO Formula Black, so the image is not colour-variant specific. Shape set to formula from the manufacturer's product photography; 'GT' here refers to the shifter type, not the rim shape."
+    },
+    {
+      "name": "F-CORE EVO Formula Blue",
+      "brand": "Cube Controls",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://www.cubecontrols.com/wp-content/uploads/2025/03/evo_blue2_2.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "formula",
+        "diameterMm": 290,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "F-CORE EVO in blue with the R-Spec shifters — faster throw, adjustable stops — behind a 4 mm carbon front plate and full metal encoders. 290 mm grip spacing, twelve buttons, and USB or Bluetooth over the magnetic Q-CONN cable.",
+      "sourceUrl": "https://www.cubecontrols.com/product/f-core-evo-formula-blue/",
+      "status": "draft",
+      "notes": "No USD MSRP — EUR only (list €419.00). Ecosystem confirmed universal (3-bolt, 1-inch/70 mm PCD formula-style hub pattern, hub sold separately)."
+    },
+    {
+      "name": "F-CORE EVO Formula Black",
+      "brand": "Cube Controls",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://www.cubecontrols.com/wp-content/uploads/2025/03/evo-formula-black.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "formula",
+        "diameterMm": 290,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "The all-black F-CORE EVO Formula, built around the adjustable R-Spec shifters and full metal encoders on a 290 mm carbon-and-aluminium body. Twelve momentary buttons, twin toggles, joystick, and USB or Bluetooth dual mode.",
+      "sourceUrl": "https://www.cubecontrols.com/product/f-core-evo-formula-black/",
+      "status": "draft",
+      "notes": "No USD MSRP — EUR only (list €419.00). The same primary photo is used by the manufacturer for the F-CORE EVO GT Black listing."
+    },
+    {
+      "name": "Mercedes-AMG – GT Edition SIM Wheel",
+      "brand": "Cube Controls",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://www.cubecontrols.com/wp-content/uploads/2023/08/amg-gallery1.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "gt",
+        "diameterMm": 320,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "Developed with Mercedes-AMG and fitted with the same shifters used in the GT2 and GT Track Series cars, with ergonomics lifted straight from the race hardware. 320 mm grip spacing, ten buttons, four RGB encoders, twin joysticks, USB or Bluetooth over magnetic Q-CONN.",
+      "sourceUrl": "https://www.cubecontrols.com/product/mercedes-amg-gt-edition-sim-wheel/",
+      "status": "draft",
+      "notes": "No USD MSRP — EUR only (list €725.00). Manufacturer name carries an en dash: 'Mercedes-AMG – GT Edition SIM Wheel'. diameterMm is the published 320 mm grip-to-grip figure. Shape set to gt (licensed GT2 race-car wheel; Cube Controls lists it under its own Mercedes-AMG category rather than the GT or Formula collections). Hub sold separately, formula-style 3-bolt 1-inch/70 mm PCD."
+    },
+    {
+      "name": "GT PRO V2 Cube",
+      "brand": "Cube Controls",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://www.cubecontrols.com/wp-content/uploads/2023/11/gallery1.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "gt",
+        "diameterMm": 320,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "A 320 mm flat-bottom GT rim on Cube Controls' second-generation button box: six backlit buttons, two RGB front encoders, two thumb encoders, telemetry LEDs and magnetic switchless paddles in a two- or four-paddle layout. Wired over Q-CONN or wireless on Bluetooth.",
+      "sourceUrl": "https://www.cubecontrols.com/product/gt-pro-v2-cube/",
+      "status": "draft",
+      "notes": "No USD MSRP — EUR only (list €818.00). Ecosystem confirmed universal (formula-style QR hubs, 3 bolts, 1-inch and 70 mm PCD). Telemetry LEDs only — no screen, so displayIncluded is false."
+    },
+    {
+      "name": "GT PRO V2 Sport",
+      "brand": "Cube Controls",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://www.cubecontrols.com/wp-content/uploads/2023/11/gallery1-3.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "gt",
+        "diameterMm": 320,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "The same GT PRO V2 button box behind the GT-Cube Sport rim — 320 mm, 36 mm maximum grip. Six backlit buttons, four encoders, twin joysticks and magnetic switchless paddles, connected by Q-CONN cable or Bluetooth.",
+      "sourceUrl": "https://www.cubecontrols.com/product/gt-pro-v2-sport/",
+      "status": "draft",
+      "notes": "No USD MSRP — EUR only (list €770.00). Ecosystem confirmed universal (3-bolt, 1-inch/70 mm PCD formula-style hub). No screen — telemetry LEDs only."
+    },
+    {
+      "name": "GT-X2",
+      "brand": "Cube Controls",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://www.cubecontrols.com/wp-content/uploads/2024/01/Edit-rosso-gallery1.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "gt",
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "Cube Controls' GT flagship, built around a 5-inch touchscreen dash in a carbon-fibre-reinforced polymer front plate with a die-cast aluminium back. Ten backlit buttons, three front and two thumb encoders, two funky switches, and front and rear toggles.",
+      "sourceUrl": "https://www.cubecontrols.com/product/gtx2/",
+      "status": "draft",
+      "notes": "No USD MSRP — EUR only (list €1,387.00). diameterMm omitted deliberately: the GT-X2 is a configurable option between 300 mm and 320 mm grip diameter, so no single value is correct."
+    },
+    {
+      "name": "CSX-3",
+      "brand": "Cube Controls",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://www.cubecontrols.com/wp-content/uploads/2022/09/cube-controls-cx3-front-lights-on-1200x800-1.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "formula",
+        "diameterMm": 282,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "The formula flagship: a 282 mm 100% carbon front plate on a CNC aluminium body, with a full-colour touchscreen dash, seventeen rev lights and individually configurable RGB buttons. Four or six paddles, Q-CONN magnetic connection, SimHub-native.",
+      "sourceUrl": "https://www.cubecontrols.com/product/formula-csx-3/",
+      "status": "draft",
+      "notes": "No USD MSRP — EUR only (list €1,335.00). Display confirmed: 4-inch full-colour touchscreen. Hub sold separately (formula-style 3-bolt, 1-inch/70 mm PCD) — ecosystem universal."
+    },
+    {
+      "name": "F-PRO",
+      "brand": "Cube Controls",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://www.cubecontrols.com/wp-content/uploads/2022/01/gallery1.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "formula",
+        "diameterMm": 282,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "A 282 mm formula wheel with a full carbon front plate over a die-cast aluminium body, individually addressable RGB backlit buttons, twin joysticks and magnetic switchless paddles with adjustable stop ends on ball bearings. USB and Bluetooth dual mode.",
+      "sourceUrl": "https://www.cubecontrols.com/product/f-pro-formula-steering-wheel/",
+      "status": "draft",
+      "notes": "No USD MSRP — EUR only (list €905.00). No screen — RGB backlit buttons and telemetry LEDs only. Ecosystem universal; hub sold separately."
+    },
+    {
+      "name": "F-CORE",
+      "brand": "Cube Controls",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://www.cubecontrols.com/wp-content/uploads/2022/11/gallery1-1.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "formula",
+        "diameterMm": 290,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "The 290 mm formula wheel that anchors the Cube Controls line — carbon front plate, twelve buttons, two front and two thumb encoders, twin joysticks — configurable with or without clutches and with either carbon-polymer or full aluminium shifters. Q-CONN magnetic connection, USB or Bluetooth.",
+      "sourceUrl": "https://www.cubecontrols.com/product/fcore/",
+      "status": "draft",
+      "notes": "No USD MSRP — EUR only (from €329.00 depending on paddle and clutch configuration). Hub sold separately; ecosystem universal (3-bolt, 1-inch/70 mm PCD)."
+    },
+    {
+      "name": "SP01 Core",
+      "brand": "Cube Controls",
+      "categoryId": "pedals",
+      "msrpCents": null,
+      "imageUrl": "https://www.cubecontrols.com/wp-content/uploads/2025/02/sp01core-gallery01.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "3",
+        "loadCell": true
+      },
+      "description": "A three-pedal set machined from single-block aerospace aluminium around a 200 kg load-cell brake, with travel, load and preload all adjustable and sixteen damper settings to dial in the pedal feel. Runs straight to the PC over USB-C with no external electronics.",
+      "sourceUrl": "https://www.cubecontrols.com/product/sp01-core/",
+      "status": "draft",
+      "notes": "Substituted for the requested 'SP01': Cube Controls has retired the original SP01 pedal set — /product/sp01/ now redirects to SP01 Core, and SP01 Core is the only pedal product in their catalogue. Verify this is the intended match before publishing. No USD MSRP — EUR only (€729.00). mountStyle omitted: the manufacturer documents adjustable brackets and 5-degree angle steps but does not state a baseplate/front-mount/heel-rest classification."
+    }
+  ]
+}

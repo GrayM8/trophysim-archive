@@ -1,0 +1,167 @@
+{
+  "products": [
+    {
+      "name": "TH8A Shifter Add-On",
+      "brand": "Thrustmaster",
+      "categoryId": "shifter",
+      "msrpCents": 19999,
+      "imageUrl": "https://www.thrustmaster.com/wp-content/uploads/2023/03/P_List-TH8A-SHIFTER-add-on-1-1.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "universal",
+        "pattern": "both"
+      },
+      "description": "An all-metal shifter that swaps between a 7+1 H-pattern gate and a sequential plate by changing a single plate, on contactless magnetic sensors that never wear. Runs over USB with any wheel on PC, or off a Thrustmaster base on console.",
+      "sourceUrl": "https://www.thrustmaster.com/en-us/products/th8a-shifter-add-on/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "TSS Handbrake Sparco Mod +",
+      "brand": "Thrustmaster",
+      "categoryId": "handbrake",
+      "msrpCents": 29999,
+      "imageUrl": "https://www.thrustmaster.com/wp-content/uploads/2023/03/TSS-Handbrake-Sparco-Mod-768x768-1.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "universal",
+        "loadCell": false
+      },
+      "description": "A Sparco-licensed, 90% metal lever that works as a progressive handbrake or a sequential shifter, mounted vertically for rally or horizontally for drift. Magnetic Hall-effect sensing keeps the pull analogue instead of on/off.",
+      "sourceUrl": "https://www.thrustmaster.com/en-us/products/tss-handbrake-sparco-mod/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Ferrari 488 GT3 Wheel Add-On",
+      "brand": "Thrustmaster",
+      "categoryId": "wheel",
+      "msrpCents": 27999,
+      "imageUrl": "https://www.thrustmaster.com/wp-content/uploads/2023/09/Ferrari488GT3_WheelAddOn-3.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "ecosystem": "thrustmaster",
+        "shape": "gt",
+        "diameterMm": 310,
+        "displayIncluded": false
+      },
+      "description": "A 31 cm officially licensed replica of the 488 GT3's control hub, carbon-clad with four status LEDs switchable between GT and single-seater modes. Both screw and latch quick-release holders are included, so it lands on any Thrustmaster base without an adapter.",
+      "sourceUrl": "https://www.thrustmaster.com/en-us/products/ferrari-488-gt3-wheel-add-on/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "EVO Racing 32R Leather",
+      "brand": "Thrustmaster",
+      "categoryId": "wheel",
+      "msrpCents": 34999,
+      "imageUrl": "https://www.thrustmaster.com/wp-content/uploads/2024/03/EVORacingHub32RLeather_ProductPageGallery-ProductListing_800x800_2-pichi.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "ecosystem": "thrustmaster",
+        "shape": "round",
+        "diameterMm": 320,
+        "displayIncluded": false
+      },
+      "description": "A 32 cm leather-wrapped round rim on Thrustmaster's detachable EVO hub, so rim and paddles can be re-mixed as the discipline changes. Ships with both quick-release holders and fits every Thrustmaster force feedback base from the T300 up to the T818.",
+      "sourceUrl": "https://www.thrustmaster.com/en-us/products/evo-racing-32r-leather/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "TS-XW Servo Base",
+      "brand": "Thrustmaster",
+      "categoryId": "wheelbase",
+      "msrpCents": 39999,
+      "imageUrl": "https://www.thrustmaster.com/wp-content/uploads/2021/09/TS-XWServoBase-pichi-768x768-1.webp",
+      "platforms": ["pc", "xbox"],
+      "specs": {
+        "driveType": "belt",
+        "ecosystem": "thrustmaster",
+        "qrType": "Thrustmaster Quick Release",
+        "psReady": false,
+        "xboxReady": true
+      },
+      "description": "Thrustmaster's Xbox-licensed servo base, built on a 40-watt brushless motor and a dual belt-and-pulley drive for quiet, linear force feedback. Sold bare — bring your own rim and pedals.",
+      "sourceUrl": "https://www.thrustmaster.com/en-us/products/ts-xw-servo-base/",
+      "status": "draft",
+      "notes": "Thrustmaster publishes only a 40 W motor rating for this base, no peak torque in Nm, so the required torqueNm spec is unconfirmed."
+    },
+    {
+      "name": "T-GT II Servo Base",
+      "brand": "Thrustmaster",
+      "categoryId": "wheelbase",
+      "msrpCents": 44999,
+      "imageUrl": "https://www.thrustmaster.com/wp-content/uploads/2021/12/T-GT-2-servo-base-ps5-ps4-racing-1-768x768-2.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "thrustmaster",
+        "qrType": "Thrustmaster Quick Release",
+        "psReady": true,
+        "xboxReady": false
+      },
+      "description": "Licensed by PlayStation and Gran Turismo, the T-GT II pairs a cooled 40-watt motor with Thrustmaster's T-DFB depth-feedback layer for grip and mass-transfer cues most bases flatten out. An external supply covers 400-watt peaks on the hard hits.",
+      "sourceUrl": "https://www.thrustmaster.com/en-us/products/t-gt-ii-servo-base/",
+      "status": "draft",
+      "notes": "Required specs unconfirmed: Thrustmaster quotes no peak torque in Nm (40 W motor, 400 W peak supply), and the product page never names the drive system, so driveType was left unset rather than guessed."
+    },
+    {
+      "name": "TS-PC Racer Servo Base",
+      "brand": "Thrustmaster",
+      "categoryId": "wheelbase",
+      "msrpCents": 39999,
+      "imageUrl": "https://www.thrustmaster.com/wp-content/uploads/2021/12/TS-PC-Racer-Servo-Base-768x768-1.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "belt",
+        "ecosystem": "thrustmaster",
+        "qrType": "Thrustmaster Quick Release",
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "A PC-only servo base running a 40-watt brushless motor through a mixed belt-and-pulley drive — no console licensing, all of the output. Ships without a rim, for drivers who already have one.",
+      "sourceUrl": "https://www.thrustmaster.com/en-us/products/ts-pc-racer-servo-base/",
+      "status": "draft",
+      "notes": "Thrustmaster publishes only a 40 W motor rating for this base, no peak torque in Nm, so the required torqueNm spec is unconfirmed."
+    },
+    {
+      "name": "T300 Racing Wheel Servo Base",
+      "brand": "Thrustmaster",
+      "categoryId": "wheelbase",
+      "msrpCents": 29999,
+      "imageUrl": "https://www.thrustmaster.com/wp-content/uploads/2023/03/list-T300RS-servo-base-ecosystem-ps4-768x768-1.webp",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "driveType": "belt",
+        "ecosystem": "thrustmaster",
+        "qrType": "Thrustmaster Quick Release",
+        "psReady": true,
+        "xboxReady": false
+      },
+      "description": "The base half of the T300 family: a 25-watt brushless motor on a dual-belt drive that keeps mechanical noise down and force delivery smooth. Officially licensed for PS5 and PS4, with quick wheel swaps across the Thrustmaster rim range.",
+      "sourceUrl": "https://www.thrustmaster.com/en-us/products/t300-racing-wheel-servo-base/",
+      "status": "draft",
+      "notes": "Thrustmaster publishes only a 25 W motor rating for this base, no peak torque in Nm, so the required torqueNm spec is unconfirmed."
+    },
+    {
+      "name": "T3PM",
+      "brand": "Thrustmaster",
+      "categoryId": "pedals",
+      "msrpCents": 14999,
+      "imageUrl": "https://www.thrustmaster.com/wp-content/uploads/2021/10/t3pm.png",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "connection": "base",
+        "ecosystem": "thrustmaster",
+        "pedalCount": "3",
+        "loadCell": false
+      },
+      "description": "Three all-metal pedals on contactless magnetic sensors, with four selectable brake pressure modes and springs stepping up to an extra-hard elastomer for a firm, repeatable stop. Plugs into a Thrustmaster wheel base rather than USB.",
+      "sourceUrl": "https://www.thrustmaster.com/en-us/products/t3pm/",
+      "status": "active",
+      "notes": null
+    }
+  ]
+}

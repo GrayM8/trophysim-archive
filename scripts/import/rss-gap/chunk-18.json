@@ -1,0 +1,270 @@
+{
+  "products": [
+    {
+      "name": "MOZA R25 Ultra True Torque Direct Drive Wheel Base",
+      "brand": "MOZA",
+      "categoryId": "wheelbase",
+      "msrpCents": 89900,
+      "imageUrl": "https://us.mozaracing.com/cdn/shop/files/R25U-Z.png?v=1767606212",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 25,
+        "ecosystem": "moza",
+        "mountPattern": ["front-mount", "top-mount", "side-mount"],
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "Twenty-five newton-meters held continuously rather than peaked at, from a zero-cogging flat-wire motor with a built-in torque sensor that measures real output at 2 kHz instead of inferring it from motor current. A 21-bit encoder and front, side, or bottom mounting put it in reach of most aluminum-profile rigs.",
+      "sourceUrl": "https://us.mozaracing.com/products/r25-ultra",
+      "status": "active",
+      "notes": "Manufacturer lists Platform: PC only, so psReady/xboxReady are false. mountPattern maps MOZA's \"bottom mounting\" to our top-mount option (base bolts down onto a plate). qrType omitted: the spec table only says \"Quick Release: Supported\" without naming the standard."
+    },
+    {
+      "name": "MOZA KS Steering Wheel",
+      "brand": "MOZA",
+      "categoryId": "wheel",
+      "msrpCents": 27900,
+      "imageUrl": "https://us.mozaracing.com/cdn/shop/files/KS_Steering_Wheel-1_23c60008-75ed-4be7-8dfd-f0f6396b1696.webp?v=1752745275",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "moza",
+        "shape": "gt",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "A 300 mm GT rim carrying more inputs than its price suggests: ten RGB short-travel buttons, three rotaries, two thumb encoders, twin depressible joysticks, and magnetic Hall-sensor shift and clutch paddles. Native on every current MOZA base, and on third-party bases through the MOZA hub kit.",
+      "sourceUrl": "https://us.mozaracing.com/products/ks-gt-wheel",
+      "status": "active",
+      "notes": "MSRP recorded as MOZA's regular price ($279.00); the US store currently sells it at $229.00."
+    },
+    {
+      "name": "MOZA CS Pro Steering Wheel",
+      "brand": "MOZA",
+      "categoryId": "wheel",
+      "msrpCents": 32900,
+      "imageUrl": "https://us.mozaracing.com/cdn/shop/files/moza-cs-pro-steering-wheel-front.jpg?v=1767606212",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "moza",
+        "shape": "round",
+        "diameterMm": 325,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "A full-circle 325 mm rim built for endurance stints, with a 2.99-inch customizable display, two seven-way funky switches, four rotaries, and forged-carbon magnetic paddles running on Hall sensors. The control hub uses a 6x70 bolt pattern, so the rim itself can be swapped for a third-party one.",
+      "sourceUrl": "https://us.mozaracing.com/products/cs-pro-wheel",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "MOZA GS V2P GT Wheel",
+      "brand": "MOZA",
+      "categoryId": "wheel",
+      "msrpCents": 39900,
+      "imageUrl": "https://us.mozaracing.com/cdn/shop/files/GS_V2P_GT_Wheel-1_9656c251-d9d9-48e3-8b24-099b8d128ca1.webp?v=1752745276",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "moza",
+        "shape": "gt",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "Forged carbon fiber 5 mm thick across the rim and face plate, wrapped in perforated microfiber, with 3 mm forged-carbon shift paddles on non-contact Hall sensors. A 300 mm GT wheel for drivers who want the material without paying for a screen.",
+      "sourceUrl": "https://us.mozaracing.com/products/gs-v2p-gt-wheel",
+      "status": "active",
+      "notes": "MSRP recorded as MOZA's regular price ($399.00); the US store currently sells it at $369.00."
+    },
+    {
+      "name": "MOZA CM2 HD Racing Dash",
+      "brand": "MOZA",
+      "categoryId": "accessory",
+      "msrpCents": 19900,
+      "imageUrl": "https://us.mozaracing.com/cdn/shop/files/CM2-1.webp?v=1751281052",
+      "platforms": ["pc"],
+      "specs": {
+        "accessoryType": "other",
+        "connection": "usb"
+      },
+      "description": "A 5-inch 720p capacitive touchscreen dash with ten top-mounted shift lights and six RGB flag LEDs, rendered by a 1.3 GHz quad-core processor and fully re-skinnable in MOZA Pit House. RJ11 into a MOZA base or USB-C straight to the PC, so it also works outside the MOZA ecosystem.",
+      "sourceUrl": "https://us.mozaracing.com/products/cm2-dash",
+      "status": "active",
+      "notes": "accessoryType mapped to \"other\" — our accessory taxonomy has no \"dash / display\" option. USB-C-to-PC connectivity confirmed on MOZA's own CM2 landing page (https://mozaracing.com/pages/cm2-dash)."
+    },
+    {
+      "name": "Revuelto Sim-Racing Steering Wheel",
+      "brand": "MOZA",
+      "categoryId": "wheel",
+      "msrpCents": 39900,
+      "imageUrl": "https://us.mozaracing.com/cdn/shop/files/W11-Z.png?v=1774429001",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "moza",
+        "diameterMm": 340,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "An officially licensed Revuelto replica developed from Lamborghini's original CAD: 340 mm, aluminum-framed, microfiber-wrapped, with 34 programmable inputs and 3K twill carbon dual-clutch paddles on Hall sensors. PC only, and native on every MOZA base currently sold.",
+      "sourceUrl": "https://us.mozaracing.com/products/revuelto-sim-wheel",
+      "status": "active",
+      "notes": "shape left unset — MOZA does not state a rim profile and the licensed road-car shape does not map cleanly onto our round/d-shape/gt/formula options."
+    },
+    {
+      "name": "MOZA Porsche Mission R Steering Wheel",
+      "brand": "MOZA",
+      "categoryId": "wheel",
+      "msrpCents": 129900,
+      "imageUrl": "https://us.mozaracing.com/cdn/shop/files/moza-porsche-mission-r-steering-wheel-main.jpg?v=1767606157",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "moza",
+        "diameterMm": 320,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "Licensed by Porsche and rebuilt from Mission R CAD data — 320 mm of aerospace-grade aluminum with a 5.4-inch flexible OLED sitting behind 300R curvature tempered glass. Aluminum magnetic shift and clutch paddles, two rotaries, two thumb wheels, and a dash UI you author yourself in Pit House.",
+      "sourceUrl": "https://us.mozaracing.com/products/porsche-mission-r-wheel",
+      "status": "active",
+      "notes": "shape left unset — MOZA does not state a rim profile for this licensed race-car wheel."
+    },
+    {
+      "name": "MOZA KS Pro Steering Wheel",
+      "brand": "MOZA",
+      "categoryId": "wheel",
+      "msrpCents": 32900,
+      "imageUrl": "https://us.mozaracing.com/cdn/shop/files/moza-ks-pro-gt-wheel-main.jpg?v=1767606202",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "moza",
+        "shape": "gt",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "A 300 mm butterfly rim with a 2.99-inch customizable display, twelve rev LEDs across the top, and six side-mounted flag lights. Five rotaries, two thumb encoders, and two seven-way funky switches give it the input density formula and endurance drivers ask for.",
+      "sourceUrl": "https://us.mozaracing.com/products/ks-pro-wheel",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "MOZA ESX Steering Wheel for PC & Xbox",
+      "brand": "MOZA",
+      "categoryId": "wheel",
+      "msrpCents": 13900,
+      "imageUrl": "https://us.mozaracing.com/cdn/shop/files/ESX_Steering_Wheel_for_PC_Xbox-1_a0365edb-9801-490e-a0c3-0c8f5d7ef2ae.webp?v=1752745274",
+      "platforms": ["pc", "xbox"],
+      "specs": {
+        "ecosystem": "moza",
+        "shape": "gt",
+        "diameterMm": 280,
+        "psLicensed": false,
+        "xboxLicensed": true,
+        "displayIncluded": false
+      },
+      "description": "MOZA's Xbox-licensed entry rim: a 280 mm aluminum-faced wheel with 22 mappable inputs and ten RGB rev LEDs, plug-and-play on Xbox Series X|S and Xbox One. The all-metal MOZA quick release swaps it off the base in seconds.",
+      "sourceUrl": "https://us.mozaracing.com/products/esx-steering-wheel",
+      "status": "active",
+      "notes": "MSRP recorded as MOZA's regular price ($139.00); the US store currently sells it at $129.00. Xbox licensing is stated on the product page (\"Platforms: PC & Xbox\", \"Officially licensed for Xbox\")."
+    },
+    {
+      "name": "MOZA mBooster Active Pedal",
+      "brand": "MOZA",
+      "categoryId": "pedals",
+      "msrpCents": 79900,
+      "imageUrl": "https://us.mozaracing.com/cdn/shop/files/MOZA_mBooster_Active_Pedal_-_1_1007.png?v=1759992399",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "loadCell": true
+      },
+      "description": "An active pedal rather than a sprung one: a high-torque servo and ball-screw drive push back through ABS lockup, traction loss, engine vibration, and G-force, all shaped in software instead of with shims. Dual 200 kg load cells and a 15-bit angle sensor read the input, and one click reassigns it as throttle, brake, or clutch.",
+      "sourceUrl": "https://us.mozaracing.com/products/mbooster-active-pedal",
+      "status": "active",
+      "notes": "MSRP recorded as MOZA's regular price ($799.00); the US store currently sells it at $759.00. connection set to \"usb\" per MOZA support docs (direct USB to PC; RJ45 into a MOZA base is the alternative). pedalCount omitted — this is a single pedal and our options only allow 2 or 3."
+    },
+    {
+      "name": "Essenza SCV12 Sim-Racing Steering Wheel",
+      "brand": "MOZA",
+      "categoryId": "wheel",
+      "msrpCents": 129900,
+      "imageUrl": "https://us.mozaracing.com/cdn/shop/files/Essenza_SCV12_Sim-Racing_Steering_Wheel-1_cb5c20b6-8a8b-4f43-b363-f4bf53418def.webp?v=1767606091",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "moza",
+        "diameterMm": 310,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "Automobili Lamborghini Squadra Corse's Essenza SCV12 wheel, licensed and rebuilt for the rig — carbon fiber face plate, suede grips, aluminum back plate and paddles, and a 4.3-inch 800x480 color touchscreen. Four rotaries and four thumb encoders, each switchable between incremental and 12-position discrete modes.",
+      "sourceUrl": "https://us.mozaracing.com/products/lamborghini-essenza-scv12-wheel",
+      "status": "active",
+      "notes": "Listed by MOZA as \"Essenza SCV12 Sim-Racing Steering Wheel\"; the spec table gives the full licensed name \"Automobili Lamborghini Squadra Corse Essenza SCV12 Sim-Racing Steering Wheel\". shape left unset — MOZA states no rim profile."
+    },
+    {
+      "name": "MOZA R9 V3 Direct Drive Wheel Base",
+      "brand": "MOZA",
+      "categoryId": "wheelbase",
+      "msrpCents": 34900,
+      "imageUrl": "https://us.mozaracing.com/cdn/shop/files/R9_V3-1.webp?v=1767606124",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 9,
+        "ecosystem": "moza",
+        "qrType": "MOZA Quick Release",
+        "mountPattern": ["top-mount", "side-mount"],
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "Nine newton-meters of direct drive backed by a 21-bit encoder, an 18-slot servo motor, and active thermal management — enough for GT3 without the desk-flexing that comes further up the range. Four-hole bottom mounting as standard, with side mounts, a table clamp, and an e-stop all optional.",
+      "sourceUrl": "https://us.mozaracing.com/products/r9-wheelbase",
+      "status": "active",
+      "notes": "MSRP recorded as MOZA's regular price ($349.00); the US store currently sells it at $299.00. Manufacturer lists Platform: PC only. mountPattern maps MOZA's \"4-hole bottom mount\" to our top-mount option."
+    },
+    {
+      "name": "MOZA SGP Sequential Shifter",
+      "brand": "MOZA",
+      "categoryId": "shifter",
+      "msrpCents": 12900,
+      "imageUrl": "https://us.mozaracing.com/cdn/shop/files/SGP_Sequential_Shifter-1.png?v=1767606044",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pattern": "sequential"
+      },
+      "description": "Aerospace aluminum and high-strength steel with an adjustable damper, 64 mm of height adjustment, and forward or reverse mounting. A non-contact Hall sensor keeps the throw consistent for the life of the unit, and the M12x1.5 thread takes aftermarket knobs.",
+      "sourceUrl": "https://us.mozaracing.com/products/sgp-shifter",
+      "status": "active",
+      "notes": "connection set to \"usb\" — MOZA documents direct USB-to-PC operation; wiring into a MOZA base's shifter port via RJ11 is the alternative, so it is not base-locked. ecosystem left unset since it only applies to base-connected shifters."
+    },
+    {
+      "name": "MOZA TSW Truck Wheel",
+      "brand": "MOZA",
+      "categoryId": "wheel",
+      "msrpCents": 29900,
+      "imageUrl": "https://us.mozaracing.com/cdn/shop/files/MOZA_TSW_Truck_Wheel-1_1634cfdc-564c-498b-b9d7-15cd51b465e5.webp?v=1767606054",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "moza",
+        "shape": "round",
+        "diameterMm": 400,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "A 400 mm aerospace-aluminum rim scaled for trucking and farming sims, with fourteen backlit buttons, two aluminum thumbwheels, and two ultra-thin joysticks laid out for long hauls. Connects wired or wireless to any MOZA base, with ten RGB LEDs carrying telemetry.",
+      "sourceUrl": "https://us.mozaracing.com/products/tsw-truck-wheel",
+      "status": "active",
+      "notes": "MSRP recorded as MOZA's regular price ($299.00); the US store currently sells it at $229.00."
+    }
+  ]
+}

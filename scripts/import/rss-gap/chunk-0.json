@@ -1,0 +1,127 @@
+{
+  "products": [
+    {
+      "name": "6S-Slim V2 Sim Racing Chassis",
+      "brand": "6 Sigma Sim Racing",
+      "categoryId": "cockpit",
+      "msrpCents": 39900,
+      "imageUrl": "https://6sigmasimracing.com/cdn/shop/files/6S-SLIM2025-1-WHITEBG_8c853f57-7c71-4d25-8ae8-0f558978afb3.jpg?v=1772549716&width=2048",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "torqueRatingNm": 10,
+        "wheelbaseMount": ["top-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "A compact 40-series aluminum chassis for racers working with limited floor space. Rated to 10 Nm of direct drive, with an adjustable pedal tray and wheel deck that hold their geometry without the footprint of a full rig.",
+      "sourceUrl": "https://6sigmasimracing.com/products/6s-slim-sim-racing-cockpit",
+      "status": "active",
+      "notes": "MSRP is the base configuration (no seat, no accessory kit); seat and keyboard-tray/caster options raise the listed price. Manufacturer describes a fixed bottom-mounting wheel deck (base sits on the deck), mapped to top-mount; the 6S-Slim does not accept alternate deck mounts."
+    },
+    {
+      "name": "6S-Boxman Wheel Stand",
+      "brand": "6 Sigma Sim Racing",
+      "categoryId": "cockpit",
+      "msrpCents": 14900,
+      "imageUrl": "https://6sigmasimracing.com/cdn/shop/files/6S-boxman_-_w_shadow-Photoroom.jpg?v=1758223429&width=2048",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "stand",
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "A tubular wheel stand for setups that need to fold out of the way between sessions. Height and angle adjust to the driver, and the frame stays planted under entry and mid-range wheelbases.",
+      "sourceUrl": "https://6sigmasimracing.com/products/6s-boxman-sim-racing-cockpit",
+      "status": "active",
+      "notes": "Manufacturer list price is $149, not the $99 seen elsewhere. No torque rating published, so torqueRatingNm is omitted — the rules engine will still warn on high-torque direct drive via the 'stand' construction value."
+    },
+    {
+      "name": "6S-Single Gaming Monitor/TV Stand",
+      "brand": "6 Sigma Sim Racing",
+      "categoryId": "monitor-mount",
+      "msrpCents": 29900,
+      "imageUrl": "https://6sigmasimracing.com/cdn/shop/files/SingleMonitorStand_SINGLE-MONITOR-STAND-WITH-ULTRAWIDE_1.jpg?v=1761074832&width=2048",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxScreens": "1",
+        "maxSizeInches": 55
+      },
+      "description": "A heavy aluminum single-screen stand built to absorb the vibration that wheel and pedal inputs push into a display. Height and angle adjust freely, and it carries panels up to 55 inches.",
+      "sourceUrl": "https://6sigmasimracing.com/products/single-gaming-monitor-stand",
+      "status": "active",
+      "notes": "Manufacturer does not publish a VESA pattern for this model, so the vesa field is omitted."
+    },
+    {
+      "name": "GTR Large Bucket Seat",
+      "brand": "6 Sigma Sim Racing",
+      "categoryId": "seat",
+      "msrpCents": 37900,
+      "imageUrl": "https://6sigmasimracing.com/cdn/shop/files/GTRSeat_2-FRONT-RIGHT-GTR-BUCKET-SEAT.png?v=1761058908&width=2048",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "recline": false
+      },
+      "description": "A fiberglass-shell bucket seat wrapped in breathable suede, sized for drivers who want real lateral support through long stints. Fixed-back construction keeps the driving position honest race after race.",
+      "sourceUrl": "https://6sigmasimracing.com/products/gtr-seat-sim-racing-cockpit",
+      "status": "active",
+      "notes": "Non-reclining by design (6 Sigma sells the separate RS Recline Seat for that). Side-mount compatibility is not stated on the product page, so sideMountCompatible is omitted."
+    },
+    {
+      "name": "6S-Triple Gaming Monitor Stand",
+      "brand": "6 Sigma Sim Racing",
+      "categoryId": "monitor-mount",
+      "msrpCents": 39900,
+      "imageUrl": "https://6sigmasimracing.com/cdn/shop/files/TripleMonitorStand_triple_20monitor_20stand_5_b9d7b8a0-9621-4153-bbdb-12fcba97e5ea.jpg?v=1761074660&width=2048",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "mountType": "freestanding",
+        "maxScreens": "3",
+        "maxSizeInches": 43,
+        "vesa": "VESA 100mm/75mm (6 Sigma micro-adjustment mount optional)"
+      },
+      "description": "A heavy-duty aluminum triple stand with fully adjustable height and angle, standard VESA 100/75 mounting, and room to expand to a quad layout later. Rated for screens up to 43 inches.",
+      "sourceUrl": "https://6sigmasimracing.com/products/triple-gaming-monitor-stand",
+      "status": "active",
+      "notes": "MSRP is the base VESA 100mm/75mm variant at $399; the 6 Sigma Micro Adjustment VESA mount variant lists at $558."
+    },
+    {
+      "name": "6S-80 V2 Sim Racing Chassis",
+      "brand": "6 Sigma Sim Racing",
+      "categoryId": "cockpit",
+      "msrpCents": 59900,
+      "imageUrl": "https://6sigmasimracing.com/cdn/shop/files/6S-802025-STANDARDMOUNT-1-WHITEBG_4af90621-eb3c-4fda-9a80-0bb2935d49c8.jpg?v=1772549675&width=2048",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["front-mount", "top-mount", "side-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "A 40-series aluminum chassis built for 15 Nm-class direct drive and motion-system integration. Seven wheel-deck options cover Fanatec, Simagic, and Asetek mounting patterns out of the box.",
+      "sourceUrl": "https://6sigmasimracing.com/products/6s-80-sim-racing-cockpit",
+      "status": "active",
+      "notes": "MSRP is the base configuration (Standard deck, no seat, no accessory kit). Mount patterns taken from the published wheel-deck options (CSL DD side mount, CNC bottom mount, Asetek/Simagic front mounts). No maximum torque figure is published — 15 Nm is described as a recommendation, not a ceiling — so torqueRatingNm is omitted rather than guessed."
+    },
+    {
+      "name": "6S-160 V2 Sim Racing Chassis",
+      "brand": "6 Sigma Sim Racing",
+      "categoryId": "cockpit",
+      "msrpCents": 89900,
+      "imageUrl": "https://6sigmasimracing.com/cdn/shop/files/6S-160-SHIFTERMOUNT-CNCDECKMOUNT.jpg?v=1772549663&width=2048",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["front-mount", "top-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "6 Sigma's flagship rig: 50 kg of CNC-machined 40-series aluminum with a front-mounted wheel deck and a performance pedal tray that refuses to flex. Built for high-torque direct drive and endurance-length sessions.",
+      "sourceUrl": "https://6sigmasimracing.com/products/6s160-v2-sim-racing-cockpit",
+      "status": "active",
+      "notes": "MSRP is the base configuration (Fanatec CSL DD deck, no seat, no accessory kit). Deck options confirm front-mount and CNC bottom/top-mount; side-mount is not named on this model, so it is left off. No published torque ceiling, so torqueRatingNm is omitted."
+    }
+  ]
+}

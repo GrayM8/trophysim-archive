@@ -44,3 +44,8 @@ next-env.d.ts
 # local tooling
 .claude/
 .idea/
+.env.local
+
+.vercel
+.env*
+!.env.example

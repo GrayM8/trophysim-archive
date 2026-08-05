@@ -1,6 +1,8 @@
 import type { FaqEntry } from "@/lib/faq";
 import type { Founder } from "@/lib/founders";
 import type { Tier } from "@/lib/tiers";
+import type { ProductWithRefs } from "@/lib/configurator/queries";
+import type { Offer } from "@/lib/db/schema";
 import { site } from "@/lib/site";
 
 export const siteUrl =
@@ -132,6 +134,90 @@ export function faqJsonLd(entries: FaqEntry[]) {
         "@type": "Answer",
         text: entry.answer,
       },
+    })),
+  };
+}
+
+/**
+ * Product schema for configurator catalog pages. Offers are emitted only
+ * when real vendor offers exist — we don't sell hardware (see /terms), so a
+ * product with no vendor links must not claim to be a buyable listing.
+ * MSRP is deliberately NOT a fallback offer.
+ */
+export function productJsonLd(
+  product: ProductWithRefs,
+  offers: Offer[],
+  rating?: { value: number; count: number },
+): object {
+  const url = canonical(
+    `/parts/${product.categoryId}/${product.slug}`,
+  );
+  const offerList = offers.map((o) => ({
+    "@type": "Offer",
+    price: (o.priceCents / 100).toFixed(2),
+    priceCurrency: "USD",
+    availability: o.inStock
+      ? "https://schema.org/InStock"
+      : "https://schema.org/OutOfStock",
+    url: o.url,
+    seller: { "@type": "Organization", name: o.vendor },
+  }));
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    ...(product.description ? { description: product.description } : {}),
+    ...(product.imageUrl ? { image: product.imageUrl } : {}),
+    brand: { "@type": "Brand", name: product.brand.name },
+    category: product.category.name,
+    url,
+    ...(offerList.length ? { offers: offerList } : {}),
+    ...(rating && rating.count > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: rating.value.toFixed(1),
+            reviewCount: rating.count,
+            bestRating: "5",
+            worstRating: "1",
+          },
+        }
+      : {}),
+  };
+}
+
+/**
+ * ItemList schema for category (choose) pages — built from the same product
+ * rows the visible table renders, so schema and content never drift.
+ */
+export function itemListJsonLd(
+  name: string,
+  items: { name: string; path: string }[],
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      url: canonical(item.path),
+    })),
+  };
+}
+
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: canonical(item.path),
     })),
   };
 }

@@ -54,10 +54,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     applyTheme(r);
   }, []);
 
-  // Init from localStorage + system preference
+  // Init from localStorage + system preference. The setState here is
+  // intentional one-shot hydration sync: SSR must render the fallback theme,
+  // then adopt the stored preference after mount.
   useEffect(() => {
     const stored = localStorage.getItem("theme") as Theme | null;
     const t = stored ?? "system";
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setThemeState(t);
     const r = t === "system" ? getSystemTheme() : t;
     setResolved(r);

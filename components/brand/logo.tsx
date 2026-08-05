@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Logo lockup: trophy mark on the left + "TrophySim" wordmark on the right.
- * Temporary raster mark — swap to SVG once the final artwork lands.
+ * The hex-cup raster is the settled brand mark — no redesign planned.
  */
 export function Logo({ className }: { className?: string }) {
   return (
@@ -13,7 +13,6 @@ export function Logo({ className }: { className?: string }) {
       )}
       aria-label="TrophySim"
     >
-      {/* Swap between /logo_gem.png and /logo_ch.png to preview. */}
       <img
         src="/logo_ch.png"
         alt=""

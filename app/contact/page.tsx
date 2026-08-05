@@ -11,6 +11,12 @@ export const metadata: Metadata = {
   description:
     "Tell us about the build. We'll come back with a clear recommendation within 24 hours.",
   alternates: { canonical: canonical("/contact") },
+  openGraph: {
+    title: "Get a quote",
+    description:
+      "Tell us about the build. We'll come back with a clear recommendation within 24 hours.",
+    url: canonical("/contact"),
+  },
 };
 
 export default function ContactPage() {

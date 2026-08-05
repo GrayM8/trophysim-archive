@@ -11,9 +11,15 @@ export const metadata: Metadata = {
     "How TrophySim collects, uses, and protects your information when you visit our website or contact us through our quote form.",
   alternates: { canonical: canonical("/privacy") },
   robots: { index: true, follow: true },
+  openGraph: {
+    title: "Privacy Policy",
+    description:
+      "How TrophySim collects, uses, and protects your information when you visit our website or contact us through our quote form.",
+    url: canonical("/privacy"),
+  },
 };
 
-const LAST_UPDATED = "April 11, 2026";
+const LAST_UPDATED = "August 4, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -56,9 +62,31 @@ export default function PrivacyPage() {
                   <strong>phone number</strong> (optional), the{" "}
                   <strong>type of inquiry</strong> (individual or commercial),
                   your <strong>budget range</strong>, and the{" "}
-                  <strong>message</strong> you send. We collect this so we can
-                  respond to your inquiry. We do not collect this information
-                  for any other purpose.
+                  <strong>message</strong> you send. For team and enterprise
+                  inquiries we also ask for your <strong>company name</strong>{" "}
+                  and, optionally, your <strong>company address</strong>. We
+                  collect this so we can respond to your inquiry. We do not
+                  collect this information for any other purpose.
+                </p>
+                <p>
+                  If you create an account, we store your{" "}
+                  <strong>email address</strong>, <strong>name</strong>, a
+                  hashed password (or, if you sign in with Google, the name
+                  and email address Google shares with us), your chosen{" "}
+                  <strong>public handle</strong>, and the content you post —
+                  saved builds, part reviews, comments, and build photos.
+                  Content you publish (builds, reviews, comments, photos) and
+                  your handle are <strong>publicly visible</strong> on the
+                  site alongside your display name.
+                </p>
+                <p>
+                  If you set a <strong>price watch</strong> on a part, we
+                  store the <strong>email address</strong> you provide (or
+                  your account email) and your <strong>target price</strong>,
+                  used only to send you an alert when the price drops. Every
+                  alert email includes a one-click unsubscribe link, and
+                  signed-in users can remove watches on the Watchlist page at
+                  any time.
                 </p>
                 <p>
                   If you email us directly at{" "}
@@ -71,8 +99,9 @@ export default function PrivacyPage() {
                 <h3>b. Information collected automatically</h3>
                 <p>
                   When you visit any page on this site, our hosting provider
-                  (Vercel) and analytics service (Vercel Analytics)
-                  automatically receive: your <strong>IP address</strong>,{" "}
+                  (Vercel) and analytics services (Vercel Analytics and
+                  PostHog) automatically receive: your{" "}
+                  <strong>IP address</strong>,{" "}
                   <strong>browser type and version</strong>, the{" "}
                   <strong>page you requested</strong>, the{" "}
                   <strong>page that referred you</strong>, the{" "}
@@ -81,11 +110,13 @@ export default function PrivacyPage() {
                   city or country level, derived from IP).
                 </p>
                 <p>
-                  Vercel Analytics is a privacy-focused service. It does{" "}
-                  <strong>not</strong> use cookies, does{" "}
-                  <strong>not</strong> fingerprint your device, and does{" "}
-                  <strong>not</strong> track you across other websites. See
-                  Vercel&rsquo;s privacy documentation for technical details.
+                  Both are configured without cookies: neither fingerprints
+                  your device or tracks you across other websites. PostHog
+                  records which pages and configurator features are used; if
+                  you are signed in, those events are associated with your
+                  account (user id, email, and name) so we can understand how
+                  the product is used. See Vercel&rsquo;s and PostHog&rsquo;s
+                  privacy documentation for technical details.
                 </p>
               </Section>
 
@@ -116,7 +147,7 @@ export default function PrivacyPage() {
                 </p>
                 <p>
                   We do <strong>not</strong> use your information for
-                  advertising, profiling, or automated decision-making. We do{" "}
+                  advertising or automated decision-making. We do{" "}
                   <strong>not</strong> sell, rent, or trade your personal
                   information to anyone, ever.
                 </p>
@@ -155,6 +186,50 @@ export default function PrivacyPage() {
                       className="link"
                     >
                       Resend&rsquo;s privacy policy
+                    </a>
+                    .
+                  </li>
+                  <li>
+                    <strong>PostHog</strong> — provides product analytics
+                    (which pages and configurator features are used). Hosted
+                    in the US; configured without cookies. See{" "}
+                    <a
+                      href="https://posthog.com/privacy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link"
+                    >
+                      PostHog&rsquo;s privacy policy
+                    </a>
+                    .
+                  </li>
+                  <li>
+                    <strong>Neon</strong> — hosts the Postgres database that
+                    stores account, catalog, and configurator data (builds,
+                    reviews, comments, price watches) on our behalf. See{" "}
+                    <a
+                      href="https://neon.tech/privacy-policy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link"
+                    >
+                      Neon&rsquo;s privacy policy
+                    </a>
+                    .
+                  </li>
+                  <li>
+                    <strong>Cloudflare Turnstile</strong> — protects our forms
+                    from bots. When you submit a protected form, Cloudflare
+                    processes technical signals (such as your IP address and
+                    browser characteristics) to distinguish humans from
+                    automation. See{" "}
+                    <a
+                      href="https://www.cloudflare.com/privacypolicy/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link"
+                    >
+                      Cloudflare&rsquo;s privacy policy
                     </a>
                     .
                   </li>
@@ -204,6 +279,12 @@ export default function PrivacyPage() {
                   privacy policies for specifics.
                 </p>
                 <p>
+                  Account data and the content you post are kept until you
+                  delete them or ask us to delete your account. Price watches
+                  are kept until you remove them, unsubscribe, or the alert
+                  fires and you don&rsquo;t renew it.
+                </p>
+                <p>
                   You can request that we delete your information at any time
                   — see Section 7.
                 </p>
@@ -212,14 +293,18 @@ export default function PrivacyPage() {
               <Section title="6. Cookies and tracking">
                 <p>
                   This site does <strong>not</strong> use advertising or
-                  tracking cookies. The only cookies we may set are strictly
-                  necessary for the site to function (for example, to
-                  remember your light/dark mode preference, which is stored in
-                  your browser&rsquo;s local storage and never sent to us).
+                  tracking cookies. The only cookies we set are strictly
+                  necessary for the site to function: a{" "}
+                  <strong>session cookie</strong> when you sign in to an
+                  account, and Cloudflare Turnstile&rsquo;s bot-protection
+                  cookie on protected forms. Preferences like light/dark mode
+                  and your in-progress builder parts list live in your
+                  browser&rsquo;s local storage and are never sent to us.
                 </p>
                 <p>
                   We do not use Google Analytics, Facebook Pixel, or any
-                  third-party advertising or behavioral tracking technologies.
+                  advertising trackers. Our product analytics (PostHog) runs
+                  without cookies and does not follow you to other websites.
                 </p>
               </Section>
 

@@ -1,0 +1,264 @@
+{
+  "products": [
+    {
+      "name": "ARES APEX",
+      "brand": "Conspit",
+      "categoryId": "wheelbase",
+      "msrpCents": 41900,
+      "imageUrl": "https://oss.conspit.com/image/8/f/32/1761547512699.png",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 8,
+        "ecosystem": "universal",
+        "qrType": "CONSPIT CDR (wheel-side optional)",
+        "mountPattern": ["top-mount", "side-mount"],
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "The compact ARES: 8 Nm of holding torque from a skew-pole motor built for sim racing, tracked by a 21-bit magnetic encoder in a 5.9 kg housing. Asymmetric dual processors and an industrial-grade slip ring keep feedback and wheel signalling clean through long stints.",
+      "sourceUrl": "https://www.conspit.com/product?id=207",
+      "status": "active",
+      "notes": "Ecosystem mapped to 'universal': Conspit is not in ECOSYSTEMS, and the base ships with the CONSPIT CDR release, which Conspit documents as built to \"specifications that are widely adopted in the sim-racing industry\" on a 3 x 5 mm / 50 mm PCD face (their own 50-70 mm PCD adapter covers the 70 mm standard). Mounting mapped from the published M6 x 4 bottom / M8 x 4 side hole pattern; front mounting needs their optional $20 bracket. Price is the USD Stripe checkout price from Conspit's own store. conspit.com is a client-rendered SPA with no og:image tag, so imageUrl is the official product photo from Conspit's CDN via their public catalog API."
+    },
+    {
+      "name": "ARES 12 CDR",
+      "brand": "Conspit",
+      "categoryId": "wheelbase",
+      "msrpCents": 53900,
+      "imageUrl": "https://oss.conspit.com/image/5/c/de/1760156667322.png",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 12,
+        "ecosystem": "universal",
+        "qrType": "CONSPIT CDR",
+        "mountPattern": ["top-mount", "side-mount"],
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "Twelve newton-metres behind a 23-bit optical encoder — the resolution most brands reserve for their flagships — in a 5.6 kg aluminium body. Conspit validates the published torque figures on a dynamic torque sensor between wheel and shaft rather than quoting motor data.",
+      "sourceUrl": "https://www.conspit.com/product?id=204",
+      "status": "active",
+      "notes": "Ecosystem mapped to 'universal' — see ARES APEX note; the CDR release is documented by Conspit as industry-standard and is sold separately in wheelbase-side and wheel-side halves. Mounting mapped from the published M6 x 4 bottom / M8 x 4 side hole pattern. Image from Conspit's CDN via their catalog API (their SPA exposes no og:image)."
+    },
+    {
+      "name": "ARES 20 Platinum CDR",
+      "brand": "Conspit",
+      "categoryId": "wheelbase",
+      "msrpCents": 64900,
+      "imageUrl": "https://oss.conspit.com/image/b/9/9a/1784523808386.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 20,
+        "ecosystem": "universal",
+        "qrType": "CONSPIT CDR",
+        "mountPattern": ["top-mount", "side-mount"],
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "The top of the ARES range: 20 Nm from a proprietary dual skew-pole motor with cogging held under 2.3 percent and a 9.5 Nm/ms torque slew rate. A 23-bit optical encoder and high-frequency thermal monitoring keep it consistent deep into an endurance stint.",
+      "sourceUrl": "https://www.conspit.com/product?id=202",
+      "status": "active",
+      "notes": "Conspit's store lists this SKU as \"ARES 20 Platinum CDR ver\". Price: their store shows a $749.00 list price but charges $649.00 (confirmed against the live USD Stripe price object), so msrpCents is the $649.00 selling price. Ecosystem mapped to 'universal' — see ARES APEX note. Image from Conspit's CDN via their catalog API."
+    },
+    {
+      "name": "300 GT",
+      "brand": "Conspit",
+      "categoryId": "wheel",
+      "msrpCents": 39900,
+      "imageUrl": "https://oss.conspit.com/image/f/9/b2/1751002315253.png",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "gt",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "A 300 mm carbon-and-aluminium GT rim carrying a 2.99-inch colour dash, 48 RGB LEDs and up to 110 mapped inputs. Silent magnetic shift paddles and modular Hall-sensored clutch paddles, on TPU grips Conspit rates for endurance use.",
+      "sourceUrl": "https://www.conspit.com/product?id=172",
+      "status": "active",
+      "notes": "Ecosystem mapped to 'universal': the wheel ships with Conspit's Quick-Con adapter, which their page specifies as a \"standard 70mm PCD adapter\" with its own USB line; the CDP and CDR quick releases are paid options ($75 / $49). msrpCents is the bare $399.00 wheel SKU, not the +QR bundles. Image from Conspit's CDN via their catalog API."
+    },
+    {
+      "name": "290 GP",
+      "brand": "Conspit",
+      "categoryId": "wheel",
+      "msrpCents": 65900,
+      "imageUrl": "https://oss.conspit.com/image/3/5/9c/1751000577919.png",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "formula",
+        "diameterMm": 290,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "Conspit's formula flagship: a pressure-moulded carbon front plate on a forged 6061-T6 body, with controls stacked in three dimensions around the thumbs rather than spread across a flat face. A 4.3-inch dash and MagFlip rocker paddles reproduce F1-style push/pull shifting.",
+      "sourceUrl": "https://www.conspit.com/product?id=163",
+      "status": "active",
+      "notes": "Ecosystem mapped to 'universal': ships with Conspit's Quick-Con \"standard 70mm PCD adapter\" and independent USB connection; CDP/CDR quick releases are paid options. msrpCents is the bare $659.00 wheel SKU, not the +QR bundles. Image from Conspit's CDN via their catalog API."
+    },
+    {
+      "name": "310 APEX",
+      "brand": "Conspit",
+      "categoryId": "wheel",
+      "msrpCents": 34900,
+      "imageUrl": "https://oss.conspit.com/image/2/e/86/1755679592262.png",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "round",
+        "diameterMm": 310,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "An open hub more than a fixed rim: a full-metal 310 mm wheel with a 2.99-inch dash, 33 RGB LEDs and swappable rim designs, supplied with a stitched microfibre round rim. Sold at one price with either the CDR quick release or the 70 mm PCD quick-connect.",
+      "sourceUrl": "https://www.conspit.com/product?id=189",
+      "status": "active",
+      "notes": "Ecosystem mapped to 'universal': both $349.00 SKUs are open-standard — one bundles the CDR release, the other Conspit's Quick-Con \"standard 70mm PCD adapter\". Image from Conspit's CDN via their catalog API."
+    },
+    {
+      "name": "MAX 01",
+      "brand": "Conspit",
+      "categoryId": "wheel",
+      "msrpCents": 72900,
+      "imageUrl": "https://oss.conspit.com/image/4/7/9e/1751001390576.png",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "gt",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "A 300 mm GT rim built around a 4-inch SimHub touchscreen running a dash layout Conspit authored for its own hardware. Dual-mode rotary knobs, encoder remapping and rotary macros put deep in-car adjustment behind few controls; 5 mm carbon front panel on a one-piece aluminium body.",
+      "sourceUrl": "https://www.conspit.com/product?id=165",
+      "status": "active",
+      "notes": "Ecosystem mapped to 'universal': ships with Conspit's Quick-Con \"standard 70mm PCD adapter\"; CDP/CDR quick releases are paid options. msrpCents is the bare $729.00 wheel SKU, not the +QR bundles. Image from Conspit's CDN via their catalog API."
+    },
+    {
+      "name": "CPP EVO 3 V2",
+      "brand": "Conspit",
+      "categoryId": "pedals",
+      "msrpCents": 74900,
+      "imageUrl": "https://oss.conspit.com/image/a/8/74/1784524003110.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "3",
+        "loadCell": false
+      },
+      "description": "Conspit's flagship pedal set, built around a 200 bar hydraulic brake in an all-aluminium chassis. Mapping curves and brake input limits are set in Conspit Link 2.0, with SimHub handling tactile feedback.",
+      "sourceUrl": "https://www.conspit.com/product?id=159",
+      "status": "active",
+      "notes": "Braking is hydraulic, not load-cell, so loadCell is false. Price: the store shows an $849.00 list price but charges $749.00 for the V2 SKU (confirmed against the live USD Stripe price); a V1 SKU sells at $799.00 and a Champion Edition at $899.00. mountStyle omitted — Conspit does not publish the standard mounting arrangement for this set. Image from Conspit's CDN via their catalog API."
+    },
+    {
+      "name": "CPP LITE 3",
+      "brand": "Conspit",
+      "categoryId": "pedals",
+      "msrpCents": 56000,
+      "imageUrl": "https://oss.conspit.com/image/3/4/12/1784523918803.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "3",
+        "loadCell": false
+      },
+      "description": "A three-pedal hydraulic set on a 10 MPa automotive-grade sensor reading to 100 bar, with stepped and fine force adjustment on every pedal. The clutch runs a lever mechanism to reproduce the non-linear feel of a real diaphragm spring, and the M-DVF vibration module is fitted as standard.",
+      "sourceUrl": "https://www.conspit.com/product?id=152",
+      "status": "active",
+      "notes": "Braking is hydraulic, not load-cell, so loadCell is false. Price: the store shows a $640.00 list price but charges $560.00 (confirmed against the live USD Stripe price). mountStyle omitted — the full metal base plate is a $135.00 option and Conspit does not publish what the standard set mounts on. Image from Conspit's CDN via their catalog API."
+    },
+    {
+      "name": "CPP APEX 2",
+      "brand": "Conspit",
+      "categoryId": "pedals",
+      "msrpCents": 31900,
+      "imageUrl": "https://oss.conspit.com/image/e/1/fa/1757476704942.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "pedalCount": "2",
+        "loadCell": false,
+        "mountStyle": ["baseplate", "heel-rest"]
+      },
+      "description": "Hydraulic braking brought down to an entry price: a vertical dual-chamber cylinder on a 10 MPa sensor, with a spring-then-elastomer two-stage feel you retune by swapping elastomers. Ships on a 5 mm laser-cut steel plate with a brushed stainless heel rest; the clutch is an optional third pedal.",
+      "sourceUrl": "https://www.conspit.com/product?id=200",
+      "status": "active",
+      "notes": "Braking is hydraulic, not load-cell, so loadCell is false. Sold as a two-pedal set; the CPP APEX Clutch is a separate $50.00 SKU. Connection set to 'usb' — Conspit notes it can alternatively run through the rear port of an ARES base. Image from Conspit's CDN via their catalog API."
+    },
+    {
+      "name": "H3 Handbrake",
+      "brand": "Conspit",
+      "categoryId": "handbrake",
+      "msrpCents": 30900,
+      "imageUrl": "https://oss.conspit.com/files/3/4/88/2.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "loadCell": false
+      },
+      "description": "A hydraulic handbrake that remounts between horizontal and vertical without extra hardware — classic rally pull one way, vertical drift position the other. All aluminium at just over a kilogram, on USB or Conspit's CAN link.",
+      "sourceUrl": "https://www.conspit.com/product?id=4",
+      "status": "active",
+      "notes": "Sensing is hydraulic, not a load cell, so loadCell is false. Image from Conspit's CDN via their catalog API (their SPA exposes no og:image)."
+    },
+    {
+      "name": "GT-S",
+      "brand": "Conspit",
+      "categoryId": "cockpit",
+      "msrpCents": 39500,
+      "imageUrl": "https://oss.conspit.com/image/6/2/d0/1751013015269.png",
+      "platforms": ["pc"],
+      "specs": {
+        "construction": "tube-frame",
+        "torqueRatingNm": 20,
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "A carbon-steel folding rig rated for wheelbases up to 20 Nm and pedals to 200 bar, adjustable for height and angle. It runs two ways: with its own folding seat as a complete cockpit, or as a wheel-and-pedal module clamped to an office chair.",
+      "sourceUrl": "https://www.conspit.com/product?id=79",
+      "status": "active",
+      "notes": "Construction mapped to 'tube-frame' — Conspit specifies a CNC-machined carbon-steel frame, so it is not an aluminium-profile rig; they do not publish a tube/plate breakdown. msrpCents is the complete $395.00 GT-S SKU (Basic $219.00 and Basic + Seat Kit $259.00 are cheaper partial SKUs), which is why seatIncluded is true. wheelbaseMount omitted — Conspit lists supported wheelbases (Conspit, Fanatec, Thrustmaster, Simagic, Logitech, Moza) but not the mounting pattern. Image from Conspit's CDN via their catalog API."
+    },
+    {
+      "name": "GT-S Seat",
+      "brand": "Conspit",
+      "categoryId": "seat",
+      "msrpCents": 12900,
+      "imageUrl": "https://oss.conspit.com/image/d/6/6c/Seat.png",
+      "platforms": ["pc"],
+      "specs": {
+        "style": "gt"
+      },
+      "description": "The folding bucket seat from Conspit's GT-S rig, sold on its own. It splits and folds flat, which is the whole argument for the GT-S system in a room that has to do something else when the racing stops.",
+      "sourceUrl": "https://www.conspit.com/product?id=79",
+      "status": "active",
+      "notes": "Sold as a $129.00 component SKU under the GT-S rig listing rather than as a standalone product page. Conspit publishes no recline angle or side-mount bracket spec for it, so those fields are omitted; style set to 'gt' from the GT-position bucket design. Image is the SKU photo from Conspit's CDN via their catalog API."
+    },
+    {
+      "name": "CSD Dashboard",
+      "brand": "Conspit",
+      "categoryId": "accessory",
+      "msrpCents": 30900,
+      "imageUrl": "https://oss.conspit.com/image/6/f/bb/1763534591083.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "accessoryType": "other",
+        "connection": "usb"
+      },
+      "description": "A 5-inch, 350-lumen SimHub dash with 31 RGB LEDs in a machined aluminium shell. It mounts on a 1/4-inch thread or two M4 holes, so it lands on a rig, a stand or a desk without a bespoke bracket.",
+      "sourceUrl": "https://www.conspit.com/product?id=113",
+      "status": "active",
+      "notes": "accessoryType set to 'other' — our accessory enum has no dashboard option. msrpCents is the $309.00 \"CSD + Universal Adapter\" SKU; a $25.00 GT-Lite rig adapter is the alternative fitment. Image from Conspit's CDN via their catalog API."
+    }
+  ]
+}

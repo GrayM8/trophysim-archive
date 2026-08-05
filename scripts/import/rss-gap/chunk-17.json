@@ -1,0 +1,198 @@
+{
+  "products": [
+    {
+      "name": "RS50 Base (PC)",
+      "brand": "Logitech",
+      "categoryId": "wheelbase",
+      "msrpCents": 34999,
+      "imageUrl": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/rs50-base-pdp/gallery/rs50-base-wheel-hub-front-angle-gallery-1.png",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 8,
+        "ecosystem": "logitech",
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "Logitech's first mainstream direct drive base puts 8 Nm and TRUEFORCE haptics behind an OLED settings display, so on-the-fly tuning never requires leaving the cockpit. This is the PC-only SKU — bolt-through T-nut hardware is included, the desk clamp is not.",
+      "sourceUrl": "https://www.logitechg.com/en-us/shop/p/rs50-base",
+      "status": "active",
+      "notes": "SKU 941-000257, platform facet 'PC'. Mount pattern and quick-release designation not stated on the manufacturer page, so those optional specs are omitted."
+    },
+    {
+      "name": "RS50 Base (PlayStation/PC)",
+      "brand": "Logitech",
+      "categoryId": "wheelbase",
+      "msrpCents": 44999,
+      "imageUrl": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/rs50-base-pdp/gallery/rs50-base-wheel-hub-front-angle-gallery-1.png",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 8,
+        "ecosystem": "logitech",
+        "psReady": true,
+        "xboxReady": false
+      },
+      "description": "The console-licensed RS50: 8 Nm of direct drive with TRUEFORCE and an OLED tuning display, certified for PlayStation as well as PC. Xbox play is possible but comes from the wheel — pair it with an Xbox-compatible RS or PRO rim.",
+      "sourceUrl": "https://www.logitechg.com/en-us/shop/p/rs50-base",
+      "status": "active",
+      "notes": "SKU 941-000249, platform facet 'PS/PC'. xboxReady left false because Logitech states Xbox support requires an Xbox-compatible wheel, not the base alone."
+    },
+    {
+      "name": "RS H-Shifter",
+      "brand": "Logitech",
+      "categoryId": "shifter",
+      "msrpCents": 15999,
+      "imageUrl": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/rs-h-shifter-pdp/gallery/rs-h-shifter-3qtr-front-right-angle-gallery-4.png",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "logitech",
+        "pattern": "h-pattern"
+      },
+      "description": "A 7+R H-pattern shifter with a low-carbon aluminum gate and a steel-cored clamp, built for the cars that reward a deliberate hand. Runs over USB on PC; console play routes through a compatible Logitech G wheel.",
+      "sourceUrl": "https://www.logitechg.com/en-us/shop/p/rs-h-shifter",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "RS Shifter & Handbrake",
+      "brand": "Logitech",
+      "categoryId": "shifter",
+      "msrpCents": 16999,
+      "imageUrl": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/rs-shifter-handbrake/gallery/rs-shifter-handbrake-gallery1.png",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "logitech",
+        "pattern": "sequential"
+      },
+      "description": "One unit, two jobs: a tool-free switch flips it between sequential shifter and handbrake, and running a pair gives you both at once. Aluminum construction and a steel-core table clamp keep the actuation crisp under load.",
+      "sourceUrl": "https://www.logitechg.com/en-us/shop/p/rs-shifter-handbrake",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "PRO Racing Pedals",
+      "brand": "Logitech",
+      "categoryId": "pedals",
+      "msrpCents": 37999,
+      "imageUrl": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/pro-racing/pro-racing-pedals/gallery/gallery-1-pedals.png",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "logitech",
+        "pedalCount": "3",
+        "loadCell": true
+      },
+      "description": "A 100 kg load-cell brake paired with hall-effect throttle and clutch, all three tunable in seconds via swappable springs and brake elastomers. Connects over USB and carries console support through a compatible Logitech G wheel.",
+      "sourceUrl": "https://www.logitechg.com/en-us/shop/p/pro-racing-pedals",
+      "status": "active",
+      "notes": "MSRP is the manufacturer list price ($379.99); Logitech is currently showing a $299.99 promotional price."
+    },
+    {
+      "name": "G29 Driving Force Racing Wheel",
+      "brand": "Logitech",
+      "categoryId": "wheel",
+      "msrpCents": 29999,
+      "imageUrl": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/drivingforce/2025/gallery/g29-playstation-3qtr-angle-gallery-1.png",
+      "platforms": ["pc", "ps"],
+      "specs": {
+        "ecosystem": "logitech",
+        "shape": "round",
+        "psLicensed": true,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "The PlayStation-licensed entry point to sim racing: dual-motor helical force feedback, 900 degrees of lock-to-lock rotation, hand-stitched leather, and a three-pedal set in the box. Still the benchmark for a first serious wheel.",
+      "sourceUrl": "https://www.logitechg.com/en-us/shop/p/driving-force-racing-wheel",
+      "status": "active",
+      "notes": "SKU 941-000110 (PS5 / PS4 / PC). Sold as a wheel-and-pedals kit. Rim diameter is not published on the manufacturer page, so diameterMm is omitted."
+    },
+    {
+      "name": "G920 Driving Force Racing Wheel",
+      "brand": "Logitech",
+      "categoryId": "wheel",
+      "msrpCents": 29999,
+      "imageUrl": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/drivingforce/2025/gallery/g920-xbox-3qtr-angle-gallery-1.png",
+      "platforms": ["pc", "xbox"],
+      "specs": {
+        "ecosystem": "logitech",
+        "shape": "round",
+        "psLicensed": false,
+        "xboxLicensed": true,
+        "displayIncluded": false
+      },
+      "description": "The Xbox-licensed sibling to the G29 — same dual-motor helical gearing, 900-degree rotation, stainless paddles, and leather-wrapped rim, with the three-pedal set included. A proven starting rig for Series X|S and PC.",
+      "sourceUrl": "https://www.logitechg.com/en-us/shop/p/driving-force-racing-wheel",
+      "status": "active",
+      "notes": "SKU 941-000121 (XBOX Series X|S / XBOX One / PC). Sold as a wheel-and-pedals kit. Rim diameter is not published on the manufacturer page, so diameterMm is omitted."
+    },
+    {
+      "name": "G560 RGB PC Gaming Speakers",
+      "brand": "Logitech",
+      "categoryId": "accessory",
+      "msrpCents": 24999,
+      "imageUrl": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g560/2025-update/g560-3qtr-angle-gallery-1.png",
+      "platforms": ["pc"],
+      "specs": {
+        "accessoryType": "other",
+        "connection": "usb"
+      },
+      "description": "A 2.1 desktop system with a down-firing subwoofer and DTS:X Ultra positional audio — enough low end to put engine note and kerb strike where they belong. LIGHTSYNC RGB reads on-screen color across four zones.",
+      "sourceUrl": "https://www.logitechg.com/en-us/shop/p/g560-rgb-gaming-speakers",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Litra Glow",
+      "brand": "Logitech",
+      "categoryId": "accessory",
+      "msrpCents": 6999,
+      "imageUrl": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/lighting/litra-glow/gallery/litra-glow-streaming-light-front-view-graphite.png",
+      "platforms": ["pc"],
+      "specs": {
+        "accessoryType": "other",
+        "connection": "usb"
+      },
+      "description": "A compact USB LED panel with TrueSoft full-spectrum output, sized to clamp onto a rig upright or monitor arm for on-camera streams. Brightness and color temperature adjust without washing out skin tones.",
+      "sourceUrl": "https://www.logitechg.com/en-us/shop/p/litra-glow",
+      "status": "active",
+      "notes": "MSRP is the manufacturer list price ($69.99); Logitech is currently showing a $59.99 promotional price. Graphite colorway, SKU 946-000001."
+    },
+    {
+      "name": "Playseat® Challenge X - Logitech G Edition",
+      "brand": "Logitech",
+      "categoryId": "cockpit",
+      "msrpCents": 29999,
+      "imageUrl": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/playseat-challenge-x-sim-racing-seat/gallery/playseat-challenge-x-gallery-1.png",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "A carbon-steel folding cockpit with six X-Adapt seating positions and a breathable ActiFit seat, assembled without tools and stored flat when the room goes back to being a room. Shifter mount and tilting pedal bracket are included.",
+      "sourceUrl": "https://www.logitechg.com/en-us/shop/p/playseat-challenge-x-sim-racing-seat",
+      "status": "active",
+      "notes": "Torque rating not published by the manufacturer, so torqueRatingNm is omitted."
+    },
+    {
+      "name": "Playseat® Trophy Logitech G Edition",
+      "brand": "Logitech",
+      "categoryId": "cockpit",
+      "msrpCents": 59999,
+      "imageUrl": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/trophy/playseat-gaming-chair/2025/gallery/playseat-trophy-3qtr-right-angle-gallery-1.png",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "A rigid carbon-steel frame in a 37 lb package, with independently reclining backrest, adjustable lumbar, and wheel and pedal plates that bolt down tolerance-free once set. Open-cockpit geometry keeps entry easy without giving up stiffness.",
+      "sourceUrl": "https://www.logitechg.com/en-us/shop/p/playseat-trophy-sim-racing-seat",
+      "status": "active",
+      "notes": "Torque rating not published by the manufacturer, so torqueRatingNm is omitted."
+    }
+  ]
+}

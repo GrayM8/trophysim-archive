@@ -1,0 +1,168 @@
+{
+  "products": [
+    {
+      "name": "GTLite Pro",
+      "brand": "Next Level Racing",
+      "categoryId": "cockpit",
+      "msrpCents": 29900,
+      "imageUrl": "https://cdn.nlr.sh/wp-content/uploads/2023/07/GTLite-Pro.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "torqueRatingNm": 13,
+        "wheelbaseMount": ["top-mount"],
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "A folding tube-frame cockpit that carries a padded GT-style seat, a wheel plate rated for direct-drive bases up to 13 Nm, and a shifter mount as standard. Rolls away on built-in wheels when the session is over.",
+      "sourceUrl": "https://nextlevelracing.com/products/gtlite-pro/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "X Motion System",
+      "brand": "Novus",
+      "categoryId": "motion",
+      "msrpCents": null,
+      "imageUrl": "https://novus-sim.com/wp-content/uploads/2026/03/novus-x-motion-system-professional-3dof-motion-platform.webp",
+      "platforms": ["pc"],
+      "specs": {
+        "motionType": "actuator-platform",
+        "dof": "3",
+        "actuators": 4,
+        "travelMm": 120,
+        "payloadKg": 250
+      },
+      "description": "Four in-house electric actuators deliver 3DOF pitch, roll and heave under a 250 kg payload, with 120 mm of stroke per corner. Bolts to the pre-drilled motion points on Novus's own chassis.",
+      "sourceUrl": "https://novus-sim.com/racing-simulator/x-motion-system/",
+      "status": "draft",
+      "notes": "Novus publishes EUR only (EUR 13,290 ex-VAT) with no USD list price, so msrpCents is null. Category set to 'motion' rather than the source list's 'cockpit' — this SKU is the motion platform, not the chassis."
+    },
+    {
+      "name": "X Cage",
+      "brand": "Novus",
+      "categoryId": "cockpit",
+      "msrpCents": null,
+      "imageUrl": "https://novus-sim.com/wp-content/uploads/2026/02/novus-x-cage-professional-sim-racing-chassis.webp",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "A welded aerospace-aluminum chassis with a universal 70 mm PCD wheelbase mount, 20 cm of seat travel, and pre-drilled points for Novus motion. Backed by a 50-year warranty and built in Slovenia.",
+      "sourceUrl": "https://novus-sim.com/racing-simulator/x-cage-chassis/",
+      "status": "draft",
+      "notes": "EUR 3,490 ex-VAT only — no USD MSRP published, so msrpCents is null. Construction mapped to the closest allowed option: Novus specifies CNC-bent, laser-welded aerospace aluminum and explicitly states 'not extruded profiles'. No official wheelbase torque rating is published (only a driver testimonial citing 25 Nm), so torqueRatingNm is omitted."
+    },
+    {
+      "name": "Fiber Glass Bucket Seat",
+      "brand": "NRG Innovations",
+      "categoryId": "seat",
+      "msrpCents": 35800,
+      "imageUrl": "https://getnrg.com/cdn/shop/products/FRP-300BK-03-780x700_800x.jpg?v=1607016945",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "recline": false
+      },
+      "description": "A fixed-back FRP bucket with an extra fiberglass layer for rigidity, injection-molded foam, and woven upholstery. At 24 lb it is a light, low-cost way to put a real race shell in a rig.",
+      "sourceUrl": "https://getnrg.com/products/frp-300",
+      "status": "active",
+      "notes": "Manufacturer page lists universal bottom-mount fitment and does not state side-mount compatibility, so sideMountCompatible is left unset."
+    },
+    {
+      "name": "RACING SEAT HTE XL FIA 8855-1999",
+      "brand": "OMP",
+      "categoryId": "seat",
+      "msrpCents": 119900,
+      "imageUrl": "https://www.us.ompracing.com/wp-content/uploads/sites/6/2024/03/L_hte_53_1.jpg",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "sideMountCompatible": true,
+        "recline": false
+      },
+      "description": "OMP's gel-coated fiberglass competition shell in the wider XL cut, with high lateral bolsters, a shaped safety headrest, and generous harness slots. FIA 8855-1999 homologated and fixed by W-type side mounts.",
+      "sourceUrl": "https://www.us.ompracing.com/p/racing-seat-hte-xl-fia-8855-1999/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "PX273 Gaming Monitor",
+      "brand": "Pixio",
+      "categoryId": "display",
+      "msrpCents": 19999,
+      "imageUrl": "https://pixiogaming.com/cdn/shop/products/PX273MainThumbnailImage1.png?v=1667433822",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "single-monitor",
+        "sizeInches": 27,
+        "resolution": "1920×1080",
+        "refreshHz": 165
+      },
+      "description": "A 27-inch 1080p VA panel running to 165 Hz with FreeSync Premium and near-borderless bezels — the cheapest sane way to build a triple wall. Entry-price hardware without entry-price latency.",
+      "sourceUrl": "https://pixiogaming.com/products/px273",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "LMPH V2 Hypercar Wheel",
+      "brand": "Pokornyi Engineering",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://www.pokornyiengineering.com/cdn/shop/files/DSC09113-2.jpg?v=1729082169",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "formula",
+        "diameterMm": 300,
+        "displayIncluded": true,
+        "psLicensed": false,
+        "xboxLicensed": false
+      },
+      "description": "A 300 mm Le Mans Hypercar-pattern rim with a 5-inch Gorilla Glass dash running SimHub telemetry. Bolts to any 70 mm or 50.8 mm PCD hub, so Simucube, Fanatec, Simagic, Moza and Asetek bases all take it.",
+      "sourceUrl": "https://www.pokornyiengineering.com/products/lmph-hypercar-steering-wheel",
+      "status": "draft",
+      "notes": "Pokornyi prices in EUR only (EUR 1,290) with no USD list price, so msrpCents is null. Shape mapped to 'formula' as the closest allowed option — the manufacturer calls it a hypercar rim, which our shape list does not carry."
+    },
+    {
+      "name": "Pro Switch Panel",
+      "brand": "Precision Sim Engineering",
+      "categoryId": "button-box",
+      "msrpCents": null,
+      "imageUrl": "https://static1.squarespace.com/static/5b33829a31d4df8184da67bf/5bf6981e6d2a73887b5c98ab/6470bd6391b7ad29770d83a8/1760110269502/Front+Layout+Web.jpg?format=1500w",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "inputs": 34,
+        "hasDisplay": false,
+        "mount": "chassis-mount"
+      },
+      "description": "Twenty RGB-backlit switches and two seven-way joysticks over a single USB cable, with SimHub-driven lighting for flags, pit limiter and TC state. Mounts on RAM arms, VESA 75, or straight to a rig via four M4 threads.",
+      "sourceUrl": "https://www.precisionsimengineering.com/shop-online/pro-switch-panel",
+      "status": "draft",
+      "notes": "Precision Sim Engineering lists GBP only (GBP 249.00) with no USD price, so msrpCents is null. hasDisplay set false — the panel is LED-backlit switches, not a screen."
+    },
+    {
+      "name": "GPX Steering Wheel",
+      "brand": "Precision Sim Engineering",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://static1.squarespace.com/static/5b33829a31d4df8184da67bf/5bf6981e6d2a73887b5c98ab/5bf698294d7a9c8adb032f24/1778247833834/GPX+Shop.jpg?format=1500w",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "formula",
+        "diameterMm": 290,
+        "displayIncluded": true,
+        "psLicensed": false,
+        "xboxLicensed": false
+      },
+      "description": "A 290 mm formula-pattern rim with a full-colour LCD data display, built for 50.8 mm quick releases and Simucube, SimSteering, OSW and Fanatec Podium hubs. PC and Mac only — no console path.",
+      "sourceUrl": "https://www.precisionsimengineering.com/shop-online/gpx-steering-wheel",
+      "status": "draft",
+      "notes": "Precision Sim Engineering lists GBP only (GBP 1,749.00) with no USD price, so msrpCents is null."
+    }
+  ]
+}

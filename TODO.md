@@ -1,0 +1,126 @@
+# TODO — task board
+
+Replaces the Notion Website Task Board (Notion retired, August 2026). Source of
+truth for what's done and what's pending. Check items off as they land.
+
+## Open
+
+- [ ] **Google Business Profile — decided, waiting on the move** (Aug 2026,
+      all three founders): set up as a Service-Area Business using the
+      north-campus house as the hidden verification address once Gray +
+      Dylan have moved in. Expect video verification — film rig hardware,
+      tools, and LLC paperwork at the address in one continuous take. The
+      LLC already has a registered agent, so no SOS-filing privacy concern.
+      Keep `lib/seo.ts` city-only regardless (SAB addresses stay hidden).
+      Service areas to list: Austin, Round Rock, San Antonio, Houston,
+      Dallas–Fort Worth (matches the schema's areaServed).
+- [ ] **Regenerate OG screenshots** (`app/**/opengraph-image.png`) once the
+      hero redesign ships — the current ones picture the old hero.
+
+- [ ] **Catalog freshness pass** (founders, in /admin — from the Aug 2026
+      manufacturer sweep; images + unambiguous prices already applied):
+      **Revision decisions** — keep old or swap to current: Fanatec CSL DD→
+      QR2 $399.99, CSL Pedals→steel $139.99, Podium Hub→QR2 bundle $289.98;
+      MOZA R9→V3 $349, R12→V2 $469, R16→Ultra $529, R21→Ultra $699;
+      Trak Racer TR8 Pro→V2 $699, TR160→V5 $730; Samsung G7→G70D $799.99;
+      Pimax Crystal Light→$899 w/ controllers; Sim-Lab triple mount→
+      "Freestanding Vario" $259.
+      **Discontinued — retire or remap:** MOZA ES (→ESX $139), FSR (→FSR2
+      $649), SR-P (→SRP2 $149); Fanatec CSL brake kit (gone), V3 damper kit
+      (refurb-only), Handbrake V1.5 (→V2 $229.99); Sim-Lab X1-Pro; NLR Wheel
+      Stand DD (→Wheel Stand 2.0) + Traction Plus; GT Omega RS9; Thrustmaster
+      TX (LE-only) + T-LCM (US-delisted).
+      **Unverified prices:** Heusinkveld (EUR-only pages), Fanatec Formula
+      V2.5, LG 27GP850, GT Omega Prime (FX-converted $1,130?), D-BOX 4250i
+      (seeded $14,900 wrong — resellers ~$7,950), Xbox Series X (~$799.99).
+      **Images still missing (10):** Meta Quest 3/3S (signed CDN — upload
+      manually), plus the discontinued SKUs above.
+
+- [ ] **Review the 125 draft products from the RSS gap import** (founders,
+      in /admin — filter status draft): each has its source URL + what's
+      unverified in `scripts/import/rss-gap/REVIEW.md`. Fix the row, flip to
+      active (bulk bar works). The other 344 imported products went live
+      directly; 4 spot-check discrepancies were already corrected.
+- [ ] **Decide fate of the seeded test reviews** — `npm run db:seed-reviews`
+      created 6 staff reviews under the `trophysim-team` account to test the
+      builder-review layout. They're excluded from AggregateRating JSON-LD
+      (Google policy) but still show in review lists and rating columns.
+      Keep as labeled installer notes, or delete before launch.
+
+- [ ] **CAN-SPAM postal address** (founders): commercial email (price-drop
+      alerts) legally needs a valid physical postal address in the footer.
+      City-only "Austin, Texas" doesn't satisfy it — a PO box or the
+      registered agent's address works. One-line change in `lib/email.ts`
+      once decided.
+
+## SEO roadmap (post-launch, to fight in Ready Set Sim's league)
+
+On-page foundation shipped Aug 2026 (category buying guides, keyword
+titles/h1s, live-count descriptions, breadcrumbs, related-category links —
+single source: `lib/configurator/category-copy.ts`). Next, in priority order:
+
+- [ ] Head-to-head comparison pages ("Fanatec CSL DD vs MOZA R9") — indexable
+      editorial on the compare engine with a verdict paragraph. Highest-intent
+      queries; do 5–10 first.
+- [ ] "Best X under $Y" roundups per category/budget on the guides system.
+- [ ] Ecosystem hub pages (Fanatec/MOZA compatibility explained — prose from
+      the `rules.ts` knowledge nobody else renders).
+- [ ] Category-page FAQ blocks + FAQPage schema (single-source per house rule).
+- [ ] E-E-A-T: byline guides to Mark/Gray, link Person schema, dateModified.
+- [ ] Local install landing content (Austin/Dallas/Houston/San Antonio —
+      near-zero competition, converts directly).
+- [ ] Community-build title nudges (descriptive titles at publish time).
+- [ ] Digital PR: a price-trends data piece from `price_points`; pitch to sim
+      racing YouTubers/newsletters for links.
+- [ ] Glossary cluster (direct drive, load cell, FOV …) interlinked with
+      categories.
+- [ ] Search Console: resubmit sitemap post-launch; OG re-screenshots for the
+      parts routes.
+
+## Polish (not blocking)
+
+- [ ] Business phone number (`telephone` in `organizationJsonLd()`).
+- [ ] Founder headshots (`public/founders/*.jpg` + `personJsonLd()` image).
+- [ ] Dylan's title — "Co-founder & CDO" needs Mark's confirmation.
+- [ ] Privacy policy + Terms of Service attorney review (both drafted
+      in-house; ToS liability cap and governing-law sections especially).
+
+## Projects
+
+- [x] **Community features — COMPLETE** (Aug 2026): Guides, Completed Builds
+      gallery (publish/unpublish + admin moderation), part reviews, comments
+      with single-level replies, votes, reports, profiles, and build photos
+      on **Vercel Blob** (Gray's provider call; store `trophysim-photos`,
+      max 6/build, owner-gated uploads, admin delete). Photo moderation is
+      manual: report button + owner/admin delete.
+- [x] **Seed the first guides** — done Aug 2026 via `npm run db:seed-examples`
+      (idempotent): three tier guides (Trophy Premium / Max / Ultra, slugs
+      `trophy-*-build`) + three example gallery builds, all parts lists
+      verified compatible before insert. Founders: review/edit the copy in
+      `/admin/guides` whenever — the script won't overwrite `publishedAt`.
+
+- [ ] **Price history tracking** — infra built Aug 2026: `price_points`
+      snapshots (on offer edits + nightly cron at `/api/cron/price-sync`,
+      manual via `npm run price:snapshot`; first 70 points recorded),
+      product-page chart + lowest-in-90d badge, price-drop email alerts with
+      unsubscribe. `CRON_SECRET` is in Vercel prod env (cron activates on
+      next main deploy). **Remaining:** affiliate feed adapters in
+      `lib/configurator/price-feeds.ts` once program signups land (no
+      scraping — feeds/APIs only).
+
+- [x] **Parts Configurator — v1 BUILT** (Aug 2026, on `dev`): builder,
+      all-parts + category + product pages, compare, guides, gallery,
+      reviews/comments/votes, price history, admin catalog (search/sort/
+      pagination/bulk actions), Google OAuth wired (keys in prod env).
+      See `CONFIGURATOR.md`. Remaining before/at launch: dev→main PR,
+      catalog freshness pass (above), affiliate signups.
+
+## Done (Aug 2026)
+
+- [x] End-to-end production form test — verified working; the first real lead
+      came through the form.
+- [x] Google Search Console configured, sitemap submitted.
+- [x] `trophysimsolutions.com` → `www.trophysim.com` 301 redirect.
+- [x] Lighthouse audit — deliberately skipped; performance is good enough.
+- [x] Logo — settled. No redesign incoming; the hex-cup mark + wordmark
+      lockup is the brand for the foreseeable future.

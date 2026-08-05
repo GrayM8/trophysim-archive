@@ -1,0 +1,127 @@
+{
+  "products": [
+    {
+      "name": "49\" Odyssey G9 G95C DQHD 240Hz Curved Gaming Monitor",
+      "brand": "Samsung",
+      "categoryId": "display",
+      "msrpCents": 129999,
+      "imageUrl": "https://images.samsung.com/is/image/samsung/p6pim/us/ls49cg954enxza/gallery/us-gaming-ls49cg954enxza----inch-odyssey-g--g--c-black-552032404",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "ultrawide",
+        "sizeInches": 49,
+        "resolution": "5120×1440",
+        "refreshHz": 240
+      },
+      "description": "A 32:9 super-ultrawide that puts both mirrors and the apex in one unbroken field of view, with a 1000R curve that wraps the horizon around the driver. 240Hz and DisplayHDR 1000 keep the picture sharp and bright at racing speed.",
+      "sourceUrl": "https://www.samsung.com/us/monitors/gaming/49-inch-odyssey-g9-dqhd-240hz-1ms-gtg-displayhdr-1000-gaming-monitor-sku-ls49cg954enxza/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "49\" Odyssey OLED G9 G95SD DQHD 240Hz Smart Gaming Monitor",
+      "brand": "Samsung",
+      "categoryId": "display",
+      "msrpCents": 139999,
+      "imageUrl": "https://images.samsung.com/is/image/samsung/p6pim/us/ls49dg956snxgo/gallery/us-gaming-ls49dg956snxgo-odyssey-oled-g--g--sd-dqhd-silver-552034452",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "ultrawide",
+        "sizeInches": 49,
+        "resolution": "5120×1440",
+        "refreshHz": 240
+      },
+      "description": "The OLED version of Samsung's 49-inch super-ultrawide, trading the VA panel for per-pixel black and a 0.03ms response. Night races and low-sun tracks are where the difference shows.",
+      "sourceUrl": "https://www.samsung.com/us/monitors/gaming/49-inch-odyssey-oled-g9-g95sd-dual-qhd-240hz-03ms-g-sync-sku-ls49dg956snxgo/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "57\" Odyssey Neo G9 G95NC Dual 4K 240Hz Mini-LED Gaming Monitor",
+      "brand": "Samsung",
+      "categoryId": "display",
+      "msrpCents": 149999,
+      "imageUrl": "https://images.samsung.com/is/image/samsung/p6pim/us/ls57cg952nnxza/gallery/us-gaming-ls57cg952nnxza-odyssey-neo-g--g--nc-white-552023677",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "ultrawide",
+        "sizeInches": 57,
+        "resolution": "7680×2160",
+        "refreshHz": 240
+      },
+      "description": "Two 32-inch 4K panels' worth of pixels in a single 1000R curve — effectively a triple-screen field of view with no bezels in the way. DisplayPort 2.1 is what makes 7680×2160 at 240Hz possible, so plan the GPU accordingly.",
+      "sourceUrl": "https://www.samsung.com/us/monitors/gaming/57-inch-odyssey-neo-g9-dual-4k-uhd-quantum-mini-led-240hz-1ms-hdr-1000-curved-gaming-monitor-sku-ls57cg952nnxza/",
+      "status": "active",
+      "notes": "Price is Samsung US current list ($1,499.99); launch MSRP was $2,499."
+    },
+    {
+      "name": "32\" Odyssey G6 G65B QHD 240Hz Curved Gaming Monitor",
+      "brand": "Samsung",
+      "categoryId": "display",
+      "msrpCents": 49999,
+      "imageUrl": "https://images.samsung.com/is/image/samsung/p6pim/us/ls32bg652enxgo/gallery/us-gaming-ls32bg652enxgo----inch-odyssey-g--g--b-black-552146234",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "single-monitor",
+        "sizeInches": 32,
+        "resolution": "2560×1440",
+        "refreshHz": 240
+      },
+      "description": "A 32-inch 1000R QHD panel at 240Hz — the sweet spot for a single-screen rig where frame rate matters more than pixel count. Gaming Hub streams titles without a PC attached.",
+      "sourceUrl": "https://www.samsung.com/us/monitors/gaming/32-inch-odyssey-g65b-gaming-hub-curved-gaming-monitor-sku-ls32bg652enxgo/",
+      "status": "active",
+      "notes": "Samsung US lists this SKU (LS32BG652ENXGO) as out of stock at time of research."
+    },
+    {
+      "name": "27\" Odyssey G5 G55C QHD 165Hz Curved Gaming Monitor",
+      "brand": "Samsung",
+      "categoryId": "display",
+      "msrpCents": 22999,
+      "imageUrl": "https://images.samsung.com/is/image/samsung/p6pim/us/ls27cg552enxza/gallery/us-gaming-ls27cg552enxza-odyssey-g--g--c-qhd----hz-curved-gaming-monitor-black-552003942",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "single-monitor",
+        "sizeInches": 27,
+        "resolution": "2560×1440",
+        "refreshHz": 165
+      },
+      "description": "The entry point into the Odyssey line: 27 inches of 1000R-curved QHD at 165Hz with FreeSync. A sensible single-screen choice for a first rig, or one third of a triple.",
+      "sourceUrl": "https://www.samsung.com/us/monitors/gaming/27-inch-odyssey-g55c-qhd-165hz-1ms-mprt-curved-gaming-monitor-sku-ls27cg552enxza/",
+      "status": "active",
+      "notes": "Source listing named the G55C series without a size; matched to the 27\" SKU (LS27CG552ENXZA), whose Samsung US list price is $229.99. The 32\" G55C is a separate SKU at $349.99."
+    },
+    {
+      "name": "HW-C450 B-Series 2.1ch Soundbar",
+      "brand": "Samsung",
+      "categoryId": "accessory",
+      "msrpCents": null,
+      "imageUrl": "https://images.samsung.com/is/image/samsung/p6pim/latin_en/hw-c450-zp/gallery/latin-en-essential-b-series-soundbar-hw-c450-hw-c450-zp-541414027",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "accessoryType": "other",
+        "connection": "power"
+      },
+      "description": "A 2.1-channel soundbar with a wireless subwoofer — a cheap way to add low-end weight to a rig without wiring transducers into the seat. DTS Virtual:X widens the stage for positional engine and tyre cues.",
+      "sourceUrl": "https://www.samsung.com/latin_en/audio-devices/soundbar/c450-black-hw-c450-zp/",
+      "status": "draft",
+      "notes": "No USD MSRP confirmed: the Samsung US consumer product page for HW-C450 now 404s and the Samsung Business US link resolves to the soundbar category, not the product. Name and image taken from Samsung's Caribbean (latin_en) product page. Needs a USD price before publishing."
+    },
+    {
+      "name": "HMD Odyssey+ Windows Mixed Reality Headset",
+      "brand": "Samsung",
+      "categoryId": "vr",
+      "msrpCents": null,
+      "imageUrl": "https://image-us.samsung.com/SamsungUS/home/computing/windows-laptops/pdp/xe800zba-hc1us/gallery/01-PDP-XE800ZBA-HC1US-101718.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "resolutionPerEye": "1440×1600",
+        "fovDegrees": 110,
+        "tracking": "inside-out"
+      },
+      "description": "Samsung's dual-AMOLED Windows Mixed Reality headset, with an anti-screen-door layer that softens the pixel grid and built-in AKG audio. Long discontinued, and it depends on the retired Windows Mixed Reality runtime.",
+      "sourceUrl": "https://www.samsung.com/us/support/owners/product/hmd-odyssey-plus-mixed-reality",
+      "status": "draft",
+      "notes": "Discontinued — both Samsung US product pages (XE800ZBA-HC1US and XE800ZAA-HC1US) 404; only the support page remains, so no manufacturer USD price is available. Panel/FOV/tracking specs sourced from Samsung Newsroom; refresh rate and connection type not confirmed from a manufacturer page (it uses HDMI, which is not an option in our vr connection field). Windows Mixed Reality platform is retired — verify before listing."
+    }
+  ]
+}

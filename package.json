@@ -6,16 +6,31 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "db:seed": "tsx --env-file=.env.local scripts/seed.ts",
+    "db:seed-examples": "tsx --env-file=.env.local scripts/seed-examples.ts",
+    "db:seed-reviews": "tsx --env-file=.env.local scripts/seed-reviews.ts",
+    "db:import-rss-gap": "tsx --env-file=.env.local scripts/import-rss-gap.ts",
+    "admin:create": "tsx --env-file=.env.local scripts/create-admin.ts",
+    "price:snapshot": "tsx --env-file=.env.local scripts/snapshot-prices.ts",
+    "images:mirror-tail": "tsx --env-file=.env.local scripts/mirror-tail-images.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.3.0",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/blob": "^2.6.1",
+    "@vercel/functions": "^3.7.6",
+    "better-auth": "^1.6.25",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.2",
     "framer-motion": "^12.38.0",
     "lucide-react": "^1.7.0",
-    "next": "16.2.3",
+    "nanoid": "^6.0.0",
+    "next": "^16.3.0",
+    "pg": "^8.22.0",
     "posthog-js": "^1.372.1",
     "qrcode": "^1.5.4",
     "react": "19.2.4",
@@ -26,15 +41,23 @@
     "tw-animate-css": "^1.4.0",
     "zod": "^4.3.6"
   },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.25.0"
+    }
+  },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/pg": "^8.20.3",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "drizzle-kit": "^0.31.10",
     "eslint": "^9",
-    "eslint-config-next": "16.2.3",
+    "eslint-config-next": "^16.3.0",
     "tailwindcss": "^4",
+    "tsx": "^4.23.1",
     "typescript": "^5"
   }
 }

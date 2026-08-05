@@ -1,0 +1,119 @@
+{
+  "products": [
+    {
+      "name": "RACEWERK S1.5 Handbrake HYDRAULIC",
+      "brand": "Racewerk",
+      "categoryId": "handbrake",
+      "msrpCents": null,
+      "imageUrl": "https://racewerk.com/wp-content/uploads/2025/06/racewerk-handbremse-lila.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "universal",
+        "loadCell": false
+      },
+      "description": "A billet-aluminium handbrake running a genuine automotive master cylinder, braided steel lines and a hydraulic pressure sensor for pressure-based input rather than travel. Pre-tension, total force, lever length and end stop all adjust, and every unit is bench-tested before it ships from Germany.",
+      "sourceUrl": "https://racewerk.com/en/product/racewerk-handbremse-hydraulisch/",
+      "status": "draft",
+      "notes": "No USD MSRP published — Racewerk lists EUR only (EUR 599.00 incl. 19% VAT). Ships without an interface: a Racewerk USB Box (EUR 69) or S1.5 SC2 harness for Simucube 2 (EUR 45) is required and sold separately; 'usb' recorded as the platform-agnostic path and ecosystem set 'universal' accordingly. Site publishes no og:image meta tag — imageUrl is the WooCommerce main product image."
+    },
+    {
+      "name": "RACEWERK S1.5 Handbrake MECHANICAL",
+      "brand": "Racewerk",
+      "categoryId": "handbrake",
+      "msrpCents": null,
+      "imageUrl": "https://racewerk.com/wp-content/uploads/2025/06/handbremse-lila.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "universal"
+      },
+      "description": "The spring-and-elastomer version of Racewerk's billet handbrake, hand-assembled in Germany with the same adjustable pre-tension, force, lever length and end stop as the hydraulic model. Racewerk will convert it to hydraulic later for the price difference alone.",
+      "sourceUrl": "https://racewerk.com/en/product/racewerk-handbremse-s-1-5-mechanisch/",
+      "status": "draft",
+      "notes": "No USD MSRP published — EUR only (EUR 299.00 incl. VAT). Sensor technology not stated on the product page, so loadCell left unset. Interface (USB Box EUR 69 or SC2 harness EUR 45) sold separately. No og:image meta tag on the site — imageUrl is the WooCommerce main product image."
+    },
+    {
+      "name": "RACEWERK S 1.5 Brake pedal HYDRAULIC",
+      "brand": "Racewerk",
+      "categoryId": "pedals",
+      "msrpCents": null,
+      "imageUrl": "https://racewerk.com/wp-content/uploads/2025/05/racewerk-pedal-hydraulisch-purple-r-1.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "universal",
+        "loadCell": false
+      },
+      "description": "A single hydraulic brake pedal built around an automotive master cylinder and pressure sensor, with proprietary elastomer cups that give the pedal a sharp, repeatable bite point. Plate position, arm angle, pre-tension, total force and end stop are all adjustable, and threaded points accept haptic reactors.",
+      "sourceUrl": "https://racewerk.com/en/product/racewerk-s-1-5-bremspedal-hydraulisch-ohne-adapter/",
+      "status": "draft",
+      "notes": "No USD MSRP published — EUR only (EUR 499.00 incl. VAT). Sold as a single pedal, not a 2- or 3-pedal set, so pedalCount is omitted (our options are only 2/3). Mounts directly to aluminium profile, which does not map cleanly to our mountStyle options, so that field is omitted. Interface (USB Box EUR 69 or SC2 harness EUR 45) sold separately. No og:image meta tag — imageUrl is the WooCommerce main product image."
+    },
+    {
+      "name": "RACEWERK S1.5 Brake pedal MECHANICAL",
+      "brand": "Racewerk",
+      "categoryId": "pedals",
+      "msrpCents": null,
+      "imageUrl": "https://racewerk.com/wp-content/uploads/2025/06/bremse-lila.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "universal"
+      },
+      "description": "Racewerk's mechanical brake pedal uses a sleeved spring that compresses roughly a millimetre before the elastomer stack takes over, mimicking pads meeting the rotor. Fully billet aluminium, individually adjustable, and upgradeable to the hydraulic version at the price difference.",
+      "sourceUrl": "https://racewerk.com/en/product/racewerk-s1-5-brems-pedal-mechanisch-ohne-adapter/",
+      "status": "draft",
+      "notes": "No USD MSRP published — EUR only (EUR 199.00 incl. VAT). Sensor technology not stated, so loadCell left unset. Single pedal, so pedalCount omitted; profile-direct mounting does not map to our mountStyle options. Interface sold separately. No og:image meta tag — imageUrl is the WooCommerce main product image."
+    },
+    {
+      "name": "RACEWERK S1.5 Clutch pedal HYDRAULIC",
+      "brand": "Racewerk",
+      "categoryId": "pedals",
+      "msrpCents": null,
+      "imageUrl": "https://racewerk.com/wp-content/uploads/2025/06/Unbenannt.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "universal",
+        "loadCell": false
+      },
+      "description": "A hydraulic clutch pedal for drivers who want a real biting point rather than a linear sweep, using the same master cylinder and pressure-sensor hardware as Racewerk's brake. Machined from billet EN AW-6082 and adjustable across pre-tension, force, plate position and end stop.",
+      "sourceUrl": "https://racewerk.com/en/product/racewerk-s-1-5-kupplung-hydraulisch-ohne-adapter/",
+      "status": "draft",
+      "notes": "No USD MSRP published — EUR only (EUR 499.00 incl. VAT). Single pedal, so pedalCount omitted; profile-direct mounting does not map to our mountStyle options. Interface (USB Box or SC2 harness) sold separately. No og:image meta tag — imageUrl is the WooCommerce main product image."
+    },
+    {
+      "name": "RACEWERK S1.5 Clutch pedal MECHANICAL",
+      "brand": "Racewerk",
+      "categoryId": "pedals",
+      "msrpCents": null,
+      "imageUrl": "https://racewerk.com/wp-content/uploads/2025/05/racewerk-pedal-mechanisch-purple.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "universal"
+      },
+      "description": "The spring-and-elastomer clutch in Racewerk's modular S1.5 line, machined from billet aluminium and anodized to match the rest of the set. Adjustable throw and resistance, with a paid upgrade path to the hydraulic unit.",
+      "sourceUrl": "https://racewerk.com/en/product/racewerk-s-1-5-kupplung-mechanisch-ohne-adapter/",
+      "status": "draft",
+      "notes": "No USD MSRP published — EUR only (EUR 199.00 incl. VAT). Sensor technology not stated, so loadCell left unset. Single pedal, so pedalCount omitted; profile-direct mounting does not map to our mountStyle options. Interface sold separately. No og:image meta tag — imageUrl is the WooCommerce main product image, which Racewerk reuses across the mechanical pedal listings."
+    },
+    {
+      "name": "RACEWERK S1.5 Throttle Pedal MECHANICAL",
+      "brand": "Racewerk",
+      "categoryId": "pedals",
+      "msrpCents": null,
+      "imageUrl": "https://racewerk.com/wp-content/uploads/2025/05/racewerk-pedal-mechanisch-purple.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "universal"
+      },
+      "description": "A standalone billet throttle pedal that lets you build an S1.5 set one axis at a time, with adjustable resistance, plate position and end stop. Anodized in seven colours to match the rest of the Racewerk line.",
+      "sourceUrl": "https://racewerk.com/en/product/racewerk-s-1-5-gas-pedal-mechanisch-ohne-adapter/",
+      "status": "draft",
+      "notes": "No USD MSRP published — EUR only (EUR 199.00 incl. VAT). Sensor technology not stated, so loadCell left unset. Single pedal, so pedalCount omitted; profile-direct mounting does not map to our mountStyle options. Interface (USB Box EUR 69 or SC2 harness EUR 45) sold separately. No og:image meta tag — imageUrl is the WooCommerce main product image, shared with the mechanical clutch listing."
+    }
+  ]
+}

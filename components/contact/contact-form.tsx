@@ -1,15 +1,18 @@
 "use client";
 
-import { Suspense, useActionState } from "react";
+import { Suspense, useActionState, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import Script from "next/script";
 import { useSearchParams } from "next/navigation";
-import { CheckCircle2, AlertCircle, Mail } from "lucide-react";
+import { usePostHog } from "posthog-js/react";
+import { CheckCircle2, AlertCircle, Mail, Wrench } from "lucide-react";
 import { submitContact, type ContactState } from "@/app/contact/actions";
 import { budgetLabels, audienceValues, budgetValues } from "@/lib/schemas";
 import { site } from "@/lib/site";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Expand } from "@/components/motion/expand";
 
 const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
@@ -31,14 +34,51 @@ export function ContactForm() {
 function ContactFormWithSource() {
   const searchParams = useSearchParams();
   const source = searchParams.get("source") ?? "";
-  return <ContactFormInner source={source} />;
+  const build = searchParams.get("build") ?? "";
+  const list = searchParams.get("list") ?? "";
+  return <ContactFormInner source={source} build={build} list={list} />;
 }
 
-function ContactFormInner({ source }: { source: string }) {
+function ContactFormInner({
+  source,
+  build = "",
+  list = "",
+}: {
+  source: string;
+  build?: string;
+  list?: string;
+}) {
   const [state, formAction, pending] = useActionState(
     submitContact,
     initialState,
   );
+  const ph = usePostHog();
+  const captured = useRef(false);
+  const [audience, setAudience] = useState<(typeof audienceValues)[number]>(
+    () => (state.values?.audience === "enterprise" ? "enterprise" : "individual"),
+  );
+
+  useEffect(() => {
+    if (!ph) return;
+    if (state.status === "success" && state.event && !captured.current) {
+      const { email, name, phone, audience, budget, source: src } = state.event;
+      ph.identify(email, {
+        name,
+        ...(phone ? { phone } : {}),
+        audience,
+        budget,
+      });
+      ph.capture("lead_submitted", {
+        audience,
+        budget,
+        source: src,
+        has_phone: Boolean(phone),
+      });
+      captured.current = true;
+    } else if (state.status === "error" && state.failureReason) {
+      ph.capture("lead_failed", { reason: state.failureReason });
+    }
+  }, [state, ph]);
 
   if (state.status === "success") {
     return (
@@ -59,12 +99,12 @@ function ContactFormInner({ source }: { source: string }) {
         </div>
 
         <div className="mt-8">
-          <a
+          <Link
             href="/"
             className="group inline-flex h-10 items-center gap-2 rounded-sm border border-border px-6 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground"
           >
             Back to home
-          </a>
+          </Link>
         </div>
       </div>
     );
@@ -76,6 +116,48 @@ function ContactFormInner({ source }: { source: string }) {
   return (
     <form key={state.status === "error" ? JSON.stringify(val) : "idle"} action={formAction} className="space-y-6" noValidate>
       <input type="hidden" name="source" value={source} />
+      <input type="hidden" name="build" value={build} />
+      <input type="hidden" name="list" value={list} />
+      {build ? (
+        <p className="rounded-sm border border-gold/40 bg-gold/5 px-4 py-3 text-sm text-muted-foreground">
+          Your configurator build{" "}
+          <Link
+            href={`/builds/${build}`}
+            target="_blank"
+            className="font-medium text-gold underline underline-offset-4"
+          >
+            #{build}
+          </Link>{" "}
+          will be attached to this inquiry.
+        </p>
+      ) : list ? (
+        <p className="rounded-sm border border-gold/40 bg-gold/5 px-4 py-3 text-sm text-muted-foreground">
+          Your{" "}
+          <Link
+            href={`/list/${list}`}
+            target="_blank"
+            className="font-medium text-gold underline underline-offset-4"
+          >
+            parts list
+          </Link>{" "}
+          will be attached to this inquiry.
+        </p>
+      ) : (
+        <div className="flex items-start gap-3 rounded-sm border border-border/70 bg-card px-4 py-3">
+          <Wrench className="mt-0.5 size-4 shrink-0 text-gold" />
+          <p className="text-sm text-muted-foreground">
+            Already know exactly what you want?{" "}
+            <Link
+              href="/builder"
+              className="font-medium text-gold underline underline-offset-4 hover:text-gold-soft"
+            >
+              Spec it in the parts builder
+            </Link>{" "}
+            and hit &ldquo;Get this built&rdquo; — the parts list attaches to
+            your quote automatically.
+          </p>
+        </div>
+      )}
       <div className="grid gap-5 md:grid-cols-2">
         <Field label="Name" htmlFor="name" error={err.name}>
           <Input id="name" name="name" required autoComplete="name" defaultValue={val.name} placeholder="John Smith" />
@@ -117,7 +199,8 @@ function ContactFormInner({ source }: { source: string }) {
                 value={v}
                 required
                 className="size-4 accent-gold"
-                defaultChecked={val.audience ? val.audience === v : v === "individual"}
+                checked={audience === v}
+                onChange={() => setAudience(v)}
               />
               <span className="text-sm font-medium">{audienceLabels[v]}</span>
             </label>
@@ -125,6 +208,33 @@ function ContactFormInner({ source }: { source: string }) {
         </div>
         {err.audience && <FieldError>{err.audience}</FieldError>}
       </fieldset>
+
+      <Expand show={audience === "enterprise"}>
+        <div className="space-y-5 pb-1">
+          <Field label="Company" htmlFor="company" error={err.company}>
+            <Input
+              id="company"
+              name="company"
+              autoComplete="organization"
+              defaultValue={val.company}
+              placeholder="Circuit of the Americas"
+            />
+          </Field>
+          <Field
+            label="Company address (optional)"
+            htmlFor="address"
+            error={err.address}
+          >
+            <Input
+              id="address"
+              name="address"
+              autoComplete="street-address"
+              defaultValue={val.address}
+              placeholder="9201 Circuit of the Americas Blvd, Austin, TX"
+            />
+          </Field>
+        </div>
+      </Expand>
 
       <Field label="Rough budget" htmlFor="budget" error={err.budget}>
         <select

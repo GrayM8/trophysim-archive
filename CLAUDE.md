@@ -25,15 +25,17 @@ All content lives in plain TypeScript modules under `lib/`, consumed by **both**
 
 | Module | What it holds | Consumed by |
 |---|---|---|
-| `lib/site.ts` | Site identity, domains, nav, social links, email addresses | Nav, footer, layout metadata, all schema generators |
+| `lib/site.ts` | Site identity, domains, nav + `footerNav` link groups, social links, email addresses | Nav, footer (which also lists part categories from `CATEGORY_DEFS`), layout metadata, all schema generators |
 | `lib/tiers.ts` | Trophy Premium / Max / Ultra specs (`shortBullets` for home teaser, `detailedBullets` for services) | `package-teaser.tsx`, `package-tiers.tsx`, `serviceJsonLd()` |
 | `lib/faq.ts` | FAQ entries as `{ question, answer }` (plain text, no HTML) | `faq.tsx` accordion, `faqJsonLd()` |
 | `lib/founders.ts` | Mark + Gray identity (name, jobTitle, linkedin, alumniOf) | About page founder cards, `personJsonLd()` |
 | `lib/seo.ts` | Schema generators + `canonical()` URL helper | Layout (Org + WebSite), services page (FAQ + Service ×3), about page (Person ×2) |
-| `lib/og.tsx` | Shared OG image template (`ogTemplate()`) | Per-route `opengraph-image.tsx` files |
 | `lib/schemas.ts` | Zod contact form schema + budget/audience enums | `actions.ts` (validation), `contact-form.tsx` (field rendering) |
+| `lib/configurator/category-copy.ts` | Per-category buying-guide prose, related-category map, /parts + /builder intros, spec-derived title phrases | Category/product/hub/builder pages (SEO content — edit copy HERE, never inline in pages) |
 
 **When updating content (tier names, FAQ answers, founder details), edit the `lib/` module — not the component.** The component and the schema both import from the same source.
+
+OG images are static per-route screenshots (`app/**/opengraph-image.png`), not generated at build time — re-screenshot them when the hero design changes materially.
 
 ## Schema Cross-Linking
 
@@ -43,6 +45,8 @@ All JSON-LD schemas reference a single Organization entity via `@id`:
 ```
 Service schemas use `provider: { "@id": ".../#business" }`. Person schemas use `worksFor: { "@id": ".../#business" }`. This lets Google consolidate all E-E-A-T signals into one entity graph.
 
+`app/sitemap.ts` is generated from the DB (static pages + `/parts` + categories + active products + published guides/builds, `revalidate = 3600`); noindex routes (compare, profiles, auth, showcase, unpublished builds) stay out. The root layout sets `title.template` — page metadata must NOT append "| TrophySim" itself.
+
 ## CSS / Theming
 
 - **Tailwind CSS v4** with CSS-first config via `@theme inline` in `app/globals.css`.
@@ -50,6 +54,8 @@ Service schemas use `provider: { "@id": ".../#business" }`. Person schemas use `
 - **Dark mode** via `.dark` class managed by `ThemeProvider` (client component). System `prefers-color-scheme` fallback with `:root:not(.light)` selector for SSR.
 - **Shape language:** `rounded-sm` everywhere (buttons, cards, inputs, toggle). Don't introduce `rounded-lg` or `rounded-2xl`.
 - **Button pattern:** Primary = gold fill + border, inverts to transparent + gold text on hover. Secondary = border + sweep-fill on hover. Both use uppercase `tracking-[0.12em]`. Don't use `buttonVariants()` — custom classes directly.
+- **Forms:** always `noValidate` — the browser's native validation bubbles are never acceptable. Validation happens in zod server-side and renders as styled inline errors.
+- **Micro-animations (house rule, per Gray):** any show/hide UI — dropdowns, disclosures, inline forms, floating bars — animates open/closed. Pattern: framer-motion `AnimatePresence` + height 0↔auto with opacity, ~0.22s, ease `[0.22, 1, 0.36, 1]`; shared helper `components/motion/expand.tsx` (`<Expand show={...}>`); fixed-position elements slide + fade instead. Never pop UI in/out instantly. The hero's signature bowed underline also draws under the nav "Configurator" link once the user scrolls past the first viewport (`usePastFold` in `components/nav.tsx`) — by design it is never on screen at the same time as the hero's. **House overlays:** `components/configurator/modal.tsx` (near-fullscreen dialog — mobile filters, builder history; backdrop/X/Escape close), the lightbox inside `product-thumb.tsx` (every real product image click-zooms; failed/missing images stay inert), and `chart-hover.tsx` (client crosshair + snap tooltip layered over the SERVER-rendered price-chart SVG — keep the chart itself zero-JS; the deliberate decision vs adopting Recharts is on record: revisit only when a chart needs a second series).
 
 ## shadcn base-nova
 
@@ -66,6 +72,12 @@ Server action in `app/contact/actions.ts`. Zod-validated. Two email paths:
 
 Form preserves user input on validation error via `values` field in the action return + `key` prop on the form element to force remount with `defaultValue`.
 
+Budget ranges live in `lib/schemas.ts` ($0–5k / $5–10k / $10–25k / $25k+ / not sure). Choosing Team/enterprise expands Company (required) + company address (optional) via `<Expand>`; both render as rows in the internal email only. When no `?build=` is attached, the form shows a builder callout (spec it in `/builder`, the parts list attaches automatically) in place of the attached-build chip.
+
+## Email Branding
+
+**Every outbound email goes through `renderEmail()` in `lib/email.ts`** — one branded, table-based, inline-styled template (carbon header + logo, gold rule, white card, ivory backdrop, footer with legal name + tagline) producing both HTML and plain-text. Current senders: auth OTPs (`lib/auth-email.ts`), contact notifications + lead confirmation (`app/contact/actions.ts`), price-drop alerts (`lib/configurator/price-history.ts`), content reports (`lib/configurator/actions.ts`). New emails must use it — never send raw text-only emails.
+
 ## Glow Pattern
 
 Radial gradient glow divs for atmospheric warmth. In **light mode** they're hidden (sections use `bg-ivory` instead). In **dark mode** they use `rgba(250,247,239,...)` (brand-ivory) at 9–20% opacity. Don't reintroduce gold (`rgba(186,117,23,...)`) glows per Mark's design feedback.
@@ -79,6 +91,11 @@ NEXT_PUBLIC_TURNSTILE_SITE_KEY  — Cloudflare Turnstile site key (public). Unse
 TURNSTILE_SECRET_KEY            — Cloudflare Turnstile secret. Unset = verification skipped.
 NEXT_PUBLIC_POSTHOG_KEY         — PostHog project key. Unset = analytics fully disabled.
 NEXT_PUBLIC_POSTHOG_HOST        — PostHog host. Defaults to https://us.i.posthog.com
+DATABASE_URL                    — Neon Postgres (pooled). From the Vercel Neon integration.
+DATABASE_URL_UNPOOLED           — Neon direct connection. Used by drizzle-kit only.
+BETTER_AUTH_SECRET              — Session signing secret for configurator admin auth.
+BETTER_AUTH_URL                 — Auth base URL (http://localhost:3000 locally, site URL in prod).
+GOOGLE_CLIENT_ID / _SECRET      — Google OAuth (optional). Unset = Google button hidden.
 ```
 
 Production env vars live in Vercel project settings, not in the repo.
@@ -87,7 +104,7 @@ Production env vars live in Vercel project settings, not in the repo.
 
 - **`/showcase`** — Editorial single-viewport page designed to be displayed on a screen at events (e.g. GT World Challenge COTA). Light-mode-first with big "Championship standard, delivered." headline, three numbered differentiator cards, and a server-rendered QR card on the right. Sized to fit a 1080p+ desktop viewport on `lg+`, scrolls naturally on mobile. `noindex`.
 
-The nav is hidden on `/showcase` via `components/layout-chrome.tsx` (prefix list). Footer and brands marquee remain in flow but render below the fold.
+The nav is hidden on `/showcase` via `components/layout-chrome.tsx` (prefix list). The footer remains in flow below the fold. (The brands marquee was pulled from the layout Aug 2026 per Gray — component kept at `components/sections/brands-marquee.tsx` for a possible return.)
 
 QR encodes `https://www.trophysim.com/?utm_source=cota&utm_medium=qr&utm_campaign=gtwc-2026`. PostHog auto-captures the UTMs as the visitor lands on home.
 
@@ -97,12 +114,48 @@ The contact form reads `?source=` from the URL (any campaign — not just COTA) 
 
 PostHog wired in `components/analytics/posthog-provider.tsx` with cookieless persistence (`memory`), no consent banner. Pageviews captured manually on App Router route changes. Ingestion proxied through `/ingest/*` rewrites in `next.config.ts` to dodge ad blockers. UTM params are auto-captured by the SDK on every pageview.
 
-## Notion Integration
+## Parts Configurator
 
-The Notion MCP connector is enabled for searching, fetching, and updating the TrophySim workspace. The **Website Task Board** (database ID `daf5d91c24c742debe15ec3a15da17c8`, data source `collection://ed1bca90-61ec-455d-b327-72b76425bdcc`) is the source of truth for what's done and what's pending. Check it before suggesting work.
+PC-Part-Picker for sim racing gear. Working spec: `CONFIGURATOR.md`.
+
+**URL map:** `/builder` (the build tool) · `/list/[code]` (**deterministic parts-list permalink** — the URL is a pure function of the parts: a hash-looking base62 token encoding a varint stream over `products.numId` (`lib/configurator/list-code.ts`); same parts = same URL, PCPP-style; noindex; unowned/immutable — vs `/builds/[slug]` which are owned/social. The builder's permalink bar shows the live list URL as you edit, "Get this built" attaches `?list=`, build pages link their derived list code, and both list + build pages render a combined per-day price chart via `getCombinedPriceHistory`) · `/watchlist` (signed-in price-watch management: per-alert 90-day chart with a dashed target line, remove buttons; alerts are EMAIL-keyed, not userId-keyed; noindex) · `/terms` (ToS, indexable, drafted in-house pending attorney review) · `/parts` (all-parts index — search/category/in-stock filters + sortable columns over the whole active catalog, indexable) · `/parts/[category]` (category page = the filterable choose table, indexable) · `/parts/[category]/[slug]` (product detail) · `/guides` + `/guides/[slug]` (admin-curated tier builds, indexable) · `/builds` (public Completed Builds gallery) · `/builds/[slug]` (build permalinks — noindex until the owner publishes, then indexable) · `/admin` (gated). Public routes live in the `app/(configurator)/` route group, which renders the Builder / Products / Guides / Completed Builds / Watchlist sub-nav (icon-only below `md`); the Products mega-menu opens with an "All parts" row (→ `/parts`) above the category tiles. Build state is shared across routes via localStorage (`components/configurator/use-build.ts`).
+
+**Build photos:** Vercel Blob (store `trophysim-photos`, public, linked to the project; `BLOB_READ_WRITE_TOKEN` auto-provisioned). Client uploads via `/api/blob/upload` (`handleUpload` token route: owner-only, `builds/<buildId>/` prefix enforced, image types, 8 MB, max 6/build) then registered through the `addBuildPhoto` action, which re-validates the URL points into our store at that build's prefix. `removeBuildPhoto` (owner/admin) deletes the blob too. First photo = gallery card cover. Photos render via `next/image` against an explicit hostname allowlist (`imageHosts` in `next.config.ts` — a new vendor's image host must be added there or its images won't load). The same token route also allows **admin product-image uploads** under a `products/` prefix (admin-gated, image types, 8 MB) — the product form's Image URL row takes a typed URL or an upload and shows a live thumbnail.
+
+**Profiles & drafts:** `user.username` is a claimable handle (lowercase kebab, reserved-word list, managed by `lib/account-actions.ts` — NOT a better-auth field). Public profile at `/u/[username]` (noindex): published builds + recent reviews. Author names link to profiles wherever a handle exists (build pages, comments, reviews). The account page manages drafts: per-build "Open in builder" + two-step delete (`deleteBuild` — blocked when a guide references the build).
+
+**Votes, reports, compare:** `build_votes` (one per user per published build, no self-votes; gallery has Newest/Top sort) — vote state is fetched client-side via `getBuildVoteState` so build pages stay static. `reports` table + `reportContent` action: any signed-in user can flag a build/comment/review (one report per user per target); founders get a Resend email with the link. `/compare?p=slug1,slug2` (noindex, 2–4 same-category parts, spec rows that differ marked gold) — entry via checkboxes + floating bar in the choose tables, which also gained an in-stock filter.
+
+**Build comments:** `comments` table — on **published** builds only, with **single-level replies** (`parentId` self-reference; replies must point at a top-level comment, enforced in `addComment`; deleting a parent cascades to replies). Delete = author, build owner, or admin. Rendered by `components/configurator/comments.tsx` with a gold "Builder" badge on the owner's comments; gallery cards show counts.
+
+**Part reviews:** `reviews` table, one per user per product (unique index — resubmitting updates). `upsertReview`/`deleteReview` in `lib/configurator/actions.ts` (session-checked; delete = author or admin). Product pages render stars + review list + form (`components/configurator/reviews.tsx`), emit `AggregateRating` JSON-LD, and choose tables get a Rating column + sort. Category/product pages revalidate on review writes.
+
+**Guides & completed builds:** a guide row (`guides` table, admin CRUD at `/admin/guides`) references a saved build by slug and carries title/tier/blurb/sortOrder/published — build the parts list in the builder first, then wrap a guide around it. The `tier` label matches `lib/tiers.ts` names and cross-links `/services`. User builds publish to the gallery via owner-only `publishBuild` (title + description, sets `builds.publishedAt`); owners AND admins can unpublish (moderation). Attribution: guide CTAs use `?source=guide-<slug>`. `npm run db:seed-examples` (`scripts/seed-examples.ts`) idempotently seeds the three tier guides + three example gallery builds (fixed slugs like `guidepremium` / `gt7livingroom`, `source = "seed-examples"`, `userId` null; parts lists verified through `evaluateBuild` before insert).
+
+- **Data:** Neon Postgres (Vercel integration `neon-aqua-jacket`) + Drizzle. Schema in `lib/db/schema.ts`; client in `lib/db/index.ts` (node-postgres pool + `attachDatabasePool`). `npm run db:push` applies schema (uses `DATABASE_URL_UNPOOLED`), `npm run db:seed` upserts the catalog idempotently. **NEVER run `db:push --force` — the DB is shared prod and `--force` auto-accepts drizzle's data-loss statements (it recreated the products table on Aug 5 2026 and cascaded away offers/reviews/price history; recovered via script replay). Schema changes ship as targeted SQL (`ALTER TABLE … ADD COLUMN`) or an interactive `db:push` where you READ the plan before approving.**
+- **Categories carry their spec-field definitions** (`specFields` jsonb) — the admin form and product filters are generated from them. Canonical defs live in `lib/configurator/specs.ts`; spec KEYS are load-bearing (the rules engine reads them) — renaming one is a breaking change.
+- **Compatibility engine:** `lib/configurator/rules.ts`, pure TS, runs client-side in the builder and server-side on build pages. Verdict levels: incompatible / warning / note. Console support = base + wheel licensing intersection. **Adapter-aware** (Aug 2026): `adapter`-category products (quick-release/wheel-hub/usb-conversion with from/toEcosystem specs) resolve cross-ecosystem conflicts — adapter in the build → note; available in catalog (pass it as `evaluateBuild(items, catalog)`) → warning with a suggestion; none → incompatible. **Bundle/integrated awareness** (Aug 2026): wheelbase specs `includedWheel`/`includedPedals`/`integratedWheel` (all 56 backfilled from manufacturers) — integrated base + separate wheel = incompatible; bundle + separate part = note; the builder shows a boxed "Included with X" hint on covered empty slots and counts them toward completeness (`inclusions` in `components/configurator/builder.tsx`). `scripts/sync-category-specs.ts` pushes new spec keys to the DB without re-seeding products. 17 categories total (added pedal-addon, monitor-mount, vr, button-box, haptics, motion, adapter to match Ready Set Sim's taxonomy — see NOTES.md competitor watch).
+- **Auth:** better-auth (`lib/auth.ts`) with **public email/password signup** (site-wide accounts). Email verification is **6-digit OTP codes via the emailOTP plugin — never magic links** (Gray's explicit preference); OTP delivery in `lib/auth-email.ts` (logs to console without `RESEND_API_KEY`). Pages: `/login` (honors `?next=`), `/signup`, `/forgot-password`, `/account`. Admin role only via `npm run admin:create -- <email> <password>`; admin UI at `/admin` gates on `role === "admin"` and server actions must re-check it themselves. Signed-in saves attach `builds.userId`; `/account` lists your builds.
+- **Builds** are anonymous with short-slug permalinks (`/builds/[slug]`, noindex). "Get this built" routes to `/contact?source=configurator&build=<slug>`; the contact action appends the build URL to the internal email.
+- **Admin UI:** slim sticky bar (`components/admin/admin-bar.tsx`) — Catalog tab, a New Product mega-menu dropdown (per-category links, same animation as the public subnav), Brands, Guides, Gallery (`/admin/builds`, published-build moderation), Reports (`/admin/reports`, flagged-content queue: dismiss / remove content). **Moderation lives ONLY in the admin portal** — public pages render no admin controls (owner/author controls stay); server actions keep their admin capability. The `/admin` catalog (`components/admin/catalog-table.tsx`) is URL-param driven: search (name/slug/brand), sortable columns, thumbnails, pagination (25/50/100 per page), and checkbox multi-select with a floating bulk bar (set status / two-step delete; offers/reviews/price history cascade via FKs, build jsonb references go stale — same trade-off as single delete). The product form is table-style rows (`RowField` in `components/admin/ui.tsx`); the slug auto-generates from the name with a debounced availability check (`app/admin/slug-actions.ts`) that auto-suffixes `-2`/`-3` when taken.
+- **Analytics funnel** (PostHog via `lib/analytics.ts` `track()`): `part_added`, `part_removed`, `incompatibility_hit`, `build_completed`, `build_saved`, `quote_requested`, `affiliate_clicked`.
+- **Affiliate:** offer URLs are affiliate-tagged in the DB when programs exist; outbound links use `rel="sponsored nofollow"` + an FTC disclosure line near offers.
+- **Price history:** `price_points` snapshots — written on admin offer edits, nightly by the `/api/cron/price-sync` cron (vercel.json; needs `CRON_SECRET` in env), or manually via `npm run price:snapshot`. One point per (product, vendor) per UTC day; MSRP is tracked as vendor `"MSRP"`. Product pages render a best-price-per-day SVG chart + "lowest in 90 days" badge. Price-drop alerts (`price_alerts`) are **account-only** — `createPriceAlertAction` requires a session and always uses the session's verified email (an anonymous form taking a typed address would be a mass-mail amplifier through our sending domain), capped at 100 active watches per user, and the cron fires only when the price is **strictly below** the target. Checked nightly and emailed via Resend with tokenized unsubscribe (`/api/alerts/unsubscribe`, GET + POST for RFC 8058 one-click; alert emails send `List-Unsubscribe` headers per Gmail/Yahoo bulk rules). Signed-in users manage watches at `/watchlist` (email-keyed match). **CAN-SPAM gap: the email footer needs a real postal address — founder decision pending (TODO.md).** Vendor feed adapters (affiliate feeds/APIs only — never scraping) register in `lib/configurator/price-feeds.ts`.
+
+## Task Tracking
+
+Notion is no longer used (workspace retired August 2026 — don't reach for the Notion MCP connector; it points at an unrelated workspace). `TODO.md` in the repo root is the source of truth for what's done and what's pending. Check it before suggesting work and keep it current as items land.
 
 ## Key Documentation
 
-- `NOTES.md` — open assumptions, follow-ups, items needed from Mark/Gray.
+- `README.md` — stack, pages, scripts, env table, workflow (the front door).
+- `CONFIGURATOR.md` — configurator spec as built (routes, rules engine, data model).
+- `TODO.md` — launch checklist, founder queues, and the SEO roadmap (the task board).
+- `NOTES.md` — open assumptions, follow-ups, competitor watch.
 - `IMPROVEMENTS.md` — design elevation ideas for future work.
+- `scripts/import/rss-gap/REVIEW.md` — draft products awaiting founder review.
+- `scripts/import/rss-gap/IMAGE-ISSUES.md` — image health sweep results.
 - `public/brands/README.md` — how to add hardware brand logos to the marquee.
+
+Keep these current as work lands — `README.md` and `CONFIGURATOR.md` went stale
+through the Aug 2026 build and had to be rewritten wholesale at launch.

@@ -1,0 +1,96 @@
+{
+  "products": [
+    {
+      "name": "Asetek Racing 2-in-1 Cockpit",
+      "brand": "Asetek",
+      "categoryId": "cockpit",
+      "msrpCents": 29900,
+      "imageUrl": "https://www.asetek.com/simsports/us/wp-content/uploads/sites/2/2025/06/RS983_A1_Hero_40-060-0060001.png",
+      "platforms": ["pc"],
+      "specs": {
+        "construction": "tube-frame",
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "Powder-coated Q235 steel rig that converts between GT and formula driving positions across 13 adjustment points. Direct-drive rated, folds down onto integrated casters, and accepts wheelbases and pedals from every Asetek line.",
+      "sourceUrl": "https://www.asetek.com/simsports/us/product/initium-2-in-1-cockpit/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Initium Pedal Set",
+      "brand": "Asetek",
+      "categoryId": "pedals",
+      "msrpCents": 11900,
+      "imageUrl": "https://www.asetek.com/simsports/us/wp-content/uploads/sites/2/2025/06/Initium_Brake-Throttle-Pedal-Set_45-Hero_40-010-0010010-600x600-1.png",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "asetek",
+        "pedalCount": "2",
+        "loadCell": false,
+        "mountStyle": ["baseplate"]
+      },
+      "description": "A brake-and-throttle set on Hall-effect sensors and glassfiber-reinforced composite, switchable between floor and cockpit pedal angles. Rated to 140 kg of input, with load-cell and hydraulic brake upgrades available when you outgrow it.",
+      "sourceUrl": "https://www.asetek.com/simsports/us/product/initium-pedal-set/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Initium Steering Wheel (PC)",
+      "brand": "Asetek",
+      "categoryId": "wheel",
+      "msrpCents": 14900,
+      "imageUrl": "https://www.asetek.com/simsports/us/wp-content/uploads/sites/2/2025/06/Initium_Steering-Wheel-PC_45-Hero-LED_40-036-0036001-1024x1024.png",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "asetek",
+        "shape": "round",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "A 300 mm round rim carrying 21 inputs, magnetic shift paddles and nine configurable aRGB rev LEDs. Automotive-grade moulding and perforated grips, mated to Asetek's cableless quick release.",
+      "sourceUrl": "https://www.asetek.com/simsports/us/product/initium-steering-wheel-pc/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Initium Direct Drive Wheelbase",
+      "brand": "Asetek",
+      "categoryId": "wheelbase",
+      "msrpCents": 34900,
+      "imageUrl": "https://www.asetek.com/simsports/us/wp-content/uploads/sites/2/2025/06/initium-direct-drive-wheelbase-600x600-1.png",
+      "platforms": ["pc"],
+      "specs": {
+        "driveType": "direct-drive",
+        "torqueNm": 5.5,
+        "ecosystem": "asetek",
+        "qrType": "Asetek Quick Release",
+        "psReady": false,
+        "xboxReady": false
+      },
+      "description": "Asetek's entry point into direct drive: 5.5 Nm from a compact aluminum housing, with a 14-bit encoder resolving feedback every 0.022 degrees. Five peripheral ports make it the hub of an Asetek setup, and a plug-and-play kit lifts it to 8 Nm later.",
+      "sourceUrl": "https://www.asetek.com/simsports/us/product/initium-direct-drive-wheelbase-us/",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Pagani Huayra R Sim Racing Pedals",
+      "brand": "Asetek",
+      "categoryId": "pedals",
+      "msrpCents": 199900,
+      "imageUrl": "https://www.asetek.com/wp-content/uploads/2022/08/PR-Image_Asetek-SimSports-Pagani-Huayra-R-Sim-Racing-Pedals_no-text.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "connection": "usb",
+        "ecosystem": "asetek"
+      },
+      "description": "A limited-run collaboration with Pagani: pedal arms and footplates lifted from the Huayra R track car, paired with Asetek's twin-piston T.H.O.R.P. hydraulic brake tuned to reproduce the real car's near-immovable pedal.",
+      "sourceUrl": "https://www.asetek.com/press-releases/asetek-and-pagani-automobili-announce-pagani-huayra-r-sim-racing-pedals-by-asetek-simsports/",
+      "status": "draft",
+      "notes": "Delisted: asetek.com/simsports/product/pagani-huayra-r-sim-racing-pedals/ now redirects to the pedals category and the product is absent from the US, EU and Global shops, so no live manufacturer product page exists. Name, USD MSRP ($1,999 excl. sales tax at 2022 launch) and image come from Asetek's own press release; current price/availability unverified. Pedal count and load-cell/hydraulic spec flags not confirmed from a manufacturer spec sheet; connection assumed USB per the rest of the Asetek pedal lineup."
+    }
+  ]
+}

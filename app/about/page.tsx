@@ -7,11 +7,24 @@ import { PageHeader } from "@/components/sections/page-header";
 import { Reveal } from "@/components/motion/reveal";
 import { CtaBand } from "@/components/sections/cta-band";
 
+// Derived from lib/founders.ts (single source of truth) so SERP snippets and
+// social cards always match the founder cards below.
+const founderNames = new Intl.ListFormat("en-US", {
+  style: "long",
+  type: "conjunction",
+}).format(founders.map((f) => f.name));
+
+const aboutDescription = `TrophySim is built by engineers who race. ${founderNames} founded TrophySim to bring real motorsport rigor to sim racing installation.`;
+
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "TrophySim is built by engineers who race. Mark Yuan and Gray Marshall founded TrophySim to bring real motorsport rigor to sim racing installation.",
+  description: aboutDescription,
   alternates: { canonical: canonical("/about") },
+  openGraph: {
+    title: "About",
+    description: aboutDescription,
+    url: canonical("/about"),
+  },
 };
 
 export default function AboutPage() {
@@ -20,7 +33,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About"
         title="Engineers who race."
-        intro="TrophySim was founded by two University of Texas engineers who spent more time around real cars and real telemetry than around catalogs and forum threads — and decided sim racing deserved the same standard."
+        intro="TrophySim was founded by three University of Texas engineers who spent more time around real cars and real telemetry than around catalogs and forum threads — and decided sim racing deserved the same standard."
         backgroundImage="/gal_05.JPG"
       />
 
@@ -292,7 +305,7 @@ function BackedByLSR() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Longhorn Sim Racing"
-                className="hidden shrink-0 transition-transform hover:scale-105 md:block"
+                className="order-first shrink-0 justify-self-start transition-transform hover:scale-105 md:order-none"
               >
                 <img
                   src="/lsr-logo.png"
@@ -300,7 +313,7 @@ function BackedByLSR() {
                   width={566}
                   height={566}
                   loading="lazy"
-                  className="size-40 invert dark:invert-0 lg:size-48"
+                  className="size-28 invert dark:invert-0 md:size-40 lg:size-48"
                 />
               </a>
             </div>

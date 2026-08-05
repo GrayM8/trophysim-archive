@@ -1,0 +1,124 @@
+{
+  "products": [
+    {
+      "name": "ASCHER-RACING McLAREN ARTURA ULTIMATE",
+      "brand": "Ascher Racing",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://ascher-racing.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/a/s/ascherracing_artura_regius_ultimate_004_masterlayer.0002.png",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "round",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "Ascher's flagship rim puts a 4-inch telemetry dash and 21 shift LEDs inside a 300 mm closed Artura shell. Fourteen backlit automotive buttons and two 12-position rotaries make mid-stint adjustments deliberate instead of fumbled.",
+      "sourceUrl": "https://ascher-racing.com/int/ascher-racing-mclaren-artura-ultimate/",
+      "status": "draft",
+      "notes": "Manufacturer publishes EUR only (EUR 1,499.00 incl. VAT) — no USD store view exists (ascher-racing.com serves /int/ and /de/ in EUR), so USD MSRP is unconfirmed. Everything else (name, image, 300 mm diameter, 6x70 mm universal bolt circle, integrated 4\" dash) is confirmed from the manufacturer page."
+    },
+    {
+      "name": "ASCHER-RACING McLAREN ARTURA PRO",
+      "brand": "Ascher Racing",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://ascher-racing.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/a/s/ascherracing_regius_pro_sc_masterlayer.0002_1.png",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "round",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "The middle rung of the Artura line: same 300 mm closed rim and magnetic paddles, with a deeper control array of illuminated buttons, rotaries and thumb encoders. No screen on the wheel — Ascher sells the 4\"/5\" dashboard separately.",
+      "sourceUrl": "https://ascher-racing.com/int/ascher-racing-mclaren-artura-pro/",
+      "status": "draft",
+      "notes": "Manufacturer publishes EUR only (EUR 1,129.00 incl. VAT) — no USD price available. Sold in USB (universal 6x70 mm) and SC (Simucube wireless) versions; specs recorded for the platform-independent USB variant."
+    },
+    {
+      "name": "ASCHER-RACING McLAREN ARTURA SPORT",
+      "brand": "Ascher Racing",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://ascher-racing.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/a/s/ascherracing_regius_sport_sc_masterlayer.0002.png",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "round",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "The entry point into Ascher's Artura range — the full 300 mm closed rim and magnetic shifters with a trimmed control set. A 6x70 mm bolt circle and coiled USB tether keep it hub- and platform-agnostic.",
+      "sourceUrl": "https://ascher-racing.com/int/ascher-racing-mclaren-artura-sport/",
+      "status": "draft",
+      "notes": "Manufacturer publishes EUR only (EUR 799.00 incl. VAT) — no USD price available. Offered in USB (universal) and SC (Simucube wireless) versions; specs recorded for the USB variant."
+    },
+    {
+      "name": "Ascher Racing x Simucube Ultimate",
+      "brand": "Ascher Racing",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://ascher-racing.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/b/a/baseangle1.jpg",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "round",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": true
+      },
+      "description": "The Artura Ultimate hardware in Simucube livery: 300 mm rim, integrated 4-inch dash, 21 shift LEDs, coiled USB so it stays platform-independent. Mounts straight to a Simucube 3 via the Link quick release, or to anything else on the 6x70 mm circle.",
+      "sourceUrl": "https://ascher-racing.com/int/ascher-racing-x-simucube-ultimate/",
+      "status": "draft",
+      "notes": "Manufacturer publishes EUR only (EUR 1,499.00 incl. VAT) — no USD price available. Co-branded release of the Ascher Artura Ultimate USB wheel; connection is USB, so ecosystem is universal rather than base-specific."
+    },
+    {
+      "name": "ASCHER-RACING McLAREN ARTURA GT4",
+      "brand": "Ascher Racing",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://ascher-racing.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/a/s/ascherracing_mclaren_pa3_usb_masterlayer.0002.png",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "round",
+        "diameterMm": 300,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "Ascher's Artura GT4 keeps the race car's 300 mm closed-rim ergonomics: ten RGB-lit push buttons, two 12-position rotaries, magnetic paddles. A 3x50.8 mm bolt pattern and USB connection make it hub-agnostic.",
+      "sourceUrl": "https://ascher-racing.com/int/ascher-racing-mclaren-artura-gt4/",
+      "status": "draft",
+      "notes": "Manufacturer publishes EUR only (EUR 799.00 incl. VAT) — no USD price available. Mounts on a 3x50.8 mm pattern (universal), USB connection, no console licensing stated."
+    },
+    {
+      "name": "ASCHER-RACING SABELT SW1-R PLUS",
+      "brand": "Ascher Racing",
+      "categoryId": "wheel",
+      "msrpCents": null,
+      "imageUrl": "https://ascher-racing.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/a/s/ascher_sabelt_sw1-r_black_b24_01_700x700.png",
+      "platforms": ["pc"],
+      "specs": {
+        "ecosystem": "universal",
+        "shape": "gt",
+        "diameterMm": 295,
+        "psLicensed": false,
+        "xboxLicensed": false,
+        "displayIncluded": false
+      },
+      "description": "Sabelt's 295 mm anodized four-spoke rim married to an Ascher buttonplate — eight tactile buttons and Gen5 magnetic paddles. Available as a universal USB wheel or a Simucube wireless wheel, on a 6x70 mm circle that takes essentially any quick release.",
+      "sourceUrl": "https://ascher-racing.com/int/ascher-racing-sabelt-sw1-r-plus/",
+      "status": "draft",
+      "notes": "Manufacturer page shows no price at all (listed out of stock), and the site is EUR-only regardless — MSRP unconfirmed. Specs recorded for the B16L USB variant; the B24L variant is Simucube-wireless only."
+    }
+  ]
+}

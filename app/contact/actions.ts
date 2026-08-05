@@ -1,14 +1,34 @@
 "use server";
 
 import { Resend } from "resend";
-import { contactSchema, budgetLabels } from "@/lib/schemas";
+import {
+  contactSchema,
+  budgetLabels,
+  type ContactInput,
+} from "@/lib/schemas";
 import { site } from "@/lib/site";
+import { siteUrl } from "@/lib/seo";
+import { renderEmail } from "@/lib/email";
+
+export type ContactFailureReason = "turnstile" | "validation" | "resend";
+
+export type ContactSuccessEvent = {
+  email: string;
+  name: string;
+  phone?: string;
+  audience: ContactInput["audience"];
+  budget: ContactInput["budget"];
+  company?: string;
+  source: string;
+};
 
 export type ContactState = {
   status: "idle" | "success" | "error";
   message?: string;
   fieldErrors?: Record<string, string>;
   values?: Record<string, string>;
+  event?: ContactSuccessEvent;
+  failureReason?: ContactFailureReason;
 };
 
 export async function submitContact(
@@ -20,12 +40,23 @@ export async function submitContact(
     email: formData.get("email"),
     phone: formData.get("phone"),
     audience: formData.get("audience"),
+    // Conditionally-rendered fields are absent (null) for individual leads —
+    // coerce to "" or zod's optional-string union rejects the submission.
+    company: formData.get("company") ?? "",
+    address: formData.get("address") ?? "",
     budget: formData.get("budget"),
     message: formData.get("message"),
   };
   const source = String(formData.get("source") ?? "")
     .trim()
     .slice(0, 64);
+  const buildRaw = String(formData.get("build") ?? "").trim();
+  const buildSlug = /^[a-z0-9]{4,20}$/.test(buildRaw) ? buildRaw : "";
+  const listRaw = String(formData.get("list") ?? "")
+    .trim()
+    .slice(0, 512);
+  // List codes are opaque base62 tokens (lib/configurator/list-code.ts).
+  const listCode = /^[0-9a-zA-Z]{2,512}$/.test(listRaw) ? listRaw : "";
 
   const turnstileToken = String(formData.get("cf-turnstile-response") ?? "");
   const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
@@ -36,11 +67,14 @@ export async function submitContact(
         status: "error",
         message:
           "We couldn't verify you aren't a bot. Please refresh and try again.",
+        failureReason: "turnstile",
         values: {
           name: String(raw.name ?? ""),
           email: String(raw.email ?? ""),
           phone: String(raw.phone ?? ""),
           audience: String(raw.audience ?? ""),
+          company: String(raw.company ?? ""),
+          address: String(raw.address ?? ""),
           budget: String(raw.budget ?? ""),
           message: String(raw.message ?? ""),
         },
@@ -58,12 +92,15 @@ export async function submitContact(
     return {
       status: "error",
       message: "Please fix the highlighted fields.",
+      failureReason: "validation",
       fieldErrors,
       values: {
         name: String(raw.name ?? ""),
         email: String(raw.email ?? ""),
         phone: String(raw.phone ?? ""),
         audience: String(raw.audience ?? ""),
+        company: String(raw.company ?? ""),
+        address: String(raw.address ?? ""),
         budget: String(raw.budget ?? ""),
         message: String(raw.message ?? ""),
       },
@@ -71,6 +108,15 @@ export async function submitContact(
   }
 
   const data = parsed.data;
+  const successEvent: ContactSuccessEvent = {
+    email: data.email,
+    name: data.name,
+    ...(data.phone ? { phone: data.phone } : {}),
+    audience: data.audience,
+    budget: data.budget,
+    ...(data.company ? { company: data.company } : {}),
+    source,
+  };
   const apiKey = process.env.RESEND_API_KEY;
 
   // Resend not provisioned yet — log and confirm. See NOTES.md.
@@ -80,6 +126,7 @@ export async function submitContact(
       status: "success",
       message:
         "Got it. We'll be in touch within 24 hours.",
+      event: successEvent,
     };
   }
 
@@ -89,28 +136,65 @@ export async function submitContact(
     const subjectTag = source ? `[${source}] ` : "";
     const subject = `${subjectTag}New ${data.audience} inquiry — ${data.name}`;
 
-    const internalBody = [
-      `Name: ${data.name}`,
-      `Email: ${data.email}`,
-      `Phone: ${data.phone || "(not provided)"}`,
-      `Audience: ${data.audience}`,
-      `Budget: ${budgetLabels[data.budget]}`,
-      ...(source ? [`Source: ${source}`] : []),
-      "",
-      "Message:",
-      data.message,
-    ].join("\n");
+    const internal = renderEmail({
+      heading: `New ${data.audience} inquiry`,
+      rows: [
+        ["Name", data.name],
+        ["Email", data.email],
+        ["Phone", data.phone || "(not provided)"],
+        ["Audience", data.audience],
+        ...(data.audience === "enterprise"
+          ? [
+              ["Company", data.company || "(not provided)"] as [string, string],
+              ...(data.address
+                ? [["Address", data.address] as [string, string]]
+                : []),
+            ]
+          : []),
+        ["Budget", budgetLabels[data.budget]],
+        ...(source ? [["Source", source] as [string, string]] : []),
+        ...(buildSlug
+          ? [["Build", `${siteUrl}/builds/${buildSlug}`] as [string, string]]
+          : []),
+        ...(listCode
+          ? [["Parts list", `${siteUrl}/list/${listCode}`] as [string, string]]
+          : []),
+      ],
+      body: [data.message],
+      // Build pages carry more context than raw lists — prefer their CTA.
+      ...(buildSlug
+        ? {
+            cta: {
+              label: "View their build",
+              url: `${siteUrl}/builds/${buildSlug}`,
+            },
+          }
+        : listCode
+          ? {
+              cta: {
+                label: "View their parts list",
+                url: `${siteUrl}/list/${listCode}`,
+              },
+            }
+          : {}),
+      footerNote: "Reply directly — Reply-To is set to the lead.",
+    });
 
-    const leadBody = [
-      `Name: ${data.name}`,
-      `Email: ${data.email}`,
-      `Phone: ${data.phone || "(not provided)"}`,
-      `Audience: ${data.audience}`,
-      `Budget: ${budgetLabels[data.budget]}`,
-      "",
-      "Message:",
-      data.message,
-    ].join("\n");
+    const confirmation = renderEmail({
+      heading: `Thanks, ${data.name.split(" ")[0]} — we got your message.`,
+      intro: [
+        "We'll review your inquiry and get back to you within 24 hours with a clear next step.",
+        "Here's what you sent us:",
+      ],
+      rows: [
+        ["Name", data.name],
+        ["Email", data.email],
+        ["Phone", data.phone || "(not provided)"],
+        ["Budget", budgetLabels[data.budget]],
+      ],
+      body: [data.message],
+      cta: { label: "Explore our services", url: `${siteUrl}/services` },
+    });
 
     await resend.emails.send({
       from: fromAddress,
@@ -118,29 +202,22 @@ export async function submitContact(
       cc: site.email.notifyCc as unknown as string[],
       replyTo: data.email,
       subject,
-      text: internalBody,
+      html: internal.html,
+      text: internal.text,
     });
 
     await resend.emails.send({
       from: fromAddress,
       to: data.email,
       subject: `Thanks — we got your message, ${data.name.split(" ")[0]}`,
-      text: [
-        `Thanks for reaching out to TrophySim.`,
-        ``,
-        `We got your inquiry and will be in touch within 24 hours.`,
-        `In the meantime, here's what you sent us:`,
-        ``,
-        leadBody,
-        ``,
-        `— ${site.name}`,
-        site.tagline,
-      ].join("\n"),
+      html: confirmation.html,
+      text: confirmation.text,
     });
 
     return {
       status: "success",
       message: "Got it. We'll be in touch within 24 hours.",
+      event: successEvent,
     };
   } catch (err) {
     console.error("[contact] resend failure:", err);
@@ -148,6 +225,7 @@ export async function submitContact(
       status: "error",
       message:
         "Something went wrong sending your message. Please email us directly.",
+      failureReason: "resend",
     };
   }
 }

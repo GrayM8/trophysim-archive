@@ -1,0 +1,252 @@
+{
+  "products": [
+    {
+      "name": "Hot Wheels HW3 Compact Racing Simulator Cockpit",
+      "brand": "Trak Racer",
+      "categoryId": "cockpit",
+      "msrpCents": 39900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/HW3-FrontRight-Web_1200x1200.webp?v=1779344140",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "A full seated driving position in a footprint that fits a bedroom or office corner, with a foldable wheel deck for storage between sessions. Trak Racer's tube chassis engineering wearing Hot Wheels colours.",
+      "sourceUrl": "https://trakracer.com/products/hot-wheels-hw3-compact-racing-simulator-cockpit",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Hot Wheels HW2 Racing Simulator Wheel Stand",
+      "brand": "Trak Racer",
+      "categoryId": "cockpit",
+      "msrpCents": 19900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/HW2-FrontRight-Web_1200x1200.webp?v=1779344303",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "stand",
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "A folding wheel-and-pedal stand for drivers stepping off the desk clamp without committing to a full rig. Pair it with your own chair and fold it flat when the room has to be a room again.",
+      "sourceUrl": "https://trakracer.com/products/hot-wheels-hw2-racing-simulator-wheel-stand",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "TS1 Truck Simulator Seat - Suspension & Height Adjustable",
+      "brand": "Trak Racer",
+      "categoryId": "seat",
+      "msrpCents": 49900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/SA-TS1_Hero_1_04db2d3d-853a-4657-822a-954aec9dacd0_1200x1200.webp?v=1781771934",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "recline": true,
+        "sideMountCompatible": false
+      },
+      "description": "A cab-style seat built for the long haul: welded steel frame, suspension-feel base, full height adjustment and dual-side locking recline, plus adjustable headrest, armrests and lumbar. Bottom-mounts to rails or a rig; sliders sold separately.",
+      "sourceUrl": "https://trakracer.com/products/ts1-truck-simulator-seat",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "TR200 Pro (TANK) Racing Simulator",
+      "brand": "Trak Racer",
+      "categoryId": "cockpit",
+      "msrpCents": 110000,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/TR200-PRO_HeroAngle_2_34dc6d2b-d067-4a86-961d-f2009ea97f55_1200x1200.webp?v=1781695617",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "wheelbaseMount": ["front-mount", "top-mount", "side-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "Trak Racer's stiffest chassis, built on a reversible 200x40mm extrusion that puts more aluminium between your wheelbase and the floor than anything in the class. Tool-free wheel and pedal adjustment, and no stated torque ceiling.",
+      "sourceUrl": "https://trakracer.com/products/tr200-pro-tank-racing-simulator",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Aston Martin Aramco AMR26 Racing Simulator",
+      "brand": "Trak Racer",
+      "categoryId": "cockpit",
+      "msrpCents": 99900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/AMR26-FrontRightElectronics-Web_1200x1200.webp?v=1779942973",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "torqueRatingNm": 25,
+        "wheelbaseMount": ["front-mount", "top-mount", "side-mount"],
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "An officially licensed Aston Martin Aramco Formula One Team cockpit with a genuinely low formula driving position, heavy-duty steel chassis and the team-branded formula seat included. Rated for direct drive bases up to 25 Nm; monitor stand sold separately.",
+      "sourceUrl": "https://trakracer.com/products/aston-martin-amr26-formula-racing-simulator",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Heavy-Duty Sim Floor — 3mm Diamond Plate Cockpit Footrest for Sim Racing & Flight Sim",
+      "brand": "Trak Racer",
+      "categoryId": "accessory",
+      "msrpCents": 9900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/TRR112_TR80-FSUPPORT3_Dynamic_0_1200x1200.webp?v=1773096969",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "accessoryType": "other",
+        "connection": "none"
+      },
+      "description": "A 3mm diamond-plate footrest that bolts between the rails of an extrusion rig, giving your heels a fixed surface instead of carpet. 580mm x 400mm, with all T-nut hardware in the box.",
+      "sourceUrl": "https://trakracer.com/products/sim-floor-copy",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "43\" 4K UHD 120Hz IPS Gaming Monitor | Sim Racing & Flight Sim Display",
+      "brand": "Trak Racer",
+      "categoryId": "display",
+      "msrpCents": 79900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/MONITOR43_Front_1_1200x1200.webp?v=1781676823",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "single-monitor",
+        "sizeInches": 43,
+        "resolution": "3840×2160",
+        "refreshHz": 120
+      },
+      "description": "Trak Racer's TR-M43A: a 43-inch 4K IPS panel at 120Hz with HDMI 2.1, sized to fill the field of view from a single-screen rig. FreeSync and G-SYNC compatible, VESA mountable to Trak Racer stands.",
+      "sourceUrl": "https://trakracer.com/products/43-4k-uhd-120hz-ips-simulation-monitor",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "32\" QHD 180Hz IPS Gaming Monitor | Sim Racing & Flight Sim Display",
+      "brand": "Trak Racer",
+      "categoryId": "display",
+      "msrpCents": 29900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/MONITOR32_Front_1_1200x1200.webp?v=1781677097",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "single-monitor",
+        "sizeInches": 32,
+        "resolution": "2560×1440",
+        "refreshHz": 180
+      },
+      "description": "The TR-M32A pairs a 1440p IPS panel with a 180Hz refresh and 90% DCI-P3 coverage — the sensible per-screen choice when you are building a triple. Dual HDMI plus DisplayPort.",
+      "sourceUrl": "https://trakracer.com/products/32-qhd-180hz-ips-gaming-monitor-sim-racing-flight-sim-display",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "49\" Curved Super Ultrawide Gaming Monitor — 165Hz, 5120×1440 DQHD",
+      "brand": "Trak Racer",
+      "categoryId": "display",
+      "msrpCents": 69900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/TR-M49B_Logo_1200x1200.png?v=1783300581",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "ultrawide",
+        "sizeInches": 49,
+        "resolution": "5120×1440",
+        "refreshHz": 165
+      },
+      "description": "The TR-M49B gives you the wrap of a triple setup without the bezels: 32:9 DQHD on an R1500 VA panel at 165Hz. Two DisplayPort 1.4 and two HDMI 2.1 inputs, with PIP/PBP for a second source.",
+      "sourceUrl": "https://trakracer.com/products/49-curved-super-ultrawide-gaming-monitor-165hz-5120-1440-dqhd",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "TR5 Racing Simulator Cockpit",
+      "brand": "Trak Racer",
+      "categoryId": "cockpit",
+      "msrpCents": 59900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/TR5-White_e01_1_1200x1200.png?v=1759295535",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "tube-frame",
+        "torqueRatingNm": 25,
+        "wheelbaseMount": ["front-mount", "top-mount", "side-mount"],
+        "seatIncluded": true,
+        "monitorMountIncluded": false
+      },
+      "description": "A compact steel-tube cockpit that switches between upright and reclined driving positions and stretches to fit drivers from 140cm to 200cm. Seat included, tested to 25 Nm direct drive.",
+      "sourceUrl": "https://trakracer.com/products/tr5",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "34\" Ultrawide UWQHD 165Hz 1ms QLED 3440x1440 21:9 Curved Gaming Monitor",
+      "brand": "Trak Racer",
+      "categoryId": "display",
+      "msrpCents": 39900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/TR-M34A-1_1200x1200.webp?v=1752105275",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "kind": "ultrawide",
+        "sizeInches": 34,
+        "resolution": "3440×1440",
+        "refreshHz": 165
+      },
+      "description": "A 21:9 R1500 curve at 3440x1440 and 165Hz — the entry point to peripheral vision without the cost or rigging of a triple. Two DisplayPort 1.4 and two HDMI 2.0 inputs, 100x100 VESA.",
+      "sourceUrl": "https://trakracer.com/products/34-ultrawide-uwqhd-165hz-1ms-qled-3440x1440-21-9-curved-gaming-monitor",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "TR80S Racing Simulator",
+      "brand": "Trak Racer",
+      "categoryId": "cockpit",
+      "msrpCents": 49900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/TR80S_eNoMonitor01-min_912d07bc-22b0-4f8b-9790-40c093816d14_1200x1200.png?v=1764113221",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "construction": "aluminum-profile",
+        "torqueRatingNm": 16,
+        "wheelbaseMount": ["front-mount", "top-mount", "side-mount"],
+        "seatIncluded": false,
+        "monitorMountIncluded": false
+      },
+      "description": "Trak Racer's value entry into aluminium extrusion: an 80x40mm anodized profile frame with side-mounted wheel uprights and a hybrid Formula/GT pedal plate. Rated to 16 Nm and expandable across the full accessory range; seat sold separately.",
+      "sourceUrl": "https://trakracer.com/products/tr80s-racing-simulator",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "V2 Pro 2CH 200W Low-Frequency Class-D Amplifier & Bass Shaker Kit with Universal Rig Mount",
+      "brand": "Trak Racer",
+      "categoryId": "haptics",
+      "msrpCents": 28900,
+      "imageUrl": "https://trakracer.com/cdn/shop/files/tr-bsa200kit_1_1200x1200.webp?v=1733459623",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "hapticType": "tactile-kit",
+        "units": 1,
+        "powerW": 100,
+        "ampIncluded": true,
+        "mountLocation": ["seat", "chassis"]
+      },
+      "description": "Everything needed to add tactile feedback in one box: a TR-BSA100 transducer, a 200W stereo Class-D amp, speaker wire, audio leads and a universal plate that bolts to Trak Racer or third-party rigs. The amp has headroom for a second shaker later.",
+      "sourceUrl": "https://trakracer.com/products/haptic-bass-shaker-kit-with-200w-amp-100w-shaker-and-shaker-mount",
+      "status": "active",
+      "notes": null
+    },
+    {
+      "name": "Recliner Sim Racing Seat — Premium Leather/Alcantara-Style Adjustable Seat",
+      "brand": "Trak Racer",
+      "categoryId": "seat",
+      "msrpCents": 29900,
+      "imageUrl": "https://trakracer.com/cdn/shop/products/SEAT-6.1_1200x1200.png?v=1758100898",
+      "platforms": ["pc", "ps", "xbox"],
+      "specs": {
+        "style": "gt",
+        "recline": true
+      },
+      "description": "A reclining GT-position seat for drivers who want the backrest to move — relaxed cruising one session, forward and focused the next — without giving up cockpit support. Sold seat-only or with brackets.",
+      "sourceUrl": "https://trakracer.com/products/recliner-seat",
+      "status": "draft",
+      "notes": "Sourced as \"Recliner Seat - Black/Red\", but Trak Racer no longer lists a Black/Red colourway — the old recliner-seat-1 page now 404s. Data here is from the current SA-06 Recliner Sim Racing Seat (Leather/Alcantara-style, $299 seat-only / $369 with brackets); confirm the intended colourway/SKU before publishing."
+    }
+  ]
+}
