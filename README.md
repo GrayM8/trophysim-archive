@@ -1,93 +1,125 @@
 # TrophySim — Public Site
 
-Marketing site for **Trophy Sim Solutions LLC** (operating as TrophySim).
-Deployed at [www.trophysim.com](https://www.trophysim.com).
+Marketing site **and parts configurator** for **Trophy Sim Solutions LLC**
+(operating as TrophySim). Deployed at
+[www.trophysim.com](https://www.trophysim.com).
 
 ## Stack
 
-- Next.js 16 (App Router) · React 19 · TypeScript
+- Next.js 16 (App Router, Turbopack) · React 19 · TypeScript
 - Tailwind CSS v4 · shadcn/ui (base-nova) · Lucide · Framer Motion
-- Resend (transactional email, sending via `notify.trophysim.com`)
-- Zoho Mail (founder mailboxes)
-- Vercel (hosting + analytics)
+- Neon Postgres + Drizzle ORM (catalog, builds, accounts, price history)
+- better-auth (email/password + Google, 6-digit OTP email verification)
+- Vercel Blob (build photos, product images) · Resend (transactional email)
+- PostHog (product analytics) · Cloudflare Turnstile (form bot protection)
+- Zoho Mail (founder mailboxes) · Vercel (hosting)
 
 ## Pages
 
-- `/` — Home (hero, what we do, audiences, how it works, packages, differentiators, CTA)
-- `/services` — Services breakdown, package tiers, custom builds, process, FAQ
-- `/about` — Founders, the LSR bench, company philosophy
-- `/contact` — Quote form (Resend-backed) + contact sidebar
-- `/privacy` — Privacy policy
-- `/showcase` — Single-viewport event poster (QR + campaign UTMs), `noindex`
-- `/not-found` — Custom 404
+**Marketing**
+
+- `/` — Home · `/services` · `/about` · `/contact` (quote form)
+- `/privacy` · `/terms`
+- `/showcase` — single-viewport event poster (QR + campaign UTMs), `noindex`
+
+**Parts configurator** — see [`CONFIGURATOR.md`](./CONFIGURATOR.md)
+
+- `/builder` — the build tool: compatibility checks, running total, exports
+- `/parts` · `/parts/[category]` · `/parts/[category]/[slug]` — catalog
+- `/list/[code]` — deterministic parts-list permalinks (`noindex`)
+- `/compare` — 2–4 same-category parts side by side (`noindex`)
+- `/guides` · `/builds` — curated tier builds, community gallery
+- `/watchlist` — price-watch management (`noindex`)
+
+**Accounts & admin**
+
+- `/login` · `/signup` · `/forgot-password` · `/account` · `/u/[username]`
+- `/admin` — gated portal: catalog, brands, guides, gallery + report
+  moderation
 
 ## Local development
 
 ```bash
 npm install
+cp .env.example .env.local   # then fill in — see Environment below
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
+> The `DATABASE_URL` from the Vercel integration is **shared across all
+> environments** — local development reads and writes production data. Treat
+> every script run accordingly.
+
 ## Scripts
 
-- `npm run dev` — start the dev server
-- `npm run build` — production build
-- `npm run start` — serve the production build
-- `npm run lint` — eslint
+| Script | What it does |
+|---|---|
+| `npm run dev` / `build` / `start` | dev server · production build · serve build |
+| `npm run lint` | ESLint |
+| `npm run db:push` | apply `lib/db/schema.ts` (uses the unpooled URL) |
+| `npm run db:seed` | upsert the base catalog (idempotent) |
+| `npm run db:seed-examples` | seed tier guides + example gallery builds |
+| `npm run db:seed-reviews` | seed staff reviews (test data) |
+| `npm run db:import-rss-gap` | import researched catalog gap data |
+| `npm run admin:create -- <email> <pw>` | create an admin account |
+| `npm run price:snapshot` | record a price-history point per product |
+| `npm run images:mirror-tail` | mirror long-tail vendor images to Blob |
+
+**Never run `db:push --force`** — Drizzle will silently accept data-loss
+statements against the shared production database. Use targeted SQL or an
+interactive push where you read the plan first.
 
 ## Environment
 
-Copy `.env.example` to `.env.local` and fill in:
+Copy `.env.example` to `.env.local`. Unset optional keys degrade gracefully
+(the contact form logs instead of emailing, the Google button hides, analytics
+disables). Production values live in the Vercel project settings.
 
-- `RESEND_API_KEY` — without it, the contact form short-circuits to a logged
-  success state (no real email sent). With it, submissions notify both
-  founders and send a confirmation to the lead.
-- `NEXT_PUBLIC_SITE_URL` — used for absolute links in OG tags, JSON-LD,
-  sitemap. Defaults to `https://www.trophysim.com`.
-- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` — Cloudflare
-  Turnstile. Without them the widget is hidden and verification is skipped.
-- `NEXT_PUBLIC_POSTHOG_KEY` / `NEXT_PUBLIC_POSTHOG_HOST` — PostHog analytics.
-  Without the key, analytics is fully disabled.
-
-In production, all of these are set in the Vercel project's environment
-variables.
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` / `DATABASE_URL_UNPOOLED` | Neon Postgres (pooled / direct for migrations) |
+| `BETTER_AUTH_SECRET` / `BETTER_AUTH_URL` | session signing · auth base URL |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | optional Google sign-in |
+| `RESEND_API_KEY` | transactional email |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob (auto-provisioned on Vercel) |
+| `CRON_SECRET` | guards `/api/cron/price-sync` |
+| `NEXT_PUBLIC_SITE_URL` | absolute links in OG tags, JSON-LD, sitemap |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | bot protection |
+| `NEXT_PUBLIC_POSTHOG_KEY` / `NEXT_PUBLIC_POSTHOG_HOST` | analytics |
 
 ## Branch workflow
 
-- **`main`** — production. Every push to `main` triggers a Vercel build and
-  deploy. Treat it as the live branch.
+- **`main`** — production. Every push triggers a Vercel build and deploy.
 - **`dev`** — working branch. Push freely; Vercel skips builds via the
-  `ignoreCommand` in `vercel.json`. When ready to ship, fast-forward `main`
-  from `dev` and push.
+  `ignoreCommand` in `vercel.json`.
+
+Ship by fast-forwarding `main` from `dev`, or open a PR for larger payloads:
 
 ```bash
-# typical flow
-git checkout dev
-# … make changes, commit, push to dev (no Vercel build) …
-git checkout main && git merge dev --ff-only && git push
-git checkout dev
+git checkout main && git merge dev --ff-only && git push && git checkout dev
 ```
 
 ## Architecture notes
 
-Content lives in plain TypeScript modules under `lib/` and is consumed by
-both visible components and SEO schemas:
+Content lives in plain TypeScript modules under `lib/`, consumed by **both**
+visible components and SEO schemas, so the two can't drift (Google penalizes
+mismatches between structured data and rendered content):
 
-- `lib/site.ts` — site config (name, tagline, domains, social, nav)
-- `lib/tiers.ts` — Trophy Premium / Max / Ultra spec data
-- `lib/faq.ts` — FAQ entries
-- `lib/founders.ts` — Mark, Gray, and Dylan identity data
-- `lib/seo.ts` — schema generators (`ProfessionalService`, `Service`,
-  `Person`, `FAQPage`) and the `canonical()` URL helper
-- `lib/schemas.ts` — Zod contact form schema + budget/audience enums
+- `lib/site.ts` — site config (name, tagline, domains, nav, footer, social)
+- `lib/tiers.ts` · `lib/faq.ts` · `lib/founders.ts` — marketing content
+- `lib/seo.ts` — schema generators + `canonical()`
+- `lib/schemas.ts` — Zod contact-form schema
+- `lib/configurator/specs.ts` — canonical category + spec-field definitions
+  (spec **keys are load-bearing** — the rules engine reads them)
+- `lib/configurator/rules.ts` — the compatibility engine (pure TypeScript)
+- `lib/configurator/category-copy.ts` — category buying-guide prose
+- `lib/db/schema.ts` — Drizzle schema
 
-This single-source-of-truth pattern keeps the schema and the visible page
-content from drifting out of sync — Google penalizes mismatches between
-FAQ schema and rendered FAQ content, etc.
+## Documentation
 
-## Notes
-
-Open assumptions, follow-ups, and items needed from Mark/Gray live in
-[`NOTES.md`](./NOTES.md).
+- [`CLAUDE.md`](./CLAUDE.md) — architecture and house rules (the deep reference)
+- [`CONFIGURATOR.md`](./CONFIGURATOR.md) — configurator spec, as built
+- [`TODO.md`](./TODO.md) — task board and SEO roadmap
+- [`NOTES.md`](./NOTES.md) — open assumptions, competitor watch
+- [`IMPROVEMENTS.md`](./IMPROVEMENTS.md) — design elevation ideas

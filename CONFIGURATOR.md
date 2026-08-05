@@ -1,111 +1,118 @@
-# Parts Configurator — working spec
+# Parts Configurator — spec (as built)
 
-PC Part Picker, but for sim racing gear. Lives at `trophysim.com/configurator`
-in this repo. Three jobs from day one: **public SEO surface**, **sales-assist
-tool**, and **affiliate revenue**. A completed build doubles as a quote
-request into the existing contact pipeline.
+PC Part Picker, but for sim racing gear. Three jobs: **public SEO surface**,
+**sales-assist tool**, and **affiliate revenue**. A completed build doubles as
+a quote request into the existing contact pipeline — *they monetize the buy;
+we monetize the build.*
 
-## Decisions (Aug 2026, Gray)
+Built Aug 2026. This document is the feature-level spec; `CLAUDE.md` holds the
+implementation rules and file-level architecture.
 
-- Same repo, route prefix `/configurator` (working name — rename is cheap).
+## Standing decisions (Gray)
+
+- Same repo as the marketing site. **URLs**: `/builder` + `/parts/...` — the
+  original `/configurator` prefix was dropped.
 - Public from day one; also used internally as a sales-assist tool.
-- Prices shown (hardware MSRP + vendor offers). Install pricing stays quoted.
+- Prices shown (MSRP + vendor offers where they exist). Install pricing stays
+  quoted, never listed.
 - Console (PS5/Xbox) compatibility modeled from day one.
-- Admin UI for equipment entry from day one — Gray, Mark, and Dylan handle
-  initial catalog input.
-- Auth from day one via **better-auth** (self-hosted; Gray vetoed managed
-  auth like Clerk). Admin-only logins in v1 — no public signup; anonymous
-  public builds with shareable permalinks.
-- **Neon Postgres** via Vercel Marketplace integration + **Drizzle ORM**.
-- Never add AI co-author trailers to commits (standing rule, all repos).
+- Admin UI for catalog entry from day one — founders handle input.
+- **better-auth**, self-hosted (managed auth vetoed). Email verification is
+  **6-digit OTP codes, never magic links**.
+- **Neon Postgres** + **Drizzle ORM**.
+- Catalog data is sourced from **manufacturers** — never scraped from
+  competitors, never copied descriptions. Prices come from affiliate feeds or
+  APIs only.
+- Never add AI co-author trailers to commits.
 
-## Public surface (URLs finalized Aug 2026)
+## Public surface
 
-- `/builder` — the builder: PCPP-style table (Component / Selection / Base /
-  Availability / Price / Where), live compatibility banner, running total,
-  shareable permalink, "Get this built" CTA.
-- `/parts/[category]` — the category page IS the choose experience: filterable
-  product table (spec-derived columns, brand/price/spec filters, compatibility
-  filter on by default), indexable for SEO. No `/parts` index — the Products
-  mega-menu (category tiles) in the sub-nav is the entry point.
-- `/parts/[category]/[slug]` — product page: image header, specs, build-fit
-  widget, vendor offer table with affiliate links (FTC disclosure), related
-  parts.
-- `/builds/[slug]` — shared build permalink (noindex).
-- `/admin` + `/admin/login` — gated admin (products, brands, offers).
+| Route | Purpose | Indexable |
+|---|---|---|
+| `/builder` | The build tool: PCPP-style table, live compatibility banner, running total, permalink bar, exports, local history | yes |
+| `/parts` | All-parts index — search, category/stock filters, sortable columns, pagination | yes |
+| `/parts/[category]` | The choose experience: spec-derived columns, brand/price/spec filters, compatibility filter on by default, compare checkboxes, buying-guide prose | yes |
+| `/parts/[category]/[slug]` | Product page: specs, build-fit widget, vendor offers (FTC disclosure), price history, reviews | yes |
+| `/list/[code]` | Deterministic parts-list permalink — unowned, immutable | no |
+| `/builds/[slug]` | Owned build permalink — social, publishable to the gallery | when published |
+| `/builds` | Community gallery (Newest / Top) | yes |
+| `/guides` + `/guides/[slug]` | Admin-curated tier builds, cross-linked to `/services` | yes |
+| `/compare` | 2–4 same-category parts side by side | no |
+| `/watchlist` | Price-watch management (account-only) | no |
+| `/u/[username]` | Public profile: published builds + recent reviews | no |
+| `/admin/*` | Gated portal (role `admin`) | no |
 
-SEO: ISR static pages, Product + Offer JSON-LD (price rich results),
-BreadcrumbList/ItemList, canonical() reuse, per-product/build OG images,
-sitemap expansion.
+**Two kinds of parts list.** `/list/[code]` is *content-addressed*: the code
+encodes the parts themselves, so the same list always produces the same URL and
+no database row exists. `/builds/[slug]` is *owned*: one user, with a title,
+description, photos, comments, and votes. Two people with identical rigs get
+one shared list URL and two separate build pages.
 
 ## Compatibility engine
 
-Rules engine in TypeScript; facts in the database. Typed spec fields per
-category drive declarative checks:
+Pure TypeScript (`lib/configurator/rules.ts`); the facts live in the database
+as typed spec fields per category. Verdicts are PCPP-style: **incompatible**
+(hard block), **warning**, **note**.
 
-- Quick-release / hub pattern matching (wheel ↔ base).
-- Ecosystem lock-in (Fanatec/Moza/Simagic wheels ↔ same-brand bases).
-- Mounting patterns (base/pedals ↔ cockpit; seat rails).
-- Console support as an intersection across the build (incl. inherited
-  rules, e.g. PlayStation licensing via base + wheel combo).
-- Budget checks: power, USB ports, torque vs rig rigidity rating.
-- Verdict levels: **incompatible** (hard block), **warning**, **note** —
-  PCPP-style.
+- Wheel ↔ base ecosystem and quick-release matching, including universal hubs.
+- **Adapter-aware**: an adapter in the build downgrades a conflict to a note;
+  one merely available in the catalog softens it to a warning naming the part
+  (linked in the message); none at all stays incompatible.
+- Base-connected peripherals (pedals/shifter/handbrake) vs. base ecosystem,
+  with USB-conversion adapters as an escape hatch.
+- **Bundles and integrated wheels**: bases that ship with a wheel or pedals
+  mark those slots as covered; bases with a fixed wheel hard-block a separate
+  wheel.
+- Cockpit torque rating vs. base torque; mounting-pattern intersection.
+- Seat / monitor-mount inclusion, motion-system rigidity requirements,
+  triple-screen mount capacity, haptics amplifier needs.
+- Console support as an intersection across the build (PlayStation needs a
+  licensed base *and* wheel; Xbox can come from either).
 
-Every `incompatibility_hit` is a PostHog event — the confusion data itself
-is product research.
+Every `incompatibility_hit` is a PostHog event — the confusion data is product
+research.
 
-## Data model (sketch)
+## Data model
 
-- `categories` — slug, name, sort, spec definitions (drives admin forms).
-- `brands`
-- `products` — brand, category, name, slug, status, images, msrp, platform
-  matrix, typed hot-path spec columns + JSONB for the long tail.
-- `offers` — product ↔ vendor: URL + affiliate params, price, inStock,
-  lastChecked. Manual entry first; shaped so a price-sync job can automate
-  later.
-- `builds` — slug, items, created, source/utm.
-- better-auth tables (user, session, …) — admin role, invite/seed only.
+- `categories` — spec-field definitions (`specFields` jsonb) drive both the
+  admin forms and the public filters. Canonical defs in
+  `lib/configurator/specs.ts`; **spec keys are load-bearing**.
+- `brands`, `products` — status (draft/active/discontinued), MSRP, image,
+  platforms, `specs` jsonb, plus `numId` (compact serial used only by the
+  list-code codec).
+- `offers` — product ↔ vendor: URL + affiliate params, price, inStock.
+- `price_points` — one snapshot per (product, vendor, UTC day); MSRP tracked as
+  vendor `"MSRP"`. `price_alerts` — account-only price watches.
+- `builds`, `build_photos`, `build_votes`, `comments`, `reviews`, `reports`,
+  `guides`.
+- better-auth tables (`user`, `session`, …) — `role` gates the admin portal;
+  `username` is a permanent public handle.
 
 ## Admin
 
-`/configurator/admin` (better-auth gated, admin role): CRUD for brands,
-products, specs, images, offers/prices; category-driven dynamic spec forms;
-build browsing. Founders-only in v1.
+`/admin`, gated on `role === "admin"` (server actions re-check independently):
+catalog table with search/sort/thumbnails/pagination/bulk actions; product
+form with auto-generated slugs, availability checking, and Blob image upload;
+brands; guides; and moderation tabs for the published gallery and the flagged-
+content queue. **Moderation lives only in the admin portal** — public pages
+render no admin controls.
 
 ## Revenue & funnel wiring
 
-- Affiliate links per offer (Fanatec, Moza, Sim-Lab, Amazon, … — programs to
-  be signed up for) with click tracking (`affiliate_clicked` + vendor).
-- "Get this built" → existing contact form with `?source=configurator` and
-  the build slug attached to the lead email.
-- PostHog funnel: `configurator_opened` → `part_added` →
-  `incompatibility_hit` → `build_completed` → `affiliate_clicked` /
-  `quote_requested`.
+- Affiliate links per offer with `rel="sponsored nofollow"` + FTC disclosure
+  and `affiliate_clicked` tracking. Program signups still pending.
+- "Get this built" → the contact form with `?source=configurator` and the parts
+  list (and build slug, when saved) attached to the internal lead email.
+- PostHog funnel: `part_added` → `incompatibility_hit` → `build_completed` →
+  `build_saved` → `quote_requested` / `affiliate_clicked`.
 
-## Phasing
+## Status
 
-1. **Foundation** — Neon + Drizzle schema, better-auth with admin seed,
-   admin CRUD, core categories/brands seeded.
-2. **Public catalog** — category + product pages, SEO/JSON-LD, sitemap.
-3. **Builder** — compatibility engine, build state, permalinks, price totals.
-4. **Revenue wiring** — affiliate links + disclosure, quote CTA integration,
-   PostHog funnel, OG images.
-5. **Accounts (done Aug 2026)** — public signup with 6-digit OTP email
-   verification (no magic links), nav account menu, saved builds on
-   `/account`, `?next=` login redirects, forgot-password via OTP.
-6. **Community (next)** — upload completed builds with photos, comments on
-   builds, part reviews. Prerequisite: **Vercel Blob store** for images
-   (Gray provisions; `BLOB_READ_WRITE_TOKEN`). Needs moderation posture
-   (admin delete + report button minimum) before anything user-generated
-   goes public.
+Phases 1–6 shipped: foundation, public catalog, builder, revenue wiring,
+accounts, and community (photos, comments, reviews, votes, reports, profiles).
+Catalog stands at 555 products / 90 brands / 17 categories.
 
-## Prerequisites
-
-- [x] Vercel CLI installed + linked (`graymarshall-projects/trophy-site`).
-- [x] Neon provisioned via Vercel integration (`neon-aqua-jacket`), env pulled.
-- [x] Schema pushed + catalog seeded (10 categories, 17 brands, 70 products).
-- [ ] `BETTER_AUTH_SECRET` added to Vercel production env (Gray — it's in
-      `.env.local` only; run `vercel env add BETTER_AUTH_SECRET production`).
-- [ ] Admin accounts created (`npm run admin:create -- <email> <password>`).
-- [ ] Affiliate program signups (per vendor, can trail the build).
+**Open:** affiliate program signups (unlocks real vendor offers and the feed
+adapters in `lib/configurator/price-feeds.ts`), founder review of the draft
+import queue (`scripts/import/rss-gap/REVIEW.md`), and the SEO roadmap in
+`TODO.md`.
