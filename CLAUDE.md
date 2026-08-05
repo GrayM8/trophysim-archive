@@ -114,6 +114,15 @@ The contact form reads `?source=` from the URL (any campaign — not just COTA) 
 
 PostHog wired in `components/analytics/posthog-provider.tsx` with cookieless persistence (`memory`), no consent banner. Pageviews captured manually on App Router route changes. Ingestion proxied through `/ingest/*` rewrites in `next.config.ts` to dodge ad blockers. UTM params are auto-captured by the SDK on every pageview.
 
+## Error tracking
+
+**PostHog, not Sentry** (Gray's call — one vendor, and exceptions land beside the funnel events and person profile that produced them).
+
+- **Client:** `capture_exceptions: true` in the provider autocaptures unhandled errors and promise rejections; browser-extension noise is excluded.
+- **Boundaries:** `app/error.tsx` (route-level — nav/footer survive, offers `reset()`, shows the error digest as a user-quotable reference) and `app/global-error.tsx` (root-layout failures; replaces the whole document, so it's deliberately dependency-free and inline-styled). Both report to PostHog.
+- **Server:** `reportError(error, { scope, action, extra, userId })` from `lib/error-tracking.ts` — `server-only`, uses `posthog-node`'s `captureExceptionImmediate` (serverless-safe: nothing sits in a batch when the function freezes), **always** console.errors too so Vercel logs stay useful, and never throws from the reporting path. Degrades to console-only when `NEXT_PUBLIC_POSTHOG_KEY` is unset.
+- Wired at the highest-value sites: the nightly cron (per-stage, so a silent failure is visible and partial progress is returned), contact-form send failures (a dropped lead is the costliest failure here), and per-alert email failures. The remaining `console.error` call sites in admin actions are candidates as they prove noisy.
+
 ## Parts Configurator
 
 PC-Part-Picker for sim racing gear. Working spec: `CONFIGURATOR.md`.

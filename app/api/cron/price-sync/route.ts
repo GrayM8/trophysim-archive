@@ -4,6 +4,7 @@ import {
   checkPriceAlerts,
   snapshotAllPrices,
 } from "@/lib/configurator/price-history";
+import { reportError } from "@/lib/error-tracking";
 
 export const maxDuration = 60;
 
@@ -19,15 +20,28 @@ export async function GET(request: Request) {
     return new Response("Unauthorized", { status: 401 });
   }
 
-  const feeds = await runFeedAdapters();
-  const snapshot = await snapshotAllPrices();
-  const alerts = await checkPriceAlerts();
+  // A nightly job that stops silently is invisible — every stage reports,
+  // and a failure mid-run still returns what already succeeded.
+  const stages: Record<string, unknown> = {};
+  try {
+    stages.feeds = await runFeedAdapters();
+    stages.snapshot = await snapshotAllPrices();
+    stages.alerts = await checkPriceAlerts();
+  } catch (err) {
+    await reportError(err, {
+      scope: "cron",
+      action: "price-sync",
+      extra: { completedStages: Object.keys(stages) },
+    });
+    return NextResponse.json(
+      { ok: false, ...stages, at: new Date().toISOString() },
+      { status: 500 },
+    );
+  }
 
   return NextResponse.json({
     ok: true,
-    feeds,
-    snapshot,
-    alerts,
+    ...stages,
     at: new Date().toISOString(),
   });
 }
