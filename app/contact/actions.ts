@@ -9,6 +9,7 @@ import {
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/seo";
 import { renderEmail } from "@/lib/email";
+import { reportError } from "@/lib/error-tracking";
 
 export type ContactFailureReason = "turnstile" | "validation" | "resend";
 
@@ -220,7 +221,12 @@ export async function submitContact(
       event: successEvent,
     };
   } catch (err) {
-    console.error("[contact] resend failure:", err);
+    // A dropped lead is the most expensive failure on the site.
+    await reportError(err, {
+      scope: "contact",
+      action: "resend-send",
+      extra: { audience: data.audience, source: source || "(none)" },
+    });
     return {
       status: "error",
       message:

@@ -21,6 +21,10 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
       capture_pageleave: true,
       persistence: "memory",
       disable_session_recording: false,
+      // Error tracking: unhandled exceptions and promise rejections report
+      // themselves. Browser-extension noise stays out (it isn't our bug).
+      capture_exceptions: true,
+      error_tracking: { captureExtensionExceptions: false },
     });
   }, []);
 

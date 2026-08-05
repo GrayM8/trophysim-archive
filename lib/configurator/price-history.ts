@@ -6,6 +6,7 @@ import type { PricePoint } from "@/lib/db/schema";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/seo";
 import { renderEmail } from "@/lib/email";
+import { reportError } from "@/lib/error-tracking";
 import { formatPrice } from "./format";
 
 /** The vendor label used for manufacturer-list-price snapshots. */
@@ -348,7 +349,12 @@ export async function checkPriceAlerts(): Promise<{ sent: number }> {
         .where(eq(schema.priceAlerts.id, alert.id));
       sent++;
     } catch (err) {
-      console.error("[price-alerts] send failed:", err);
+      // Per-alert failure: keep going so one bad address can't stop the run.
+      await reportError(err, {
+        scope: "price-alerts",
+        action: "send",
+        extra: { productSlug: product.slug, alertId: alert.id },
+      });
     }
   }
   return { sent };

@@ -11,7 +11,7 @@ Marketing site **and parts configurator** for **Trophy Sim Solutions LLC**
 - Neon Postgres + Drizzle ORM (catalog, builds, accounts, price history)
 - better-auth (email/password + Google, 6-digit OTP email verification)
 - Vercel Blob (build photos, product images) · Resend (transactional email)
-- PostHog (product analytics) · Cloudflare Turnstile (form bot protection)
+- PostHog (product analytics **and error tracking**) · Cloudflare Turnstile
 - Zoho Mail (founder mailboxes) · Vercel (hosting)
 
 ## Pages
