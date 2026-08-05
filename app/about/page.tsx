@@ -7,15 +7,22 @@ import { PageHeader } from "@/components/sections/page-header";
 import { Reveal } from "@/components/motion/reveal";
 import { CtaBand } from "@/components/sections/cta-band";
 
+// Derived from lib/founders.ts (single source of truth) so SERP snippets and
+// social cards always match the founder cards below.
+const founderNames = new Intl.ListFormat("en-US", {
+  style: "long",
+  type: "conjunction",
+}).format(founders.map((f) => f.name));
+
+const aboutDescription = `TrophySim is built by engineers who race. ${founderNames} founded TrophySim to bring real motorsport rigor to sim racing installation.`;
+
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "TrophySim is built by engineers who race. Mark Yuan and Gray Marshall founded TrophySim to bring real motorsport rigor to sim racing installation.",
+  description: aboutDescription,
   alternates: { canonical: canonical("/about") },
   openGraph: {
     title: "About",
-    description:
-      "TrophySim is built by engineers who race. Mark Yuan and Gray Marshall founded TrophySim to bring real motorsport rigor to sim racing installation.",
+    description: aboutDescription,
     url: canonical("/about"),
   },
 };

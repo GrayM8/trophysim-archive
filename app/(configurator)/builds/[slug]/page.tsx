@@ -4,7 +4,11 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Pencil, Star } from "lucide-react";
 import { canonical } from "@/lib/seo";
 import { formatPrice } from "@/lib/configurator/format";
-import { getBuildBySlug, getCategories } from "@/lib/configurator/queries";
+import {
+  getActiveProducts,
+  getBuildBySlug,
+  getCategories,
+} from "@/lib/configurator/queries";
 import { getBuilderReviews } from "@/lib/configurator/build-reviews";
 import { getCombinedPriceHistory } from "@/lib/configurator/price-history";
 import { encodeListCode } from "@/lib/configurator/list-code";
@@ -92,12 +96,13 @@ export default async function BuildPage({
   if (!shared) notFound();
   const { build, products, userName, userUsername, photos } = shared;
   const comments = build.publishedAt ? await getBuildComments(build.id) : [];
-  const [builderReviews, combinedHistory] = await Promise.all([
+  const [builderReviews, combinedHistory, activeCatalog] = await Promise.all([
     getBuilderReviews(
       build.userId,
       products.map((p) => p.id),
     ),
     getCombinedPriceHistory(products.map((p) => p.id)),
+    getActiveProducts(),
   ]);
   const combinedDaily = combinedHistory.map((d) => ({
     day: d.day,
@@ -108,7 +113,9 @@ export default async function BuildPage({
     products.length > 0
       ? encodeListCode(products.map((p) => ({ numId: p.numId })))
       : null;
-  const { verdicts, platforms } = evaluateBuild(products);
+  // Pass the catalog so adapter-aware rules can suggest a fix instead of
+  // hard-failing — the builder and /list both do, and all three must agree.
+  const { verdicts, platforms } = evaluateBuild(products, activeCatalog);
   const totalCents = products.reduce((sum, p) => sum + (p.msrpCents ?? 0), 0);
   const categoryOrder = new Map(categories.map((c) => [c.id, c.sortOrder]));
   const sorted = [...products].sort(

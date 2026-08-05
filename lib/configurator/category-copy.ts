@@ -31,7 +31,7 @@ export const CATEGORY_COPY: Record<string, CategoryCopy> = {
     intro: [
       "The wheel is your contact patch with the sim, and shape should follow discipline. Round and D-shape rims suit road cars, rally, and drifting, where you hand-over-hand through big rotation. GT wheels add paddle clusters and button real estate for endurance work. Formula wheels run smaller and flat-topped, built for quick hands and a few hundred degrees of rotation. Diameter follows the same logic — larger rims slow the steering and feel road-car natural; smaller rims sharpen response.",
       "Compatibility lives here more than anywhere else in a build. A wheel must share an ecosystem with its base, arrive via a quick-release adapter, or — if it's a universal 50.8/70 mm bolt-pattern rim — mount through a hub. Console licensing rides on the wheel too: on some ecosystems, Xbox support is granted by the wheel, not the base. Built-in displays and rev LEDs put shift points and telemetry where you're already looking.",
-      "Every wheel in this catalog lists its ecosystem, shape, and licensing, and the builder flags mismatches before you buy. TrophySim installs include wheel mounting, rotation, and button mapping set up per discipline.",
+      "Every wheel in this catalog lists the ecosystem spec that decides fit, and the builder flags mismatches before you buy. TrophySim installs include wheel mounting, rotation, and button mapping set up per discipline.",
     ],
   },
   pedals: {
@@ -118,7 +118,7 @@ export const CATEGORY_COPY: Record<string, CategoryCopy> = {
     heading: "Choosing haptics and tactile feedback",
     intro: [
       "Haptics turn telemetry into physical sensation: kerb strikes, gear shifts, ABS pulses, and road texture arriving through the chassis instead of the speakers. Bass shakers deliver low-frequency weight and rumble; tactile transducers respond faster with more precise, detailed effects; multi-unit kits place transducers around the rig so effects have location — a kerb under the left front feels like a kerb under the left front.",
-      "Three specs carry the decision: power handling, the number of transducers included, and amplification — most transducers need an external amplifier, and the catalog flags which products ship with one. Mounting location shapes what you feel: seat for body cues, pedal plate for surface texture underfoot, chassis for everything at once. Decouple the rig properly and the effects stay in the build instead of traveling through the floor.",
+      "Three specs carry the decision: power handling, the number of transducers included, and amplification — most transducers need an external amplifier, so check the amplifier-included spec before you buy. Mounting location shapes what you feel: seat for body cues, pedal plate for surface texture underfoot, chassis for everything at once. Decouple the rig properly and the effects stay in the build instead of traveling through the floor.",
       "TrophySim handles the wiring, amplifier setup, and per-channel tuning on every haptics install — the part of tactile that's genuinely fiddly to get right.",
     ],
   },
@@ -182,7 +182,7 @@ export const RELATED_CATEGORIES: Record<string, string[]> = {
 
 /** Intro prose for the /parts all-parts hub (rendered below the table). */
 export const ALL_PARTS_INTRO: string[] = [
-  "This is the complete TrophySim catalog — every wheelbase, steering wheel, pedal set, cockpit, display, and accessory we track, in one sortable table. Prices come from live vendor listings, ratings come from the community, and every row links through to full specifications, price history, and reviews.",
+  "This is the complete TrophySim catalog — every wheelbase, steering wheel, pedal set, cockpit, display, and accessory we track, in one sortable table. Prices are manufacturer MSRPs, with vendor offers shown where we track them; ratings come from TrophySim and the community; and every row links through to full specifications, price history, and reviews.",
   "Use it as a research tool or a starting grid: add any part to the builder and the compatibility engine checks ecosystems, mounting, console licensing, and torque ratings as you go. And if you'd rather skip the box pile entirely, every part here is something TrophySim sources, installs, and calibrates as a finished rig.",
 ];
 

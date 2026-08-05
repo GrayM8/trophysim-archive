@@ -1,16 +1,24 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+/** Everything the Tab key can land on inside the dialog. */
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /**
  * House modal: dimmed backdrop, near-fullscreen centered panel with a
  * sticky header and scrollable body. Backdrop click, the X, and Escape all
  * close it. Used for surfaces too big for an anchored popover (mobile
  * filters, builder history).
+ *
+ * A11y contract (matches aria-modal="true"): on open, focus moves to the
+ * close button, Tab/Shift+Tab cycle within the panel, and body scroll is
+ * locked; on close, focus returns to whatever opened it.
  */
 export function Modal({
   open,
@@ -23,10 +31,59 @@ export function Modal({
   title: string;
   children: React.ReactNode;
 }) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  // Initial focus, focus restore, and body scroll lock — keyed on `open`
+  // only, so a changing onClose identity can't reset the saved focus target.
+  useEffect(() => {
+    if (!open) return;
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    closeRef.current?.focus();
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus();
+    };
+  }, [open]);
+
+  // Escape closes; Tab/Shift+Tab cycle within the panel.
   useEffect(() => {
     if (!open) return;
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const panel = panelRef.current;
+      if (!panel) return;
+      const focusables = Array.from(
+        panel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+      ).filter((el) => el.getClientRects().length > 0);
+      if (focusables.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      const inPanel = active instanceof Node && panel.contains(active);
+      if (e.shiftKey) {
+        if (!inPanel || active === first) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (!inPanel || active === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -44,6 +101,7 @@ export function Modal({
           onClick={onClose}
         >
           <motion.div
+            ref={panelRef}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
@@ -57,6 +115,7 @@ export function Modal({
             <div className="flex items-center justify-between border-b border-border/60 px-5 py-3">
               <span className="label-spaced text-gold">{title}</span>
               <button
+                ref={closeRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Close"

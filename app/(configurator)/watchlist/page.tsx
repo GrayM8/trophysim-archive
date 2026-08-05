@@ -5,7 +5,7 @@ import { Bell } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { formatPrice } from "@/lib/configurator/format";
 import { getPriceAlertsForEmail } from "@/lib/configurator/queries";
-import { getPriceHistory, toDailyBest } from "@/lib/configurator/price-history";
+import { getDailyBestForProducts } from "@/lib/configurator/price-history";
 import { PriceHistoryChart } from "@/components/configurator/price-history-chart";
 import { ProductThumb } from "@/components/configurator/product-thumb";
 import { RemoveWatchButton } from "@/components/configurator/watchlist-actions";
@@ -50,12 +50,8 @@ export default async function WatchlistPage() {
   }
 
   const rows = await getPriceAlertsForEmail(session.user.email);
-  const dailyByProduct = new Map(
-    await Promise.all(
-      [...new Set(rows.map((r) => r.product.id))].map(
-        async (id) => [id, toDailyBest(await getPriceHistory(id))] as const,
-      ),
-    ),
+  const dailyByProduct = await getDailyBestForProducts(
+    rows.map((r) => r.product.id),
   );
 
   return (

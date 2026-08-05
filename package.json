@@ -14,7 +14,8 @@
     "db:seed-reviews": "tsx --env-file=.env.local scripts/seed-reviews.ts",
     "db:import-rss-gap": "tsx --env-file=.env.local scripts/import-rss-gap.ts",
     "admin:create": "tsx --env-file=.env.local scripts/create-admin.ts",
-    "price:snapshot": "tsx --env-file=.env.local scripts/snapshot-prices.ts"
+    "price:snapshot": "tsx --env-file=.env.local scripts/snapshot-prices.ts",
+    "images:mirror-tail": "tsx --env-file=.env.local scripts/mirror-tail-images.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.3.0",

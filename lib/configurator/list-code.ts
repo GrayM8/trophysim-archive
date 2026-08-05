@@ -16,6 +16,9 @@ const ALPHABET =
 const MAX_ITEMS = 64;
 const MAX_QTY = 99;
 const MAX_CODE_LENGTH = 512;
+/** products.numId is a Postgres int4 — anything larger can't exist and must
+ *  be rejected here, or it reaches the DB and throws instead of 404ing. */
+const MAX_NUM_ID = 2_147_483_647;
 
 const SENTINEL = 0x01; // preserves leading zeros through the BigInt round-trip
 const VERSION_2 = 0x02;
@@ -133,6 +136,7 @@ function decodeV2(code: string): DecodedList | null {
     const delta = Math.floor(packed.value / 2);
     if (delta <= 0 && i > 0) return null; // sorted, strictly increasing
     const numId = prev + delta;
+    if (numId > MAX_NUM_ID) return null;
     prev = numId;
     let quantity = 1;
     if (packed.value % 2 === 1) {

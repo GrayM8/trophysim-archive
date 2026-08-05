@@ -139,8 +139,10 @@ export function faqJsonLd(entries: FaqEntry[]) {
 }
 
 /**
- * Product schema for configurator catalog pages. Offers come from vendor
- * links when present, else the MSRP as a single manufacturer offer.
+ * Product schema for configurator catalog pages. Offers are emitted only
+ * when real vendor offers exist — we don't sell hardware (see /terms), so a
+ * product with no vendor links must not claim to be a buyable listing.
+ * MSRP is deliberately NOT a fallback offer.
  */
 export function productJsonLd(
   product: ProductWithRefs,
@@ -150,28 +152,16 @@ export function productJsonLd(
   const url = canonical(
     `/parts/${product.categoryId}/${product.slug}`,
   );
-  const offerList = offers.length
-    ? offers.map((o) => ({
-        "@type": "Offer",
-        price: (o.priceCents / 100).toFixed(2),
-        priceCurrency: "USD",
-        availability: o.inStock
-          ? "https://schema.org/InStock"
-          : "https://schema.org/OutOfStock",
-        url: o.url,
-        seller: { "@type": "Organization", name: o.vendor },
-      }))
-    : product.msrpCents
-      ? [
-          {
-            "@type": "Offer",
-            price: (product.msrpCents / 100).toFixed(2),
-            priceCurrency: "USD",
-            availability: "https://schema.org/InStock",
-            url,
-          },
-        ]
-      : [];
+  const offerList = offers.map((o) => ({
+    "@type": "Offer",
+    price: (o.priceCents / 100).toFixed(2),
+    priceCurrency: "USD",
+    availability: o.inStock
+      ? "https://schema.org/InStock"
+      : "https://schema.org/OutOfStock",
+    url: o.url,
+    seller: { "@type": "Organization", name: o.vendor },
+  }));
 
   return {
     "@context": "https://schema.org",

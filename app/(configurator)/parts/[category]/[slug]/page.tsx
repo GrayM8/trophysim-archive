@@ -324,6 +324,7 @@ export default async function ProductPage({
             <PriceAlert
               productId={product.id}
               productSlug={product.slug}
+              categoryId={product.categoryId}
               defaultDollars={currentCents !== null ? currentCents / 100 : null}
             />
           </div>
@@ -407,6 +408,7 @@ export default async function ProductPage({
                   categoryId={p.categoryId}
                   name={p.name}
                   size={48}
+                  zoomable={false}
                 />
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-medium group-hover:text-gold">

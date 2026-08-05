@@ -54,7 +54,9 @@ export function ChartHover({
   return (
     <div
       ref={ref}
-      className="absolute inset-0 cursor-crosshair touch-none"
+      // pan-y (not touch-none): vertical scrolling must still chain to the
+      // page — charts cover a large share of the watchlist on mobile.
+      className="absolute inset-0 cursor-crosshair touch-pan-y"
       onPointerMove={onMove}
       onPointerDown={onMove}
       onPointerLeave={() => setActive(null)}

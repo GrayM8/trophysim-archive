@@ -2,7 +2,7 @@
 
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
-import { and, eq, sql } from "drizzle-orm";
+import { and, count, eq, isNull, sql } from "drizzle-orm";
 import { customAlphabet } from "nanoid";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
@@ -509,14 +509,6 @@ export async function deleteReview(reviewId: string): Promise<ReviewResult> {
 
 const priceAlertSchema = z.object({
   productId: z.string().max(64),
-  // Optional in the form — signed-in users' session email wins.
-  email: z
-    .string()
-    .trim()
-    .email("That doesn't look like a valid email.")
-    .max(200)
-    .optional()
-    .or(z.literal("")),
   thresholdDollars: z.coerce
     .number()
     .min(1, "Enter a target price.")
@@ -524,6 +516,9 @@ const priceAlertSchema = z.object({
   /** Honeypot — real users never fill this. */
   website: z.literal(""),
 });
+
+/** Nobody can hold more than this many active watches (abuse ceiling). */
+const MAX_ACTIVE_ALERTS_PER_USER = 100;
 
 export type PriceAlertState = {
   status: "idle" | "success" | "error";
@@ -553,11 +548,20 @@ export async function createPriceAlertAction(
   _prev: PriceAlertState,
   formData: FormData,
 ): Promise<PriceAlertState> {
+  // Watches are ACCOUNT-ONLY and always use the session's verified address.
+  // An anonymous form that accepted a typed email would let anyone subscribe
+  // any address from our sending domain — a mass-mail amplifier.
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) {
+    return {
+      status: "error",
+      message: "Sign in to watch this price.",
+    };
+  }
+  const email = session.user.email;
+
   const parsed = priceAlertSchema.safeParse({
     productId: formData.get("productId"),
-    // Signed-in users have no email input (session email is used below) —
-    // coerce the absent field to "" so validation doesn't reject null.
-    email: formData.get("email") ?? "",
     thresholdDollars: formData.get("threshold"),
     website: formData.get("website") ?? "",
   });
@@ -571,10 +575,21 @@ export async function createPriceAlertAction(
   const [product] = await getProductsByIds([parsed.data.productId]);
   if (!product) return { status: "error", message: "Product not found." };
 
-  // Signed-in users never type their email — the session's address wins.
-  const session = await auth.api.getSession({ headers: await headers() });
-  const email = session?.user.email ?? parsed.data.email;
-  if (!email) return { status: "error", message: "Enter your email." };
+  const [{ value: activeCount }] = await db
+    .select({ value: count() })
+    .from(schema.priceAlerts)
+    .where(
+      and(
+        eq(schema.priceAlerts.email, email),
+        isNull(schema.priceAlerts.triggeredAt),
+      ),
+    );
+  if (activeCount >= MAX_ACTIVE_ALERTS_PER_USER) {
+    return {
+      status: "error",
+      message: `You're watching ${MAX_ACTIVE_ALERTS_PER_USER} parts already — remove one from your watchlist first.`,
+    };
+  }
 
   const thresholdCents = Math.round(parsed.data.thresholdDollars * 100);
   await createPriceAlert({

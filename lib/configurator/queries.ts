@@ -1,4 +1,4 @@
-import { asc, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import { customAlphabet } from "nanoid";
 import { db, schema } from "@/lib/db";
 import type {
@@ -229,7 +229,16 @@ export async function getProductsByNumIds(
     .from(schema.products)
     .innerJoin(schema.brands, eq(schema.products.brandId, schema.brands.id))
     .innerJoin(schema.categories, eq(schema.products.categoryId, schema.categories.id))
-    .where(inArray(schema.products.numId, numIds));
+    // ACTIVE only: /list codes are public and trivially enumerable, so an
+    // unfiltered lookup would publish draft/discontinued rows (and link to
+    // product pages that 404). Dropped ids surface as "no longer in the
+    // catalog" on the list page.
+    .where(
+      and(
+        inArray(schema.products.numId, numIds),
+        eq(schema.products.status, "active"),
+      ),
+    );
   return joinRefs(rows);
 }
 

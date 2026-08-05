@@ -116,26 +116,47 @@ function Lightbox({
  * press shots are uploaded via the admin. Falls back to the icon at RUNTIME
  * when the remote image fails to load (flaky CDN hosts) — and only real,
  * loaded images are clickable (opens the fullscreen lightbox).
+ *
+ * Pass `zoomable={false}` when the thumb renders INSIDE an anchor/Link
+ * (whole-card links): the zoom affordance would hijack the card's
+ * navigation and illegally nest a focusable control in a link.
  */
 export function ProductThumb({
   imageUrl,
   categoryId,
   name,
   size = 48,
+  zoomable = true,
 }: {
   imageUrl: string | null;
   categoryId: string;
   name: string;
   size?: number;
+  zoomable?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
   const [zoomed, setZoomed] = useState(false);
 
   if (imageUrl && !failed) {
+    const img = (
+      <Image
+        src={imageUrl}
+        alt={name}
+        width={size}
+        height={size}
+        onError={() => setFailed(true)}
+        className="rounded-sm border border-border/60 bg-white object-contain"
+        style={{ width: size, height: size }}
+      />
+    );
+    if (!zoomable) {
+      return <span className="shrink-0 rounded-sm">{img}</span>;
+    }
     return (
       <>
-        {/* span[role=button] — thumbs often sit inside row links, and a
-            real <button> can't legally nest in an <a>. */}
+        {/* span[role=button] — the zoomable thumb sits next to (never
+            inside) row links, and a real <button> can't legally nest
+            in an <a> anyway. */}
         <span
           role="button"
           tabIndex={0}
@@ -154,15 +175,7 @@ export function ProductThumb({
           }}
           className="shrink-0 cursor-zoom-in rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
         >
-          <Image
-            src={imageUrl}
-            alt={name}
-            width={size}
-            height={size}
-            onError={() => setFailed(true)}
-            className="rounded-sm border border-border/60 bg-white object-contain"
-            style={{ width: size, height: size }}
-          />
+          {img}
         </span>
         <Lightbox
           open={zoomed}

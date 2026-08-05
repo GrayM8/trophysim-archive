@@ -95,6 +95,36 @@ export async function getPriceHistory(
   });
 }
 
+/**
+ * Batched per-product daily series (one query for many products) — the
+ * watchlist renders a chart per row and would otherwise fan out an
+ * unbounded number of queries against a max:5 pool.
+ */
+export async function getDailyBestForProducts(
+  productIds: string[],
+  days = 90,
+): Promise<Map<string, DailyPrice[]>> {
+  const ids = [...new Set(productIds)];
+  const out = new Map<string, DailyPrice[]>();
+  if (ids.length === 0) return out;
+  const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+  const points = await db.query.pricePoints.findMany({
+    where: and(
+      inArray(schema.pricePoints.productId, ids),
+      gte(schema.pricePoints.capturedAt, since),
+    ),
+    orderBy: asc(schema.pricePoints.capturedAt),
+  });
+  const grouped = new Map<string, PricePoint[]>();
+  for (const point of points) {
+    const list = grouped.get(point.productId);
+    if (list) list.push(point);
+    else grouped.set(point.productId, [point]);
+  }
+  for (const id of ids) out.set(id, toDailyBest(grouped.get(id) ?? []));
+  return out;
+}
+
 export type DailyPrice = { day: string; priceCents: number };
 
 /** Reduce raw points to one best (lowest in-stock) price per UTC day. */
@@ -174,13 +204,21 @@ export async function getCombinedPriceHistory(
   const first = Date.parse(`${sortedDays[0]}T00:00:00Z`);
   const last = Date.parse(`${sortedDays[sortedDays.length - 1]}T00:00:00Z`);
 
+  // Only days where EVERY trackable product has a price are emitted. A day
+  // with partial coverage would sum fewer parts and render as a fake price
+  // jump the moment a late-tracked product joins. Products with no history
+  // at all are excluded from the total entirely — callers disclose that by
+  // comparing itemsCovered against their own part count.
+  const trackable = ids.filter((id) => perProduct.has(id));
+  if (trackable.length === 0) return [];
+
   const lastKnown = new Map<string, number>();
   const result: CombinedDailyPrice[] = [];
   for (let t = first; t <= last; t += 86_400_000) {
     const day = new Date(t).toISOString().slice(0, 10);
     let totalCents = 0;
     let itemsCovered = 0;
-    for (const id of ids) {
+    for (const id of trackable) {
       const todays = perProduct.get(id)?.get(day);
       if (todays !== undefined) lastKnown.set(id, todays);
       const price = lastKnown.get(id);
@@ -188,7 +226,9 @@ export async function getCombinedPriceHistory(
       totalCents += price;
       itemsCovered++;
     }
-    if (itemsCovered > 0) result.push({ day, totalCents, itemsCovered });
+    if (itemsCovered === trackable.length) {
+      result.push({ day, totalCents, itemsCovered });
+    }
   }
   return result;
 }
@@ -202,18 +242,19 @@ export async function createPriceAlert(input: {
   email: string;
   thresholdCents: number;
 }): Promise<void> {
-  // One active alert per email+product: update the threshold if it exists.
+  // Exactly one alert per email+product — INCLUDING already-triggered ones,
+  // which are re-armed here. Matching only untriggered rows would leave the
+  // spent row on the watchlist and insert a duplicate beside it.
   const existing = await db.query.priceAlerts.findFirst({
     where: and(
       eq(schema.priceAlerts.productId, input.productId),
       eq(schema.priceAlerts.email, input.email),
-      isNull(schema.priceAlerts.triggeredAt),
     ),
   });
   if (existing) {
     await db
       .update(schema.priceAlerts)
-      .set({ thresholdCents: input.thresholdCents })
+      .set({ thresholdCents: input.thresholdCents, triggeredAt: null })
       .where(eq(schema.priceAlerts.id, existing.id));
     return;
   }
@@ -266,7 +307,9 @@ export async function checkPriceAlerts(): Promise<{ sent: number }> {
     const inStock = offers.filter((o) => o.inStock);
     const best = inStock.sort((a, b) => a.priceCents - b.priceCents)[0];
     const currentCents = best?.priceCents ?? product.msrpCents;
-    if (currentCents === null || currentCents > alert.thresholdCents) continue;
+    // STRICTLY below — the UI promises "when it drops below $X", and firing
+    // at equality would email everyone who kept a default target.
+    if (currentCents === null || currentCents >= alert.thresholdCents) continue;
 
     const productUrl = `${siteUrl}/parts/${product.categoryId}/${product.slug}`;
     const unsubscribeUrl = `${siteUrl}/api/alerts/unsubscribe?token=${alert.token}`;

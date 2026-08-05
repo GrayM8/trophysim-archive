@@ -26,6 +26,12 @@ import { CtaBand } from "@/components/sections/cta-band";
 
 export const revalidate = 300;
 
+// Rows the choose table server-renders: the Suspense fallback shows page 1
+// with defaults (price-asc, DEFAULT_PER rows). Mirrors DEFAULT_PER in
+// components/configurator/choose-client.tsx — that module is "use client",
+// so its exports can't be imported into this server component. Keep in sync.
+const FIRST_PAGE_SIZE = 25;
+
 // Dedupe the category + product fetches between generateMetadata and the
 // page render — both run in the same request, so each hits the DB once.
 const getCategoryCached = cache(getCategory);
@@ -91,6 +97,17 @@ export default async function CategoryPage({
     getActiveProducts(),
   ]);
 
+  // The ItemList schema must only declare products present in the served
+  // HTML: the first page of the choose table, in its default sort (price
+  // ascending — same ordering ChooseClient applies before slicing).
+  const firstPageProducts = [...products]
+    .sort((a, b) => {
+      const pa = a.bestOffer?.priceCents ?? a.msrpCents ?? Number.MAX_SAFE_INTEGER;
+      const pb = b.bestOffer?.priceCents ?? b.msrpCents ?? Number.MAX_SAFE_INTEGER;
+      return pa - pb;
+    })
+    .slice(0, FIRST_PAGE_SIZE);
+
   const copy = CATEGORY_COPY[category.id];
   const related = (RELATED_CATEGORIES[category.id] ?? [])
     .map((id) => CATEGORY_DEFS.find((c) => c.id === id))
@@ -114,7 +131,7 @@ export default async function CategoryPage({
         dangerouslySetInnerHTML={jsonLdScript(
           itemListJsonLd(
             `Sim Racing ${category.name}`,
-            products.map((p) => ({
+            firstPageProducts.map((p) => ({
               name: p.name,
               path: `/parts/${p.categoryId}/${p.slug}`,
             })),
