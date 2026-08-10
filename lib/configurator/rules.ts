@@ -488,13 +488,16 @@ const monitorMountCheck: Rule = (ctx) => {
   if (kind !== "triple-monitor") return [];
 
   if (mount) {
-    const maxScreens = spec<string>(mount, "maxScreens");
-    if (maxScreens === "1") {
+    // Compare numerically: an equality check against "1" silently passed
+    // every 2-screen stand, which is exactly the case a triple build needs
+    // warning about.
+    const capacity = Number(spec<string>(mount, "maxScreens"));
+    if (Number.isFinite(capacity) && capacity < 3) {
       return [
         {
           level: "warning",
           rule: "monitor-mount-capacity",
-          message: `${mount.name} holds a single screen but ${display.name} is a triple setup — you'll need a triple mount.`,
+          message: `${mount.name} holds ${capacity === 1 ? "a single screen" : `${capacity} screens`} but ${display.name} is a triple setup — you'll need a mount rated for three.`,
           productIds: [mount.id, display.id],
         },
       ];

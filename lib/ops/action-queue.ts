@@ -183,9 +183,13 @@ export type SpecCoverage = {
   categoryId: string;
   categoryName: string;
   total: number;
-  /** Products missing at least one load-bearing spec key. */
+  /** Products missing at least one load-bearing spec key, EXCLUDING keys
+   *  already confirmed unpublished by the manufacturer. */
   incomplete: number;
   missingKeys: string[];
+  /** Products whose only gaps are confirmed-unpublished keys — researched,
+   *  permanent, and not worth nagging about. */
+  unavailableOnly: number;
 };
 
 /**
@@ -206,6 +210,7 @@ export async function getSpecCoverage(): Promise<SpecCoverage[]> {
       .select({
         categoryId: schema.products.categoryId,
         specs: schema.products.specs,
+        specsUnavailable: schema.products.specsUnavailable,
       })
       .from(schema.products)
       .where(eq(schema.products.status, "active")),
@@ -235,24 +240,32 @@ export async function getSpecCoverage(): Promise<SpecCoverage[]> {
         total: 0,
         incomplete: 0,
         missingKeys: [],
+        unavailableOnly: 0,
       };
       byCategory.set(row.categoryId, entry);
     }
     entry.total++;
     const specs = (row.specs ?? {}) as Record<string, unknown>;
+    const unavailable = new Set(row.specsUnavailable ?? []);
     const missing = keys.filter(
       (k) => specs[k] === undefined || specs[k] === null || specs[k] === "",
     );
-    if (missing.length > 0) {
+    // A key confirmed unpublished by the manufacturer is a resolved state,
+    // not an outstanding task — the engine still sees it as absent (and
+    // keeps any fallback reasoning), we just stop asking someone to fix it.
+    const actionable = missing.filter((k) => !unavailable.has(k));
+    if (actionable.length > 0) {
       entry.incomplete++;
-      for (const k of missing) {
+      for (const k of actionable) {
         if (!entry.missingKeys.includes(k)) entry.missingKeys.push(k);
       }
+    } else if (missing.length > 0) {
+      entry.unavailableOnly++;
     }
   }
 
   return [...byCategory.values()]
-    .filter((c) => c.incomplete > 0)
+    .filter((c) => c.incomplete > 0 || c.unavailableOnly > 0)
     .sort((a, b) => b.incomplete - a.incomplete);
 }
 

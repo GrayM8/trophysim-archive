@@ -1,0 +1,215 @@
+[
+  {
+    "id": "prod_next-level-racing-gtelite-lite-wheel-plate-edition",
+    "slug": "next-level-racing-gtelite-lite-wheel-plate-edition",
+    "findings": [],
+    "unresolved": [
+      {
+        "key": "torqueRatingNm",
+        "reason": "Next Level Racing publishes no Nm figure for this model anywhere official. Checked the product page (https://nextlevelracing.com/products/gtelite-lite-wheel-plate-edition/, including its embedded FAQ JSON-LD), the GTElite Lite range page (https://nextlevelracing.com/gtelite-lite/), and the official support article for NLR-E028 (https://support.nextlevelracing.com/hc/en-us/articles/13016368090255-GTElite-Lite-Cockpit-Wheel-Plate-Edition-NLR-E028). All three describe rigidity qualitatively (FEA wheel-deck equivalence to 14.3mm steel) and never state a torque rating. NLR does publish Nm ratings for other cockpits in the same support knowledge base (GTLite 10 Nm, GTRacer 2.0 13 Nm, F-GT Pro 25 Nm), so the absence here is a real gap, not a sourcing failure on my end. Refusing to infer a number from the Elite range."
+      }
+    ]
+  },
+  {
+    "id": "prod_next-level-racing-gtlite-playstation-edition",
+    "slug": "next-level-racing-gtlite-playstation-edition",
+    "findings": [
+      {
+        "key": "torqueRatingNm",
+        "value": 10,
+        "confidence": "high",
+        "source": "https://support.nextlevelracing.com/hc/en-us/articles/13734268492303-GTLite-NLR-S021-NLR-S026",
+        "note": "Official NLR support article, titled for part numbers NLR-S021 and NLR-S026 — NLR-S026 is the PlayStation Edition (confirmed as the part number on https://nextlevelracing.com/products/gtlite-playstation-edition/). Article FAQ: 'Q: Can this cockpit support a Direct Drive wheelbase? Yes, it supports entry-level Direct Drive wheelbases up to 10Nm, such as the Moza R9.' Its wheelbase list corroborates: MOZA R3/R5/R9 and Fanatec CSL DD 5NM/8NM supported, with Moza R16/R21/R21 Ultra/R25 Ultra and Fanatec DD1/DD2 under 'CAN MOUNT BUT NOT RECOMMENDED'. Caveat for the record: the sibling GTLite Pro article (NLR-S031) contradicts itself, saying 13 Nm in its overview and 10 Nm in a copy-pasted FAQ — that inconsistency is confined to the Pro; the S021/S026 article says 10 Nm and nothing else."
+      }
+    ],
+    "unresolved": [
+      {
+        "key": "wheelbaseMount",
+        "reason": "NLR never states a mounting pattern for the GTLite in front/side/bottom terms. The product page and support article say only that it is 'pre-drilled to hard mount electronics like wheels' and 'supports wheels that have clamping mounting options'. Unlike the Go Kart Plus and the GTElite Lite Wheel Plate Edition, the GTLite article carries no mounting-plate diagram and no 'bottom-mounted wheelbases' language. The rig is a folding frame with a wheel plate, which points to bottom-mount-only (our 'top-mount'), but NLR's own compatibility list marks Moza R16/R21 and Fanatec DD1/DD2 as mountable-but-not-recommended — bases our catalog treats as front-mount — so asserting top-mount only would put a manufacturer-contradicting warning in front of customers. Leaving unset."
+      }
+    ]
+  },
+  {
+    "id": "prod_next-level-racing-go-kart-plus",
+    "slug": "next-level-racing-go-kart-plus",
+    "findings": [
+      {
+        "key": "wheelbaseMount",
+        "value": ["top-mount"],
+        "confidence": "high",
+        "source": "https://support.nextlevelracing.com/hc/en-us/articles/13017521127439-Go-Kart-Plus-NLR-S034",
+        "note": "The official NLR support article for NLR-S034 carries a 'Mounting Plate Diagram' (attachment https://support.nextlevelracing.com/hc/article_attachments/13741675861391) showing one flat wheel plate with overlaid bolt-hole patterns for MOZA R5/R9/R16/R21, Fanatec DD1/DD2/CSL DD/DD Pro, Logitech, Thrustmaster, Simagic Alpha, and 'Simucube (with bottom mounting bracket)'. That Simucube qualifier is decisive: Simucube is a natively front-mount base and NLR requires a bottom-mounting bracket to fit it, so the plate accepts bottom-mount bases only. The cockpit has no front upright and no side rails — the wheel sits on the plate atop the 'height and angle-adjustable centre steering wheel pole'. Maps to our 'top-mount' (base bolts down onto a deck), matching how the seeded catalog codes Fanatec CSL DD."
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_playseat-formula-intelligence-black",
+    "slug": "playseat-formula-intelligence-black",
+    "findings": [],
+    "unresolved": [
+      {
+        "key": "torqueRatingNm",
+        "reason": "Playseat publishes no Nm figure. The official product page (https://www.playseat.com/products/playseat-formula-intelligence-black) spec table lists only dimensions, weight, frame material and driver size range. The official model FAQ (https://www.playseat.com/en-us/pages/faq-formula-intelligence) says only 'The Playseat Formula Intelligence is designed to handle high-torque direct drive wheel bases, including models from Fanatec, SimSteering, Heusinkveld, and Simucube' — a qualitative claim with no number. The Direct Drive PRO Adapter page, which is exclusive to this cockpit, also states no rating. Naming specific 30 Nm-class bases is not the same as a published rating and I will not convert it into one."
+      },
+      {
+        "key": "wheelbaseMount",
+        "reason": "No official front/side/bottom-mount statement. Playseat's copy says only 'the ability to fit a wide variety of powerful direct drive steering wheels and pedals onto pre-drilled, adaptable base plates', and its cross-cockpit compatibility page (https://www.playseat.com/en-us/pages/steering-wheel-pedal-compatibility) generalises to 'Most wheelbases can be mounted on Playseat cockpits using adjustable mounting solutions and pre-drilled holes' plus 'Some wheelbases are designed for bolt mounting, while others rely on clamping.' Complicating it further, Playseat sells a Direct Drive PRO Adapter exclusively for this cockpit whose orientation (front vs bottom) is never specified, so I cannot tell what the bare cockpit supports versus what the adapter adds."
+      }
+    ]
+  },
+  {
+    "id": "prod_playseat-challenge-x-logitech-g-edition",
+    "slug": "playseat-challenge-x-logitech-g-edition",
+    "findings": [],
+    "unresolved": [
+      {
+        "key": "torqueRatingNm",
+        "reason": "No Nm figure is published. Identified the right SKU first: https://www.playseat.com/products/playseat-challenge-x is the Logitech G Edition (single variant 'LOGITECH', SKU G.00248, copy reads 'Developed in collaboration with Logitech G'). Its spec table has no torque row. Playseat's official position is a refusal rather than a rating — the model FAQ (https://www.playseat.com/en-us/pages/faq-challenge-x) and the compatibility page both say 'We don't recommend using a Direct Drive steering setup on our Playseat Challenge models', pointing DD users at the Trophy instead. A 'not recommended at all' stance cannot be honestly encoded as a number, and guessing a low one would fabricate a threshold Playseat never set."
+      },
+      {
+        "key": "wheelbaseMount",
+        "reason": "Playseat never states a mounting pattern for the Challenge X. The page describes 'a hinged steering wheel mount with a quick-release system that opens like a wing door' and says mounts are adjustable for distance, angle and height, but gives no bolt pattern and no front/side/bottom terminology; the general compatibility page only distinguishes bolt-mounting from clamping. Nothing official to map onto our three options."
+      }
+    ]
+  },
+  {
+    "id": "prod_sim-lab-p1x-ultimate-simracing-cockpit",
+    "slug": "sim-lab-p1x-ultimate-simracing-cockpit",
+    "findings": [],
+    "unresolved": [
+      {
+        "key": "torqueRatingNm",
+        "reason": "Sim-Lab does not publish torque ratings. The official product page (https://sim-lab.us/products/p1x-ultimate-simracing-cockpit, mirrored at https://sim-lab.eu/products/p1x-ultimate-simracing-cockpit) contains no numeric Nm value anywhere in the page source. Sim-Lab instead expresses capability as an explicit compatible-wheelbase list — the front-mount tab names Bodnar 50 series, Lenze MCS12, MiGe 130ST, Simucube 2 & 3 Sport/Pro/Ultimate, Simagic Alpha Mini/Ultimate, VRS DFP15/DFP20 — which implies a very high ceiling but states no figure. Deriving a number from the strongest base on that list would be my invention, not Sim-Lab's spec."
+      }
+    ]
+  },
+  {
+    "id": "prod_sim-lab-gt1-pro-simracing-cockpit",
+    "slug": "sim-lab-gt1-pro-simracing-cockpit",
+    "findings": [],
+    "unresolved": [
+      {
+        "key": "torqueRatingNm",
+        "reason": "Same as the P1X Ultimate — no numeric Nm value exists on the official product page (https://sim-lab.us/products/gt1-pro-simracing-cockpit) or on Sim-Lab's dedicated GT1 Pro compatibility and instruction-manual pages (https://sim-lab.us/pages/gt1-pro-sim-racing-cockpit-compatibility, https://sim-lab.us/pages/gt1-pro-sim-racing-cockpit-instruction-manual). Sim-Lab claims 'flex-free racing with Direct Drive wheelbases' and ships a front mount bracket 'to securely support high-end direct drive wheels', but publishes a compatibility list rather than a rating."
+      }
+    ]
+  },
+  {
+    "id": "prod_simxpro-gt-sim-racing-cockpit",
+    "slug": "simxpro-gt-sim-racing-cockpit",
+    "findings": [
+      {
+        "key": "wheelbaseMount",
+        "value": ["top-mount"],
+        "confidence": "high",
+        "source": "https://simxpro.com/en-us/products/simxpro-gt-sim-racing-cockpit",
+        "note": "Manufacturer's 'Full Technical Comparison' table on the product page (columns GT | GT-RS | GT-PRO) gives 'Front Mount Support: ✕ | Optional | ✓' and 'Flat Mount Support: ✓ | ✓ | ✓'. So the GT takes flat/bottom-mount bases only — our 'top-mount' — and explicitly does not support front mounting. Column identity is confirmed by the same table's 'Profile Size' row: 40×40mm for the GT, matching this product's 4040 construction."
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_simxpro-r80-gt-sim-racing-cockpit",
+    "slug": "simxpro-r80-gt-sim-racing-cockpit",
+    "findings": [],
+    "unresolved": [
+      {
+        "key": "torqueRatingNm",
+        "reason": "The R80 has no published rating. Its product page (https://simxpro.com/en-us/products/simxpro-r80) does carry a 'Maximum Wheelbase Torque' comparison table, but that table's three columns are X80 | XT120 | XT160 — the R80 is not in it. The table is a shared marketing section reused across pages, not per-product data; the R80's own body copy only says the rig stays stable 'within sensible hardware ranges for an entry level to mid range setup'. Reading 14 Nm off the leftmost column would silently assign the X80's rating to the R80. Flagging because a naive automated read of this page (and mine on the first pass, via a page summariser) returns exactly that wrong 14 Nm."
+      }
+    ]
+  },
+  {
+    "id": "prod_simxpro-gt-rs-sim-racing-cockpit",
+    "slug": "simxpro-gt-rs-sim-racing-cockpit",
+    "findings": [
+      {
+        "key": "torqueRatingNm",
+        "value": 20,
+        "confidence": "high",
+        "source": "https://simxpro.com/en-us/products/simxpro-gt-rs",
+        "note": "Manufacturer 'Full Technical Comparison' table, GT | GT-RS | GT-PRO columns: 'Maximum Wheelbase Torque: 10 Nm | 20 Nm | 30 Nm+'. GT-RS is genuinely a column in this table (unlike the R80 case), and its column is cross-checked by the same table's Profile Size 40×80mm and Maximum loadcell Force 200 kg rows, both of which match the GT-RS."
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_simxpro-x80-gt-sim-racing-cockpit",
+    "slug": "simxpro-x80-gt-sim-racing-cockpit",
+    "findings": [
+      {
+        "key": "torqueRatingNm",
+        "value": 14,
+        "confidence": "high",
+        "source": "https://simxpro.com/en-us/products/simxpro-x80",
+        "note": "Manufacturer 'Full Technical Comparison' table, X80 | XT120 | XT160 columns: 'Maximum Wheelbase Torque: 14 Nm | 25 Nm | 30 Nm+'. X80 is the first column, confirmed by the Profile Size row (40×80mm) and Max Loadcell Force (150 kg)."
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_simxpro-xt120-gt-sim-racing-cockpit",
+    "slug": "simxpro-xt120-gt-sim-racing-cockpit",
+    "findings": [
+      {
+        "key": "torqueRatingNm",
+        "value": 25,
+        "confidence": "high",
+        "source": "https://simxpro.com/en-us/products/simxpro-xt120",
+        "note": "Manufacturer 'Full Technical Comparison' table, X80 | XT120 | XT160 columns: 'Maximum Wheelbase Torque: 14 Nm | 25 Nm | 30 Nm+'. XT120 column confirmed by Profile Size 40×120mm and Max Loadcell Force 300 kg."
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_simxpro-gt-pro-sim-racing-cockpit",
+    "slug": "simxpro-gt-pro-sim-racing-cockpit",
+    "findings": [
+      {
+        "key": "torqueRatingNm",
+        "value": 30,
+        "confidence": "medium",
+        "source": "https://simxpro.com/en-us/products/simxpro-gt-pro",
+        "note": "Manufacturer 'Full Technical Comparison' table, GT | GT-RS | GT-PRO: 'Maximum Wheelbase Torque: 10 Nm | 20 Nm | 30 Nm+'. Column confirmed by Profile Size 40×160mm. Confidence is medium only because the published value is open-ended ('30 Nm+') and the field wants a maximum: 30 is SimXPro's stated floor for this rig, so the stored value understates it and the engine may warn on a >30 Nm base that SimXPro would consider fine. Erring toward the conservative direction deliberately."
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_simxpro-fr-dd-formula-sim-racing-cockpit",
+    "slug": "simxpro-fr-dd-formula-sim-racing-cockpit",
+    "findings": [],
+    "unresolved": [
+      {
+        "key": "torqueRatingNm",
+        "reason": "No published rating for the FR DD. Its product page (https://simxpro.com/en-us/products/simxpro-fr-dd) reuses the same shared X80 | XT120 | XT160 comparison table, which does not include the FR DD or any formula chassis. The FR DD's own copy only says it is 'designed specifically for front mounted Direct Drive systems' with a Universal Front Mount included, and gives no Nm figure."
+      }
+    ]
+  },
+  {
+    "id": "prod_simxpro-xfr-formula-racing-cockpit",
+    "slug": "simxpro-xfr-formula-racing-cockpit",
+    "findings": [],
+    "unresolved": [
+      {
+        "key": "torqueRatingNm",
+        "reason": "No published rating. The XFR product page (https://simxpro.com/en-us/products/simxpro-xfr) carries the shared X80 | XT120 | XT160 comparison table, which does not include the XFR. No Nm figure appears in the XFR's own description."
+      }
+    ]
+  },
+  {
+    "id": "prod_simxpro-xt160-gt-sim-racing-cockpit",
+    "slug": "simxpro-xt160-gt-sim-racing-cockpit",
+    "findings": [
+      {
+        "key": "torqueRatingNm",
+        "value": 30,
+        "confidence": "medium",
+        "source": "https://simxpro.com/en-us/products/simxpro-xt160",
+        "note": "Manufacturer 'Full Technical Comparison' table, X80 | XT120 | XT160: 'Maximum Wheelbase Torque: 14 Nm | 25 Nm | 30 Nm+'. XT160 column confirmed by Profile Size 40×160mm and Max Loadcell Force '300 kg+'. Medium for the same reason as the GT-PRO: the published figure is open-ended ('30 Nm+'), so 30 is a floor rather than the maximum the field asks for."
+      }
+    ],
+    "unresolved": []
+  }
+]

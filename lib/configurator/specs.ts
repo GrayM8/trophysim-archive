@@ -160,7 +160,10 @@ export const CATEGORY_DEFS: CategoryDef[] = [
     multi: false,
     specFields: [
       { key: "mountType", label: "Type", type: "select", options: ["freestanding", "integrated", "wall"], required: true },
-      { key: "maxScreens", label: "Screens supported", type: "select", options: ["1", "3"] },
+      // Real stands come in 1/2/3/4 — the original ["1","3"] forced 2- and
+      // 4-screen mounts to be left blank (or worse, rounded to "3", which
+      // publishes a false capacity AND silences the triple-fit warning).
+      { key: "maxScreens", label: "Screens supported", type: "select", options: ["1", "2", "3", "4"] },
       { key: "maxSizeInches", label: "Max screen size", type: "number", unit: '"' },
       { key: "vesa", label: "VESA", type: "text", help: "e.g. up to 600×400" },
     ],

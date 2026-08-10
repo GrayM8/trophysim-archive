@@ -1,0 +1,114 @@
+[
+ {
+  "id": "prod_gtr-simulators-aluminum-freestanding-monitor-stand",
+  "slug": "gtr-simulators-aluminum-freestanding-monitor-stand",
+  "findings": [
+   {
+    "key": "maxScreens",
+    "value": "4",
+    "confidence": "medium",
+    "source": "https://gtrsimulator.com/products/freestanding-quad-monitor-stand",
+    "note": "Single GTR page sold in two configurations under the option \"Free Standing Monitor Stand Size\": \"Triple Monitor Stand\" (ALUM-TV-TRI-BLK, $399.99) and \"Quad Monitor Stand\" (ALUM-TV-QUAD-BLK, $599.99). Our catalog row carries the $599.99 MSRP and the FR-TV-QUAD-BLK hero image, i.e. it represents the Quad configuration, so as-sold capacity is 4. Medium rather than high because GTR's page self-conflicts: its lead bullet reads \"Quad Monitor Stand for all racing / flight simulator model\" while the capacity bullet reads \"Fits up to 3 x 40″ Monitor\". That \"3 x 40″\" line is demonstrably boilerplate — it appears byte-identical on GTR's separate Freestanding Large Triple Monitor Stand (STV-TRI-BLK, https://gtrsimulator.com/products/gtr-large-freestanding-triple-monitor-stand), a different product with a 200x100 VESA plate — so it is not a Quad-variant spec. GTR publishes no explicit numeric capacity for the Quad option anywhere on its site. If the founder would rather this row track the Triple variant, change both the MSRP and this value together."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_playseat-tv-stand-xl-multi",
+  "slug": "playseat-tv-stand-xl-multi",
+  "findings": [
+   {
+    "key": "maxScreens",
+    "value": "4",
+    "confidence": "high",
+    "source": "https://www.playseat.com/en-us/products/playseat-tv-stand-xl-multi",
+    "note": "Playseat's en-us product page renders the heading \"PLAYSEAT® TV STAND XL - MULTI\" with the subtitle \"Quadruple Monitor Stand\" and the body line \"Mount up to four screens to display critical race data and statistics\". Spec table: VESA 50x50, 75x75, 100x100 (Maximum 32\" inch), MPN R.AC.00258. Re-checked the global page (https://www.playseat.com/products/playseat-tv-stand-xl-multi) for the previously reported \"Triple Monitor Stand\" naming conflict: as of this run the global page carries the same title and the same \"Mount up to four screens\" line, with \"BLACK\" (the variant) as the subtitle — the \"Triple\" wording could NOT be reproduced. Residue of the old naming survives only in Playseat's CDN asset filename (playseat-tv-stand-xl-triple-01.png). Both official pages now agree on four, so this is high confidence."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_trak-racer-cockpit-mounted-quad-4-monitor-stand-up-to-45-displays-for",
+  "slug": "trak-racer-cockpit-mounted-quad-4-monitor-stand-up-to-45-displays-for",
+  "findings": [
+   {
+    "key": "maxScreens",
+    "value": "4",
+    "confidence": "high",
+    "source": "https://trakracer.com/products/black-cockpit-mounted-monitor-stand-with-quad-monitor-mount",
+    "note": "Page title matches our product name exactly. Body: \"Supporting up to four monitors or TVs up to 45 inches\", bullet \"Supports 4 monitors up to 45\\\"\", \"Configure as triple front screens + overhead display\", key feature \"Quad monitor support (up to 45\\\" displays)\". SKU MS-CM-QD-US, $529.00, single Default Title variant — the quad mount is the product, not an add-on (Trak Racer lists cockpit-mounted triple and dual stands as separate SKUs). The \"Add an overhead display for a quad monitor configuration\" line under \"Future-Proof Your Simulator Setup\" refers to the user's fourth display panel, not to a mount sold separately. VESA 75x75 to 400x400."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_trak-racer-freestanding-quad-4-monitor-stand-up-to-80-display-for-sim",
+  "slug": "trak-racer-freestanding-quad-4-monitor-stand-up-to-80-display-for-sim",
+  "findings": [
+   {
+    "key": "maxScreens",
+    "value": "4",
+    "confidence": "high",
+    "source": "https://trakracer.com/products/freestanding-quad-monitor-stand-32-to-45-displays",
+    "note": "Page title matches our product name exactly (SKU MS-B34-US, $499.00) despite the URL handle reading \"32-to-45-displays\". Body: \"Supports 4 monitors or TVs\", \"Triple front screens plus overhead display\", \"Supports up to 4 displays (triple front + overhead)\". CONFIRMED title-vs-body conflict, but it is about display SIZE, not count: the title says \"Up to 80\\\" Display\" while the body spec says \"Primary displays up to 45\\\" and additional screens up to 32\\\"\". Screen COUNT is stated consistently as 4 in three separate places, so maxScreens is unaffected. VESA 75mm to 400mm."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_trak-racer-freestanding-quad-4-monitor-stand-with-extra-leg-supports-up",
+  "slug": "trak-racer-freestanding-quad-4-monitor-stand-with-extra-leg-supports-up",
+  "findings": [
+   {
+    "key": "maxScreens",
+    "value": "4",
+    "confidence": "high",
+    "source": "https://trakracer.com/products/large-freestanding-quad-monitor-stand-1200mm-47-25-wide-1",
+    "note": "Page title matches our product name exactly (SKU MS-FM-QD2-FM, $749.00). Body: \"three large monitors up to 55 inches plus a 45-inch overhead display\", bullets \"Supports 3 front monitors up to 55\\\"\" and \"Includes overhead monitor mount up to 45\\\"\". The word \"Includes\" is explicit — the fourth (overhead) mount ships in the box, so the as-sold capacity is 4, not an expansion. Spec table rows: Front Displays 3 x Up to 55\\\", Overhead Display Up to 45\\\". Rated to 170kg."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_trak-racer-freestanding-dual-2-monitor-stand-upgradeable-to-triple-up",
+  "slug": "trak-racer-freestanding-dual-2-monitor-stand-upgradeable-to-triple-up",
+  "findings": [
+   {
+    "key": "maxScreens",
+    "value": "2",
+    "confidence": "high",
+    "source": "https://trakracer.com/products/copy-of-freestanding-dual-monitor-stand-up-to-80-display",
+    "note": "Page title matches our product name exactly (SKU MS-BDL-US, $419.00). Body: \"Supports 2 monitors or TVs\", \"Primary display up to 80\\\" and secondary display up to 45\\\"\", \"Ideal for side-by-side or stacked monitor configurations\". EXPANDABILITY: \"Add optional side arms to convert to a triple monitor setup\" — the side arms are optional and sold separately, so the un-expanded as-sold value is 2. This is the row where the value most matters: with maxScreens=2 a triple-display build correctly warns, because this stand does NOT fit three screens without a separately purchased kit."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_trak-racer-freestanding-quad-4-monitor-stand-up-to-45-displays-for-sim",
+  "slug": "trak-racer-freestanding-quad-4-monitor-stand-up-to-45-displays-for-sim",
+  "findings": [
+   {
+    "key": "maxScreens",
+    "value": "4",
+    "confidence": "high",
+    "source": "https://trakracer.com/products/aluminum-quad-monitor-stand",
+    "note": "Page title matches our product name exactly (SKU MS-FM-QD-US, $579.00). Body: \"Supports 4 monitors or TVs\", \"Triple front screens plus overhead display\", \"Supports up to 4 displays (triple front + overhead)\". CONFIRMED second title-vs-body conflict, again about SIZE not count: the title says \"Up to 45\\\" Displays\" while the body spec says \"Primary displays up to 80\\\" and additional screens up to 45\\\"\". Note that this SKU and MS-B34-US carry each other's size figures — Trak Racer appears to have swapped the size copy between the two freestanding quads. Screen count is unambiguous at 4 on both. VESA 75mm to 400mm."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_trak-racer-cockpit-mounted-dual-2-monitor-stand-up-to-80-display-for",
+  "slug": "trak-racer-cockpit-mounted-dual-2-monitor-stand-up-to-80-display-for",
+  "findings": [
+   {
+    "key": "maxScreens",
+    "value": "2",
+    "confidence": "high",
+    "source": "https://trakracer.com/products/copy-of-cockpit-mounted-quad-monitor-stand-up-to-45-displays",
+    "note": "CONFIRMED unreliable URL handle: this handle contains \"quad...up-to-45-displays\" but the page title is \"Cockpit-Mounted Dual (2) Monitor Stand – Up to 80\\\" Display for Sim Racing, Flight Simulation & Truck Simulators\" (SKU MS-CM-DL-US, $379.00) — matched on title and body spec, not the slug. Body: \"Supports dual monitor configurations\", \"Ideal for side-by-side screen setups\", \"Perfect balance between single and triple monitor systems\", key feature \"Dual monitor support\", and the intro states it is \"Designed for users who want more immersion than a single screen without the complexity of triple monitors\". The \"Upgrade Path\" section's \"Upgrade to triple monitor configurations\" is generic Trak Racer ecosystem copy with no kit named, priced or included, so the as-sold value is 2."
+   }
+  ],
+  "unresolved": []
+ }
+]

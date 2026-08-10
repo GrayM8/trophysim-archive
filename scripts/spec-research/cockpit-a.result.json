@@ -1,0 +1,235 @@
+[
+ {
+  "id": "prod_6-sigma-sim-racing-6s-boxman-wheel-stand",
+  "slug": "6-sigma-sim-racing-6s-boxman-wheel-stand",
+  "findings": [],
+  "unresolved": [
+   {
+    "key": "torqueRatingNm",
+    "reason": "The manufacturer product page (https://6sigmasimracing.com/products/6s-boxman-sim-racing-cockpit) contains no torque figure at all — no 'Nm', 'N/m', 'torque' or 'direct drive' string appears anywhere on the rendered page (checked in-browser, not just via text fetch). 6 Sigma publishes torque guidance for the 6S-80 but not for the Boxman stand."
+   },
+   {
+    "key": "wheelbaseMount",
+    "reason": "No mounting-pattern statement on the manufacturer page. Unlike the 6S-80/6S-160 chassis pages, the Boxman page offers no wheel-deck / mount variant options (front mount, bottom mount, side mount), so there is nothing official to map onto the option list."
+   }
+  ]
+ },
+ {
+  "id": "prod_6-sigma-sim-racing-6s-80-v2-sim-racing-chassis",
+  "slug": "6-sigma-sim-racing-6s-80-v2-sim-racing-chassis",
+  "findings": [
+   {
+    "key": "torqueRatingNm",
+    "value": 15,
+    "confidence": "medium",
+    "source": "https://6sigmasimracing.com/products/6s-80-sim-racing-cockpit",
+    "note": "Manufacturer page states the frame stays flex-free 'even with powerful direct drive wheels up to 15 N/m'. CAUTION: the same page also says 'The 6S-80 rig is recommended for 5-10Nm wheelbases.' I took 15 because the spec field is defined as the maximum the rig handles without flex, which is exactly what the 15 N/m sentence claims; the 5-10 Nm line reads as a purchase recommendation. The two statements conflict on the manufacturer's own page — a founder may prefer 10 as the conservative value."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_6-sigma-sim-racing-6s-160-v2-sim-racing-chassis",
+  "slug": "6-sigma-sim-racing-6s-160-v2-sim-racing-chassis",
+  "findings": [],
+  "unresolved": [
+   {
+    "key": "torqueRatingNm",
+    "reason": "The manufacturer page (https://6sigmasimracing.com/products/6s160-v2-sim-racing-cockpit) contains no 'Nm'/'torque'/'direct drive' statement, and neither does the cockpit collection page. 6 Sigma does sell a 6S-160 + Asetek Invicta (27 Nm) bundle, which implies high-torque support, but bundling is not a published rating and I will not derive a number from it."
+   }
+  ]
+ },
+ {
+  "id": "prod_advanced-simracing-asr-k-chassis",
+  "slug": "advanced-simracing-asr-k-chassis",
+  "findings": [],
+  "unresolved": [
+   {
+    "key": "torqueRatingNm",
+    "reason": "Advanced SimRacing's own page (https://www.advancedsimracing.com/products/asr-k-generation-2) publishes no Nm figure. Its only relevant claim is qualitative: 'The ASR-K is robust enough to support any kind of belt-driven or direct drive powered wheel base.' The ASR-K is a kids/karting chassis (rated for drivers up to ~5 ft / 110 lb), so borrowing the ASR Pro's 32 Nm+ figure would be actively wrong."
+   }
+  ]
+ },
+ {
+  "id": "prod_advanced-simracing-asr-4-chassis-flat-face",
+  "slug": "advanced-simracing-asr-4-chassis-flat-face",
+  "findings": [],
+  "unresolved": [
+   {
+    "key": "torqueRatingNm",
+    "reason": "No torque figure anywhere on the manufacturer page (https://www.advancedsimracing.com/products/asr-4-flat-face), checked in-browser. Advanced SimRacing publishes a '32nm+' figure for the ASR Pro but nothing for the ASR 4; the ASR 4 uses a different 4.5in x 1.5in profile, so the Pro number does not transfer."
+   }
+  ]
+ },
+ {
+  "id": "prod_asetek-racing-2-in-1-cockpit",
+  "slug": "asetek-racing-2-in-1-cockpit",
+  "findings": [
+   {
+    "key": "wheelbaseMount",
+    "value": ["top-mount"],
+    "confidence": "medium",
+    "source": "https://www.asetek.com/simsports/us/product/initium-2-in-1-cockpit/",
+    "note": "Asetek's own tech-spec block lists 'Wheelbase Adjustment: -30 to +30 degrees' and the FAQ says 'the wheelbase mount can be adjusted from -30 deg to +30 deg' — i.e. the base bolts down onto an angle-adjustable wheelbase deck plate, which is top-mount in this taxonomy. Corroboration that front-mounting is NOT native to this cockpit: Asetek sells the front-face bracket as a separate accessory (https://www.asetek.com/simsports/product/asetek-simsports-front-mount/ — 'lets you mount your Asetek Racing Direct Drive wheelbase by attaching the front of the wheelbase directly to the rig'). Asetek does not publish a front/top/side taxonomy, so this is derived from their spec + accessory copy rather than quoted verbatim; treat 'top-mount only' as the conservative reading."
+   }
+  ],
+  "unresolved": [
+   {
+    "key": "torqueRatingNm",
+    "reason": "Asetek's spec sheet gives only a boolean: 'Direct Drive Compatibility: Compatible: Yes'. The FAQ says it is 'fully compatible with direct drive wheelbases and supports all Asetek wheelbases' — Asetek's range tops out at the 27 Nm Invicta, but no rating is stated for the cockpit and I will not infer 27 from 'supports all Asetek wheelbases'."
+   }
+  ]
+ },
+ {
+  "id": "prod_conspit-gt-s",
+  "slug": "conspit-gt-s",
+  "findings": [],
+  "unresolved": [
+   {
+    "key": "wheelbaseMount",
+    "reason": "Conspit's official store (conspit.com) renders product detail client-side in Chinese and exposed no spec content to fetch; no official English Conspit page states a front/top/side mounting pattern for the GT-S. The 20 Nm figure already in the catalog is widely repeated by retailers, but the mounting pattern is not published anywhere official. (Note: the readily-Googleable GT-S spec sheet is on Ready Set Sim — deliberately not used.)"
+   }
+  ]
+ },
+ {
+  "id": "prod_fanatec-csl-cockpit-v1-5",
+  "slug": "fanatec-csl-cockpit-v1-5",
+  "findings": [],
+  "unresolved": [
+   {
+    "key": "torqueRatingNm",
+    "reason": "Fanatec does not publish an Nm rating for any cockpit. The product page (https://www.fanatec.com/us/en/p/cockpits/crd-9010009-ww/csl-cockpit-v1-5) lists compatible bases up to 'Podium DD1 / DD2' (25 Nm) and their explorer article says you can 'later swap in higher-torque bases (ClubSport DD+, Podium DD1/2)', but that is a mounting/compatibility list, not a rigidity rating — a $300 aluminium-tube trapeze frame being *mountable* with a DD2 is not the same as being rated for 25 Nm, and asserting 25 would silence every warning this field exists to raise."
+   }
+  ]
+ },
+ {
+  "id": "prod_fanatec-clubsport-gt-cockpit-black",
+  "slug": "fanatec-clubsport-gt-cockpit-black",
+  "findings": [],
+  "unresolved": [
+   {
+    "key": "torqueRatingNm",
+    "reason": "No Nm figure on the manufacturer product page (https://www.fanatec.com/eu/en/p/cockpits/cs_gt_c_blk/clubsport-gt-cockpit-black). Fanatec's copy is qualitative only ('50mm diameter round steel tubes to minimise flex whilst withstanding the forces of high-torque wheelbases') and the compatibility list covers all Fanatec bases plus 'most other third-party Direct Drive wheelbases'. The '15 Nm' that appears in search results is the torque of the *bundled ClubSport DD+ wheel base* in bundle SKUs, not a cockpit rating — an easy and dangerous mis-read."
+   }
+  ]
+ },
+ {
+  "id": "prod_fanatec-clubsport-gt-cockpit-white",
+  "slug": "fanatec-clubsport-gt-cockpit-white",
+  "findings": [],
+  "unresolved": [
+   {
+    "key": "torqueRatingNm",
+    "reason": "Same as the black variant — Fanatec publishes no torque rating for the ClubSport GT Cockpit (https://www.fanatec.com/us/en/p/cockpits/cs_gt_c_w/clubsport-gt-cockpit-white). The '15 Nm' in bundle listing titles refers to the included ClubSport DD+ wheel base, not the cockpit."
+   }
+  ]
+ },
+ {
+  "id": "prod_gtr-simulators-gtatm-model-racing-simulator",
+  "slug": "gtr-simulators-gtatm-model-racing-simulator",
+  "findings": [],
+  "unresolved": [
+   {
+    "key": "torqueRatingNm",
+    "reason": "GTR's own product page (https://gtrsimulator.com/products/gta-model-racing-simulator) has a specifications table covering only dimensions, weight and materials — no torque, no 'Nm', no 'direct drive' string anywhere on the rendered page (verified in-browser). The 'up to 30 NM' figure that surfaces in search comes from third-party retailer listings, not from GTR Simulators."
+   },
+   {
+    "key": "wheelbaseMount",
+    "reason": "No mounting-pattern statement on the manufacturer page. The 'pre-drilled for MOZA/Thrustmaster/Logitech/Fanatec/AccuForce' wording is retailer copy, and even that does not say front vs top vs side."
+   }
+  ]
+ },
+ {
+  "id": "prod_gtr-simulators-gtatm-pro-model-racing-simulator",
+  "slug": "gtr-simulators-gtatm-pro-model-racing-simulator",
+  "findings": [],
+  "unresolved": [
+   {
+    "key": "torqueRatingNm",
+    "reason": "The manufacturer page (https://gtrsimulator.com/products/gta-pro) says only 'Pre-drilled to support direct-drive wheelbases, flight sim peripherals, and more.' — no Nm figure and no torque limit anywhere on the page."
+   },
+   {
+    "key": "wheelbaseMount",
+    "reason": "'Pre-drilled to support direct-drive wheelbases' is the only mounting language GTR publishes; it does not distinguish front / top / side mounting, so nothing maps onto the option list."
+   }
+  ]
+ },
+ {
+  "id": "prod_gtr-simulators-gtatm-revolution-80-120-160",
+  "slug": "gtr-simulators-gtatm-revolution-80-120-160",
+  "findings": [],
+  "unresolved": [
+   {
+    "key": "torqueRatingNm",
+    "reason": "https://gtrsimulator.com/products/gta-revolution-racing-simulator now redirects to the GTR homepage (product may have been pulled or renamed), and the surviving landing page https://gtrsimulator.com/pages/gta-revolution contains no 'Nm', 'torque' or mounting text at all. No official spec sheet to read."
+   },
+   {
+    "key": "wheelbaseMount",
+    "reason": "Same — the only surviving official page for the GTA Revolution carries marketing copy ('thicker-walled aluminum profile and heavy-duty brackets') with no front/top/side mounting statement. Because the product page redirects away, I also could not confirm the 80/120/160 variants are still sold; do not substitute another GTR model's specs."
+   }
+  ]
+ },
+ {
+  "id": "prod_logitech-playseat-challenge-x-logitech-g-edition",
+  "slug": "logitech-playseat-challenge-x-logitech-g-edition",
+  "findings": [
+   {
+    "key": "wheelbaseMount",
+    "value": ["top-mount"],
+    "confidence": "medium",
+    "source": "https://www.playseat.com/en-us/pages/faq-challenge-x",
+    "note": "Playseat: 'Most wheels, pedals and shifters can be easily mounted using the adjustable plates and pre-drilled holes on our seats.' The Challenge X's steering deck is a flat pre-drilled plate the base bolts down onto — top-mount in this taxonomy. There is no front face and no side bracket on this frame, and Playseat offers no front/side mount accessory for the Challenge line. Playseat does not publish a mount-pattern taxonomy, hence medium rather than high."
+   }
+  ],
+  "unresolved": [
+   {
+    "key": "torqueRatingNm",
+    "reason": "Playseat publishes no Nm rating, and more importantly the opposite of a rating: 'We don't recommend using a Direct Drive steering setup on our Playseat Challenge models, and we point you toward Playseat Trophy models if you want a more sturdy frame' (https://www.playseat.com/en-us/pages/steering-wheel-pedal-compatibility). Any positive number here would contradict the manufacturer. Logitech's launch blog mentions testing with an 11 Nm G PRO, but that is a marketing anecdote, not a rating, and it conflicts with Playseat's own guidance. Suggest the catalog carry a 'direct drive not recommended by manufacturer' note instead of a number."
+   }
+  ]
+ },
+ {
+  "id": "prod_logitech-playseat-trophy-logitech-g-edition",
+  "slug": "logitech-playseat-trophy-logitech-g-edition",
+  "findings": [
+   {
+    "key": "wheelbaseMount",
+    "value": ["top-mount"],
+    "confidence": "medium",
+    "source": "https://www.playseat.com/en-us/pages/faq-trophy",
+    "note": "Playseat: 'Most wheels, pedals and shifters can be easily mounted using the adjustable plates and pre-drilled holes on our seats.' The Trophy uses an adjustable pre-drilled steering plate the wheel base bolts down onto (top-mount). No front-face or side-bracket mounting is offered for this frame. Medium because Playseat never names a mount pattern explicitly."
+   }
+  ],
+  "unresolved": [
+   {
+    "key": "torqueRatingNm",
+    "reason": "Playseat and Logitech both market the Trophy as supporting direct drive ('optimised for Direct Drive wheelbases', and Playseat's compatibility page steers DD buyers to the Trophy rather than the Challenge) but neither publishes an Nm limit. No official number exists to record."
+   }
+  ]
+ },
+ {
+  "id": "prod_next-level-racing-gtlite",
+  "slug": "next-level-racing-gtlite",
+  "findings": [
+   {
+    "key": "wheelbaseMount",
+    "value": ["top-mount"],
+    "confidence": "medium",
+    "source": "https://nextlevelracing.com/products/gt-lite/",
+    "note": "NLR: the GTLite is 'Pre-drilled to hard mount electronics like wheels, gear shifters, and pedals' and 'pre-drilled for Logitech, Thrustmaster, Fanatec and supports wheels with clamping mounting options' — i.e. a wheel plate the base bolts down onto. Supporting evidence from NLR's own product naming: they sell separate 'Wheel Plate Edition' vs 'Front & Side Mount Edition' cockpits in the GTElite line, and the GTLite is only ever described as a wheel plate design. NLR does not state a mount taxonomy for the GTLite directly, hence medium."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_next-level-racing-gtelite-wheel-plate-edition",
+  "slug": "next-level-racing-gtelite-wheel-plate-edition",
+  "findings": [],
+  "unresolved": [
+   {
+    "key": "torqueRatingNm",
+    "reason": "No Nm figure on the manufacturer product page (https://nextlevelracing.com/products/gtelite-racing-simulator-cockpit-wheel-plate-edition/) or the GTElite range page (https://nextlevelracing.com/gtelite/). NLR does publish limits for the GTLite line (e.g. GTLite Pro 'entry-level DD wheelbases up to 13 Nm') but publishes none for the aluminium-profile GTElite, and those are different product families so the number cannot be carried across."
+   }
+  ]
+ }
+]

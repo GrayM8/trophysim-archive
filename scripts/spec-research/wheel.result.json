@@ -1,0 +1,233 @@
+[
+ {
+  "id": "prod_thrustmaster-ferrari-488-gt3-wheel-add-on",
+  "slug": "thrustmaster-ferrari-488-gt3-wheel-add-on",
+  "findings": [
+   {
+    "key": "psLicensed",
+    "value": true,
+    "confidence": "high",
+    "source": "https://eshop.thrustmaster.com/en_us/ferrari-488-gt3-wheel-add-on.html",
+    "note": "Thrustmaster's own page: \"Officially licensed by Ferrari, this wheel rim is compatible with PC (Windows 10, 11), PlayStation 5, PlayStation 4, Xbox Series X|S and Xbox One.\" Corroborated by Thrustmaster support KB 1801 (https://support.thrustmaster.com/en/kb/1801-en/), which lists the rim as supported on PC/PS4/PS5/Xbox One/Xbox Series across the T300, TX, T-GT, T-GT II, TS-XW, TS-PC, T598 and T818 bases. Under the engine's AND rule (psReady base + psLicensed wheel), true is the value that makes a PS-ready Thrustmaster base + this rim resolve to PlayStation, which is what the manufacturer documents."
+   },
+   {
+    "key": "xboxLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://support.thrustmaster.com/en/kb/1801-en/",
+    "note": "The rim itself carries no Microsoft license — Thrustmaster's only licensing claim on this product is Ferrari. In the Thrustmaster ecosystem the console certification lives in the BASE (TX / TS-XW carry Xbox; T300 / T-GT carry PlayStation), not in the rim, so this is NOT the Fanatec model that xboxLicensed encodes. Setting true would make the engine promise Xbox on a PC-only base such as the T818 (xboxReady=false), which is wrong; false still yields Xbox correctly via the OR on an Xbox-ready base."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_thrustmaster-evo-racing-32r-leather",
+  "slug": "thrustmaster-evo-racing-32r-leather",
+  "findings": [
+   {
+    "key": "psLicensed",
+    "value": true,
+    "confidence": "high",
+    "source": "https://eshop.thrustmaster.com/en_us/evo-racing-32r-leather.html",
+    "note": "Thrustmaster's own page states the rim is \"compatible with all Thrustmaster bases on PS5 and PS4, Xbox Series and Xbox One, and PC (Windows 10 and 11)\". Corroborated by support KB 1801 (https://support.thrustmaster.com/en/kb/1801-en/), which lists the EVO Racing Hub as supported on PC/PS4/PS5/Xbox One/Xbox Series with the supplied screw-base or latch-base QR holder."
+   },
+   {
+    "key": "xboxLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://www.thrustmaster.com/products/evo-racing-32r-leather/",
+    "note": "No Microsoft licensing claim anywhere in Thrustmaster's material for this rim; Xbox capability comes from the base. Thrustmaster additionally notes \"On Xbox Series and Xbox One: some features (encoders, LEDs, number of buttons) are limited by the console's protocol\" — i.e. the console negotiates with the licensed base, the rim adds no license. Marking true would wrongly grant Xbox to a T818/T598 PC configuration under the engine's OR rule."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_conspit-pw1",
+  "slug": "conspit-pw1",
+  "findings": [
+   {
+    "key": "psLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://conspit.com/product?id=167",
+    "note": "CONSPIT's official store product page for the PW1 carries a specification table with \"Platform: Windows PC\" and \"Connection: USB direct, CONSPIT CAN\", software \"Conspit Link 2.0\". No PlayStation licensing or support is claimed. (Page is JS-rendered; read in-browser. The older URL conspit.com/fxp/113.html now 404s after a site restructure.)"
+   },
+   {
+    "key": "xboxLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://conspit.com/product?id=167",
+    "note": "Same official spec table: Platform is stated as Windows PC only. No Xbox licensing or support is claimed anywhere in CONSPIT's material for the PW1."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_bavariansimtec-delta-pro",
+  "slug": "bavariansimtec-delta-pro",
+  "findings": [
+   {
+    "key": "psLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://www.bavariansimtec.com/products/delta-pro",
+    "note": "Manufacturer page describes a USB-C rear connector \"compatible with most wheelbases\", configured with PitStopApp. BavarianSimTec's own compatibility tool (https://www.bavariansimtec.com/pages/compatibility) is indexed only by WHEELBASE manufacturer (Asetek / Simucube / Fanatec / Simagic-Moza-NRG) — it has no console axis at all — and the official setup guide (https://www.bavariansimtec.com/pages/setup-deltapro) covers PC/USB hub + PitStopApp only. PitStopApp ships as a Windows .exe (https://www.bavariansimtec.com/pages/pitstopapp). No Sony licensing is claimed anywhere on bavariansimtec.com. BST's owner's manuals state the wheel is \"intended solely for use as a USB input device on a computer\" (manual text mirrored on ManualsLib; used only as corroboration)."
+   },
+   {
+    "key": "xboxLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://www.bavariansimtec.com/products/delta-pro",
+    "note": "Same evidence as psLicensed — PC/USB-C wheel, no Microsoft licensing claim anywhere on the manufacturer site. Note this matters in practice: BST lists Fanatec as a supported QR/wheelbase, and an unlicensed rim on a Fanatec base will not enable Xbox."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_bavariansimtec-delta-pulse",
+  "slug": "bavariansimtec-delta-pulse",
+  "findings": [
+   {
+    "key": "psLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://www.bavariansimtec.com/products/delta-pulse",
+    "note": "Manufacturer page: USB-C rear connector, \"compatible with most wheelbases\", PitStopApp/SimHub. Official setup guide (https://www.bavariansimtec.com/pages/setup-deltapulse) is PC/USB-hub only and never mentions a console. BST's compatibility page is wheelbase-only with no console dimension. No Sony licensing claimed."
+   },
+   {
+    "key": "xboxLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://www.bavariansimtec.com/products/delta-pulse",
+    "note": "Same evidence — PC/USB-C wheel; no Microsoft licensing claim anywhere on bavariansimtec.com."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_bavariansimtec-omegapro-v2",
+  "slug": "bavariansimtec-omegapro-v2",
+  "findings": [
+   {
+    "key": "psLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://www.bavariansimtec.com/pages/compatibility",
+    "note": "BST's official compatibility matrix is indexed solely by wheelbase manufacturer (Asetek / Simucube / Fanatec / Simagic-Moza-NRG) with no console dimension. The OmegaPRO v2 product page (https://www.bavariansimtec.com/products/omegapro-v2) makes no platform or licensing claim, and the wheel is driven by the Windows-only PitStopApp (https://www.bavariansimtec.com/pages/pitstopapp), which explicitly lists OmegaPRO v2 among supported wheels. The official Omega Pro V2 owner's manual states the wheel is \"intended solely for use as a USB input device on a computer\" (manual text mirrored on ManualsLib; corroboration only). No Sony licensing claimed."
+   },
+   {
+    "key": "xboxLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://www.bavariansimtec.com/pages/compatibility",
+    "note": "Same evidence — no Microsoft licensing claim anywhere on the manufacturer site; product is a USB PC rim."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_bavariansimtec-alpha",
+  "slug": "bavariansimtec-alpha",
+  "findings": [
+   {
+    "key": "psLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://www.bavariansimtec.com/pages/compatibility",
+    "note": "BST's official compatibility matrix has no console dimension (wheelbase manufacturers only). The Alpha product page (https://www.bavariansimtec.com/products/alpha) makes no platform or licensing claim, and PitStopApp — the Windows-only configuration app — explicitly lists \"BavarianSimTec Alpha\" as a supported wheel (https://www.bavariansimtec.com/pages/pitstopapp). The official Alpha owner's manual states the wheel is \"intended solely for use as a USB input device on a computer\" (manual text mirrored on ManualsLib; corroboration only). No Sony licensing claimed."
+   },
+   {
+    "key": "xboxLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://www.bavariansimtec.com/pages/compatibility",
+    "note": "Same evidence — no Microsoft licensing claim anywhere on the manufacturer site; product is a USB PC rim."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_simline-wrc-tcr-wheel",
+  "slug": "simline-wrc-tcr-wheel",
+  "findings": [
+   {
+    "key": "psLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://simline.eu/en/simline-wheels/simline-wrctcr-wheel",
+    "note": "Simline's own product page (simline.eu is the manufacturer's site for its Simline-branded rims). Connection options are USB or Simucube Wireless; mounting is PCD 6x70 to PC direct-drive bases (LeoBodnar/Simucube electronics). No PlayStation support or licensing is claimed anywhere on the page."
+   },
+   {
+    "key": "xboxLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://simline.eu/en/simline-wheels/simline-wrctcr-wheel",
+    "note": "Same page — USB / Simucube Wireless PC rim, no Xbox support or Microsoft licensing claimed."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_simline-720s-gt3",
+  "slug": "simline-720s-gt3",
+  "findings": [
+   {
+    "key": "psLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://simline.eu/en/simline-wheels/simline-720s-gt3",
+    "note": "Manufacturer page: connection is USB or Simucube (SC2) Wireless; the listed compatible bases are PC direct-drive units (Simucube 3 Pro, Simagic Alpha EVO, Conspit ARES 12, Moza R9 v3 / R21 Ultra) via quick-release adapters. No PlayStation support or licensing claimed."
+   },
+   {
+    "key": "xboxLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://simline.eu/en/simline-wheels/simline-720s-gt3",
+    "note": "Same page — no Xbox support or Microsoft licensing claimed."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_simline-gt3-cup",
+  "slug": "simline-gt3-cup",
+  "findings": [
+   {
+    "key": "psLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://simline.eu/en/simline-wheels/simline-gt3-cup",
+    "note": "Manufacturer page: USB (3 m coiled cable) or Simucube Wireless (CR2477 cell); PCD 6x70 onto PC direct-drive bases. No PlayStation support or licensing claimed."
+   },
+   {
+    "key": "xboxLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://simline.eu/en/simline-wheels/simline-gt3-cup",
+    "note": "Same page — no Xbox support or Microsoft licensing claimed."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_simline-gt3-r",
+  "slug": "simline-gt3-r",
+  "findings": [
+   {
+    "key": "psLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://simline.eu/en/simline-wheels/simline-gt3-r",
+    "note": "Manufacturer page: USB (3 m coiled cable) or optional Simucube Wireless; standard PCD 6x70 onto PC direct-drive bases. No PlayStation support or licensing claimed."
+   },
+   {
+    "key": "xboxLicensed",
+    "value": false,
+    "confidence": "high",
+    "source": "https://simline.eu/en/simline-wheels/simline-gt3-r",
+    "note": "Same page — no Xbox support or Microsoft licensing claimed."
+   }
+  ],
+  "unresolved": []
+ }
+]

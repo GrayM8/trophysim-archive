@@ -206,6 +206,14 @@ export default async function AdminDashboardPage() {
                   </Link>
                   <span className="text-sm text-muted-foreground">
                     {c.incomplete} of {c.total} incomplete
+                    {c.unavailableOnly > 0 && (
+                      <span
+                        className="ml-2 text-xs text-muted-foreground/70"
+                        title="Researched — the manufacturer does not publish these. The engine still treats them as absent."
+                      >
+                        (+{c.unavailableOnly} unpublished)
+                      </span>
+                    )}
                   </span>
                   <span className="ml-auto font-mono text-xs text-muted-foreground/80">
                     {c.missingKeys.join(" · ")}

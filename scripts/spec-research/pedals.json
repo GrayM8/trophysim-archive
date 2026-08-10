@@ -1,0 +1,410 @@
+[
+ {
+  "id": "prod_conspit-cpp-evo-3-v2",
+  "slug": "conspit-cpp-evo-3-v2",
+  "name": "CPP EVO 3 V2",
+  "brand": "Conspit",
+  "category": "pedals",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_conspit-cpp-lite-3",
+  "slug": "conspit-cpp-lite-3",
+  "name": "CPP LITE 3",
+  "brand": "Conspit",
+  "category": "pedals",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_conspit-cpp-apex-2",
+  "slug": "conspit-cpp-apex-2",
+  "name": "CPP APEX 2",
+  "brand": "Conspit",
+  "category": "pedals",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_moza-mbooster-active-pedal",
+  "slug": "moza-mbooster-active-pedal",
+  "name": "MOZA mBooster Active Pedal",
+  "brand": "MOZA",
+  "category": "pedals",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_pxn-pd-hm-pedals",
+  "slug": "pxn-pd-hm-pedals",
+  "name": "PXN PD HM Pedals",
+  "brand": "PXN",
+  "category": "pedals",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_simucube-activepedal-pro",
+  "slug": "simucube-activepedal-pro",
+  "name": "Simucube ActivePedal Pro",
+  "brand": "Simucube",
+  "category": "pedals",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_simucube-activepedal-pro-co-pedal",
+  "slug": "simucube-activepedal-pro-co-pedal",
+  "name": "Simucube ActivePedal Pro + Co-Pedal",
+  "brand": "Simucube",
+  "category": "pedals",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_simucube-activepedal-ultimate",
+  "slug": "simucube-activepedal-ultimate",
+  "name": "Simucube ActivePedal Ultimate",
+  "brand": "Simucube",
+  "category": "pedals",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_simucube-pedals-co-pedal-activepedal-ultimate-co-pedal-baseplate",
+  "slug": "simucube-pedals-co-pedal-activepedal-ultimate-co-pedal-baseplate",
+  "name": "Simucube Pedals — Co-Pedal + ActivePedal Ultimate + Co-Pedal + Baseplate",
+  "brand": "Simucube",
+  "category": "pedals",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_simucube-pedals-activepedal-ultimate-co-pedal",
+  "slug": "simucube-pedals-activepedal-ultimate-co-pedal",
+  "name": "Simucube Pedals — ActivePedal Ultimate + Co-Pedal",
+  "brand": "Simucube",
+  "category": "pedals",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_vnm-simulation-vnm-lite-pedal",
+  "slug": "vnm-simulation-vnm-lite-pedal",
+  "name": "VNM Lite Pedal",
+  "brand": "VNM Simulation",
+  "category": "pedals",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_vnm-simulation-vnm-pedal",
+  "slug": "vnm-simulation-vnm-pedal",
+  "name": "VNM Pedal",
+  "brand": "VNM Simulation",
+  "category": "pedals",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_simsonn-newest-simsonn-pedal-pro-x-ultra-with-haptics-and-rgb-feedback",
+  "slug": "simsonn-newest-simsonn-pedal-pro-x-ultra-with-haptics-and-rgb-feedback",
+  "name": "Newest Simsonn Pedal Pro X Ultra with Haptics and RGB Feedback",
+  "brand": "Simsonn",
+  "category": "pedals",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_simsonn-newest-simsonn-plus-x-simracing-load-cell-pedal-with-haptics",
+  "slug": "simsonn-newest-simsonn-plus-x-simracing-load-cell-pedal-with-haptics",
+  "name": "Newest Simsonn Plus X Simracing Load Cell Pedal with Haptics Reactor",
+  "brand": "Simsonn",
+  "category": "pedals",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_simsonn-pro-x-ultra-sim-racing-pedal-with-haptic-reactor-optional",
+  "slug": "simsonn-pro-x-ultra-sim-racing-pedal-with-haptic-reactor-optional",
+  "name": "Simsonn Pro X Ultra Sim Racing Pedal with Haptic Reactor Optional",
+  "brand": "Simsonn",
+  "category": "pedals",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_simsonn-plus-x-racing-simulation-pedal-with-haptic-reactor-optional",
+  "slug": "simsonn-plus-x-racing-simulation-pedal-with-haptic-reactor-optional",
+  "name": "Simsonn Plus X Racing Simulation Pedal with Haptic Reactor Optional",
+  "brand": "Simsonn",
+  "category": "pedals",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_simjack-ut-pedals-ut-p3-h1",
+  "slug": "simjack-ut-pedals-ut-p3-h1",
+  "name": "SIMJACK UT Pedals (UT-P3-H1)",
+  "brand": "SimJack",
+  "category": "pedals",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ }
+]

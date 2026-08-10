@@ -1,0 +1,335 @@
+[
+ {
+  "id": "prod_6-sigma-sim-racing-6s-boxman-wheel-stand",
+  "slug": "6-sigma-sim-racing-6s-boxman-wheel-stand",
+  "name": "6S-Boxman Wheel Stand",
+  "brand": "6 Sigma Sim Racing",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   },
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_6-sigma-sim-racing-6s-80-v2-sim-racing-chassis",
+  "slug": "6-sigma-sim-racing-6s-80-v2-sim-racing-chassis",
+  "name": "6S-80 V2 Sim Racing Chassis",
+  "brand": "6 Sigma Sim Racing",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_6-sigma-sim-racing-6s-160-v2-sim-racing-chassis",
+  "slug": "6-sigma-sim-racing-6s-160-v2-sim-racing-chassis",
+  "name": "6S-160 V2 Sim Racing Chassis",
+  "brand": "6 Sigma Sim Racing",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_advanced-simracing-asr-k-chassis",
+  "slug": "advanced-simracing-asr-k-chassis",
+  "name": "ASR K Chassis",
+  "brand": "Advanced SimRacing",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_advanced-simracing-asr-4-chassis-flat-face",
+  "slug": "advanced-simracing-asr-4-chassis-flat-face",
+  "name": "ASR 4 Chassis [Flat Face]",
+  "brand": "Advanced SimRacing",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_asetek-racing-2-in-1-cockpit",
+  "slug": "asetek-racing-2-in-1-cockpit",
+  "name": "Asetek Racing 2-in-1 Cockpit",
+  "brand": "Asetek SimSports",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   },
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_conspit-gt-s",
+  "slug": "conspit-gt-s",
+  "name": "GT-S",
+  "brand": "Conspit",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_fanatec-csl-cockpit-v1-5",
+  "slug": "fanatec-csl-cockpit-v1-5",
+  "name": "CSL Cockpit V1.5",
+  "brand": "Fanatec",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_fanatec-clubsport-gt-cockpit-black",
+  "slug": "fanatec-clubsport-gt-cockpit-black",
+  "name": "ClubSport GT Cockpit (Black)",
+  "brand": "Fanatec",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_fanatec-clubsport-gt-cockpit-white",
+  "slug": "fanatec-clubsport-gt-cockpit-white",
+  "name": "ClubSport GT Cockpit (White)",
+  "brand": "Fanatec",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_gtr-simulators-gtatm-model-racing-simulator",
+  "slug": "gtr-simulators-gtatm-model-racing-simulator",
+  "name": "GTA™ Model Racing Simulator",
+  "brand": "GTR Simulators",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   },
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_gtr-simulators-gtatm-pro-model-racing-simulator",
+  "slug": "gtr-simulators-gtatm-pro-model-racing-simulator",
+  "name": "GTA™ Pro Model Racing Simulator",
+  "brand": "GTR Simulators",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   },
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_gtr-simulators-gtatm-revolution-80-120-160",
+  "slug": "gtr-simulators-gtatm-revolution-80-120-160",
+  "name": "GTA™ Revolution 80/120/160",
+  "brand": "GTR Simulators",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   },
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_logitech-playseat-challenge-x-logitech-g-edition",
+  "slug": "logitech-playseat-challenge-x-logitech-g-edition",
+  "name": "Playseat® Challenge X - Logitech G Edition",
+  "brand": "Logitech G",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   },
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_logitech-playseat-trophy-logitech-g-edition",
+  "slug": "logitech-playseat-trophy-logitech-g-edition",
+  "name": "Playseat® Trophy Logitech G Edition",
+  "brand": "Logitech G",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   },
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_next-level-racing-gtlite",
+  "slug": "next-level-racing-gtlite",
+  "name": "GTLite",
+  "brand": "Next Level Racing",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_next-level-racing-gtelite-wheel-plate-edition",
+  "slug": "next-level-racing-gtelite-wheel-plate-edition",
+  "name": "GTElite Wheel Plate Edition",
+  "brand": "Next Level Racing",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ }
+]

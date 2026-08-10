@@ -72,6 +72,22 @@ export const products = pgTable(
      */
     platforms: jsonb("platforms").$type<Platform[]>().notNull().default(["pc"]),
     specs: jsonb("specs").$type<SpecValues>().notNull().default({}),
+    /**
+     * Spec keys researched and confirmed NOT published by the manufacturer.
+     *
+     * This is deliberately separate from writing a sentinel into `specs`.
+     * The rules engine treats an absent spec as meaningful — e.g. a cockpit
+     * with no `torqueRatingNm` falls back to warning from `construction`
+     * ("20 Nm on a wheel stand will flex") — so filling the gap with a
+     * placeholder would SILENCE a real customer-facing warning. Recording
+     * the unavailability here keeps the engine's view untouched while
+     * letting the coverage panel stop nagging about a permanent state, and
+     * stops the next person re-researching the same dead ends.
+     */
+    specsUnavailable: jsonb("specs_unavailable")
+      .$type<string[]>()
+      .notNull()
+      .default([]),
     createdAt: timestamp("created_at").notNull().defaultNow(),
     updatedAt: timestamp("updated_at").notNull().defaultNow(),
   },
