@@ -2,7 +2,8 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { CATALOG_TAG } from "@/lib/configurator/catalog-cache";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { z } from "zod";
@@ -307,6 +308,7 @@ export async function createProduct(
   }
 
   revalidatePath("/", "layout");
+  updateTag(CATALOG_TAG); // expire /builder's cached catalog immediately
   redirect(`/admin/products/${id}`);
 }
 
@@ -365,6 +367,7 @@ export async function updateProduct(
   }
 
   revalidatePath("/", "layout");
+  updateTag(CATALOG_TAG); // expire /builder's cached catalog immediately
   return { ok: true };
 }
 
@@ -397,6 +400,7 @@ export async function deleteProduct(
   }
 
   revalidatePath("/", "layout");
+  updateTag(CATALOG_TAG); // expire /builder's cached catalog immediately
   redirect("/admin");
 }
 
@@ -460,6 +464,7 @@ export async function bulkProductAction(
   }
 
   revalidatePath("/", "layout");
+  updateTag(CATALOG_TAG); // expire /builder's cached catalog immediately
   return { ok: true, affected: clean.length };
 }
 
@@ -543,6 +548,7 @@ export async function createOffer(
   }
 
   revalidatePath("/", "layout");
+  updateTag(CATALOG_TAG); // expire /builder's cached catalog immediately
   return { ok: true };
 }
 
@@ -561,6 +567,7 @@ export async function deleteOffer(
   }
 
   revalidatePath("/", "layout");
+  updateTag(CATALOG_TAG); // expire /builder's cached catalog immediately
   return { ok: true };
 }
 
@@ -680,6 +687,7 @@ export async function createGuide(
   }
 
   revalidatePath("/", "layout");
+  updateTag(CATALOG_TAG); // expire /builder's cached catalog immediately
   redirect("/admin/guides");
 }
 
@@ -720,6 +728,7 @@ export async function updateGuide(
   }
 
   revalidatePath("/", "layout");
+  updateTag(CATALOG_TAG); // expire /builder's cached catalog immediately
   return { ok: true };
 }
 
@@ -736,6 +745,7 @@ export async function deleteGuide(
     return { ok: false, error: "Something went wrong deleting the guide." };
   }
   revalidatePath("/", "layout");
+  updateTag(CATALOG_TAG); // expire /builder's cached catalog immediately
   redirect("/admin/guides");
 }
 
@@ -809,6 +819,7 @@ export async function createBrand(
   }
 
   revalidatePath("/", "layout");
+  updateTag(CATALOG_TAG); // expire /builder's cached catalog immediately
   return { ok: true };
 }
 

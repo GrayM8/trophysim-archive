@@ -4,11 +4,11 @@ import {
   canonical,
   jsonLdScript,
 } from "@/lib/seo";
+import { getBuildBySlug } from "@/lib/configurator/queries";
 import {
-  getActiveProductsWithOffers,
-  getBuildBySlug,
-  getCategories,
-} from "@/lib/configurator/queries";
+  getCachedCatalog,
+  getCachedCategories,
+} from "@/lib/configurator/catalog-cache";
 import { decodeListCode } from "@/lib/configurator/list-code";
 import { BUILDER_INTRO } from "@/lib/configurator/category-copy";
 import { Builder } from "@/components/configurator/builder";
@@ -33,8 +33,8 @@ export default async function ConfiguratorPage({
 }) {
   const { add, load, list } = await searchParams;
   const [categories, products] = await Promise.all([
-    getCategories(),
-    getActiveProductsWithOffers(),
+    getCachedCategories(),
+    getCachedCatalog(),
   ]);
 
   let initialProductIds: string[] | undefined;

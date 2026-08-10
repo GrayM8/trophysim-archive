@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNotNull, ne, sql } from "drizzle-orm";
 import { customAlphabet } from "nanoid";
 import { db, schema } from "@/lib/db";
 import type {
@@ -134,6 +134,39 @@ export async function getActiveProductsWithOffers(
   categoryId?: string,
 ): Promise<ProductWithOffers[]> {
   return attachOffersAndRatings(await getActiveProducts(categoryId));
+}
+
+/**
+ * The ≤4 "More {category}" cards on a product page: same-brand products
+ * first, then A–Z. A targeted LIMIT query — the old approach fetched the
+ * entire category (100 rows in the biggest) to render four cards, which
+ * made every ISR re-render of every product page O(category²) against the
+ * database.
+ */
+export async function getRelatedProducts(
+  categoryId: string,
+  excludeProductId: string,
+  brandId: string,
+  limit = 4,
+): Promise<ProductWithOffers[]> {
+  const rows = await db
+    .select()
+    .from(schema.products)
+    .innerJoin(schema.brands, eq(schema.products.brandId, schema.brands.id))
+    .innerJoin(schema.categories, eq(schema.products.categoryId, schema.categories.id))
+    .where(
+      and(
+        eq(schema.products.categoryId, categoryId),
+        eq(schema.products.status, "active"),
+        ne(schema.products.id, excludeProductId),
+      ),
+    )
+    .orderBy(
+      sql`(${schema.products.brandId} = ${brandId}) desc`,
+      asc(schema.products.name),
+    )
+    .limit(limit);
+  return attachOffersAndRatings(joinRefs(rows));
 }
 
 /** Products by slug, in the requested order (compare pages). */
