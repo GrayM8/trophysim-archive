@@ -80,13 +80,16 @@ single source: `lib/configurator/category-copy.ts`). Next, in priority order:
 ## Polish (not blocking)
 
 - [ ] Hydration mismatch (React #418) on `/builder?list=<code>` — prod
-      builds only (dev doesn't reproduce), plain `/builder` clean, page
-      self-recovers via client re-render so users see correct content.
-      Found during the React Compiler A/B (Aug 2026); occurs with the
-      compiler OFF too, so pre-existing. PostHog error tracking captures
-      it — check `$exception` frequency in prod before investing; if it's
-      common, diff the first client render vs server HTML (suspect list:
-      theme class on `<html>`, permalink bar, next/image priority props).
+      builds only, plain `/builder` clean, self-recovers via client
+      re-render so users see correct content. Found during the React
+      Compiler A/B (Aug 2026); reproduces with the compiler off too.
+      **Hunt result: FLAKY, not deterministic** — fired twice on first
+      visits, then never again under identical conditions (fresh tab,
+      cleared storage, cold server, both builds), so it's a timing race,
+      not a content mismatch. `hydration_mismatch` telemetry is armed in
+      `posthog-provider.tsx` (exact URL, first-visit flag, nav type) —
+      review that event in PostHog once real traffic accumulates; the
+      URL/timing pattern across occurrences is the next lead.
 - [ ] Business phone number (`telephone` in `organizationJsonLd()`).
 - [ ] Founder headshots (`public/founders/*.jpg` + `personJsonLd()` image).
 - [ ] Dylan's title — "Co-founder & CDO" needs Mark's confirmation.
