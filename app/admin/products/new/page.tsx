@@ -48,7 +48,7 @@ export default async function NewProductPage({
     <div className="max-w-3xl space-y-8">
       <div>
         <Link
-          href="/admin"
+          href="/admin/catalog"
           className="text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-gold"
         >
           ← All products

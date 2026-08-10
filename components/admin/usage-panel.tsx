@@ -356,13 +356,12 @@ export async function UsagePanel({
 
   return (
     <div className="space-y-4">
-      <div>
-        <p className="label-spaced text-gold">Usage &amp; billing</p>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Month to date, straight from each vendor. Vercel reports dollars;
-          Neon reports consumption and we price it ourselves.
-        </p>
-      </div>
+      {/* The section heading is owned by the caller's Panel wrapper — this
+          component renders body only, or the title appears twice. */}
+      <p className="text-sm text-muted-foreground">
+        Month to date, straight from each vendor. Vercel reports dollars; Neon
+        reports consumption and we price it ourselves.
+      </p>
 
       <div className="grid gap-6 lg:grid-cols-2">
         {vercelUsage.ok ? (

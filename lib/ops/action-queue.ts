@@ -123,7 +123,7 @@ export async function getActionQueue(): Promise<QueueItem[]> {
       label: "New leads",
       why: "Unworked contact-form submissions. Every one is a quote request.",
       count: newLeads[0]?.n ?? 0,
-      href: "/admin/dashboard#leads",
+      href: "/admin#leads",
       tone: "urgent",
     },
     {
@@ -139,7 +139,7 @@ export async function getActionQueue(): Promise<QueueItem[]> {
       label: "Draft products",
       why: "Imported but unverified — invisible to visitors until reviewed and activated.",
       count: drafts[0]?.n ?? 0,
-      href: "/admin?status=draft",
+      href: "/admin/catalog?status=draft",
       tone: "review",
     },
     {
@@ -155,7 +155,7 @@ export async function getActionQueue(): Promise<QueueItem[]> {
       label: "Active products missing an image",
       why: "Renders as a category icon — hurts conversion and looks unfinished.",
       count: missingImages[0]?.n ?? 0,
-      href: "/admin?missingImage=1",
+      href: "/admin/catalog?missingImage=1",
       tone: "review",
     },
     {
@@ -163,7 +163,7 @@ export async function getActionQueue(): Promise<QueueItem[]> {
       label: "Active products with no price",
       why: "Shows no price anywhere and can't be totalled in a build.",
       count: unpricedActive[0]?.n ?? 0,
-      href: "/admin",
+      href: "/admin/catalog",
       tone: "review",
     },
     {
@@ -171,7 +171,7 @@ export async function getActionQueue(): Promise<QueueItem[]> {
       label: "Armed price watches",
       why: "Each can send a commercial email — the footer still needs a CAN-SPAM postal address.",
       count: liveAlerts[0]?.n ?? 0,
-      href: "/admin/dashboard#alerts",
+      href: "/admin#alerts",
       tone: liveAlerts[0]?.n ? "urgent" : "info",
     },
   ];

@@ -32,6 +32,8 @@ function buildUrl(base: CatalogParams, next: Partial<CatalogParams>): string {
   const sp = new URLSearchParams();
   if (merged.q) sp.set("q", merged.q);
   if (merged.category) sp.set("category", merged.category);
+  if (merged.status) sp.set("status", merged.status);
+  if (merged.missingImage) sp.set("missingImage", "1");
   if (merged.sort !== "category" || merged.dir !== "asc") {
     sp.set("sort", merged.sort);
     sp.set("dir", merged.dir);
@@ -39,7 +41,7 @@ function buildUrl(base: CatalogParams, next: Partial<CatalogParams>): string {
   if (merged.page > 1) sp.set("page", String(merged.page));
   if (merged.per !== 25) sp.set("per", String(merged.per));
   const s = sp.toString();
-  return s ? `/admin?${s}` : "/admin";
+  return s ? `/admin/catalog?${s}` : "/admin/catalog";
 }
 
 export function CatalogTable({
@@ -150,7 +152,9 @@ export function CatalogTable({
   const maxPage = Math.max(1, Math.ceil(total / params.per));
   const from = total === 0 ? 0 : (params.page - 1) * params.per + 1;
   const to = Math.min(total, params.page * params.per);
-  const filtered = Boolean(params.q || params.category);
+  const filtered = Boolean(
+    params.q || params.category || params.status || params.missingImage,
+  );
 
   const sortButton = (label: string, col: AdminProductSort) => {
     const active = params.sort === col;
@@ -185,7 +189,31 @@ export function CatalogTable({
             className="w-64 pl-8"
           />
         </div>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <select
+            value={params.status}
+            onChange={(e) => go({ status: e.target.value, page: 1 })}
+            className={`${selectClasses} w-36`}
+          >
+            <option value="">All statuses</option>
+            <option value="draft">Draft</option>
+            <option value="active">Active</option>
+            <option value="discontinued">Discontinued</option>
+          </select>
+          {/* Deep-linked from the dashboard queue; rendered as a real toggle
+              so an arriving filter is visible and clearable, not invisible. */}
+          <button
+            type="button"
+            onClick={() => go({ missingImage: !params.missingImage, page: 1 })}
+            aria-pressed={params.missingImage}
+            className={`inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-sm border px-3 text-xs font-medium uppercase tracking-[0.12em] transition-colors ${
+              params.missingImage
+                ? "border-gold bg-gold/10 text-gold"
+                : "border-border text-muted-foreground hover:border-gold/60 hover:text-foreground"
+            }`}
+          >
+            No image
+          </button>
           <select
             value={params.category}
             onChange={(e) => go({ category: e.target.value, page: 1 })}

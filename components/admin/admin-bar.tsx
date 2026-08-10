@@ -22,13 +22,7 @@ import { CATEGORY_ICONS } from "@/components/configurator/product-thumb";
 import { SignOutButton } from "@/components/admin/sign-out-button";
 
 /** Slim sticky admin bar — same aesthetic as the configurator sub-nav. */
-export function AdminBar({
-  email,
-  categories,
-}: {
-  email: string;
-  categories: Category[];
-}) {
+export function AdminBar({ categories }: { categories: Category[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -43,16 +37,16 @@ export function AdminBar({
   }, [open]);
 
   const tabClass = (active: boolean) =>
-    `inline-flex h-full items-center gap-1.5 border-b-2 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
+    `inline-flex h-full shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
       active
         ? "border-gold text-gold"
         : "border-transparent text-muted-foreground hover:text-foreground"
     }`;
 
-  const dashboardActive = pathname.startsWith("/admin/dashboard");
+  const dashboardActive = pathname === "/admin";
   const affiliatesActive = pathname.startsWith("/admin/affiliates");
   const catalogActive =
-    pathname === "/admin" ||
+    pathname.startsWith("/admin/catalog") ||
     (pathname.startsWith("/admin/products") &&
       !pathname.startsWith("/admin/products/new"));
   const newActive = pathname.startsWith("/admin/products/new");
@@ -73,7 +67,7 @@ export function AdminBar({
         </span>
 
         <Link
-          href="/admin/dashboard"
+          href="/admin"
           aria-label="Dashboard"
           className={tabClass(dashboardActive)}
         >
@@ -82,7 +76,7 @@ export function AdminBar({
         </Link>
 
         <Link
-          href="/admin"
+          href="/admin/catalog"
           aria-label="Catalog"
           className={tabClass(catalogActive)}
         >
@@ -145,10 +139,7 @@ export function AdminBar({
           <span className="hidden md:inline">Reports</span>
         </Link>
 
-        <div className="ml-auto flex items-center gap-4">
-          <span className="hidden text-xs text-muted-foreground sm:inline">
-            {email}
-          </span>
+        <div className="ml-auto flex shrink-0 items-center gap-4">
           <SignOutButton />
         </div>
       </div>
