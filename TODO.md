@@ -78,7 +78,65 @@ leads, usage & billing, community. Backed by three new tables (`leads`,
       hand humans the `ready_to_apply` column. 429 active products currently
       have **zero** vendor offers — this is the whole revenue path.
 - [x] **Dashboard is the admin landing page** — `/admin` is the dashboard; catalog moved to `/admin/catalog` (Aug 2026).
-- [ ] **Fill the compatibility spec gaps** surfaced by the dashboard — the
+- [ ] **AUDIT EXISTING SPEC VALUES — deferred, agreed with Gray Aug 10 2026.**
+      The gap report structurally **cannot see wrong values**, only missing
+      ones, and the research swarm turned up concrete evidence that some
+      stored values are wrong. Run a second swarm against products that
+      already have values. Known leads:
+      - **`psLicensed` is inverted between Fanatec product lines.** `CSL
+        Steering Wheel Round 1 V2` = true but `ClubSport Steering Wheel
+        Round 1 V2` = false; same for SPARCO GT; all three Podium rims are
+        false. PlayStation resolves as `psReady(base) AND psLicensed(wheel)`,
+        so a wrong `false` tells a PS5 customer the wheel won't work.
+      - **One wheel is misflagged**: `ClubSport Steering Wheel Porsche 911
+        GT3 R V2 for Xbox (Suede)` has `xboxLicensed: false` despite being an
+        "for Xbox" SKU. Every other named-for-Xbox wheel is correct.
+      - **Possible competitor-sourced value**: the Conspit GT-S `20 Nm`
+        matches a spec sheet that appears to be Ready Set Sim's, not
+        Conspit's. Check provenance (house rule: manufacturers only).
+      - **Seeded cockpit defaults look manufactured** — every aluminium rig
+        in `scripts/seed.ts` carries the same mount array on a neat 20/25/30
+        ladder. Shape of a default, not of research.
+      - **SimXPro `wheelbaseMount` looks incomplete** — the manufacturer
+        table shows front-mount support for X80 and GT-RS that our rows
+        don't carry.
+      - **Trak Racer regional sites disagree** (`.ca` serves a stale chart:
+        TR40S 8Nm vs current 10Nm). Our stored values were audited Aug 10 and
+        match the CURRENT chart — but re-check after any future import.
+- [ ] **Review 14 medium-confidence spec findings** held back from the Aug 10
+      swarm (in `scripts/spec-research/*.result.json`, `confidence: "medium"`).
+      Apply with `npx tsx --env-file=.env.local scripts/apply-spec-research.ts
+      --apply --include-medium` once approved. The judgment calls: 6S-80 V2
+      (page says both "up to 15 N/m" and "recommended for 5-10Nm"), GTR
+      monitor stand (one page, triple and quad configs — our row carries the
+      quad's MSRP and image), PXN PD HM (no `pxn` value exists in the
+      ecosystem enum), and several "30Nm+" figures recorded as 30 where the
+      manufacturer states a floor, not a ceiling.
+- [ ] **Decide whether `torqueRatingNm` should count toward expected
+      coverage.** Most cockpit brands (GT Omega, Racing Cockpits, Sims by
+      Racers, Advanced SimRacing) publish no torque rating at all — Advanced
+      SimRacing publishes one for its cheaper F-Aero but not the ASR 3, which
+      looks deliberate. If the industry won't state it, the dashboard will
+      flag those rows forever and the panel gets ignored. Options: drop the
+      key from the coverage set, or track "manufacturer declines to state"
+      as distinct from "not researched yet".
+- [ ] **Add `pxn` to the ecosystem enum** (`lib/configurator/specs.ts`
+      `ECOSYSTEMS`) — PXN pedals and bases have a native RJ11 link the enum
+      can't express, so they're recorded as `universal` on the USB path only.
+      Same class of gap as the `maxScreens` `["1","3"]` bug fixed Aug 10.
+- [ ] **Pick one convention for `ecosystem` on USB pedals.** Heusinkveld's
+      four sets leave it blank; VRS, Sim-Lab and Racewerk use `universal` for
+      the identical situation. `pedalAddonMatch` in `rules.ts` reads the field
+      regardless of `connection`, so blank vs `universal` is a behavioural
+      difference, not cosmetic.
+- [x] **Fill the compatibility spec gaps** — 63 high-confidence values written
+      Aug 10 2026 from a 7-agent research swarm (manufacturer sources only,
+      every value validated against its category's own option list, gaps only,
+      never overwriting). Pedals 17→1 incomplete, monitor mounts 8→1, wheels
+      and 5 other categories now fully covered; cockpits 49→43 (see the
+      `torqueRatingNm` item above for why that one is structurally hard).
+      Superseded item follows:
+- [x] **Fill the compatibility spec gaps** surfaced by the dashboard — the
       engine silently can't reason about products missing load-bearing keys.
       Worst first: cockpits (49/73 missing torque rating / wheelbase mount /
       seat-included), pedals (17/39 missing ecosystem), wheels (11/100 missing

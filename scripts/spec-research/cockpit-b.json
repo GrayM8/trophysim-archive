@@ -1,0 +1,280 @@
+[
+ {
+  "id": "prod_next-level-racing-gtelite-lite-wheel-plate-edition",
+  "slug": "next-level-racing-gtelite-lite-wheel-plate-edition",
+  "name": "GTElite Lite Wheel Plate Edition",
+  "brand": "Next Level Racing",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_next-level-racing-gtlite-playstation-edition",
+  "slug": "next-level-racing-gtlite-playstation-edition",
+  "name": "GTLite PlayStation Edition",
+  "brand": "Next Level Racing",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   },
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_next-level-racing-go-kart-plus",
+  "slug": "next-level-racing-go-kart-plus",
+  "name": "Go Kart Plus",
+  "brand": "Next Level Racing",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_playseat-formula-intelligence-black",
+  "slug": "playseat-formula-intelligence-black",
+  "name": "Playseat® Formula Intelligence Black",
+  "brand": "Playseat",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   },
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_playseat-challenge-x-logitech-g-edition",
+  "slug": "playseat-challenge-x-logitech-g-edition",
+  "name": "Playseat® Challenge X - Logitech G Edition",
+  "brand": "Playseat",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   },
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_sim-lab-p1x-ultimate-simracing-cockpit",
+  "slug": "sim-lab-p1x-ultimate-simracing-cockpit",
+  "name": "P1X Ultimate Simracing cockpit",
+  "brand": "Sim-Lab",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_sim-lab-gt1-pro-simracing-cockpit",
+  "slug": "sim-lab-gt1-pro-simracing-cockpit",
+  "name": "GT1 Pro Simracing Cockpit",
+  "brand": "Sim-Lab",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_simxpro-gt-sim-racing-cockpit",
+  "slug": "simxpro-gt-sim-racing-cockpit",
+  "name": "SimXPro GT - Sim Racing Cockpit",
+  "brand": "SimXPro",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_simxpro-r80-gt-sim-racing-cockpit",
+  "slug": "simxpro-r80-gt-sim-racing-cockpit",
+  "name": "SimXPro R80 GT Sim Racing Cockpit",
+  "brand": "SimXPro",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_simxpro-gt-rs-sim-racing-cockpit",
+  "slug": "simxpro-gt-rs-sim-racing-cockpit",
+  "name": "SimXPro GT-RS Sim Racing Cockpit",
+  "brand": "SimXPro",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_simxpro-x80-gt-sim-racing-cockpit",
+  "slug": "simxpro-x80-gt-sim-racing-cockpit",
+  "name": "SimXPro X80 GT Sim Racing Cockpit",
+  "brand": "SimXPro",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_simxpro-xt120-gt-sim-racing-cockpit",
+  "slug": "simxpro-xt120-gt-sim-racing-cockpit",
+  "name": "SimXPro XT120 GT Sim Racing Cockpit",
+  "brand": "SimXPro",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_simxpro-gt-pro-sim-racing-cockpit",
+  "slug": "simxpro-gt-pro-sim-racing-cockpit",
+  "name": "SimXPro GT-PRO Sim Racing Cockpit",
+  "brand": "SimXPro",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_simxpro-fr-dd-formula-sim-racing-cockpit",
+  "slug": "simxpro-fr-dd-formula-sim-racing-cockpit",
+  "name": "SimXPro FR DD Formula Sim Racing Cockpit",
+  "brand": "SimXPro",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_simxpro-xfr-formula-racing-cockpit",
+  "slug": "simxpro-xfr-formula-racing-cockpit",
+  "name": "SimXPro XFR Formula Racing Cockpit",
+  "brand": "SimXPro",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_simxpro-xt160-gt-sim-racing-cockpit",
+  "slug": "simxpro-xt160-gt-sim-racing-cockpit",
+  "name": "SimXPro XT160 GT Sim Racing Cockpit",
+  "brand": "SimXPro",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ }
+]

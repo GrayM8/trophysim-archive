@@ -1,0 +1,153 @@
+[
+  {
+    "id": "prod_moza-sgp-sequential-shifter",
+    "slug": "moza-sgp-sequential-shifter",
+    "findings": [
+      {
+        "key": "ecosystem",
+        "value": "universal",
+        "confidence": "high",
+        "source": "https://us.mozaracing.com/products/sgp-shifter",
+        "note": "MOZA's own spec table lists Connection Method as \"USB direct connection to PC or compatible MOZA bases\", and their FAQ states it can be \"connected directly to a PC via USB ... No additional adapters are required\" (USB Type-B to Type-A cable in the box). It is therefore not base-locked, which matches the catalog's existing connection=\"usb\" and the house convention already used for the MOZA HGP and Thrustmaster TH8S in scripts/seed.ts (USB shifter -> ecosystem \"universal\"). Caveat for whoever applies this: the SGP ALSO ships an RJ11 cable for MOZA base shifter ports. If connection is ever changed to \"base\", ecosystem must be changed to \"moza\" at the same time or the rules engine will produce a false verdict."
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_vnm-simulation-vnm-seq-shifter-v2",
+    "slug": "vnm-simulation-vnm-seq-shifter-v2",
+    "findings": [
+      {
+        "key": "ecosystem",
+        "value": "universal",
+        "confidence": "high",
+        "source": "https://docs.vnmsimulation.com/devices/latest/_attachments/VNM-SEQ-SHIFTER-V2.pdf",
+        "note": "Official VNM Quick Guide (linked from https://docs.vnmsimulation.com/devices/latest/seq-shifter-v2.html), Connection section: \"On the back of SEQ Shifter V2: a. RS-485 Port  b. Plug in type-C cable to connect to PC\". Box contents include \"4. USB type-C cable\". It is a standalone USB device with no wheelbase-brand dependency; the RS-485 port is VNM's own link and VNM is not one of the ECOSYSTEMS options. Matches the catalog's existing connection=\"usb\"."
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_vnm-simulation-vnm-shifter-v1",
+    "slug": "vnm-simulation-vnm-shifter-v1",
+    "findings": [
+      {
+        "key": "ecosystem",
+        "value": "universal",
+        "confidence": "high",
+        "source": "https://docs.vnmsimulation.com/devices/latest/_attachments/VNM-Shifter-V1-Quick-Guide.pdf",
+        "note": "Official VNM Quick Guide (linked from https://docs.vnmsimulation.com/devices/latest/shifterv1.html), Connection section: \"The connection is placed on the low-behind of shifter ... Plug in USB cable to connect to PC\". Box contents include \"5. USB cable\". Standalone USB device, no wheelbase-brand dependency. Matches the catalog's existing connection=\"usb\"."
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_asetek-initium-direct-drive-wheelbase",
+    "slug": "asetek-initium-direct-drive-wheelbase",
+    "findings": [
+      {
+        "key": "mountPattern",
+        "value": ["top-mount"],
+        "confidence": "high",
+        "source": "https://download.aseteksimsports.com/upload/P00037232%20SIM%20-%20WB2-IT%20Wheelbase%20Quick%20start%20guide_Digital%20(1).pdf",
+        "note": "Official Initium (model WB-3) manual, section 4.1 Mounting Instructions: \"From the factory the wheelbase is delivered with 4 T-nuts in the bottom of the wheelbase. These T-nuts can slide back and forth in the length of the wheelbase.\" Section 4.1.1 confirms the base is turned upside down and the mount bolts up into those four bottom T-nuts with M6x12 screws. The manual is linked from https://www.asetek.com/simsports/knowledge-base/manual-initium-direct-drive-wheelbase/. Corroborated by the Asetek US product page spec block (\"Mounting & Installation - Mounting Holes: 4x M6 threaded T-nuts, Pattern Width: 87 mm, Pattern Length: Variable, 30-100 mm\"): https://www.asetek.com/simsports/us/product/initium-direct-drive-wheelbase-us/. No front-face or side-flange mounting is documented anywhere, and the official mounting schematics PDF shows the single 87 mm x 30-100 mm bottom pattern only, so front-mount and side-mount are deliberately excluded."
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_logitech-rs50-base-pc",
+    "slug": "logitech-rs50-base-pc",
+    "findings": [
+      {
+        "key": "mountPattern",
+        "value": ["top-mount"],
+        "confidence": "high",
+        "source": "https://www.logitech.com/content/dam/support/simulation/rs50/rs50-xb-and-pc-setup-guide-amr.pdf",
+        "note": "Official Logitech RS50 System/Base setup guide, RACING SEAT section: \"Insert the helper tools into the slots on the underside of the RS50 base\" then \"Position the base on your racing seat's wheel plate so that the T-Nut positions match the required holes. Insert the M6 bolts.\" The DESK section likewise says the clamp \"slide[s] ... into the slots on the bottom of the wheel base\". Mounting is bottom-slot only - no front-plate or side-flange holes are documented. In-box hardware corroborated by the PC SKU spec sheet (\"4 x T-nuts, 4 x M6 bolts, 1 x Hex Key, 2 x Helper Tool\"): https://support.logi.com/hc/en-us/articles/30557934825111-Specification-RS50-Base-for-PC"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_logitech-rs50-base-playstation-pc",
+    "slug": "logitech-rs50-base-playstation-pc",
+    "findings": [
+      {
+        "key": "mountPattern",
+        "value": ["top-mount"],
+        "confidence": "high",
+        "source": "https://www.logitech.com/content/dam/support/simulation/rs50/rs50-ps-and-pc-setup-guide-amr.pdf",
+        "note": "Official Logitech RS50 System/Base setup guide for PlayStation 5 / PlayStation 4 / PC - identical base hardware and identical mounting text to the Xbox/PC guide: \"Insert the helper tools into the slots on the underside of the RS50 base\", then M6 bolts through the racing seat's wheel plate; desk clamp \"slide[s] ... into the slots on the bottom of the wheel base\". Bottom-slot mounting only; no front or side mounting documented."
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_conspit-h3-handbrake",
+    "slug": "conspit-h3-handbrake",
+    "findings": [
+      {
+        "key": "ecosystem",
+        "value": "universal",
+        "confidence": "high",
+        "source": "https://www.conspit.com/product?id=4",
+        "note": "Conspit's own product page (client-rendered SPA; the spec rows are served verbatim by their own backend at api.conspit.com/pcshop/goods/goods_index) lists for the H3 Handbrake: \"Platform: PC\", \"Connection: USB direct, CONSPIT CAN\", \"Cable: USB cable, CAN data cable\", \"Sensor Type: Hydraulic Sensor\", \"Mounting: Bottom 6 mm\". Because it runs USB direct to the PC it is not tied to any wheelbase brand, which matches the catalog's existing connection=\"usb\". Note the alternative link is Conspit's own CAN bus, and Conspit is not one of the ECOSYSTEMS options - \"universal\" is the only honest mapping. Also flagged: several retailer listings claim a \"Fanatec Base\" connection mode for the H3; that is NOT in Conspit's own spec table and was not used here."
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_vnm-simulation-vnm-handbrake-v1-5",
+    "slug": "vnm-simulation-vnm-handbrake-v1-5",
+    "findings": [
+      {
+        "key": "ecosystem",
+        "value": "universal",
+        "confidence": "high",
+        "source": "https://docs.vnmsimulation.com/devices/latest/_attachments/Handbrake-V1.5.pdf",
+        "note": "Official VNM Handbrake V1.5 Quick Guide (linked from https://docs.vnmsimulation.com/devices/latest/handbrake.html). Box contents item 4 is a \"USB A male - GX12 male cable\"; the Connection section states \"At the bottom of the Handbrake: GX12 female port\". It is a standalone USB device (USB-A into the PC) with no wheelbase-brand dependency, matching the catalog's existing connection=\"usb\"."
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_fanatec-clubsport-usb-adapter",
+    "slug": "fanatec-clubsport-usb-adapter",
+    "findings": [],
+    "unresolved": [
+      {
+        "key": "toEcosystem",
+        "reason": "The field does not apply to this product and should stay empty. This is a usb-conversion adapter, not a quick-release/wheel-hub: a Fanatec peripheral connects to it over RJ12 and the adapter then plugs into a PC over USB, so there is no wheelbase on the \"base side\". Fanatec's official page states you \"can connect your Fanatec devices via USB to your PC\" and use e.g. a ClubSport Shifter \"with your Logitech G27 or Thrustmaster T500RS or any other wheel on PC\" (https://fanatec.com/us-en/accessories/pedal-accessories/clubsport-usb-adapter) - i.e. no single target ecosystem exists. The spec definition itself says so: lib/configurator/specs.ts, adapter.toEcosystem help = \"For QR/hub adapters: the wheelbase brand it mounts to. Leave empty for USB conversions.\" The catalog already has adapterType=\"usb-conversion\", fromEcosystem=\"fanatec\", and rules.ts only reads toEcosystem in matchesQr() for quick-release/wheel-hub adapters. Filling it with \"universal\" (or anything else) would encode a fact that is not true and would break the invariant the schema relies on. Recommend the gap report suppress toEcosystem for adapterType=\"usb-conversion\" rows rather than treating it as missing data."
+      }
+    ]
+  },
+  {
+    "id": "prod_bhaptics-tactsuit-pro",
+    "slug": "bhaptics-tactsuit-pro",
+    "findings": [
+      {
+        "key": "ampIncluded",
+        "value": true,
+        "confidence": "high",
+        "source": "https://www.bhaptics.com/shop/buy-tactsuit/tactsuit-pro/",
+        "note": "The TactSuit Pro is a self-powered wireless haptic vest, not a passive transducer: bHaptics' own page lists \"13.5 hrs Playtime\" and \"Latency-Free Wireless Support\", and the In the Box list is \"TactSuit Pro, Bluetooth Dongle, USB Type C Charging Cable, TactSuit Audio Accessories, User Manual\" - no amplifier is supplied because none is needed; the 32 haptic motors are driven by the suit's own integrated electronics and battery. bHaptics never uses the word \"amplifier\", so true here encodes \"no separate amplifier required\", which is the field's operative meaning (specs.ts help: \"Bass shakers need an amp - flag it so the build warns when one is missing\"). false would be actively wrong - it would tell a customer to buy an amp for a battery-powered vest. Note the rule in rules.ts only fires for hapticType=\"bass-shaker\" and this row is hapticType=\"tactile-kit\", so this value is currently inert in the engine and matters mainly for what the product page displays."
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_hyperx-cloud-alpha",
+    "slug": "hyperx-cloud-alpha",
+    "findings": [
+      {
+        "key": "connection",
+        "value": "none",
+        "confidence": "high",
+        "source": "https://hyperx.com/products/hyperx-cloud-alpha",
+        "note": "This is the wired Cloud Alpha, a passive 3.5 mm analog headset - HyperX's page: \"The versatile Cloud Alpha is designed to work on PC, PS4, Xbox, Nintendo Switch, and other platforms with a 3.5mm port.\" Physical specs list only \"4.26ft detachable headset cable, 6.56ft PC extension cable\", and What's In the Box is \"Gaming Headset, Detachable Headset Cable, Detachable Mic, PC Extension Cable, Quick Start Guide\" - no USB dongle, no USB sound card, no power supply. So it consumes neither a USB port nor a mains outlet in the rig: \"none\". Do not confuse with Cloud Alpha Wireless or Cloud Alpha S, which are separate USB products - the catalog row's name, price and image all point at the plain wired SKU."
+      }
+    ],
+    "unresolved": []
+  }
+]

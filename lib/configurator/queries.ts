@@ -147,7 +147,14 @@ export async function getActiveProductsWithOffers(
  */
 export type CatalogProduct = Omit<
   ProductWithOffers,
-  "description" | "createdAt" | "updatedAt" | "brand" | "category"
+  | "description"
+  | "createdAt"
+  | "updatedAt"
+  | "brand"
+  | "category"
+  // Ops-only bookkeeping (which specs the manufacturer doesn't publish) —
+  // the public tables never render it, so it stays off the wire.
+  | "specsUnavailable"
 > & {
   brand: { id: string; name: string };
   category: { id: string; name: string };

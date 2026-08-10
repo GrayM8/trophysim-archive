@@ -1,0 +1,240 @@
+[
+ {
+  "id": "prod_conspit-cpp-evo-3-v2",
+  "slug": "conspit-cpp-evo-3-v2",
+  "findings": [
+   {
+    "key": "ecosystem",
+    "value": "universal",
+    "confidence": "high",
+    "source": "https://www.conspit.com/product?id=159",
+    "note": "CONSPIT's own product record for CPP EVO 3 lists spec rows Platform: \"PC\" and Connection: \"USB direct, CONSPIT CAN\", and a section titled \"Connections for CPP EVO\" reading: \"The CPP EVO can be directly connected to a PC via a USB cable or integrated with Ares series wheelbases through the port at the rear of the Ares Wheelbase.\" So the default/primary path is standalone USB to the PC and it is not tied to any wheelbase brand in our enum. (conspit.com is a client-rendered SPA that returns only a shell to plain HTTP fetches; I read the same page content from CONSPIT's own store API that backs it — POST https://api.conspit.com/pcshop/goods/goods_detail with {\"id\":159} and header lang: en. No retailer or aggregator was used.) The optional CONSPIT CAN link to an ARES base has no matching value in the options list — CONSPIT is not one of the eight ecosystems."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_conspit-cpp-lite-3",
+  "slug": "conspit-cpp-lite-3",
+  "findings": [
+   {
+    "key": "ecosystem",
+    "value": "universal",
+    "confidence": "high",
+    "source": "https://www.conspit.com/product?id=152",
+    "note": "CONSPIT's product record for CPP LITE 3 carries the same manufacturer spec rows as the rest of the CPP line — Platform: \"PC\", Connection: \"USB direct, CONSPIT CAN\" — i.e. standalone USB to the PC, with CONSPIT's own optional CAN link to an ARES base. Not tied to any brand in the options list. (Read via CONSPIT's own store API behind that page: POST https://api.conspit.com/pcshop/goods/goods_detail, {\"id\":152}, header lang: en, because the page itself is a client-rendered SPA.)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_conspit-cpp-apex-2",
+  "slug": "conspit-cpp-apex-2",
+  "findings": [
+   {
+    "key": "ecosystem",
+    "value": "universal",
+    "confidence": "high",
+    "source": "https://www.conspit.com/product?id=200",
+    "note": "CONSPIT spec rows for CPP APEX: Platform \"PC\", Connection \"USB direct, CONSPIT CAN\"; section \"Connections for CPP APEX\": \"The CPP APEX can connect directly to a PC via USB or integrate seamlessly through the rear port of the Ares series wheelbases.\" Primary connection is standalone USB. (Read via CONSPIT's own store API behind that page: POST https://api.conspit.com/pcshop/goods/goods_detail, {\"id\":200}, header lang: en.)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_moza-mbooster-active-pedal",
+  "slug": "moza-mbooster-active-pedal",
+  "findings": [
+   {
+    "key": "ecosystem",
+    "value": "universal",
+    "confidence": "high",
+    "source": "https://mozaracing.com/pages/mbooster-active-pedal",
+    "note": "MOZA's own product page has a \"Full Compatibility\" section stating: \"Directly connect to PC and compatible with almost all branded bases, fully supporting MOZA's wheelbase lineup.\" MOZA's support article adds the mechanics: \"If your MOZA base has an RJ45 pedal port, connect the pedal directly to the base\" and \"For third-party bases: Connect the pedal to the PC via USB\" (https://support.mozaracing.com/en/support/solutions/articles/70000672500-moza-mbooster-active-pedal-support). I deliberately did NOT record \"moza\" here: the catalog has connection = \"usb\" for this product, and MOZA itself markets it as base-agnostic over USB, so \"moza\" would misstate it as MOZA-only. Caveat for the founder: if connection is ever flipped to \"base\", this field must be revisited, and if a MOZA-specific pedal add-on is ever catalogued the pedal-addon rule will (correctly, but bluntly) flag it against a \"universal\" pedal."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_pxn-pd-hm-pedals",
+  "slug": "pxn-pd-hm-pedals",
+  "findings": [
+   {
+    "key": "ecosystem",
+    "value": "universal",
+    "confidence": "medium",
+    "source": "https://us.e-pxn.com/products/pxn-pd-hm-brake-throttle-pedals",
+    "note": "Medium, not high, and worth a founder look. PXN's own spec table reads Connectivity: \"USB-A / USB-C / RJ11\", Platform Support: \"Windows 7 / 8 / 10 / 11\" — so the set is plug-and-play over USB straight to a PC, which is what \"universal\" encodes for a connection = \"usb\" pedal set. BUT PXN's Compatibility row names only \"PXN V10 Pro/UItra, VD Series; PC\", and the RJ11 path is a native link into PXN's own bases. The options list has no \"pxn\" value (the same enum gap already documented for the PXN PD HM Clutch Pedal and the PXN VD-series bases), so the PXN-native half of this product's reality cannot be expressed. \"universal\" is accurate about the USB path and creates no false claim of fitting another brand's pedal port; if you'd rather not assert anything until \"pxn\" is added to ECOSYSTEMS, drop this one."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_simucube-activepedal-pro",
+  "slug": "simucube-activepedal-pro",
+  "findings": [
+   {
+    "key": "ecosystem",
+    "value": "universal",
+    "confidence": "high",
+    "source": "https://simucube.com/en-us/simucube-activepedal-pro/",
+    "note": "No wheelbase is involved at any point. Simucube: \"One Simucube Link Hub is required to operate the ActivePedal Pro\"; the box contains an \"Ethernet RJ45\" cable, and the Link Hub itself \"Occupies only one USB port\" on the PC (https://simucube.com/link-hub/). Simucube's docs confirm the resulting device class: the ActivePedal \"appears to computer as a standard USB game controller\" (https://docs.simucube.com/ActivePedal/Specifications.html). Nothing in this chain is brand-locked to a Simucube wheelbase."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_simucube-activepedal-pro-co-pedal",
+  "slug": "simucube-activepedal-pro-co-pedal",
+  "findings": [
+   {
+    "key": "ecosystem",
+    "value": "universal",
+    "confidence": "high",
+    "source": "https://simucube.com/en-us/simucube-activepedal-pro/",
+    "note": "Same connection chain as the standalone Pro — the Co-Pedal is a passive pedal that hangs off the ActivePedal, and the ActivePedal reaches the PC through the Simucube Link Hub, which takes one USB port (https://simucube.com/link-hub/). Listed connectors on the ActivePedal are \"Simucube Link, two external passive pedal ports, power in, power out\" (https://docs.simucube.com/ActivePedal/Specifications.html) — no wheelbase port, no brand lock."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_simucube-activepedal-ultimate",
+  "slug": "simucube-activepedal-ultimate",
+  "findings": [
+   {
+    "key": "ecosystem",
+    "value": "universal",
+    "confidence": "high",
+    "source": "https://docs.simucube.com/ActivePedal/Specifications.html",
+    "note": "Simucube's official specification page: connectors are \"Simucube Link, two external passive pedal ports, power in, power out\", and \"ActivePedal Ultimate appears to computer as a standard USB game controller and therefore it works with any racing game that supports such device\". The Simucube Link hub takes a single PC USB port (https://simucube.com/link-hub/). No wheelbase of any brand is part of the connection."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_simucube-pedals-co-pedal-activepedal-ultimate-co-pedal-baseplate",
+  "slug": "simucube-pedals-co-pedal-activepedal-ultimate-co-pedal-baseplate",
+  "findings": [
+   {
+    "key": "ecosystem",
+    "value": "universal",
+    "confidence": "high",
+    "source": "https://docs.simucube.com/ActivePedal/Specifications.html",
+    "note": "This bundle is one ActivePedal Ultimate plus two passive Co-Pedals on a baseplate; the Co-Pedals plug into the ActivePedal's \"two external passive pedal ports\" and the ActivePedal reaches the PC over Simucube Link (one USB port — https://simucube.com/link-hub/), appearing as \"a standard USB game controller\". Bundle composition per https://simucube.com/en-us/simucube-pedals/. No wheelbase brand is involved."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_simucube-pedals-activepedal-ultimate-co-pedal",
+  "slug": "simucube-pedals-activepedal-ultimate-co-pedal",
+  "findings": [
+   {
+    "key": "ecosystem",
+    "value": "universal",
+    "confidence": "high",
+    "source": "https://docs.simucube.com/ActivePedal/Specifications.html",
+    "note": "ActivePedal Ultimate + one passive Co-Pedal (bundle listed at https://simucube.com/en-us/simucube-pedals/). Connection is identical to the standalone Ultimate: Co-Pedal into the ActivePedal's passive pedal port, ActivePedal to PC over Simucube Link on a single USB port, presenting as a standard USB game controller. Not tied to any wheelbase brand."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_vnm-simulation-vnm-lite-pedal",
+  "slug": "vnm-simulation-vnm-lite-pedal",
+  "findings": [
+   {
+    "key": "ecosystem",
+    "value": "universal",
+    "confidence": "high",
+    "source": "https://docs.vnmsimulation.com/devices/latest/_attachments/Pedal-Lite.pdf",
+    "note": "VNM's own \"VNM LITE PEDAL Quick Guide\" (linked from the Pedal Lite page in VNM's device manuals, https://docs.vnmsimulation.com/devices/latest/pedal-lite.html) numbers the controller-box ports: \"1. GX12 port for Clutch ... 2. GX12 port for Brake, 3. GX12 port for Throttle, 4. USB-C port to PC\", plus haptic ports HT1-HT3 and DC 24V power. The only host connection is USB-C to the PC — there is no wheelbase port, so the set is wheelbase-agnostic."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_vnm-simulation-vnm-pedal",
+  "slug": "vnm-simulation-vnm-pedal",
+  "findings": [
+   {
+    "key": "ecosystem",
+    "value": "universal",
+    "confidence": "high",
+    "source": "https://docs.vnmsimulation.com/devices/latest/_attachments/Pedal-V1.pdf",
+    "note": "VNM's own \"VNM PEDAL Quick Guide\" (linked from https://docs.vnmsimulation.com/devices/latest/pedal-v1.html) lists the controller-box ports as GX12 for clutch/brake/throttle and \"4. USB-C port to PC\", with HT1-HT3 haptic ports and DC 24V power. Pedals run through VNM's own controller box straight to the PC over USB-C; no wheelbase connection exists."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_simsonn-newest-simsonn-pedal-pro-x-ultra-with-haptics-and-rgb-feedback",
+  "slug": "simsonn-newest-simsonn-pedal-pro-x-ultra-with-haptics-and-rgb-feedback",
+  "findings": [
+   {
+    "key": "ecosystem",
+    "value": "universal",
+    "confidence": "high",
+    "source": "https://www.simsonn.com/products/simsonn-pro-x-ultra-pedal-with-haptics",
+    "note": "SIMSONN's package list for this set is \"1 Throttle 2 Brake 3 Clutch (if Purchased) 4 Control Box 5 USB Cable ...\" and the pedals are configured through SIMSONN Manager on Windows; SIMSONN states the Plus X / Pro X line is PC only (not PlayStation/Xbox/Mac). The set reaches the PC through its own control box over USB — no wheelbase brand is part of the connection."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_simsonn-newest-simsonn-plus-x-simracing-load-cell-pedal-with-haptics",
+  "slug": "simsonn-newest-simsonn-plus-x-simracing-load-cell-pedal-with-haptics",
+  "findings": [
+   {
+    "key": "ecosystem",
+    "value": "universal",
+    "confidence": "high",
+    "source": "https://www.simsonn.com/products/simsonn-plus-x-pedal-for-racing-simulator",
+    "note": "SIMSONN's package list: \"1 Throttle 2 Brake 3 Clutch (if Purchased) 4 Control Box 5 USB Cable ...\", and the page states \"Platform: PC only (not compatible with PlayStation/Xbox/Mac)\". Connection is the SIMSONN control box over USB to the PC; nothing brand-specific about a wheelbase."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_simsonn-pro-x-ultra-sim-racing-pedal-with-haptic-reactor-optional",
+  "slug": "simsonn-pro-x-ultra-sim-racing-pedal-with-haptic-reactor-optional",
+  "findings": [
+   {
+    "key": "ecosystem",
+    "value": "universal",
+    "confidence": "high",
+    "source": "https://www.simsonn.com/products/simsonn-racing-sim-pedal-pro-x-ultra",
+    "note": "Same architecture as the rest of the Pro X Ultra line — SIMSONN's package list includes \"4 Control Box 5 USB Cable\", with SIMSONN Manager as the Windows configuration software and the line documented as PC only. Control box to PC over USB; wheelbase-agnostic."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_simsonn-plus-x-racing-simulation-pedal-with-haptic-reactor-optional",
+  "slug": "simsonn-plus-x-racing-simulation-pedal-with-haptic-reactor-optional",
+  "findings": [
+   {
+    "key": "ecosystem",
+    "value": "universal",
+    "confidence": "high",
+    "source": "https://www.simsonn.com/products/simsonn-plus-x-pedals",
+    "note": "SIMSONN package list: \"1 Throttle 2 Brake 3 Clutch (if Purchased) 4 Control Box 5 USB Cable ...\"; page states \"Platform: PC only (not compatible with PlayStation/Xbox/Mac)\". USB from SIMSONN's own control box to the PC — no wheelbase involvement."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_simjack-ut-pedals-ut-p3-h1",
+  "slug": "simjack-ut-pedals-ut-p3-h1",
+  "findings": [
+   {
+    "key": "ecosystem",
+    "value": "universal",
+    "confidence": "high",
+    "source": "https://www.sim-jack.com/product/simjack-ut-pedals/",
+    "note": "SimJack: \"USB plug-and-play connection with no driver installation required\", \"Every complete SIMJACK UT pedal set includes a USB controller box\", and \"Designed for PC sim racing only; not compatible with PlayStation, Xbox, or Mac.\" The set connects through its own USB controller box to the PC, never to a wheelbase, so it is not tied to any brand ecosystem."
+   }
+  ],
+  "unresolved": []
+ }
+]

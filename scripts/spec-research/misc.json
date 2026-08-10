@@ -1,0 +1,237 @@
+[
+ {
+  "id": "prod_moza-sgp-sequential-shifter",
+  "slug": "moza-sgp-sequential-shifter",
+  "name": "MOZA SGP Sequential Shifter",
+  "brand": "MOZA",
+  "category": "shifter",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_vnm-simulation-vnm-seq-shifter-v2",
+  "slug": "vnm-simulation-vnm-seq-shifter-v2",
+  "name": "VNM SEQ Shifter V2",
+  "brand": "VNM Simulation",
+  "category": "shifter",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_vnm-simulation-vnm-shifter-v1",
+  "slug": "vnm-simulation-vnm-shifter-v1",
+  "name": "VNM Shifter V1",
+  "brand": "VNM Simulation",
+  "category": "shifter",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_asetek-initium-direct-drive-wheelbase",
+  "slug": "asetek-initium-direct-drive-wheelbase",
+  "name": "Initium Direct Drive Wheelbase",
+  "brand": "Asetek SimSports",
+  "category": "wheelbase",
+  "missing": [
+   {
+    "key": "mountPattern",
+    "label": "Mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_logitech-rs50-base-pc",
+  "slug": "logitech-rs50-base-pc",
+  "name": "RS50 Base (PC)",
+  "brand": "Logitech G",
+  "category": "wheelbase",
+  "missing": [
+   {
+    "key": "mountPattern",
+    "label": "Mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_logitech-rs50-base-playstation-pc",
+  "slug": "logitech-rs50-base-playstation-pc",
+  "name": "RS50 Base (PlayStation/PC)",
+  "brand": "Logitech G",
+  "category": "wheelbase",
+  "missing": [
+   {
+    "key": "mountPattern",
+    "label": "Mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_conspit-h3-handbrake",
+  "slug": "conspit-h3-handbrake",
+  "name": "H3 Handbrake",
+  "brand": "Conspit",
+  "category": "handbrake",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_vnm-simulation-vnm-handbrake-v1-5",
+  "slug": "vnm-simulation-vnm-handbrake-v1-5",
+  "name": "VNM Handbrake V1.5",
+  "brand": "VNM Simulation",
+  "category": "handbrake",
+  "missing": [
+   {
+    "key": "ecosystem",
+    "label": "Ecosystem",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_fanatec-clubsport-usb-adapter",
+  "slug": "fanatec-clubsport-usb-adapter",
+  "name": "Fanatec ClubSport USB Adapter",
+  "brand": "Fanatec",
+  "category": "adapter",
+  "missing": [
+   {
+    "key": "toEcosystem",
+    "label": "Base side",
+    "type": "select",
+    "options": [
+     "fanatec",
+     "moza",
+     "simagic",
+     "logitech",
+     "thrustmaster",
+     "asetek",
+     "heusinkveld",
+     "universal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_bhaptics-tactsuit-pro",
+  "slug": "bhaptics-tactsuit-pro",
+  "name": "TactSuit Pro",
+  "brand": "bHaptics",
+  "category": "haptics",
+  "missing": [
+   {
+    "key": "ampIncluded",
+    "label": "Amplifier included",
+    "type": "boolean",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_hyperx-cloud-alpha",
+  "slug": "hyperx-cloud-alpha",
+  "name": "HyperX Cloud Alpha",
+  "brand": "HyperX",
+  "category": "accessory",
+  "missing": [
+   {
+    "key": "connection",
+    "label": "Connection",
+    "type": "select",
+    "options": [
+     "usb",
+     "power",
+     "none"
+    ]
+   }
+  ]
+ }
+]

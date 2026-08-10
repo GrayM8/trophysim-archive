@@ -1,0 +1,302 @@
+[
+ {
+  "id": "prod_trak-racer-tr40s-racing-simulator",
+  "slug": "trak-racer-tr40s-racing-simulator",
+  "name": "TR40S Racing Simulator",
+  "brand": "Trak Racer",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_trak-racer-bwt-alpine-formula-onetm-team-tra-hybrid-racing-simulator",
+  "slug": "trak-racer-bwt-alpine-formula-onetm-team-tra-hybrid-racing-simulator",
+  "name": "BWT Alpine Formula One™ Team TRA Hybrid Racing Simulator",
+  "brand": "Trak Racer",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_trak-racer-porsche-91xtr-hybrid-racing-simulator",
+  "slug": "trak-racer-porsche-91xtr-hybrid-racing-simulator",
+  "name": "Porsche 91XTR Hybrid Racing Simulator",
+  "brand": "Trak Racer",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_trak-racer-hot-wheels-hw5-racing-simulator-cockpit",
+  "slug": "trak-racer-hot-wheels-hw5-racing-simulator-cockpit",
+  "name": "Hot Wheels HW5 Racing Simulator Cockpit",
+  "brand": "Trak Racer",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   },
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_trak-racer-trk-truck-driving-simulator",
+  "slug": "trak-racer-trk-truck-driving-simulator",
+  "name": "TRK Truck Driving Simulator",
+  "brand": "Trak Racer",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_trak-racer-hot-wheels-hw3-compact-racing-simulator-cockpit",
+  "slug": "trak-racer-hot-wheels-hw3-compact-racing-simulator-cockpit",
+  "name": "Hot Wheels HW3 Compact Racing Simulator Cockpit",
+  "brand": "Trak Racer",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   },
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_trak-racer-hot-wheels-hw2-racing-simulator-wheel-stand",
+  "slug": "trak-racer-hot-wheels-hw2-racing-simulator-wheel-stand",
+  "name": "Hot Wheels HW2 Racing Simulator Wheel Stand",
+  "brand": "Trak Racer",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   },
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_trak-racer-tr200-pro-tank-racing-simulator",
+  "slug": "trak-racer-tr200-pro-tank-racing-simulator",
+  "name": "TR200 Pro (TANK) Racing Simulator",
+  "brand": "Trak Racer",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_trak-racer-fs3-v2-wheel-stand",
+  "slug": "trak-racer-fs3-v2-wheel-stand",
+  "name": "FS3 V2 Wheel Stand",
+  "brand": "Trak Racer",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_trak-racer-tr120s-v2-racing-simulator-with-seat-slider-kit",
+  "slug": "trak-racer-tr120s-v2-racing-simulator-with-seat-slider-kit",
+  "name": "TR120S V2 Racing Simulator with Seat Slider Kit",
+  "brand": "Trak Racer",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_advanced-simracing-asr-3-chassis",
+  "slug": "advanced-simracing-asr-3-chassis",
+  "name": "ASR 3 Chassis",
+  "brand": "Advanced SimRacing",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_gt-omega-hybrid-cockpit",
+  "slug": "gt-omega-hybrid-cockpit",
+  "name": "HYBRID Cockpit",
+  "brand": "GT Omega",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   },
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   },
+   {
+    "key": "seatIncluded",
+    "label": "Seat included",
+    "type": "boolean",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_gt-omega-art-cockpit",
+  "slug": "gt-omega-art-cockpit",
+  "name": "ART Cockpit",
+  "brand": "GT Omega",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   },
+   {
+    "key": "wheelbaseMount",
+    "label": "Wheelbase mounting",
+    "type": "multiselect",
+    "options": [
+     "front-mount",
+     "top-mount",
+     "side-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prod_racing-cockpits-rcp-cockpit-pro-racing-seat-bundle",
+  "slug": "racing-cockpits-rcp-cockpit-pro-racing-seat-bundle",
+  "name": "RCP Cockpit PRO + Racing Seat (BUNDLE)",
+  "brand": "Racing Cockpits",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_racing-cockpits-rcp-cockpit-pro",
+  "slug": "racing-cockpits-rcp-cockpit-pro",
+  "name": "RCP Cockpit PRO",
+  "brand": "Racing Cockpits",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ },
+ {
+  "id": "prod_sims-by-racers-sbr165-chassis-kit",
+  "slug": "sims-by-racers-sbr165-chassis-kit",
+  "name": "SBR165 Chassis Kit",
+  "brand": "Sims by Racers",
+  "category": "cockpit",
+  "missing": [
+   {
+    "key": "torqueRatingNm",
+    "label": "Torque rating",
+    "type": "number",
+    "options": null
+   }
+  ]
+ }
+]

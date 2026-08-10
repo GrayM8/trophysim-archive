@@ -1,0 +1,93 @@
+[
+ {
+  "id": "prod_gtr-simulators-aluminum-freestanding-monitor-stand",
+  "slug": "gtr-simulators-aluminum-freestanding-monitor-stand",
+  "findings": [
+   {
+    "key": "maxScreens",
+    "value": "3",
+    "confidence": "medium",
+    "source": "https://gtrsimulator.com/products/freestanding-quad-monitor-stand",
+    "note": "Manufacturer spec bullet reads \"Fits up to 3 x 40″ Monitor\" and the page's \"Free Standing Monitor Stand Size\" selector defaults to \"Triple Monitor Stand\", with \"Quad Monitor Stand\" as the alternate option (Amazon sells that option as a \"Quad Monitor Stand Attachment\", B0CDN3YW5B, retailer corroboration only). Base configuration as sold = 3. Medium rather than high because the same GTR page also carries marketing copy claiming strength for \"up to four 40\" screens\", so the page self-conflicts; \"3\" is safe in either reading since both variants carry at least three screens."
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "prod_playseat-tv-stand-xl-multi",
+  "slug": "playseat-tv-stand-xl-multi",
+  "findings": [],
+  "unresolved": [
+   {
+    "key": "maxScreens",
+    "reason": "True designed capacity is 4, which is not among the permitted options [\"1\",\"3\"]. Playseat's own product page states \"Mount up to four screens to display critical race data and statistics\" (https://www.playseat.com/en-us/products/playseat-tv-stand-xl-multi), with VESA 50x50/75x75/100x100, max 32\" per screen. Playseat's page titles are themselves inconsistent (the en-us page is titled \"Quadruple Monitor Stand\", the global page \"Triple Monitor Stand\"), and the official assembly manual (https://www.playseat.com/cdn/shop/files/Tv_Stand_XL_Multi_Manual.pdf) is image-only so the included-bracket count could not be confirmed. Writing \"3\" would publish a number the manufacturer does not state; leaving it empty keeps the engine quiet, which is the correct behaviour for a multi-screen stand anyway."
+   }
+  ]
+ },
+ {
+  "id": "prod_trak-racer-cockpit-mounted-quad-4-monitor-stand-up-to-45-displays-for",
+  "slug": "trak-racer-cockpit-mounted-quad-4-monitor-stand-up-to-45-displays-for",
+  "findings": [],
+  "unresolved": [
+   {
+    "key": "maxScreens",
+    "reason": "True value is 4, not among the permitted options [\"1\",\"3\"]. Manufacturer page states \"Supports 4 monitors up to 45\"\" and \"Configure as triple front screens + overhead display\", VESA 75x75 to 400x400 (https://trakracer.com/products/black-cockpit-mounted-monitor-stand-with-quad-monitor-mount). This is a dedicated quad SKU — Trak Racer sells separate triple SKUs — so the overhead mount is included, not an add-on. Reporting \"3\" would understate a documented spec."
+   }
+  ]
+ },
+ {
+  "id": "prod_trak-racer-freestanding-quad-4-monitor-stand-up-to-80-display-for-sim",
+  "slug": "trak-racer-freestanding-quad-4-monitor-stand-up-to-80-display-for-sim",
+  "findings": [],
+  "unresolved": [
+   {
+    "key": "maxScreens",
+    "reason": "True value is 4, not among the permitted options [\"1\",\"3\"]. Manufacturer page states \"Supports 4 monitors or TVs\" in a \"triple front screens plus overhead display\" layout, sold as a complete quad system with no dual/triple variant selector (https://trakracer.com/products/freestanding-quad-monitor-stand-32-to-45-displays)."
+   }
+  ]
+ },
+ {
+  "id": "prod_trak-racer-freestanding-quad-4-monitor-stand-with-extra-leg-supports-up",
+  "slug": "trak-racer-freestanding-quad-4-monitor-stand-with-extra-leg-supports-up",
+  "findings": [],
+  "unresolved": [
+   {
+    "key": "maxScreens",
+    "reason": "True value is 4, not among the permitted options [\"1\",\"3\"]. Manufacturer page states \"Supports 3 front monitors up to 55\"\" and \"Includes overhead monitor mount up to 45\"\" — the fourth mount ships with the product (https://trakracer.com/products/large-freestanding-quad-monitor-stand-1200mm-47-25-wide-1)."
+   }
+  ]
+ },
+ {
+  "id": "prod_trak-racer-freestanding-dual-2-monitor-stand-upgradeable-to-triple-up",
+  "slug": "trak-racer-freestanding-dual-2-monitor-stand-upgradeable-to-triple-up",
+  "findings": [],
+  "unresolved": [
+   {
+    "key": "maxScreens",
+    "reason": "True as-sold value is 2, not among the permitted options [\"1\",\"3\"]. Manufacturer page states \"Supports 2 monitors or TVs\", \"Primary display up to 80\" and secondary display up to 45\"\", and \"Add optional side arms to convert to a triple monitor setup\" — the side arms are sold separately, so the un-expanded capacity is 2 (https://trakracer.com/products/copy-of-freestanding-dual-monitor-stand-up-to-80-display). DANGEROUS to guess here: writing \"3\" would tell a triple-display buyer this stand fits, which it does not without a separately purchased kit; writing \"1\" would fire a warning claiming it is a single-screen stand, which is also false."
+   }
+  ]
+ },
+ {
+  "id": "prod_trak-racer-freestanding-quad-4-monitor-stand-up-to-45-displays-for-sim",
+  "slug": "trak-racer-freestanding-quad-4-monitor-stand-up-to-45-displays-for-sim",
+  "findings": [],
+  "unresolved": [
+   {
+    "key": "maxScreens",
+    "reason": "True value is 4, not among the permitted options [\"1\",\"3\"]. Manufacturer page states \"Supports 4 monitors or TVs\" configured as \"Triple front screens plus overhead display\", VESA 75mm to 400mm (https://trakracer.com/products/aluminum-quad-monitor-stand)."
+   }
+  ]
+ },
+ {
+  "id": "prod_trak-racer-cockpit-mounted-dual-2-monitor-stand-up-to-80-display-for",
+  "slug": "trak-racer-cockpit-mounted-dual-2-monitor-stand-up-to-80-display-for",
+  "findings": [],
+  "unresolved": [
+   {
+    "key": "maxScreens",
+    "reason": "True value is 2, not among the permitted options [\"1\",\"3\"]. Manufacturer page states \"Supports dual monitor configurations\", \"Ideal for side-by-side screen setups\", up to an 80\" display, with no expansion kit offered (https://trakracer.com/products/copy-of-cockpit-mounted-quad-monitor-stand-up-to-45-displays — legacy Shopify handle, page title is \"Cockpit-Mounted Dual (2) Monitor Stand – Up to 80\" Display for Sim Racing, Flight Simulation & Truck Simulators\"). Same hazard as the freestanding dual: \"3\" would be a false promise to a triple-display buyer."
+   }
+  ]
+ }
+]

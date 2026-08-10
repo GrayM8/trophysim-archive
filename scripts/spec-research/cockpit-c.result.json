@@ -1,0 +1,225 @@
+[
+  {
+    "id": "prod_trak-racer-tr40s-racing-simulator",
+    "slug": "trak-racer-tr40s-racing-simulator",
+    "findings": [
+      {
+        "key": "wheelbaseMount",
+        "value": ["top-mount"],
+        "confidence": "medium",
+        "source": "https://trakracer.com/products/tr40s-racing-simulator",
+        "note": "Trak Racer's own 9-rig comparison chart is embedded in this product page. Row 'WHEELBASE MOUNT OPTIONS' reads 'Wheel plate' for the TR40S column, while the TR160 / TR120S / TR160S / Alpine TRX columns read '1. Wheel plate 2. Fanatec DD side mount 3. Universal front mount 4. Asetek front mount'. Because Trak Racer's own taxonomy contrasts 'wheel plate' against 'front mount' and 'side mount', wheel plate = base bolts down onto the horizontal deck = top-mount, and the TR40S has no front or side option. The page describes the plate as 'The Standard (and extremely rigid) Universal Wheel Plate will be supported by 40x40mm ... wheel uprights'. Same chart appears verbatim on https://trakracer.com.au/pages/comparison-chart and https://trakracer.eu/pages/comparison-chart. Mapping 'wheel plate' -> 'top-mount' is my reading of the manufacturer's wording, not their literal term, hence medium."
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_trak-racer-bwt-alpine-formula-onetm-team-tra-hybrid-racing-simulator",
+    "slug": "trak-racer-bwt-alpine-formula-onetm-team-tra-hybrid-racing-simulator",
+    "findings": [],
+    "unresolved": [
+      {
+        "key": "torqueRatingNm",
+        "reason": "Trak Racer publishes no torque figure for the TRA. The official product page (https://trakracer.com/products/alpine-racing-tra-hybrid-extrusion-simulator) says only 'Ultra-rigid 160mm construction ensures maximum stability under high torque wheelbases and load-cell pedals'; its SPECIFICATIONS table lists only frame material and footprint, and the TRA is not a column in Trak Racer's 'Recommended Wheelbase Torque' comparison chart. Lead for a human: every other Trak Racer 160x40mm rig (TR160, TR160S) is rated '0 to 30Nm+' on that chart, so 30 is the likely value -- but that is a cross-model inference, not a stated spec, so I am not asserting it. Note the page's wheelbase compatibility list (which includes 32Nm bases) is a physical-mounting list, not a rigidity rating -- the same list appears on the 16Nm-class TRK."
+      }
+    ]
+  },
+  {
+    "id": "prod_trak-racer-porsche-91xtr-hybrid-racing-simulator",
+    "slug": "trak-racer-porsche-91xtr-hybrid-racing-simulator",
+    "findings": [
+      {
+        "key": "torqueRatingNm",
+        "value": 30,
+        "confidence": "medium",
+        "source": "https://trakracer.com/products/porsche-91xtr-hybrid-racing-simulator",
+        "note": "DERIVED, not directly stated. Trak Racer's official 91XTR page says it is 'Built on the same proven platform as the TRX', its SPECIFICATIONS table gives the same '2-inch Reinforced Tubular Steel' chassis as the Alpine TRX, and the same four 'Wheel Mount Options' (wheel plate, Fanatec DD side mount, universal front mount, Asetek front mount). Trak Racer's comparison chart rates the ALPINE TRX at '0 to 30Nm+' (see https://trakracer.com/products/tr40s-racing-simulator, row 'RECOMMENDED WHEELBASE TORQUE'). 30 is the printed number; the manufacturer's '+' means treat it as a floor, not a ceiling. Reject this if you would rather leave the field null than carry a platform-level inference."
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_trak-racer-hot-wheels-hw5-racing-simulator-cockpit",
+    "slug": "trak-racer-hot-wheels-hw5-racing-simulator-cockpit",
+    "findings": [
+      {
+        "key": "torqueRatingNm",
+        "value": 25,
+        "confidence": "high",
+        "source": "https://trakracer.com/products/hot-wheels-hw5-racing-simulator-cockpit",
+        "note": "Manufacturer page, 'Direct Drive Ready with Strong Steel Construction' section, verbatim: 'Built from durable steel tubing and tested to handle high-torque direct drive wheelbases up to 25Nm.'"
+      }
+    ],
+    "unresolved": [
+      {
+        "key": "wheelbaseMount",
+        "reason": "The official HW5 page states only that the wheel deck has 'full height, angle and slide adjustment'. It carries none of the 'Front Direct Drive Mount Compatibility' / 'Direct Drive Side Mount' / 'Steering Wheelbase Deck Compatibility' sections that Trak Racer's extrusion rigs have, and the Hot Wheels models are not columns in the 'WHEELBASE MOUNT OPTIONS' comparison chart. No official statement of top/front/side mounting exists, and no HW5 assembly manual is published on trakracer.com."
+      }
+    ]
+  },
+  {
+    "id": "prod_trak-racer-trk-truck-driving-simulator",
+    "slug": "trak-racer-trk-truck-driving-simulator",
+    "findings": [
+      {
+        "key": "torqueRatingNm",
+        "value": 16,
+        "confidence": "medium",
+        "source": "https://trakracer.com/products/trk-truck-driving-simulator",
+        "note": "DERIVED, not directly stated. The official TRK page says it 'combines the TS1 Truck Simulator Seat ... with the TR80S simulator frame', and its SPECIFICATIONS table confirms '80mm x 40mm thicker-walled anodized black aluminium T-Slot extrusion' -- i.e. the TR80S frame. Trak Racer's comparison chart rates the TR80S at '0 to 16Nm' (see https://trakracer.com/products/tr40s-racing-simulator). Caveat: the stale trakracer.ca copy of the chart still shows the TR80S at '0 to 10Nm'; the current .com/.com.au/.eu charts all say 16Nm and I used those."
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_trak-racer-hot-wheels-hw3-compact-racing-simulator-cockpit",
+    "slug": "trak-racer-hot-wheels-hw3-compact-racing-simulator-cockpit",
+    "findings": [],
+    "unresolved": [
+      {
+        "key": "torqueRatingNm",
+        "reason": "Trak Racer publishes no torque figure for the HW3. The official page (https://trakracer.com/products/hot-wheels-hw3-compact-racing-simulator-cockpit) has a two-sentence description ('real rigidity, a proper driving position...'), no SPECIFICATIONS table, and no Nm anywhere. The Hot Wheels models are not in Trak Racer's comparison chart. Do NOT borrow the HW5's 25Nm -- the HW5 is a larger, more expensive frame."
+      },
+      {
+        "key": "wheelbaseMount",
+        "reason": "No official statement of top/front/side wheelbase mounting. The HW3 page has no wheel-mount compatibility section and no published assembly manual."
+      }
+    ]
+  },
+  {
+    "id": "prod_trak-racer-hot-wheels-hw2-racing-simulator-wheel-stand",
+    "slug": "trak-racer-hot-wheels-hw2-racing-simulator-wheel-stand",
+    "findings": [],
+    "unresolved": [
+      {
+        "key": "torqueRatingNm",
+        "reason": "Trak Racer publishes no torque figure for the HW2. The official page (https://trakracer.com/products/hot-wheels-hw2-racing-simulator-wheel-stand) carries a three-sentence description and no SPECIFICATIONS table; no Nm appears anywhere on it, and the Hot Wheels models are not columns in Trak Racer's comparison chart."
+      },
+      {
+        "key": "wheelbaseMount",
+        "reason": "No official statement of top/front/side wheelbase mounting. The HW2 page has no wheel-mount compatibility section and no published assembly manual."
+      }
+    ]
+  },
+  {
+    "id": "prod_trak-racer-tr200-pro-tank-racing-simulator",
+    "slug": "trak-racer-tr200-pro-tank-racing-simulator",
+    "findings": [],
+    "unresolved": [
+      {
+        "key": "torqueRatingNm",
+        "reason": "The official SPECIFICATIONS table at https://trakracer.com/products/tr200-pro-tank-racing-simulator has a row literally named 'Wheelbase (Nm) support' whose value is 'No Limit' -- Trak Racer deliberately publishes no number for their 200mm flagship. Any number I invented would be wrong; leaving the field null is also the functionally correct outcome, since the flex rule then stays quiet for every wheelbase, which is what 'No Limit' means."
+      }
+    ]
+  },
+  {
+    "id": "prod_trak-racer-fs3-v2-wheel-stand",
+    "slug": "trak-racer-fs3-v2-wheel-stand",
+    "findings": [
+      {
+        "key": "torqueRatingNm",
+        "value": 5,
+        "confidence": "high",
+        "source": "https://trakracer.com/products/fs3-steering-wheel-stand-simulator",
+        "note": "Trak Racer's official comparison chart is embedded in this product page: row 'RECOMMENDED WHEELBASE TORQUE', column 'FS3 V2' = '0 to 5Nm'. Corroborated by the same chart on https://trakracer.com.au/pages/comparison-chart, https://trakracer.eu/pages/comparison-chart and https://trakracer.ca/pages/comparison-chart -- all four regional sites agree on 5Nm for the FS3."
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_trak-racer-tr120s-v2-racing-simulator-with-seat-slider-kit",
+    "slug": "trak-racer-tr120s-v2-racing-simulator-with-seat-slider-kit",
+    "findings": [
+      {
+        "key": "torqueRatingNm",
+        "value": 30,
+        "confidence": "medium",
+        "source": "https://trakracer.com/products/tr120s-v2-racing-simulator-new",
+        "note": "Trak Racer's comparison chart embedded in this very product page reads '0 to 30Nm+' for the TR120S column (column order verified against the FRAME TYPE row: TR120S = 120x40mm extrusion). Two reasons for medium rather than high: (1) the manufacturer writes '30Nm+', so 30 is a floor, not a ceiling -- a 32Nm base will trip the flex warning even though Trak Racer would not; (2) the stale trakracer.ca copy of the chart still shows the TR120S at '0 to 25Nm'. The current US/AU/EU charts all say 30Nm+ and I used those. If you would rather the engine err toward warning, use 25."
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "prod_advanced-simracing-asr-3-chassis",
+    "slug": "advanced-simracing-asr-3-chassis",
+    "findings": [],
+    "unresolved": [
+      {
+        "key": "torqueRatingNm",
+        "reason": "Advanced SimRacing publishes no Nm rating for the ASR 3. Their official page (https://www.advancedsimracing.com/products/asr-3) says only 'The ASR 3 is robust enough to support any kind of belt-driven or direct drive powered wheel base', and its SPECIFICATIONS block lists profile sizes, dimensions and weight only. Worth noting they DO publish figures elsewhere -- their entry-level ASR F-Aero page states 'It supports wheelbases up to 18Nm with ease' -- so the omission on the ASR 3 looks deliberate rather than an oversight. The only 15-20Nm figures I found for the ASR 3 came from a personal blog review, which is not an acceptable source."
+      }
+    ]
+  },
+  {
+    "id": "prod_gt-omega-hybrid-cockpit",
+    "slug": "gt-omega-hybrid-cockpit",
+    "findings": [
+      {
+        "key": "seatIncluded",
+        "value": false,
+        "confidence": "medium",
+        "source": "https://gtomega.com/products/hybrid-cockpit",
+        "note": "No seat ships with the HYBRID Cockpit. Three supporting facts, all from GT Omega: (1) the official Key Features list enumerates what is included -- '80x40mm black anodized aluminium profile / Sleek, all-in-one multi-position cockpit / Adaptable for your ideal driving position / Adjustable seat, wheel & pedals / Shifter mount included / Works with most GT Omega Prime attachments' -- a seat is never listed, and the description's 'included as standard' items are the PRIME Pedal Tray, the PRIME Seat Adjustment System (a mounting/adjustment system, not a seat) and the gear shifter mount; (2) the official assembly guide (https://www.gtomega.com/cdn/shop/files/Hybrid_Cockpit_assembly_guide_21e356f7-a2b6-405e-91ac-1e599e3b8f79.pdf) has no seat in its parts checklist and no seat-installation step -- it ends at end caps and corner caps; (3) GT Omega sells Racing Seats as a separate product category. Medium rather than high because this rests on GT Omega never saying a seat is included rather than on them saying it is not."
+      }
+    ],
+    "unresolved": [
+      {
+        "key": "torqueRatingNm",
+        "reason": "GT Omega publishes no torque rating for the HYBRID Cockpit. Its official Tech Specs block lists only WIDTH / HEIGHT / LENGTH, and neither 'Nm' nor 'direct drive' appears anywhere on the .com, .co.uk or .eu product pages."
+      },
+      {
+        "key": "wheelbaseMount",
+        "reason": "GT Omega does not classify the HYBRID's wheel deck as top/front/side. The product has no wheelbase-mount variant (its only option is Pedal Style: Formula/Hybrid) -- unlike their PRIME Cockpit, which IS sold in Wheel Plate / Front Mounting / Sim Wheel Base / Fanatec DD variants, so GT Omega clearly distinguishes these when they apply. The assembly guide says only 'Connect your wheel deck to the upper frame using bolts. It may be easier to mount your wheel base before you do this', which does not establish orientation."
+      }
+    ]
+  },
+  {
+    "id": "prod_gt-omega-art-cockpit",
+    "slug": "gt-omega-art-cockpit",
+    "findings": [],
+    "unresolved": [
+      {
+        "key": "torqueRatingNm",
+        "reason": "GT Omega publishes no torque rating for the ART Cockpit. Its official spec table (https://gtomega.com/products/art-racing-cockpit) covers weight/dimensions/construction/adjustability/recommended height only; neither 'Nm' nor 'direct drive' appears on the .com, .co.uk or .eu product pages. A '15Nm' figure circulates in search snippets but I could not trace it to any GT Omega page, so I have not used it."
+      },
+      {
+        "key": "wheelbaseMount",
+        "reason": "GT Omega's ART spec table describes the wheel deck only as adjustable for 'Height & angle'. The ART is sold as a single SKU with no wheelbase-mount variant (contrast their PRIME Cockpit, which is sold as Wheel Plate / Front Mounting / Sim Wheel Base / Fanatec DD), and no official page classifies the mount as top, front or side."
+      }
+    ]
+  },
+  {
+    "id": "prod_racing-cockpits-rcp-cockpit-pro-racing-seat-bundle",
+    "slug": "racing-cockpits-rcp-cockpit-pro-racing-seat-bundle",
+    "findings": [],
+    "unresolved": [
+      {
+        "key": "torqueRatingNm",
+        "reason": "Racing Cockpits publishes no Nm rating for the RCP Cockpit PRO (the bundle is the same chassis plus a seat). The official page (https://racingcockpits.com/products/rcp-cockpit-pro-sim-racing-chassis) carries a one-sentence description -- 'The ULTRA RIGID 8020 Performance Sim Racing Rig RCP Cockpit Pro ... 28\" x 55\" Footprint' -- and 'Nm' does not appear anywhere in the page HTML or in any product description across their whole catalog."
+      }
+    ]
+  },
+  {
+    "id": "prod_racing-cockpits-rcp-cockpit-pro",
+    "slug": "racing-cockpits-rcp-cockpit-pro",
+    "findings": [],
+    "unresolved": [
+      {
+        "key": "torqueRatingNm",
+        "reason": "Racing Cockpits publishes no Nm rating for the RCP Cockpit PRO. The official page (https://racingcockpits.com/products/rcp-cockpit-pro-sim-racing-chassis) has a one-sentence description and no spec table; 'Nm' does not appear in the page HTML or anywhere in their catalog's product descriptions. Search snippets attribute an '8nm' rating to the cheaper RCP Cockpit Sport, but I could not load a live official Sport page to confirm it, and in any case it would not give a PRO figure."
+      }
+    ]
+  },
+  {
+    "id": "prod_sims-by-racers-sbr165-chassis-kit",
+    "slug": "sims-by-racers-sbr165-chassis-kit",
+    "findings": [],
+    "unresolved": [
+      {
+        "key": "torqueRatingNm",
+        "reason": "Sims by Racers publishes no Nm rating. The official page (https://simsbyracers.com/products/sims-by-racers-chassis-kit) is a bullet list -- '1560 extrusion chassis base and uprights', 'Built tough, zero flex, perfect for motion', 'Direct drive wheelbase mounting options available' -- with no torque figure, and no 'Nm' appears on the page. (Incidental: the product's own Shopify option is 'Wheelbase Mount: Front Mount', which would be useful if wheelbaseMount is ever needed for this row.)"
+      }
+    ]
+  }
+]
