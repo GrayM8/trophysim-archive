@@ -483,7 +483,9 @@ export function AffiliateTable({
                         </button>
                       </td>
                     </tr>
-                    <tr className="border-b border-border/40">
+                    {/* Collapsed = zero-height row, so no border here or the
+                        table would paint a doubled rule under every program. */}
+                    <tr>
                       <td colSpan={7} className="p-0">
                         <Expand show={open}>
                           <div className="border-t border-border/40 bg-background/40 px-2.5 py-4 md:px-4">
@@ -751,6 +753,25 @@ function BlockedBadge({ blockedOn }: { blockedOn: string }) {
 
 const initialState: AdminActionState = { ok: false };
 
+/** Fields living inside the collapsible research panel (see actions.ts). */
+const DETAIL_KEYS = [
+  "signupUrl",
+  "programUrl",
+  "contactEmail",
+  "contactName",
+  "commissionNote",
+  "cookieDays",
+  "payoutNote",
+  "restrictions",
+  "linkFormat",
+  "publisherId",
+  "hasProductFeed",
+  "feedUrl",
+  "feedNote",
+  "adapterImplemented",
+  "notes",
+];
+
 function ProgramForm({
   program,
   brands,
@@ -777,8 +798,13 @@ function ProgramForm({
     () => new Set(initialBrandIds),
   );
   const [brandsOpen, setBrandsOpen] = useState(false);
-  const [detailsOpen, setDetailsOpen] = useState(false);
   const [brandQuery, setBrandQuery] = useState("");
+  // Re-open the research panel after a validation error if anything was
+  // typed into it — the form remounts on error and would otherwise hide
+  // (and, on create, silently drop) that work.
+  const [detailsOpen, setDetailsOpen] = useState(
+    () => Boolean(v) && DETAIL_KEYS.some((k) => str(v?.[k]) !== ""),
+  );
 
   const visibleBrands = brandQuery.trim()
     ? brands.filter((b) =>
@@ -975,6 +1001,9 @@ function ProgramForm({
 
       <Expand show={detailsOpen}>
         <div className="rounded-sm border border-border/60 bg-card">
+          {/* Tells the action these fields were actually submitted — without
+              it a collapsed panel would post nothing and blank the columns. */}
+          <input type="hidden" name="detailsPresent" value="1" />
           <div className="px-4">
             <RowField
               label="Signup URL"

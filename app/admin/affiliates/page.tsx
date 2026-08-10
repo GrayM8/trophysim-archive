@@ -213,13 +213,13 @@ export default async function AdminAffiliatesPage({
         ? "desc"
         : "asc";
   const per = PER_PAGE_OPTIONS.includes(Number(sp.per)) ? Number(sp.per) : 25;
-  const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
+  const requestedPage = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
 
   const filters = { q, status, blocked };
 
-  const [rows, totals, agentQueue, humanQueue, brandRows, summaryRows] =
+  const [first, totals, agentQueue, humanQueue, brandRows, summaryRows] =
     await Promise.all([
-      getPrograms({ ...filters, sort, dir, page, per }),
+      getPrograms({ ...filters, sort, dir, page: requestedPage, per }),
       db
         .select({ value: count() })
         .from(schema.affiliatePrograms)
@@ -247,6 +247,15 @@ export default async function AdminAffiliatesPage({
     ]);
 
   const total = totals[0]?.value ?? 0;
+
+  // Clamp to the last page if a filter change stranded the page param.
+  const maxPage = Math.max(1, Math.ceil(total / per));
+  const page = Math.min(requestedPage, maxPage);
+  const rows =
+    page === requestedPage
+      ? first
+      : await getPrograms({ ...filters, sort, dir, page, per });
+
   const brands: BrandOption[] = brandRows.map((b) => ({ id: b.id, name: b.name }));
   const uncoveredBrandCount = brandRows.filter((b) => !b.covered).length;
   const unmonetizedProducts = Number(summaryRows[0]?.products ?? 0);

@@ -150,6 +150,7 @@ const programSchema = z.object({
   notes: text(4000, "notes"),
 });
 
+/** Always posted — the fields in the form's open section. */
 type ParsedProgram = {
   name: string;
   kind: (typeof KIND_VALUES)[number];
@@ -160,6 +161,17 @@ type ParsedProgram = {
   owner: string | null;
   nextAction: string | null;
   dueAt: Date | null;
+};
+
+/**
+ * The research/integration block. It lives inside an <Expand>, which
+ * UNMOUNTS its children when collapsed — so those inputs are simply absent
+ * from a save made with the panel shut. Writing them anyway would blank
+ * every researched field on an unrelated status change, so the form posts a
+ * `detailsPresent` sentinel from inside the panel and these columns are only
+ * written when it comes back.
+ */
+type ParsedDetails = {
   signupUrl: string | null;
   programUrl: string | null;
   contactEmail: string | null;
@@ -217,7 +229,13 @@ async function knownBrandIds(): Promise<Set<string>> {
 }
 
 type ProgramParseResult =
-  | { ok: true; data: ParsedProgram; values: Record<string, string | string[]> }
+  | {
+      ok: true;
+      data: ParsedProgram;
+      /** null when the research panel was collapsed — leave those columns be. */
+      details: ParsedDetails | null;
+      values: Record<string, string | string[]>;
+    }
   | { ok: false; state: AdminActionState };
 
 async function parseProgramForm(formData: FormData): Promise<ProgramParseResult> {
@@ -262,22 +280,27 @@ async function parseProgramForm(formData: FormData): Promise<ProgramParseResult>
       owner: nullable(d.owner),
       nextAction: nullable(d.nextAction),
       dueAt: d.dueAt === "" ? null : new Date(`${d.dueAt}T00:00:00.000Z`),
-      signupUrl: nullable(d.signupUrl),
-      programUrl: nullable(d.programUrl),
-      contactEmail: nullable(d.contactEmail),
-      contactName: nullable(d.contactName),
-      commissionNote: nullable(d.commissionNote),
-      cookieDays: d.cookieDays === "" ? null : Number(d.cookieDays),
-      payoutNote: nullable(d.payoutNote),
-      restrictions: nullable(d.restrictions),
-      linkFormat: nullable(d.linkFormat),
-      publisherId: nullable(d.publisherId),
-      hasProductFeed: feed === "yes" ? true : feed === "no" ? false : null,
-      feedUrl: nullable(d.feedUrl),
-      feedNote: nullable(d.feedNote),
-      adapterImplemented: values.adapterImplemented === "on",
-      notes: nullable(d.notes),
     },
+    details:
+      formData.get("detailsPresent") == null
+        ? null
+        : {
+            signupUrl: nullable(d.signupUrl),
+            programUrl: nullable(d.programUrl),
+            contactEmail: nullable(d.contactEmail),
+            contactName: nullable(d.contactName),
+            commissionNote: nullable(d.commissionNote),
+            cookieDays: d.cookieDays === "" ? null : Number(d.cookieDays),
+            payoutNote: nullable(d.payoutNote),
+            restrictions: nullable(d.restrictions),
+            linkFormat: nullable(d.linkFormat),
+            publisherId: nullable(d.publisherId),
+            hasProductFeed: feed === "yes" ? true : feed === "no" ? false : null,
+            feedUrl: nullable(d.feedUrl),
+            feedNote: nullable(d.feedNote),
+            adapterImplemented: values.adapterImplemented === "on",
+            notes: nullable(d.notes),
+          },
   };
 }
 
@@ -299,6 +322,8 @@ export async function createProgram(
     await db.insert(schema.affiliatePrograms).values({
       id: `aff_${nanoid()}`,
       ...result.data,
+      // Collapsed research panel → columns take their DB defaults.
+      ...(result.details ?? {}),
       // A program created straight into a later status still gets its
       // milestone stamps — the queue reads them to age applications.
       appliedAt: APPLIED_STATUSES.includes(result.data.status) ? now : null,
@@ -349,7 +374,14 @@ export async function updateProgram(
   try {
     await db
       .update(schema.affiliatePrograms)
-      .set({ ...result.data, appliedAt, approvedAt, updatedAt: now })
+      .set({
+        ...result.data,
+        // Absent when the research panel was collapsed — untouched, not blanked.
+        ...(result.details ?? {}),
+        appliedAt,
+        approvedAt,
+        updatedAt: now,
+      })
       .where(eq(schema.affiliatePrograms.id, programId));
   } catch (err) {
     await reportError(err, {
