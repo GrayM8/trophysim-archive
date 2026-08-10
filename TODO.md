@@ -14,8 +14,9 @@ truth for what's done and what's pending. Check items off as they land.
       Keep `lib/seo.ts` city-only regardless (SAB addresses stay hidden).
       Service areas to list: Austin, Round Rock, San Antonio, Houston,
       Dallas–Fort Worth (matches the schema's areaServed).
-- [ ] **Regenerate OG screenshots** (`app/**/opengraph-image.png`) once the
-      hero redesign ships — the current ones picture the old hero.
+- [ ] **Regenerate OG screenshots** (`app/**/opengraph-image.jpg` — JPEG since
+      Aug 2026, keep under ~100 KB) once the hero redesign ships — the current
+      ones picture the old hero.
 
 - [ ] **Catalog freshness pass** (founders, in /admin — from the Aug 2026
       manufacturer sweep; images + unambiguous prices already applied):
@@ -36,7 +37,7 @@ truth for what's done and what's pending. Check items off as they land.
       **Images still missing (10):** Meta Quest 3/3S (signed CDN — upload
       manually), plus the discontinued SKUs above.
 
-- [ ] **Review the 125 draft products from the RSS gap import** (founders,
+- [ ] **Review the 126 draft products from the RSS gap import** (founders,
       in /admin — filter status draft): each has its source URL + what's
       unverified in `scripts/import/rss-gap/REVIEW.md`. Fix the row, flip to
       active (bulk bar works). The other 344 imported products went live
@@ -45,13 +46,72 @@ truth for what's done and what's pending. Check items off as they land.
       created 6 staff reviews under the `trophysim-team` account to test the
       builder-review layout. They're excluded from AggregateRating JSON-LD
       (Google policy) but still show in review lists and rating columns.
-      Keep as labeled installer notes, or delete before launch.
+      Keep as labeled installer notes, or delete. **Now live in production** —
+      6 reviews visible to real visitors, so this is a call worth making.
 
-- [ ] **CAN-SPAM postal address** (founders): commercial email (price-drop
-      alerts) legally needs a valid physical postal address in the footer.
-      City-only "Austin, Texas" doesn't satisfy it — a PO box or the
-      registered agent's address works. One-line change in `lib/email.ts`
-      once decided.
+- [ ] **CAN-SPAM postal address** (founders) — **now time-sensitive.**
+      Commercial email (price-drop alerts) legally needs a valid physical
+      postal address in the footer. City-only "Austin, Texas" doesn't satisfy
+      it — a PO box or the registered agent's address works. One-line change
+      in `lib/email.ts` once decided.
+      **Status Aug 10 2026: 2 live price alerts exist** (CSL DD target $349.00
+      vs $349.95 current; 6-Sigma chassis target exactly at price). Neither
+      fires yet — only because alerts fire strictly *below* target — but a
+      sub-dollar price move on the CSL DD sends a real commercial email with
+      a non-compliant footer. Decide before the next catalog price update.
+
+## Admin dashboard (built Aug 10 2026)
+
+`/admin/dashboard` — action queue, system health, compatibility data gaps,
+leads, usage & billing, community. Backed by three new tables (`leads`,
+`cron_runs`, `affiliate_programs`).
+
+- [ ] **Add usage-panel credentials to Vercel prod env** — the billing panel
+      renders "not configured" until all four are set:
+      `OPS_VERCEL_TOKEN` (create in Vercel account settings → Tokens),
+      `OPS_VERCEL_TEAM_ID`, `NEON_API_KEY` (Neon console → API keys),
+      `NEON_PROJECT_ID` (= `frosty-wave-85432020`).
+- [ ] **Run the affiliate research sweep** — `/admin/affiliates` has a
+      "seed from catalog brands" action that creates a row per brand. After
+      seeding, fan agents across the `blockedOn = agent` rows to fill signup
+      URL, commission, cookie window, network, and feed availability, then
+      hand humans the `ready_to_apply` column. 429 active products currently
+      have **zero** vendor offers — this is the whole revenue path.
+- [ ] **Consider making `/admin/dashboard` the admin landing page** — it's
+      currently a tab; `/admin` still lands on the catalog table. A dashboard
+      nobody lands on is a dashboard nobody reads.
+- [ ] **Fill the compatibility spec gaps** surfaced by the dashboard — the
+      engine silently can't reason about products missing load-bearing keys.
+      Worst first: cockpits (49/73 missing torque rating / wheelbase mount /
+      seat-included), pedals (17/39 missing ecosystem), wheels (11/100 missing
+      PS or Xbox licensing — that one breaks console platform resolution).
+
+## Observability follow-ups (post-launch, Aug 2026)
+
+Instrumentation shipped with the launch; these are the reads it enables.
+
+- [ ] **Confirm PostHog is actually receiving events** — error tracking and
+      Web Vitals were verified as *shipped* (capture code in the prod bundle,
+      boundary renders correctly) but never confirmed as *arriving*. Trigger
+      an error in prod and look for `$exception` in PostHog.
+- [ ] **Read the first week of real-user Web Vitals** (LCP/CLS/INP) before any
+      further perf work — the Aug 2026 pass was measured with curl and a local
+      browser, not real devices. This decides whether anything else is worth
+      chasing.
+- [ ] **Review `hydration_mismatch` events** — the flaky React #418 on
+      `/builder?list=` (see Polish) reports URL, first-visit flag, referrer,
+      and nav type from real occurrences. The pattern across them is the lead.
+- [x] **Error alerting — already covered** (Gray, Aug 2026): PostHog pages a
+      Slack channel and opens GitHub issues. No extra alerting needed. The
+      remaining gap is *cron liveness* — a silent no-run produces no error to
+      alert on, so surface last-run status somewhere (admin dashboard).
+- [ ] **Deep category pages aren't crawlable** — the choose-table pager uses
+      `router.replace` buttons, so ~190 products past rank 25 have no
+      crawlable internal link (the sitemap covers them meanwhile). Cheap fix:
+      make Prev/Next real `<Link>` anchors. Proper fix: path-based pagination
+      at `/parts/[category]/page/[n]` with its own ItemList slice.
+- [ ] **~18 `console.error` sites in `app/admin/actions.ts`** are not wired to
+      `reportError` — left deliberately until they prove noisy.
 
 ## SEO roadmap (post-launch, to fight in Ready Set Sim's league)
 
@@ -119,12 +179,13 @@ single source: `lib/configurator/category-copy.ts`). Next, in priority order:
       `lib/configurator/price-feeds.ts` once program signups land (no
       scraping — feeds/APIs only).
 
-- [x] **Parts Configurator — v1 BUILT** (Aug 2026, on `dev`): builder,
-      all-parts + category + product pages, compare, guides, gallery,
+- [x] **Parts Configurator — v1 LAUNCHED** (Aug 5 2026, PR #1, 105 commits):
+      builder, all-parts + category + product pages, compare, guides, gallery,
       reviews/comments/votes, price history, admin catalog (search/sort/
-      pagination/bulk actions), Google OAuth wired (keys in prod env).
-      See `CONFIGURATOR.md`. Remaining before/at launch: dev→main PR,
-      catalog freshness pass (above), affiliate signups.
+      pagination/bulk actions), Google OAuth. See `CONFIGURATOR.md`. Shipped
+      since: PostHog error tracking + error boundaries (PR #2), DB frugality
+      and network cuts (PR #3), React Compiler (PR #4), hydration telemetry
+      (PR #5). Remaining: catalog freshness pass (above), affiliate signups.
 
 ## Done (Aug 2026)
 

@@ -9,7 +9,9 @@ import {
   BookOpen,
   ChevronDown,
   Flag,
+  Handshake,
   Images,
+  LayoutDashboard,
   Package,
   Plus,
   ShieldCheck,
@@ -47,6 +49,8 @@ export function AdminBar({
         : "border-transparent text-muted-foreground hover:text-foreground"
     }`;
 
+  const dashboardActive = pathname.startsWith("/admin/dashboard");
+  const affiliatesActive = pathname.startsWith("/admin/affiliates");
   const catalogActive =
     pathname === "/admin" ||
     (pathname.startsWith("/admin/products") &&
@@ -67,6 +71,15 @@ export function AdminBar({
           <ShieldCheck className="size-5 md:size-3.5" />
           <span className="sr-only md:not-sr-only">Admin</span>
         </span>
+
+        <Link
+          href="/admin/dashboard"
+          aria-label="Dashboard"
+          className={tabClass(dashboardActive)}
+        >
+          <LayoutDashboard className="size-5 md:size-3.5" />
+          <span className="hidden md:inline">Dashboard</span>
+        </Link>
 
         <Link
           href="/admin"
@@ -114,6 +127,14 @@ export function AdminBar({
         >
           <Images className="size-5 md:size-3.5" />
           <span className="hidden md:inline">Gallery</span>
+        </Link>
+        <Link
+          href="/admin/affiliates"
+          aria-label="Affiliates"
+          className={tabClass(affiliatesActive)}
+        >
+          <Handshake className="size-5 md:size-3.5" />
+          <span className="hidden md:inline">Affiliates</span>
         </Link>
         <Link
           href="/admin/reports"
