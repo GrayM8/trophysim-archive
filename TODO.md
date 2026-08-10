@@ -79,6 +79,14 @@ single source: `lib/configurator/category-copy.ts`). Next, in priority order:
 
 ## Polish (not blocking)
 
+- [ ] Hydration mismatch (React #418) on `/builder?list=<code>` — prod
+      builds only (dev doesn't reproduce), plain `/builder` clean, page
+      self-recovers via client re-render so users see correct content.
+      Found during the React Compiler A/B (Aug 2026); occurs with the
+      compiler OFF too, so pre-existing. PostHog error tracking captures
+      it — check `$exception` frequency in prod before investing; if it's
+      common, diff the first client render vs server HTML (suspect list:
+      theme class on `<html>`, permalink bar, next/image priority props).
 - [ ] Business phone number (`telephone` in `organizationJsonLd()`).
 - [ ] Founder headshots (`public/founders/*.jpg` + `personJsonLd()` image).
 - [ ] Dylan's title — "Co-founder & CDO" needs Mark's confirmation.

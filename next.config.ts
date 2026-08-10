@@ -67,6 +67,10 @@ const imageHosts = [
 ];
 
 const nextConfig: NextConfig = {
+  // Auto-memoizes client components at build time (measured A/B before
+  // enabling — see PR #4). Bails out safely on components it can't prove
+  // follow the rules of React.
+  reactCompiler: true,
   images: {
     remotePatterns: imageHosts.map((hostname) => ({
       protocol: "https" as const,
