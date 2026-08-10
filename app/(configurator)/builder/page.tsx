@@ -4,7 +4,7 @@ import {
   canonical,
   jsonLdScript,
 } from "@/lib/seo";
-import { getBuildBySlug } from "@/lib/configurator/queries";
+import { getBuildBySlug, toCatalogProduct } from "@/lib/configurator/queries";
 import {
   getCachedCatalog,
   getCachedCategories,
@@ -32,10 +32,13 @@ export default async function ConfiguratorPage({
   searchParams: Promise<{ add?: string; load?: string; list?: string }>;
 }) {
   const { add, load, list } = await searchParams;
-  const [categories, products] = await Promise.all([
+  const [categories, fullProducts] = await Promise.all([
     getCachedCategories(),
     getCachedCatalog(),
   ]);
+  // Slim rows for the client boundary — drops descriptions and the joined
+  // category/brand objects (specFields jsonb was serialized once per row).
+  const products = fullProducts.map(toCatalogProduct);
 
   let initialProductIds: string[] | undefined;
   if (load) {
