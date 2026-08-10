@@ -4,11 +4,11 @@ import {
   canonical,
   jsonLdScript,
 } from "@/lib/seo";
+import { getBuildBySlug, toCatalogProduct } from "@/lib/configurator/queries";
 import {
-  getActiveProductsWithOffers,
-  getBuildBySlug,
-  getCategories,
-} from "@/lib/configurator/queries";
+  getCachedCatalog,
+  getCachedCategories,
+} from "@/lib/configurator/catalog-cache";
 import { decodeListCode } from "@/lib/configurator/list-code";
 import { BUILDER_INTRO } from "@/lib/configurator/category-copy";
 import { Builder } from "@/components/configurator/builder";
@@ -32,10 +32,13 @@ export default async function ConfiguratorPage({
   searchParams: Promise<{ add?: string; load?: string; list?: string }>;
 }) {
   const { add, load, list } = await searchParams;
-  const [categories, products] = await Promise.all([
-    getCategories(),
-    getActiveProductsWithOffers(),
+  const [categories, fullProducts] = await Promise.all([
+    getCachedCategories(),
+    getCachedCatalog(),
   ]);
+  // Slim rows for the client boundary — drops descriptions and the joined
+  // category/brand objects (specFields jsonb was serialized once per row).
+  const products = fullProducts.map(toCatalogProduct);
 
   let initialProductIds: string[] | undefined;
   if (load) {

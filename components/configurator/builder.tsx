@@ -19,7 +19,7 @@ import {
   X,
 } from "lucide-react";
 import type { Category } from "@/lib/db/schema";
-import type { ProductWithOffers } from "@/lib/configurator/queries";
+import type { CatalogProduct } from "@/lib/configurator/queries";
 import { evaluateBuild } from "@/lib/configurator/rules";
 import { CompatPanel } from "@/components/configurator/compat-panel";
 import { Modal } from "@/components/configurator/modal";
@@ -54,14 +54,14 @@ import { Expand } from "@/components/motion/expand";
 
 type Props = {
   categories: Category[];
-  products: ProductWithOffers[];
+  products: CatalogProduct[];
   /** From a shared-build "customize" link (?load=slug) — overrides localStorage. */
   initialProductIds?: string[];
   /** From a product page "add to build" link (?add=id). */
   addProductId?: string;
 };
 
-function displayPriceOf(p: ProductWithOffers): number | null {
+function displayPriceOf(p: CatalogProduct): number | null {
   return p.bestOffer?.priceCents ?? p.msrpCents;
 }
 
@@ -167,7 +167,7 @@ export function Builder({
     () =>
       ids
         .map((id) => productById.get(id))
-        .filter((p): p is ProductWithOffers => Boolean(p)),
+        .filter((p): p is CatalogProduct => Boolean(p)),
     [ids, productById],
   );
 
@@ -177,7 +177,7 @@ export function Builder({
       encodeListCode(
         list
           .map((id) => productById.get(id))
-          .filter((p): p is ProductWithOffers => Boolean(p))
+          .filter((p): p is CatalogProduct => Boolean(p))
           .map((p) => ({ numId: p.numId })),
       ),
     [productById],
@@ -206,7 +206,7 @@ export function Builder({
   }
 
   const selectedByCategory = useMemo(() => {
-    const map = new Map<string, ProductWithOffers[]>();
+    const map = new Map<string, CatalogProduct[]>();
     for (const p of selected) {
       const list = map.get(p.categoryId) ?? [];
       list.push(p);
@@ -222,7 +222,7 @@ export function Builder({
    */
   const inclusions = useMemo(() => {
     const map = new Map<string, { label: string; integrated: boolean }>();
-    const has = (p: ProductWithOffers | undefined, key: string) =>
+    const has = (p: CatalogProduct | undefined, key: string) =>
       p?.specs?.[key] === true;
     const base = selectedByCategory.get("wheelbase")?.[0];
     const cockpit = selectedByCategory.get("cockpit")?.[0];
@@ -771,7 +771,7 @@ function ComponentRows({
   inclusion,
 }: {
   category: Category;
-  items: ProductWithOffers[];
+  items: CatalogProduct[];
   showChoose: boolean;
   incompatibleIds: Set<string>;
   onRemove: (id: string) => void;

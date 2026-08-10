@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNotNull, ne, sql } from "drizzle-orm";
 import { customAlphabet } from "nanoid";
 import { db, schema } from "@/lib/db";
 import type {
@@ -10,6 +10,7 @@ import type {
   Product,
 } from "@/lib/db/schema";
 import type { BuildItem } from "./types";
+import type { RulesProduct } from "./rules";
 
 export type ProductWithRefs = Product & { brand: Brand; category: Category };
 
@@ -134,6 +135,92 @@ export async function getActiveProductsWithOffers(
   categoryId?: string,
 ): Promise<ProductWithOffers[]> {
   return attachOffersAndRatings(await getActiveProducts(categoryId));
+}
+
+/**
+ * The catalog row shape shipped to client components (builder table, choose
+ * tables, all-parts index). Relative to ProductWithOffers it drops the long
+ * `description`, the timestamps, and — the big one — the full joined
+ * category/brand objects: the category's `specFields` jsonb was being
+ * re-serialized into the RSC payload once PER PRODUCT ROW. Add fields here
+ * only when a client component actually renders them.
+ */
+export type CatalogProduct = Omit<
+  ProductWithOffers,
+  "description" | "createdAt" | "updatedAt" | "brand" | "category"
+> & {
+  brand: { id: string; name: string };
+  category: { id: string; name: string };
+};
+
+export function toCatalogProduct(p: ProductWithOffers): CatalogProduct {
+  return {
+    id: p.id,
+    numId: p.numId,
+    slug: p.slug,
+    categoryId: p.categoryId,
+    brandId: p.brandId,
+    name: p.name,
+    status: p.status,
+    msrpCents: p.msrpCents,
+    imageUrl: p.imageUrl,
+    platforms: p.platforms,
+    specs: p.specs,
+    bestOffer: p.bestOffer,
+    offerCount: p.offerCount,
+    ratingAvg: p.ratingAvg,
+    ratingCount: p.ratingCount,
+    brand: { id: p.brand.id, name: p.brand.name },
+    category: { id: p.category.id, name: p.category.name },
+  };
+}
+
+/**
+ * The slimmest useful row: what the compat filter needs to run the rules
+ * engine client-side (see RulesProduct). Used for the whole-catalog prop on
+ * category pages, where full rows would serialize ~10× the bytes.
+ */
+export function toRulesProduct(p: ProductWithRefs): RulesProduct {
+  return {
+    id: p.id,
+    name: p.name,
+    slug: p.slug,
+    categoryId: p.categoryId,
+    specs: p.specs,
+  };
+}
+
+/**
+ * The ≤4 "More {category}" cards on a product page: same-brand products
+ * first, then A–Z. A targeted LIMIT query — the old approach fetched the
+ * entire category (100 rows in the biggest) to render four cards, which
+ * made every ISR re-render of every product page O(category²) against the
+ * database.
+ */
+export async function getRelatedProducts(
+  categoryId: string,
+  excludeProductId: string,
+  brandId: string,
+  limit = 4,
+): Promise<ProductWithOffers[]> {
+  const rows = await db
+    .select()
+    .from(schema.products)
+    .innerJoin(schema.brands, eq(schema.products.brandId, schema.brands.id))
+    .innerJoin(schema.categories, eq(schema.products.categoryId, schema.categories.id))
+    .where(
+      and(
+        eq(schema.products.categoryId, categoryId),
+        eq(schema.products.status, "active"),
+        ne(schema.products.id, excludeProductId),
+      ),
+    )
+    .orderBy(
+      sql`(${schema.products.brandId} = ${brandId}) desc`,
+      asc(schema.products.name),
+    )
+    .limit(limit);
+  return attachOffersAndRatings(joinRefs(rows));
 }
 
 /** Products by slug, in the requested order (compare pages). */

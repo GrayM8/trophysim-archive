@@ -14,9 +14,9 @@ import {
   productDisplayName,
 } from "@/lib/configurator/format";
 import {
-  getActiveProductsWithOffers,
   getOffers,
   getProductBySlug,
+  getRelatedProducts,
 } from "@/lib/configurator/queries";
 import type { Offer } from "@/lib/db/schema";
 import { PLATFORM_LABELS } from "@/lib/configurator/types";
@@ -116,9 +116,9 @@ export default async function ProductPage({
   if (!product || product.categoryId !== categoryId || product.status !== "active") {
     notFound();
   }
-  const [offers, categoryProducts, history, reviews] = await Promise.all([
+  const [offers, related, history, reviews] = await Promise.all([
     getOffersCached(product.id),
-    getActiveProductsWithOffers(categoryId),
+    getRelatedProducts(categoryId, product.id, product.brandId),
     getPriceHistory(product.id, 90),
     getProductReviews(product.id),
   ]);
@@ -146,15 +146,6 @@ export default async function ProductPage({
     daily.length >= 5 &&
     currentCents !== null &&
     currentCents <= Math.min(...daily.map((d) => d.priceCents));
-
-  const related = categoryProducts
-    .filter((p) => p.id !== product.id)
-    .sort((a, b) => {
-      if (a.brandId === product.brandId && b.brandId !== product.brandId) return -1;
-      if (b.brandId === product.brandId && a.brandId !== product.brandId) return 1;
-      return a.name.localeCompare(b.name);
-    })
-    .slice(0, 4);
 
   const specRows = category.specFields
     .map((field) => {

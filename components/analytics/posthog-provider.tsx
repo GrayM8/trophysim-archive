@@ -25,6 +25,9 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
       // themselves. Browser-extension noise stays out (it isn't our bug).
       capture_exceptions: true,
       error_tracking: { captureExtensionExceptions: false },
+      // Real-user Web Vitals (LCP/CLS/INP…) — the ground truth for any
+      // future performance work; curl numbers only see the network half.
+      capture_performance: { web_vitals: true },
     });
   }, []);
 

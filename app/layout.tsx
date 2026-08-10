@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     description: site.description,
     images: [
       {
-        url: "/opengraph-image.png",
+        url: "/opengraph-image.jpg",
         width: 1200,
         height: 600,
         alt: "TrophySim homepage — Championship standard, delivered. Custom sim racing rig with triple monitor setup.",

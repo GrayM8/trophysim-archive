@@ -8,6 +8,7 @@ import {
 } from "@/lib/seo";
 import {
   getActiveProductsWithOffers,
+  toCatalogProduct,
   getCategories,
 } from "@/lib/configurator/queries";
 import { ALL_PARTS_INTRO } from "@/lib/configurator/category-copy";
@@ -71,7 +72,10 @@ export default async function AllPartsPage() {
             ),
           )}
         />
-        <AllPartsClient products={products} categories={categories} />
+        <AllPartsClient
+          products={products.map(toCatalogProduct)}
+          categories={categories}
+        />
 
         {/* Catalog intro — single source in lib/configurator/category-copy.ts. */}
         <section className="mt-16 max-w-3xl border-t border-border/60 pt-10">

@@ -12,12 +12,9 @@ import {
   Star,
 } from "lucide-react";
 import type { Category } from "@/lib/db/schema";
-import type {
-  ProductWithOffers,
-  ProductWithRefs,
-} from "@/lib/configurator/queries";
+import type { CatalogProduct } from "@/lib/configurator/queries";
 import type { SpecField } from "@/lib/configurator/types";
-import { evaluateBuild } from "@/lib/configurator/rules";
+import { evaluateBuild, type RulesProduct } from "@/lib/configurator/rules";
 import {
   columnSpecFields,
   formatPrice,
@@ -34,7 +31,7 @@ import {
 import { ProductThumb } from "@/components/configurator/product-thumb";
 import { Modal } from "@/components/configurator/modal";
 
-function displayPriceOf(p: ProductWithOffers): number | null {
+function displayPriceOf(p: CatalogProduct): number | null {
   return p.bestOffer?.priceCents ?? p.msrpCents;
 }
 
@@ -61,8 +58,8 @@ const pagerButtonClasses =
 
 type ChooseProps = {
   category: Category;
-  products: ProductWithOffers[];
-  allProducts: ProductWithRefs[];
+  products: CatalogProduct[];
+  allProducts: RulesProduct[];
 };
 
 /**
@@ -146,7 +143,7 @@ function ChooseInner({
       buildIds
         .map((id) => allById.get(id))
         .filter(
-          (p): p is ProductWithRefs =>
+          (p): p is RulesProduct =>
             Boolean(p) && p!.categoryId !== category.id,
         ),
     [buildIds, allById, category.id],
@@ -301,7 +298,7 @@ function ChooseInner({
     resetPage();
   }
 
-  function handleAdd(product: ProductWithOffers) {
+  function handleAdd(product: CatalogProduct) {
     const next = withProductAdded(
       readBuildIds(),
       product,

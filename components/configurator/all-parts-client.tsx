@@ -11,11 +11,11 @@ import {
   Star,
 } from "lucide-react";
 import type { Category } from "@/lib/db/schema";
-import type { ProductWithOffers } from "@/lib/configurator/queries";
+import type { CatalogProduct } from "@/lib/configurator/queries";
 import { formatPrice } from "@/lib/configurator/format";
 import { ProductThumb } from "@/components/configurator/product-thumb";
 
-function displayPriceOf(p: ProductWithOffers): number | null {
+function displayPriceOf(p: CatalogProduct): number | null {
   return p.bestOffer?.priceCents ?? p.msrpCents;
 }
 
@@ -65,7 +65,7 @@ export function AllPartsClient({
   products,
   categories,
 }: {
-  products: ProductWithOffers[];
+  products: CatalogProduct[];
   categories: Category[];
 }) {
   return (
@@ -88,7 +88,7 @@ function AllPartsWithUrlState({
   products,
   categories,
 }: {
-  products: ProductWithOffers[];
+  products: CatalogProduct[];
   categories: Category[];
 }) {
   const searchParams = useSearchParams();
@@ -108,7 +108,7 @@ function AllPartsInner({
   requestedPage,
   per,
 }: {
-  products: ProductWithOffers[];
+  products: CatalogProduct[];
   categories: Category[];
   requestedPage: number;
   per: number;

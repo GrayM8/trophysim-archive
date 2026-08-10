@@ -4,6 +4,8 @@ import {
   checkPriceAlerts,
   snapshotAllPrices,
 } from "@/lib/configurator/price-history";
+import { revalidateTag } from "next/cache";
+import { CATALOG_TAG } from "@/lib/configurator/catalog-cache";
 import { reportError } from "@/lib/error-tracking";
 
 export const maxDuration = 60;
@@ -25,6 +27,10 @@ export async function GET(request: Request) {
   const stages: Record<string, unknown> = {};
   try {
     stages.feeds = await runFeedAdapters();
+    // Feed adapters can rewrite offer prices — refresh /builder's cached
+    // catalog so it never shows yesterday's numbers all day. (updateTag is
+    // Server-Action-only; in a route handler revalidateTag needs a profile.)
+    revalidateTag(CATALOG_TAG, "max");
     stages.snapshot = await snapshotAllPrices();
     stages.alerts = await checkPriceAlerts();
   } catch (err) {

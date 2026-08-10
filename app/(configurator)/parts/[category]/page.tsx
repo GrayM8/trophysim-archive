@@ -11,6 +11,8 @@ import {
 import {
   getActiveProducts,
   getActiveProductsWithOffers,
+  toCatalogProduct,
+  toRulesProduct,
   getCategories,
   getCategory,
 } from "@/lib/configurator/queries";
@@ -140,8 +142,10 @@ export default async function CategoryPage({
       />
       <ChooseClient
         category={category}
-        products={products}
-        allProducts={allProducts}
+        products={products.map(toCatalogProduct)}
+        // Whole catalog, slimmed to what the client-side compat filter's
+        // rules engine reads — full rows serialized ~10× the bytes here.
+        allProducts={allProducts.map(toRulesProduct)}
       />
 
       {/* Buying guidance — single source with metadata (lib/configurator/category-copy.ts). */}

@@ -1,4 +1,15 @@
 import type { Product } from "@/lib/db/schema";
+
+/**
+ * The structural subset of Product the rules engine actually reads. Typed
+ * this narrowly so pages can ship slim catalog rows over the client
+ * boundary (the compat filter serializes the whole catalog into every
+ * category page) — full DB rows satisfy it too.
+ */
+export type RulesProduct = Pick<
+  Product,
+  "id" | "name" | "slug" | "categoryId" | "specs"
+>;
 import type { Platform, Verdict } from "./types";
 
 /**
@@ -14,14 +25,14 @@ import type { Platform, Verdict } from "./types";
  */
 
 type BuildContext = {
-  items: Product[];
-  byCategory: Map<string, Product[]>;
+  items: RulesProduct[];
+  byCategory: Map<string, RulesProduct[]>;
   /** Full active catalog, when the caller has it — enables "adapter exists" hints. */
-  catalog?: Product[];
+  catalog?: RulesProduct[];
 };
 
-function ctxOf(items: Product[], catalog?: Product[]): BuildContext {
-  const byCategory = new Map<string, Product[]>();
+function ctxOf(items: RulesProduct[], catalog?: RulesProduct[]): BuildContext {
+  const byCategory = new Map<string, RulesProduct[]>();
   for (const item of items) {
     const list = byCategory.get(item.categoryId) ?? [];
     list.push(item);
@@ -30,15 +41,15 @@ function ctxOf(items: Product[], catalog?: Product[]): BuildContext {
   return { items, byCategory, catalog };
 }
 
-function one(ctx: BuildContext, categoryId: string): Product | undefined {
+function one(ctx: BuildContext, categoryId: string): RulesProduct | undefined {
   return ctx.byCategory.get(categoryId)?.[0];
 }
 
-function all(ctx: BuildContext, categoryId: string): Product[] {
+function all(ctx: BuildContext, categoryId: string): RulesProduct[] {
   return ctx.byCategory.get(categoryId) ?? [];
 }
 
-function spec<T>(p: Product | undefined, key: string): T | undefined {
+function spec<T>(p: RulesProduct | undefined, key: string): T | undefined {
   if (!p) return undefined;
   const v = p.specs?.[key];
   return v === null || v === undefined ? undefined : (v as T);
@@ -63,13 +74,13 @@ function ecoName(id: string | undefined) {
 /* Adapter matching                                                   */
 /* ------------------------------------------------------------------ */
 
-function isQrAdapter(p: Product): boolean {
+function isQrAdapter(p: RulesProduct): boolean {
   const t = spec<string>(p, "adapterType");
   return t === "quick-release" || t === "wheel-hub";
 }
 
 /** QR/hub adapter that mounts `wheelEco` hardware on a `baseEco` base. */
-function matchesQr(p: Product, wheelEco: string, baseEco: string): boolean {
+function matchesQr(p: RulesProduct, wheelEco: string, baseEco: string): boolean {
   return (
     isQrAdapter(p) &&
     spec<string>(p, "fromEcosystem") === wheelEco &&
@@ -78,7 +89,7 @@ function matchesQr(p: Product, wheelEco: string, baseEco: string): boolean {
 }
 
 /** USB conversion adapter for a base-connected peripheral of `itemEco`. */
-function matchesUsbConversion(p: Product, itemEco: string): boolean {
+function matchesUsbConversion(p: RulesProduct, itemEco: string): boolean {
   return (
     spec<string>(p, "adapterType") === "usb-conversion" &&
     (spec<string>(p, "fromEcosystem") === itemEco ||
@@ -87,14 +98,14 @@ function matchesUsbConversion(p: Product, itemEco: string): boolean {
 }
 
 function findAdapter(
-  pool: Product[] | undefined,
-  match: (p: Product) => boolean,
-): Product | undefined {
+  pool: RulesProduct[] | undefined,
+  match: (p: RulesProduct) => boolean,
+): RulesProduct | undefined {
   return pool?.find((p) => p.categoryId === "adapter" && match(p));
 }
 
 /** Suggestion payload so renderers can link the adapter's name in the message. */
-function suggest(p: Product): Verdict["suggestion"] {
+function suggest(p: RulesProduct): Verdict["suggestion"] {
   return { name: p.name, categoryId: p.categoryId, slug: p.slug };
 }
 
@@ -561,7 +572,7 @@ const displayVsCompute: Rule = (ctx) => {
  * Xbox-capable base OR an Xbox-licensed wheel (the Fanatec model). PC is
  * assumed for all wheel hardware.
  */
-export function resolvePlatforms(items: Product[]): Platform[] {
+export function resolvePlatforms(items: RulesProduct[]): Platform[] {
   const ctx = ctxOf(items);
   const base = one(ctx, "wheelbase");
   const wheel = one(ctx, "wheel");
@@ -631,8 +642,8 @@ const LEVEL_ORDER: Record<Verdict["level"], number> = {
 };
 
 export function evaluateBuild(
-  items: Product[],
-  catalog?: Product[],
+  items: RulesProduct[],
+  catalog?: RulesProduct[],
 ): {
   verdicts: Verdict[];
   platforms: Platform[];
