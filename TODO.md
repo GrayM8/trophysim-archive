@@ -60,6 +60,32 @@ truth for what's done and what's pending. Check items off as they land.
       sub-dollar price move on the CSL DD sends a real commercial email with
       a non-compliant footer. Decide before the next catalog price update.
 
+## Admin dashboard (built Aug 10 2026)
+
+`/admin/dashboard` — action queue, system health, compatibility data gaps,
+leads, usage & billing, community. Backed by three new tables (`leads`,
+`cron_runs`, `affiliate_programs`).
+
+- [ ] **Add usage-panel credentials to Vercel prod env** — the billing panel
+      renders "not configured" until all four are set:
+      `OPS_VERCEL_TOKEN` (create in Vercel account settings → Tokens),
+      `OPS_VERCEL_TEAM_ID`, `NEON_API_KEY` (Neon console → API keys),
+      `NEON_PROJECT_ID` (= `frosty-wave-85432020`).
+- [ ] **Run the affiliate research sweep** — `/admin/affiliates` has a
+      "seed from catalog brands" action that creates a row per brand. After
+      seeding, fan agents across the `blockedOn = agent` rows to fill signup
+      URL, commission, cookie window, network, and feed availability, then
+      hand humans the `ready_to_apply` column. 429 active products currently
+      have **zero** vendor offers — this is the whole revenue path.
+- [ ] **Consider making `/admin/dashboard` the admin landing page** — it's
+      currently a tab; `/admin` still lands on the catalog table. A dashboard
+      nobody lands on is a dashboard nobody reads.
+- [ ] **Fill the compatibility spec gaps** surfaced by the dashboard — the
+      engine silently can't reason about products missing load-bearing keys.
+      Worst first: cockpits (49/73 missing torque rating / wheelbase mount /
+      seat-included), pedals (17/39 missing ecosystem), wheels (11/100 missing
+      PS or Xbox licensing — that one breaks console platform resolution).
+
 ## Observability follow-ups (post-launch, Aug 2026)
 
 Instrumentation shipped with the launch; these are the reads it enables.
@@ -75,9 +101,10 @@ Instrumentation shipped with the launch; these are the reads it enables.
 - [ ] **Review `hydration_mismatch` events** — the flaky React #418 on
       `/builder?list=` (see Polish) reports URL, first-visit flag, referrer,
       and nav type from real occurrences. The pattern across them is the lead.
-- [ ] **Decide on error alerting** — PostHog pages nobody. A saved insight or
-      scheduled digest is probably enough; the nightly cron is the piece most
-      worth watching, since it can fail silently for days.
+- [x] **Error alerting — already covered** (Gray, Aug 2026): PostHog pages a
+      Slack channel and opens GitHub issues. No extra alerting needed. The
+      remaining gap is *cron liveness* — a silent no-run produces no error to
+      alert on, so surface last-run status somewhere (admin dashboard).
 - [ ] **Deep category pages aren't crawlable** — the choose-table pager uses
       `router.replace` buttons, so ~190 products past rank 25 have no
       crawlable internal link (the sitemap covers them meanwhile). Cheap fix:

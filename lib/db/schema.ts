@@ -383,8 +383,137 @@ export const verification = pgTable("verification", {
 });
 
 /* ------------------------------------------------------------------ */
+/* Operations — leads, cron runs, affiliate pipeline                  */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Contact-form submissions. The form emails the founders, but email is a
+ * lossy store: a Resend outage or a deleted thread loses the lead and there
+ * is no way to measure conversion. Every submission lands here first; the
+ * email send is best-effort on top.
+ */
+export const leads = pgTable(
+  "leads",
+  {
+    id: text("id").primaryKey(),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    phone: text("phone"),
+    company: text("company"),
+    companyAddress: text("company_address"),
+    audience: text("audience"),
+    budget: text("budget"),
+    message: text("message").notNull(),
+    /** `?source=` campaign tag (cota, configurator, guide-<slug>, …). */
+    source: text("source"),
+    /** Build slug attached via `?build=`, when the lead came from a build. */
+    buildSlug: text("build_slug"),
+    /** Deterministic parts-list code attached via `?list=`. */
+    listCode: text("list_code"),
+    /** Did the notification email actually send? */
+    emailSent: boolean("email_sent").notNull().default(false),
+    emailError: text("email_error"),
+    /** Founder-managed pipeline: new → contacted → quoted → won / lost. */
+    status: text("status").notNull().default("new"),
+    notes: text("notes"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  },
+  (t) => [
+    index("leads_created_at_idx").on(t.createdAt),
+    index("leads_status_idx").on(t.status),
+  ],
+);
+
+/**
+ * One row per cron invocation. A nightly job that silently stops running
+ * emits no error, so nothing alerts — the only way to notice is to record
+ * that it ran and surface the last run.
+ */
+export const cronRuns = pgTable(
+  "cron_runs",
+  {
+    id: text("id").primaryKey(),
+    job: text("job").notNull(),
+    startedAt: timestamp("started_at").notNull().defaultNow(),
+    finishedAt: timestamp("finished_at"),
+    /** running | ok | error */
+    status: text("status").notNull().default("running"),
+    durationMs: integer("duration_ms"),
+    /** Per-stage results (feeds, snapshot, alerts) as returned by the job. */
+    result: jsonb("result").$type<Record<string, unknown>>(),
+    error: text("error"),
+  },
+  (t) => [index("cron_runs_job_started_idx").on(t.job, t.startedAt)],
+);
+
+/**
+ * Affiliate program pipeline. One row per *program*, not per brand — a
+ * network (Impact, ShareASale, AvantLink, CJ) or marketplace covers many
+ * merchants at once, while a direct program covers one. `brandIds` links
+ * back to the catalog so the queue can be ordered by revenue exposure
+ * (products carried × typical price) rather than by guesswork.
+ */
+export const affiliatePrograms = pgTable(
+  "affiliate_programs",
+  {
+    id: text("id").primaryKey(),
+    name: text("name").notNull(),
+    /** direct | network | marketplace */
+    kind: text("kind").notNull().default("direct"),
+    /** Network hosting the program (Impact, ShareASale, …) when kind=network. */
+    network: text("network"),
+    /** Catalog brands this program would monetize. */
+    brandIds: jsonb("brand_ids").$type<string[]>().notNull().default([]),
+
+    /** not_started | researching | ready_to_apply | applied | pending | approved | live | rejected | no_program */
+    status: text("status").notNull().default("not_started"),
+    /** agent | human — who the next action is waiting on. */
+    blockedOn: text("blocked_on").notNull().default("agent"),
+    owner: text("owner"),
+    nextAction: text("next_action"),
+    dueAt: timestamp("due_at"),
+
+    /* Research fields — an agent can fill every one of these. */
+    signupUrl: text("signup_url"),
+    programUrl: text("program_url"),
+    contactEmail: text("contact_email"),
+    contactName: text("contact_name"),
+    commissionNote: text("commission_note"),
+    cookieDays: integer("cookie_days"),
+    payoutNote: text("payout_note"),
+    restrictions: text("restrictions"),
+
+    /* Integration — what turns an approved program into working offers. */
+    /** Deep-link/tracking parameter format for offers.url. */
+    linkFormat: text("link_format"),
+    /** Publisher/affiliate id once approved. */
+    publisherId: text("publisher_id"),
+    hasProductFeed: boolean("has_product_feed"),
+    feedUrl: text("feed_url"),
+    feedNote: text("feed_note"),
+    /** Set once an adapter exists in lib/configurator/price-feeds.ts. */
+    adapterImplemented: boolean("adapter_implemented").notNull().default(false),
+
+    appliedAt: timestamp("applied_at"),
+    approvedAt: timestamp("approved_at"),
+    notes: text("notes"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  },
+  (t) => [
+    index("affiliate_programs_status_idx").on(t.status),
+    index("affiliate_programs_blocked_on_idx").on(t.blockedOn),
+  ],
+);
+
+/* ------------------------------------------------------------------ */
 /* Row types                                                          */
 /* ------------------------------------------------------------------ */
+
+export type Lead = typeof leads.$inferSelect;
+export type CronRun = typeof cronRuns.$inferSelect;
+export type AffiliateProgram = typeof affiliatePrograms.$inferSelect;
 
 export type Category = typeof categories.$inferSelect;
 export type Brand = typeof brands.$inferSelect;

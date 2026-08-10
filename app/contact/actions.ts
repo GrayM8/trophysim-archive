@@ -10,6 +10,7 @@ import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/seo";
 import { renderEmail } from "@/lib/email";
 import { reportError } from "@/lib/error-tracking";
+import { createLead, markLeadEmail } from "@/lib/ops/queries";
 
 export type ContactFailureReason = "turnstile" | "validation" | "resend";
 
@@ -118,6 +119,36 @@ export async function submitContact(
     ...(data.company ? { company: data.company } : {}),
     source,
   };
+
+  // Persist before sending. Email is a lossy store — a Resend outage or a
+  // deleted thread loses the lead outright — so the row lands first and the
+  // send is best-effort on top. The reverse is also true: a DB failure must
+  // never cost us a lead or surface to the user, so this is reported and
+  // swallowed, and the email remains the fallback path.
+  let leadId: string | null = null;
+  try {
+    const lead = await createLead({
+      name: data.name,
+      email: data.email,
+      phone: data.phone,
+      company: data.company,
+      companyAddress: data.address,
+      audience: data.audience,
+      budget: data.budget,
+      message: data.message,
+      source,
+      buildSlug,
+      listCode,
+    });
+    leadId = lead.id;
+  } catch (err) {
+    await reportError(err, {
+      scope: "contact",
+      action: "persist-lead",
+      extra: { audience: data.audience, source: source || "(none)" },
+    });
+  }
+
   const apiKey = process.env.RESEND_API_KEY;
 
   // Resend not provisioned yet — log and confirm. See NOTES.md.
@@ -215,12 +246,18 @@ export async function submitContact(
       text: confirmation.text,
     });
 
+    await recordEmailOutcome(leadId, { sent: true });
+
     return {
       status: "success",
       message: "Got it. We'll be in touch within 24 hours.",
       event: successEvent,
     };
   } catch (err) {
+    await recordEmailOutcome(leadId, {
+      sent: false,
+      error: err instanceof Error ? err.message : String(err),
+    });
     // A dropped lead is the most expensive failure on the site.
     await reportError(err, {
       scope: "contact",
@@ -233,6 +270,27 @@ export async function submitContact(
         "Something went wrong sending your message. Please email us directly.",
       failureReason: "resend",
     };
+  }
+}
+
+/**
+ * Stamp the send result onto the persisted lead. Bookkeeping only — it never
+ * throws into the submit path, so a DB hiccup can't turn a delivered email
+ * into a user-facing error.
+ */
+async function recordEmailOutcome(
+  leadId: string | null,
+  outcome: { sent: boolean; error?: string },
+): Promise<void> {
+  if (!leadId) return;
+  try {
+    await markLeadEmail(leadId, outcome);
+  } catch (err) {
+    await reportError(err, {
+      scope: "contact",
+      action: "persist-lead-email",
+      extra: { leadId, emailSent: outcome.sent },
+    });
   }
 }
 
