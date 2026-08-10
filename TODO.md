@@ -77,9 +77,7 @@ leads, usage & billing, community. Backed by three new tables (`leads`,
       URL, commission, cookie window, network, and feed availability, then
       hand humans the `ready_to_apply` column. 429 active products currently
       have **zero** vendor offers — this is the whole revenue path.
-- [ ] **Consider making `/admin/dashboard` the admin landing page** — it's
-      currently a tab; `/admin` still lands on the catalog table. A dashboard
-      nobody lands on is a dashboard nobody reads.
+- [x] **Dashboard is the admin landing page** — `/admin` is the dashboard; catalog moved to `/admin/catalog` (Aug 2026).
 - [ ] **Fill the compatibility spec gaps** surfaced by the dashboard — the
       engine silently can't reason about products missing load-bearing keys.
       Worst first: cockpits (49/73 missing torque rating / wheelbase mount /

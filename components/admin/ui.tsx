@@ -15,11 +15,11 @@ export const secondaryButtonClasses =
 
 /** Compact secondary for table toolbars, row actions, sign-out. */
 export const smallButtonClasses =
-  "inline-flex h-8 items-center gap-2 rounded-sm border border-border px-3 text-xs font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-sm border border-border px-3 text-xs font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground disabled:pointer-events-none disabled:opacity-50";
 
 /** Compact destructive variant for delete actions. */
 export const dangerButtonClasses =
-  "inline-flex h-8 items-center gap-2 rounded-sm border border-destructive/40 px-3 text-xs font-medium uppercase tracking-[0.12em] text-destructive transition-colors hover:border-destructive disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-sm border border-destructive/40 px-3 text-xs font-medium uppercase tracking-[0.12em] text-destructive transition-colors hover:border-destructive disabled:pointer-events-none disabled:opacity-50";
 
 /** Native select styling (from the contact form's budget select). */
 export const selectClasses =

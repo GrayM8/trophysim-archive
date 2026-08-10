@@ -155,7 +155,7 @@ PC-Part-Picker for sim racing gear. Working spec: `CONFIGURATOR.md`.
 
 ## Admin Dashboard & Ops Tables
 
-`/admin/dashboard` (first tab in the admin bar) is the founder-facing landing surface. Three ops tables back it, added Aug 2026 via targeted SQL (`scripts/migrations/2026-08-10-ops-tables.sql` — additive `CREATE TABLE IF NOT EXISTS` only; **never** `db:push --force`):
+`/admin` **is** the dashboard — the founder-facing landing surface. The catalog table moved to `/admin/catalog`; a dashboard nobody lands on is a dashboard nobody reads. Action-queue rows deep-link into pre-applied catalog filters (`?status=draft`, `?missingImage=1`), which render as real visible controls so an arriving filter can be seen and cleared. Three ops tables back it, added Aug 2026 via targeted SQL (`scripts/migrations/2026-08-10-ops-tables.sql` — additive `CREATE TABLE IF NOT EXISTS` only; **never** `db:push --force`):
 
 - **`leads`** — contact-form submissions. The form now **persists first, emails second**: email is a lossy store (a Resend outage or a deleted thread lost the lead outright, and conversion was unmeasurable). A DB failure is reported and swallowed so the email remains the fallback path; `emailSent`/`emailError` record which half succeeded (`emailSent=false` + `emailError=null` means Resend was unprovisioned and no send was attempted).
 - **`cron_runs`** — one row per cron invocation. A nightly job that silently stops raises no error, so nothing alerts; the dashboard flags a `price-sync` run older than 36h. Bookkeeping never fails the job.

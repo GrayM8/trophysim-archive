@@ -401,7 +401,7 @@ export async function deleteProduct(
 
   revalidatePath("/", "layout");
   updateTag(CATALOG_TAG); // expire /builder's cached catalog immediately
-  redirect("/admin");
+  redirect("/admin/catalog");
 }
 
 /** Slugs of builds whose items jsonb references any of these product ids (max 5). */

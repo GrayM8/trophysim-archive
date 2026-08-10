@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, ilike, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq, ilike, isNull, or, sql, type SQL } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import type { Brand, Category, Product } from "@/lib/db/schema";
 
@@ -24,9 +24,16 @@ export const ADMIN_PRODUCT_SORTS = [
 ] as const;
 export type AdminProductSort = (typeof ADMIN_PRODUCT_SORTS)[number];
 
+/** Mirrors the products.status column enum. */
+export type ProductStatus = Product["status"];
+
 export type AdminProductQuery = {
   categoryId?: string;
   q?: string;
+  /** draft | active | discontinued — the dashboard deep-links `?status=draft`. */
+  status?: ProductStatus;
+  /** Only products with no image, for the dashboard's missing-image queue. */
+  missingImage?: boolean;
   sort?: AdminProductSort;
   dir?: "asc" | "desc";
   page?: number;
@@ -36,6 +43,8 @@ export type AdminProductQuery = {
 export async function getAdminProducts({
   categoryId,
   q,
+  status,
+  missingImage,
   sort = "category",
   dir = "asc",
   page = 1,
@@ -43,6 +52,8 @@ export async function getAdminProducts({
 }: AdminProductQuery = {}): Promise<{ rows: AdminProductRow[]; total: number }> {
   const filters: SQL[] = [];
   if (categoryId) filters.push(eq(schema.products.categoryId, categoryId));
+  if (status) filters.push(eq(schema.products.status, status));
+  if (missingImage) filters.push(isNull(schema.products.imageUrl));
   if (q) {
     const like = `%${q}%`;
     const match = or(

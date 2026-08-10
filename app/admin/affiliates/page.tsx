@@ -3,6 +3,7 @@ import { db, schema } from "@/lib/db";
 import { PER_PAGE_OPTIONS } from "@/components/admin/catalog-params";
 import {
   AffiliateTable,
+  SeedBar,
   type AffiliateParams,
   type AffiliateRow,
   type AffiliateSort,
@@ -265,9 +266,12 @@ export default async function AdminAffiliatesPage({
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="label-spaced text-gold">Affiliate programs</p>
-        <p className="mt-1 text-sm text-muted-foreground">
+      <div className="flex items-start justify-between gap-4">
+        <div className="min-w-0">
+        <h1 className="font-display text-3xl font-semibold tracking-tight">
+          Affiliate programs
+        </h1>
+        <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
           {unmonetizedProducts.toLocaleString("en-US")} active products —{" "}
           <span className="font-medium text-foreground">
             {(unmonetizedCents / 100).toLocaleString("en-US", {
@@ -279,6 +283,8 @@ export default async function AdminAffiliatesPage({
           of MSRP — have no live program behind them. {brands.length} catalog
           brands, {total} program {total === 1 ? "row" : "rows"}.
         </p>
+        </div>
+        <SeedBar uncoveredBrandCount={uncoveredBrandCount} />
       </div>
 
       <AffiliateTable
@@ -288,7 +294,6 @@ export default async function AdminAffiliatesPage({
         brands={brands}
         agentQueue={agentQueue}
         humanQueue={humanQueue}
-        uncoveredBrandCount={uncoveredBrandCount}
       />
     </div>
   );

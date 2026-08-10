@@ -25,7 +25,7 @@ export default async function AdminLayout({
 
   return (
     <>
-      <AdminBar email={session.user.email} categories={categories} />
+      <AdminBar categories={categories} />
       <div className="mx-auto w-full max-w-6xl flex-1 px-6 py-10">
         {children}
       </div>

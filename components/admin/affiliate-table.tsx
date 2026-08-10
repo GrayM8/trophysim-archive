@@ -10,7 +10,7 @@ import {
   useTransition,
 } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowDown, ArrowUp, Bot, Search, UserRound } from "lucide-react";
+import { ArrowDown, ArrowUp, Bot, Search, Settings, UserRound } from "lucide-react";
 import {
   createProgram,
   deleteProgram,
@@ -212,7 +212,6 @@ export function AffiliateTable({
   brands,
   agentQueue,
   humanQueue,
-  uncoveredBrandCount,
 }: {
   rows: AffiliateRow[];
   total: number;
@@ -220,7 +219,6 @@ export function AffiliateTable({
   brands: BrandOption[];
   agentQueue: AffiliateRow[];
   humanQueue: AffiliateRow[];
-  uncoveredBrandCount: number;
 }) {
   const router = useRouter();
   const brandNames = useMemo(
@@ -294,8 +292,6 @@ export function AffiliateTable({
 
   return (
     <div className="space-y-8">
-      <SeedBar uncoveredBrandCount={uncoveredBrandCount} />
-
       {/* ---------------- work queues ---------------- */}
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -552,11 +548,17 @@ export function AffiliateTable({
 /* Seed bar                                                           */
 /* ------------------------------------------------------------------ */
 
-function SeedBar({ uncoveredBrandCount }: { uncoveredBrandCount: number }) {
+/**
+ * Setup actions, behind a gear. Seeding is a once-per-catalog-expansion
+ * operation, not daily work — leaving it inline at the top of the page put a
+ * bulk write where the eye lands first.
+ */
+export function SeedBar({ uncoveredBrandCount }: { uncoveredBrandCount: number }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
 
   const run = () => {
     setMessage(null);
@@ -577,28 +579,47 @@ function SeedBar({ uncoveredBrandCount }: { uncoveredBrandCount: number }) {
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-sm border border-border/70 bg-card px-4 py-3">
-      <div className="min-w-0">
-        <p className="text-sm font-medium">
-          {uncoveredBrandCount === 0
-            ? "Every catalog brand has a program row."
-            : `${uncoveredBrandCount} catalog brand${uncoveredBrandCount === 1 ? "" : "s"} with no program row.`}
-        </p>
-        <p className="text-xs text-muted-foreground">
-          Seeding creates a not-started, agent-blocked row per uncovered brand.
-          Safe to re-run — coverage is derived from linked brands.
-        </p>
-      </div>
+    <div className="flex flex-col items-end">
       <button
         type="button"
-        onClick={run}
-        disabled={pending || uncoveredBrandCount === 0}
-        className={`${smallButtonClasses} ml-auto`}
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-label="Setup actions"
+        title="Setup actions"
+        className="inline-flex size-8 items-center justify-center rounded-sm border border-border text-muted-foreground transition-colors hover:border-gold hover:text-foreground"
       >
-        {pending ? "Seeding…" : "Seed from catalog brands"}
+        <Settings
+          className={`size-3.5 transition-transform ${open ? "rotate-45" : ""}`}
+        />
       </button>
-      {message && <span className="text-xs text-gold">{message}</span>}
-      {error && <span className="text-xs text-destructive">{error}</span>}
+
+      <Expand show={open}>
+        <div className="mt-2 w-full rounded-sm border border-border/70 bg-card px-4 py-3 sm:w-[28rem]">
+          <p className="text-sm font-medium">
+            {uncoveredBrandCount === 0
+              ? "Every catalog brand has a program row."
+              : `${uncoveredBrandCount} catalog brand${uncoveredBrandCount === 1 ? "" : "s"} with no program row.`}
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Seeding creates a not-started, agent-blocked row per uncovered
+            brand. Safe to re-run — coverage is derived from linked brands.
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={run}
+              disabled={pending || uncoveredBrandCount === 0}
+              className={smallButtonClasses}
+            >
+              {pending ? "Seeding…" : "Seed from catalog brands"}
+            </button>
+            {message && <span className="text-xs text-gold">{message}</span>}
+            {error && (
+              <span className="text-xs text-destructive">{error}</span>
+            )}
+          </div>
+        </div>
+      </Expand>
     </div>
   );
 }
