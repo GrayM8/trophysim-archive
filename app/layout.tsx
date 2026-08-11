@@ -58,14 +58,10 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} | ${site.tagline}`,
     description: site.description,
-    images: [
-      {
-        url: "/opengraph-image.jpg",
-        width: 1200,
-        height: 600,
-        alt: "TrophySim homepage — Championship standard, delivered. Custom sim racing rig with triple monitor setup.",
-      },
-    ],
+    // No `images` here on purpose. The file convention
+    // (`app/**/opengraph-image.jpg` + its `.alt.txt` sibling) emits og:image
+    // with dimensions read from the actual file, so they can't drift — the
+    // hand-written pair here claimed 1200x600 for a 1200x630 image.
   },
   // Card type only — title/description/image fall back to each page's og:*
   // so subpages don't inherit the homepage copy on twitter:title.

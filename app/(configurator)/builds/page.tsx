@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import NextImage from "next/image";
 import { ArrowBigUp, ArrowRight, MessageSquare } from "lucide-react";
-import { breadcrumbJsonLd, canonical, jsonLdScript } from "@/lib/seo";
+import { breadcrumbJsonLd, canonical, jsonLdScript, ogImage } from "@/lib/seo";
 import { formatPrice } from "@/lib/configurator/format";
 import {
   getProductsByIds,
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: canonical("/builds") },
-  openGraph: { title, description, url: canonical("/builds") },
+  openGraph: { ...ogImage, title, description, url: canonical("/builds") },
 };
 
 export default async function CompletedBuildsPage({

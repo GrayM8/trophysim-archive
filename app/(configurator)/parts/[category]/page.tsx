@@ -7,6 +7,7 @@ import {
   canonical,
   itemListJsonLd,
   jsonLdScript,
+  ogImage,
 } from "@/lib/seo";
 import {
   getActiveProducts,
@@ -81,7 +82,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url },
+    openGraph: { ...ogImage, title, description, url },
   };
 }
 

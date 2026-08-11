@@ -16,6 +16,33 @@ export function canonical(path: string): string {
   return `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+/**
+ * Default og:image for routes that declare their own `openGraph` block.
+ *
+ * Next **replaces** the parent `openGraph` object wholesale — it does not merge
+ * fields — so a page writing `openGraph: { title, description, url }` silently
+ * drops the inherited image, and the root `app/opengraph-image.jpg` file
+ * convention does not reach down into it either. Every configurator page,
+ * /privacy and /terms unfurled with no preview image at all until this landed
+ * (Aug 2026).
+ *
+ * Spread it into any `openGraph` block NOT backed by its own
+ * `opengraph-image.jpg` sibling: `openGraph: { ...ogImage, title, ... }`.
+ * Routes that have their own card file (/, /services, /about, /contact) must
+ * NOT spread it — the file convention already wins there.
+ */
+export const ogImage = {
+  images: [
+    {
+      url: `${siteUrl}/opengraph-image.jpg`,
+      width: 1200,
+      height: 630,
+      // Matches the card scripts/og/generate-cards.mjs renders for the root.
+      alt: `${site.name} — Turnkey racing simulators, delivered.`,
+    },
+  ],
+};
+
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",

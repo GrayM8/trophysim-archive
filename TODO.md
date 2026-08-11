@@ -14,9 +14,16 @@ truth for what's done and what's pending. Check items off as they land.
       Keep `lib/seo.ts` city-only regardless (SAB addresses stay hidden).
       Service areas to list: Austin, Round Rock, San Antonio, Houston,
       Dallas–Fort Worth (matches the schema's areaServed).
-- [ ] **Regenerate OG screenshots** (`app/**/opengraph-image.jpg` — JPEG since
-      Aug 2026, keep under ~100 KB) once the hero redesign ships — the current
-      ones picture the old hero.
+- [x] **Regenerate OG images** — done Aug 11 2026. No longer hero screenshots:
+      `scripts/og/generate-cards.mjs` renders a purpose-built card per route
+      (root / services / about / contact), so the images stop drifting every
+      time the hero changes. 60–67 KB each, well under the ~100 KB unfurl
+      budget. Re-run the recipe in that file's header comment to refresh.
+- [ ] **Reshoot the OG backdrop against one of our own builds.** `gal_05.JPG`
+      is a real GT3 car carrying legible third-party marks (Coca-Cola,
+      Michelin, Microsoft, Exxon, Bud Light, Nissan, Le Mans) — it implies a
+      motorsport affiliation we don't have. Same layout, our rig, swap the
+      one `url()` in the generator.
 
 - [ ] **Catalog freshness pass** (founders, in /admin — from the Aug 2026
       manufacturer sweep; images + unambiguous prices already applied):

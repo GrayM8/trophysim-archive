@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/sections/page-header";
 import { Reveal } from "@/components/motion/reveal";
-import { canonical } from "@/lib/seo";
+import { canonical, ogImage } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: canonical("/privacy") },
   robots: { index: true, follow: true },
   openGraph: {
+    ...ogImage,
     title: "Privacy Policy",
     description:
       "How TrophySim collects, uses, and protects your information when you visit our website or contact us through our quote form.",

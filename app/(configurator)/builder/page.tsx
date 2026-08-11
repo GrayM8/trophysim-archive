@@ -3,6 +3,7 @@ import {
   breadcrumbJsonLd,
   canonical,
   jsonLdScript,
+  ogImage,
 } from "@/lib/seo";
 import { getBuildBySlug, toCatalogProduct } from "@/lib/configurator/queries";
 import {
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: canonical("/builder") },
-  openGraph: { title, description, url: canonical("/builder") },
+  openGraph: { ...ogImage, title, description, url: canonical("/builder") },
 };
 
 export default async function ConfiguratorPage({

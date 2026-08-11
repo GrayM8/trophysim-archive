@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/sections/page-header";
 import { Reveal } from "@/components/motion/reveal";
-import { canonical } from "@/lib/seo";
+import { canonical, ogImage } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 const LAST_UPDATED = "August 4, 2026";
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: canonical("/terms") },
   robots: { index: true, follow: true },
   openGraph: {
+    ...ogImage,
     title: "Terms of Service",
     description:
       "The terms that govern your use of the TrophySim website, configurator, and community features.",

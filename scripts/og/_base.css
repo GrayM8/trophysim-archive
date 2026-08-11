@@ -1,0 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,600&display=swap');
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { width:1200px; height:630px; overflow:hidden; }
+body { font-family:'Barlow',sans-serif; -webkit-font-smoothing:antialiased; }
+.display { font-family:'Barlow Condensed',sans-serif; letter-spacing:-0.015em; }
+.eyebrow { font-size:19px; font-weight:600; text-transform:uppercase; letter-spacing:0.22em; }
+.mark { display:flex; align-items:center; gap:10px; }
+.mark img { width:44px; height:44px; object-fit:contain; }
+.wordmark { font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:31px; line-height:0.95; letter-spacing:-0.01em; }
+.legal { font-size:11px; letter-spacing:0.26em; text-transform:uppercase; }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Pencil, Wrench } from "lucide-react";
-import { breadcrumbJsonLd, canonical, jsonLdScript } from "@/lib/seo";
+import { breadcrumbJsonLd, canonical, jsonLdScript, ogImage } from "@/lib/seo";
 import { formatPrice } from "@/lib/configurator/format";
 import {
   getCategories,
@@ -37,7 +37,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url },
+    openGraph: { ...ogImage, title, description, url },
   };
 }
 

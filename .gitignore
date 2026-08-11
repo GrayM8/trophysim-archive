@@ -49,3 +49,6 @@ next-env.d.ts
 .vercel
 .env*
 !.env.example
+
+# generated OG cards (re-run scripts/og/generate-cards.mjs)
+scripts/og/card-*.html
