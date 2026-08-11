@@ -65,6 +65,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run admin:create -- <email> <pw>` | create an admin account |
 | `npm run price:snapshot` | record a price-history point per product |
 | `npm run images:mirror-tail` | mirror long-tail vendor images to Blob |
+| `node scripts/og/generate-cards.mjs` | rebuild the per-route OG cards (capture recipe in the file header) |
 
 **Never run `db:push --force`** — Drizzle will silently accept data-loss
 statements against the shared production database. Use targeted SQL or an
@@ -115,6 +116,14 @@ mismatches between structured data and rendered content):
 - `lib/configurator/rules.ts` — the compatibility engine (pure TypeScript)
 - `lib/configurator/category-copy.ts` — category buying-guide prose
 - `lib/db/schema.ts` — Drizzle schema
+
+**Adding a page? Spread `ogImage` into its `openGraph` block.** Next *replaces*
+the parent `openGraph` object rather than merging it, so a page that sets its
+own `openGraph: { title, description, url }` inherits no image — and the root
+`app/opengraph-image.jpg` file convention doesn't reach into that segment
+either. The page then unfurls with no preview at all. Routes with their own
+`opengraph-image.jpg` card (`/`, `/services`, `/about`, `/contact`) must *not*
+spread it; the file wins there.
 
 ## Documentation
 
