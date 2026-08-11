@@ -1156,7 +1156,7 @@ function ProgramForm({
               label="Product feed"
               htmlFor={`hasProductFeed-${program?.id ?? "new"}`}
               error={err.hasProductFeed}
-              help="A feed is what turns an approved program into live prices."
+              help="Price source only — a feed earns nothing. Most of ours are the brand's own public Shopify/Woo endpoint, not an affiliate datafeed, so a Yes here does NOT mean the brand is handled. Still pursue the program."
             >
               <select
                 id={`hasProductFeed-${program?.id ?? "new"}`}

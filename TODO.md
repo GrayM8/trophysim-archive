@@ -71,12 +71,40 @@ leads, usage & billing, community. Backed by three new tables (`leads`,
       `OPS_VERCEL_TOKEN` (create in Vercel account settings → Tokens),
       `OPS_VERCEL_TEAM_ID`, `NEON_API_KEY` (Neon console → API keys),
       `NEON_PROJECT_ID` (= `frosty-wave-85432020`).
-- [ ] **Run the affiliate research sweep** — `/admin/affiliates` has a
-      "seed from catalog brands" action that creates a row per brand. After
-      seeding, fan agents across the `blockedOn = agent` rows to fill signup
-      URL, commission, cookie window, network, and feed availability, then
-      hand humans the `ready_to_apply` column. 429 active products currently
-      have **zero** vendor offers — this is the whole revenue path.
+- [x] **Affiliate research sweep — DONE** (Aug 2026, 8-agent swarm over all 90
+      programs): 38 ready to apply, 35 no program, 17 need more digging, 46 with
+      a readable price feed. **56% of catalog MSRP ($164k of $295k) is now
+      actionable.** Raw findings with per-field source URLs in
+      `scripts/affiliate-research/`; applied via
+      `scripts/apply-affiliate-research.ts`.
+- [ ] **Work the application queue** (founders — `/admin/affiliates`, filter
+      blockedOn=human): 38 rows ranked by exposure. Top: Trak Racer $33.7k,
+      Fanatec $29.9k, Next Level Racing $17.2k, MOZA $14.1k, Sim-Lab $9.2k.
+      **One CJ Affiliate signup covers four** (Dell, Alienware, Acer, Dayton
+      Audio) — and Dell/Alienware are the same application, so merge those rows.
+      **Ask at every signup: published cookie window vs the live tracking
+      config.** Three brands disagree with themselves — Trak Racer publishes
+      60d but its pixel says 30d; Sim-Lab US says 45d but its config says 7d
+      last-touch; Simagic publishes nothing and its config says 7d.
+- [ ] **Outreach on the no-public-program brands** — several are worth one
+      email rather than more research: Gomez Sim Industries ($8.3k, Dallas —
+      no currency/VAT friction), Advanced SimRacing ($8.2k, multi-brand NA
+      retailer so one approval covers MOZA/Simucube/Heusinkveld/Ascher/
+      BavarianSimTec/Sparco/D-BOX), Sigma Integrale ($17.4k, direct-only by
+      design but ~$150k ASP), BavarianSimTec ($6.2k, runs unpublished creator
+      codes), Simline (emits a hidden `?affp=` PrestaShop param).
+- [ ] **Reach the big no-program brands via their distributors** — D-BOX
+      ($14.9k, integrators only) is stocked by Sim-Lab, who run a public
+      program; Conspit ($8.3k) distributes through Extreme Simracing and Trak
+      Racer. Retailer relationships may cover more catalog than manufacturer
+      ones.
+- [ ] **Amazon Associates as its own task** — the answer for long-tail SKUs
+      with no other path (HTC, Microsoft, Valve-adjacent, SimShield, Heusinkveld,
+      NRG, Samsung monitors, Likeem). Brings PA-API 5.0, a real product API.
+- [ ] **Build price-feed adapters** on the 46 readable feeds
+      (`lib/configurator/price-feeds.ts`) — first-party endpoints are approved
+      for price fetching (see CLAUDE.md), but note the currency traps: GT Omega
+      returns GBP, Qubic EUR, SimXPro EUR, Simforge INR, Racewerk EUR.
 - [x] **Dashboard is the admin landing page** — `/admin` is the dashboard; catalog moved to `/admin/catalog` (Aug 2026).
 - [ ] **AUDIT EXISTING SPEC VALUES — deferred, agreed with Gray Aug 10 2026.**
       The gap report structurally **cannot see wrong values**, only missing

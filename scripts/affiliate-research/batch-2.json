@@ -1,0 +1,110 @@
+[
+ {
+  "id": "aff_g7_P9b_pI1mrK_lLK0bWQ",
+  "name": "Fanatec",
+  "brands": [
+   "Fanatec"
+  ],
+  "activeProducts": 61,
+  "catalogMsrpUsd": 29934
+ },
+ {
+  "id": "aff_hpDouGXpstN3KrLsLkH3p",
+  "name": "Gomez Sim Industries",
+  "brands": [
+   "Gomez Sim Industries"
+  ],
+  "activeProducts": 8,
+  "catalogMsrpUsd": 8299
+ },
+ {
+  "id": "aff_Saatii4ewMLqi28gvcWtY",
+  "name": "BavarianSimTec",
+  "brands": [
+   "BavarianSimTec"
+  ],
+  "activeProducts": 4,
+  "catalogMsrpUsd": 6196
+ },
+ {
+  "id": "aff_Ck340UHevMPIQvrNY-OP9",
+  "name": "GTR Simulators",
+  "brands": [
+   "GTR Simulators"
+  ],
+  "activeProducts": 5,
+  "catalogMsrpUsd": 2710
+ },
+ {
+  "id": "aff_Kj3dbZam69WRyHslXJQVB",
+  "name": "ASUS",
+  "brands": [
+   "ASUS"
+  ],
+  "activeProducts": 4,
+  "catalogMsrpUsd": 1546
+ },
+ {
+  "id": "aff_EYfn9n-jIm3LfJFAVa-Za",
+  "name": "Meta",
+  "brands": [
+   "Meta"
+  ],
+  "activeProducts": 2,
+  "catalogMsrpUsd": 950
+ },
+ {
+  "id": "aff_NWA2wx4GgDWn3PFTE6YTo",
+  "name": "PXN",
+  "brands": [
+   "PXN"
+  ],
+  "activeProducts": 4,
+  "catalogMsrpUsd": 539
+ },
+ {
+  "id": "aff_VXgdMsvBvaHt-yjjFLDCf",
+  "name": "SimJack",
+  "brands": [
+   "SimJack"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 180
+ },
+ {
+  "id": "aff_WYkJfmtBwgFKRgJ-TiHVO",
+  "name": "SimShield",
+  "brands": [
+   "SimShield"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 27
+ },
+ {
+  "id": "aff_uIlZ2Z8ikC185dh4yP_Ak",
+  "name": "BenQ",
+  "brands": [
+   "BenQ"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ },
+ {
+  "id": "aff_Geue0bgyFYGJOsvyHOvCA",
+  "name": "AOC",
+  "brands": [
+   "AOC"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ },
+ {
+  "id": "aff_FRG1pMgdb3BYpGPgllLZE",
+  "name": "Cube Controls",
+  "brands": [
+   "Cube Controls"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ }
+]
