@@ -1,0 +1,110 @@
+[
+ {
+  "id": "aff_qd-86NJIzbtv1rezP6B99",
+  "name": "Trak Racer",
+  "brands": [
+   "Trak Racer"
+  ],
+  "activeProducts": 54,
+  "catalogMsrpUsd": 33686
+ },
+ {
+  "id": "aff_4kwfusPImvKap8qvZMyqp",
+  "name": "Conspit",
+  "brands": [
+   "Conspit"
+  ],
+  "activeProducts": 15,
+  "catalogMsrpUsd": 8312
+ },
+ {
+  "id": "aff_K4ewKUc63s-6KBSvB3uNn",
+  "name": "SimXPro",
+  "brands": [
+   "SimXPro"
+  ],
+  "activeProducts": 9,
+  "catalogMsrpUsd": 6741
+ },
+ {
+  "id": "aff_ELwQuBfxX6mJbApnIOuDK",
+  "name": "Thrustmaster",
+  "brands": [
+   "Thrustmaster"
+  ],
+  "activeProducts": 10,
+  "catalogMsrpUsd": 3090
+ },
+ {
+  "id": "aff_7RC_GG1nHVhmdTP6ylhUe",
+  "name": "VNM Simulation",
+  "brands": [
+   "VNM Simulation"
+  ],
+  "activeProducts": 6,
+  "catalogMsrpUsd": 1807
+ },
+ {
+  "id": "aff_TzPFTan3Q_DriL8Su4qtb",
+  "name": "HTC",
+  "brands": [
+   "HTC"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 999
+ },
+ {
+  "id": "aff_ZCXsaZ40JHOKpm72a2XNC",
+  "name": "Microsoft",
+  "brands": [
+   "Microsoft"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 600
+ },
+ {
+  "id": "aff_iiEakrq7zfADwsS7yhQX1",
+  "name": "Pixio",
+  "brands": [
+   "Pixio"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 200
+ },
+ {
+  "id": "aff_0cDUA2qvoWS3AL3_2b9zo",
+  "name": "ModdedSim",
+  "brands": [
+   "ModdedSim"
+  ],
+  "activeProducts": 4,
+  "catalogMsrpUsd": 40
+ },
+ {
+  "id": "aff_TsHPGZcNY7FJ8wcxyyZD8",
+  "name": "Precision Sim Engineering",
+  "brands": [
+   "Precision Sim Engineering"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ },
+ {
+  "id": "aff_dinkvJF6Y5xNsbsjVwr3w",
+  "name": "Corbeau",
+  "brands": [
+   "Corbeau"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ },
+ {
+  "id": "aff_5YqSou6mfXffaGNcXGy5Y",
+  "name": "Pokornyi Engineering",
+  "brands": [
+   "Pokornyi Engineering"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ }
+]

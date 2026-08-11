@@ -1,0 +1,101 @@
+[
+ {
+  "id": "aff_ms74vG5vSBt4DMRh8lj3r",
+  "name": "MOZA",
+  "brands": [
+   "MOZA"
+  ],
+  "activeProducts": 31,
+  "catalogMsrpUsd": 14109
+ },
+ {
+  "id": "aff_BWz3uVu_oVhg9gWyiRrWB",
+  "name": "Samsung",
+  "brands": [
+   "Samsung"
+  ],
+  "activeProducts": 7,
+  "catalogMsrpUsd": 6930
+ },
+ {
+  "id": "aff_fNUXBopsoqdC0qFwhQwmz",
+  "name": "Sims by Racers",
+  "brands": [
+   "Sims by Racers"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 3167
+ },
+ {
+  "id": "aff_DzQgrTb3jl1cGima_3FvJ",
+  "name": "Simline",
+  "brands": [
+   "Simline"
+  ],
+  "activeProducts": 4,
+  "catalogMsrpUsd": 2018
+ },
+ {
+  "id": "aff_hqf0pNa30Yr88tQH4Unjm",
+  "name": "Leoxz",
+  "brands": [
+   "Leoxz"
+  ],
+  "activeProducts": 2,
+  "catalogMsrpUsd": 1037
+ },
+ {
+  "id": "aff_uvgxoCvtzH3AcTy1qhkcD",
+  "name": "Alienware",
+  "brands": [
+   "Alienware"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 650
+ },
+ {
+  "id": "aff_nSAhX6cYOCR6_vNUxBqiR",
+  "name": "Dell",
+  "brands": [
+   "Dell"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 330
+ },
+ {
+  "id": "aff_wdA9vQWozTMHcUpiD974n",
+  "name": "Dayton Audio",
+  "brands": [
+   "Dayton Audio"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 78
+ },
+ {
+  "id": "aff_XNitsxeEjJW8S78J6weEL",
+  "name": "Ascher Racing",
+  "brands": [
+   "Ascher Racing"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ },
+ {
+  "id": "aff_8GKxjpFW-HeRU44MIc7Mc",
+  "name": "Acer",
+  "brands": [
+   "Acer"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ },
+ {
+  "id": "aff_1uj9rMntE6OJsWMunhQhM",
+  "name": "Simgrade",
+  "brands": [
+   "Simgrade"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ }
+]

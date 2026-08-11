@@ -1,0 +1,101 @@
+[
+ {
+  "id": "aff_Em9n0hMVA3yyFC0kc-j3d",
+  "name": "Next Level Racing",
+  "brands": [
+   "Next Level Racing"
+  ],
+  "activeProducts": 23,
+  "catalogMsrpUsd": 17210
+ },
+ {
+  "id": "aff_hsls99fZKC1ZHXRv0BGQf",
+  "name": "Simagic",
+  "brands": [
+   "Simagic"
+  ],
+  "activeProducts": 19,
+  "catalogMsrpUsd": 7691
+ },
+ {
+  "id": "aff_lwUyzI0QRy4x8KCOlevtg",
+  "name": "Asetek SimSports",
+  "brands": [
+   "Asetek SimSports"
+  ],
+  "activeProducts": 7,
+  "catalogMsrpUsd": 3893
+ },
+ {
+  "id": "aff_O5shwQd8GogLZoyKfUxaK",
+  "name": "LG",
+  "brands": [
+   "LG"
+  ],
+  "activeProducts": 2,
+  "catalogMsrpUsd": 2100
+ },
+ {
+  "id": "aff_sc-iCQydGC-xfGZdnfMxu",
+  "name": "OMP",
+  "brands": [
+   "OMP"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 1199
+ },
+ {
+  "id": "aff_KljzpR1Bz4bLdye2Bex93",
+  "name": "Elgato",
+  "brands": [
+   "Elgato"
+  ],
+  "activeProducts": 4,
+  "catalogMsrpUsd": 790
+ },
+ {
+  "id": "aff_u3y6OgHowuDgYNFQSKH4C",
+  "name": "HyperX",
+  "brands": [
+   "HyperX"
+  ],
+  "activeProducts": 3,
+  "catalogMsrpUsd": 440
+ },
+ {
+  "id": "aff_zCVjKBUGnjMpiwGb9Q2w3",
+  "name": "Insta360",
+  "brands": [
+   "Insta360"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 150
+ },
+ {
+  "id": "aff_JtTQ_DeirxZmQAt6Rr4uY",
+  "name": "Likeem",
+  "brands": [
+   "Likeem"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ },
+ {
+  "id": "aff_QO1IE_Ht07EWIUxE80hPf",
+  "name": "Cammus",
+  "brands": [
+   "Cammus"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ },
+ {
+  "id": "aff_rpbwJSXj_c3nlJs9zTsnj",
+  "name": "SOELPEC",
+  "brands": [
+   "SOELPEC"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ }
+]

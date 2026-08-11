@@ -1,0 +1,101 @@
+[
+ {
+  "id": "aff_kDDbvK-VYqUPvhOydCTIX",
+  "name": "Simucube",
+  "brands": [
+   "Simucube"
+  ],
+  "activeProducts": 9,
+  "catalogMsrpUsd": 21176
+ },
+ {
+  "id": "aff_42zU5qhl33GQdPN-1Azs2",
+  "name": "Advanced SimRacing",
+  "brands": [
+   "Advanced SimRacing"
+  ],
+  "activeProducts": 15,
+  "catalogMsrpUsd": 8240
+ },
+ {
+  "id": "aff_Tw24BfOXV7q-3o5UEuHcn",
+  "name": "VRS",
+  "brands": [
+   "VRS"
+  ],
+  "activeProducts": 8,
+  "catalogMsrpUsd": 4741
+ },
+ {
+  "id": "aff_YDa0Sk5DT6lXezHTyBPQt",
+  "name": "Racing Cockpits",
+  "brands": [
+   "Racing Cockpits"
+  ],
+  "activeProducts": 2,
+  "catalogMsrpUsd": 2458
+ },
+ {
+  "id": "aff_vKaUnknK5KO1oqowfpbVd",
+  "name": "PT Actuator",
+  "brands": [
+   "PT Actuator"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 1499
+ },
+ {
+  "id": "aff_iaUt33I36W95F67Chvq4E",
+  "name": "Apex Sim Racing",
+  "brands": [
+   "Apex Sim Racing"
+  ],
+  "activeProducts": 4,
+  "catalogMsrpUsd": 825
+ },
+ {
+  "id": "aff_qS-zw_LhHdzwmA7HzqY9I",
+  "name": "bHaptics",
+  "brands": [
+   "bHaptics"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 529
+ },
+ {
+  "id": "aff_Y3ALU6yTC8y1kjvxVUFYr",
+  "name": "Derek Speare Designs",
+  "brands": [
+   "Derek Speare Designs"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 165
+ },
+ {
+  "id": "aff_Lsc0O_W1xeZzOuWx4MgWI",
+  "name": "Sabelt",
+  "brands": [
+   "Sabelt"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ },
+ {
+  "id": "aff_D0nFv2w_psD3AOGoCVpYp",
+  "name": "Novus",
+  "brands": [
+   "Novus"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ },
+ {
+  "id": "aff_68Nemp4PjuZP871XMc9nq",
+  "name": "Immersim",
+  "brands": [
+   "Immersim"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ }
+]

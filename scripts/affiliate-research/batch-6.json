@@ -1,0 +1,101 @@
+[
+ {
+  "id": "aff_Gn1bkrfGh7VSI_zFbditI",
+  "name": "D-BOX",
+  "brands": [
+   "D-BOX"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 14900
+ },
+ {
+  "id": "aff_2KkuUqyRYNw-JTohQryRk",
+  "name": "Sensit Haptics",
+  "brands": [
+   "Sensit Haptics"
+  ],
+  "activeProducts": 5,
+  "catalogMsrpUsd": 7253
+ },
+ {
+  "id": "aff_gjVAG7-QwU5dR7iygA9z-",
+  "name": "VPG Sim",
+  "brands": [
+   "VPG Sim"
+  ],
+  "activeProducts": 2,
+  "catalogMsrpUsd": 3496
+ },
+ {
+  "id": "aff_UbFWzbzcjJWcohnQh2Bas",
+  "name": "Heusinkveld",
+  "brands": [
+   "Heusinkveld"
+  ],
+  "activeProducts": 3,
+  "catalogMsrpUsd": 2074
+ },
+ {
+  "id": "aff_FUPKYDU-spK_l4EBMGXuu",
+  "name": "Sony",
+  "brands": [
+   "Sony"
+  ],
+  "activeProducts": 2,
+  "catalogMsrpUsd": 1048
+ },
+ {
+  "id": "aff_RJgtvUu65MiQ2R_iuneYt",
+  "name": "Pimax",
+  "brands": [
+   "Pimax"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 699
+ },
+ {
+  "id": "aff_Ht4-7MZt8xE4eWrNpfeYU",
+  "name": "NRG Innovations",
+  "brands": [
+   "NRG Innovations"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 358
+ },
+ {
+  "id": "aff_u1bvpvvFGP0KssbYELwZA",
+  "name": "Ricmotech",
+  "brands": [
+   "Ricmotech"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 130
+ },
+ {
+  "id": "aff_oI-Diri1qfdOs3dlgIFxy",
+  "name": "Vero Motion",
+  "brands": [
+   "Vero Motion"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ },
+ {
+  "id": "aff__FmFtBA6Y92_4s87bxA50",
+  "name": "SimRacing Pro",
+  "brands": [
+   "SimRacing Pro"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ },
+ {
+  "id": "aff_gLjAWLaLEYkh0F03ZzrjR",
+  "name": "Rexing",
+  "brands": [
+   "Rexing"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ }
+]

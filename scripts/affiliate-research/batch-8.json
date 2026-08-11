@@ -1,0 +1,101 @@
+[
+ {
+  "id": "aff_BWjARkLOpP8JlSuOEPJaC",
+  "name": "Sim-Lab",
+  "brands": [
+   "Sim-Lab"
+  ],
+  "activeProducts": 13,
+  "catalogMsrpUsd": 9156
+ },
+ {
+  "id": "aff_gysKeyqulX60yvBM32TPa",
+  "name": "Logitech G",
+  "brands": [
+   "Logitech G"
+  ],
+  "activeProducts": 17,
+  "catalogMsrpUsd": 6790
+ },
+ {
+  "id": "aff_aaNQKP1TOwXQbJ004MWpN",
+  "name": "6 Sigma Sim Racing",
+  "brands": [
+   "6 Sigma Sim Racing"
+  ],
+  "activeProducts": 7,
+  "catalogMsrpUsd": 3123
+ },
+ {
+  "id": "aff_-OrbHu_QWX5jPHV63aZJX",
+  "name": "BDH Race Sim Hardware",
+  "brands": [
+   "BDH Race Sim Hardware"
+  ],
+  "activeProducts": 2,
+  "catalogMsrpUsd": 1949
+ },
+ {
+  "id": "aff_1lINZ7NDGVyfVWtS7Dk17",
+  "name": "Valve",
+  "brands": [
+   "Valve"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 999
+ },
+ {
+  "id": "aff_QJdbVSi2bbJYhriEo2HmG",
+  "name": "ButtKicker",
+  "brands": [
+   "ButtKicker"
+  ],
+  "activeProducts": 2,
+  "catalogMsrpUsd": 630
+ },
+ {
+  "id": "aff_yzl8Oiawgb-RxcWarCIBV",
+  "name": "Box One Racing",
+  "brands": [
+   "Box One Racing"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 294
+ },
+ {
+  "id": "aff_C7nHtW5lbLQ_Lgm7KTVms",
+  "name": "VSDinside",
+  "brands": [
+   "VSDinside"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 55
+ },
+ {
+  "id": "aff_jd4R7XP_qSVyR-BVXvsSw",
+  "name": "Chillblast",
+  "brands": [
+   "Chillblast"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ },
+ {
+  "id": "aff_o_YBbJoE8AVD7ezZXaRv9",
+  "name": "MME Simsport",
+  "brands": [
+   "MME Simsport"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ },
+ {
+  "id": "aff_LgLo51vM2Hy6KNPubgcSw",
+  "name": "Racewerk",
+  "brands": [
+   "Racewerk"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ }
+]

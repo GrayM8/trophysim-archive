@@ -1,0 +1,101 @@
+[
+ {
+  "id": "aff_O8kXWpvsd3iPE4ipYQ_oQ",
+  "name": "Sigma Integrale",
+  "brands": [
+   "Sigma Integrale"
+  ],
+  "activeProducts": 2,
+  "catalogMsrpUsd": 17360
+ },
+ {
+  "id": "aff_3zpxD743TXSIeE9HwXSV1",
+  "name": "Sparco",
+  "brands": [
+   "Sparco"
+  ],
+  "activeProducts": 9,
+  "catalogMsrpUsd": 7825
+ },
+ {
+  "id": "aff_xU_mbhk0CSYzHI9sVOGo0",
+  "name": "Playseat",
+  "brands": [
+   "Playseat"
+  ],
+  "activeProducts": 7,
+  "catalogMsrpUsd": 4673
+ },
+ {
+  "id": "aff_bKgxhjEdjafBHJuTlFLgH",
+  "name": "GT Omega",
+  "brands": [
+   "GT Omega"
+  ],
+  "activeProducts": 4,
+  "catalogMsrpUsd": 2386
+ },
+ {
+  "id": "aff_69D5oFFY3Hv4miSsWZBHs",
+  "name": "Simsonn",
+  "brands": [
+   "Simsonn"
+  ],
+  "activeProducts": 4,
+  "catalogMsrpUsd": 1473
+ },
+ {
+  "id": "aff_l6V9NRICawCgUbPV2Vz9m",
+  "name": "Extreme Simracing",
+  "brands": [
+   "Extreme Simracing"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 799
+ },
+ {
+  "id": "aff_ysJdJp6luLXqMDL9OW8hk",
+  "name": "Aiologs",
+  "brands": [
+   "Aiologs"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 490
+ },
+ {
+  "id": "aff_QIo4W5N2maB9xQZyuAF-w",
+  "name": "Corsair",
+  "brands": [
+   "Corsair"
+  ],
+  "activeProducts": 1,
+  "catalogMsrpUsd": 160
+ },
+ {
+  "id": "aff_BCTGW9nnIMs62EUr1AP2T",
+  "name": "SimXperience",
+  "brands": [
+   "SimXperience"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ },
+ {
+  "id": "aff_Qdjhjiw_xPGzD2vZFaDgD",
+  "name": "Qubic System",
+  "brands": [
+   "Qubic System"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ },
+ {
+  "id": "aff_oGqZFkoSztOUWxYOvtnqH",
+  "name": "Simforge",
+  "brands": [
+   "Simforge"
+  ],
+  "activeProducts": 0,
+  "catalogMsrpUsd": 0
+ }
+]
