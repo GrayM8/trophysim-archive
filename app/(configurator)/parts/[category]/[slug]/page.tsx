@@ -6,6 +6,7 @@ import {
   breadcrumbJsonLd,
   canonical,
   jsonLdScript,
+  ogImage,
   productJsonLd,
 } from "@/lib/seo";
 import {
@@ -94,7 +95,7 @@ export async function generateMetadata({
       title,
       description,
       url,
-      ...(product.imageUrl ? { images: [product.imageUrl] } : {}),
+      ...(product.imageUrl ? { images: [product.imageUrl] } : ogImage),
     },
   };
 }

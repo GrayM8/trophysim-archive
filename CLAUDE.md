@@ -35,7 +35,7 @@ All content lives in plain TypeScript modules under `lib/`, consumed by **both**
 
 **When updating content (tier names, FAQ answers, founder details), edit the `lib/` module — not the component.** The component and the schema both import from the same source.
 
-OG images are static per-route screenshots (`app/**/opengraph-image.jpg`, JPEG ~50 KB — keep them under ~100 KB so unfurlers don't time out), not generated at build time — re-screenshot them when the hero design changes materially.
+OG images are static per-route files (`app/**/opengraph-image.jpg`, JPEG ~60 KB — keep them under ~100 KB so unfurlers don't time out), not generated at build time. They are **no longer hero screenshots**: `scripts/og/generate-cards.mjs` renders a purpose-built card per route (headline + tagline + three stats over a scrimmed photo), so a hero tweak no longer silently staleness-rots every social preview. Copy lives in that file's `ROUTES` array — add a route there, follow the capture recipe in its header comment, and downscale to exactly 1200×630.
 
 ## Schema Cross-Linking
 

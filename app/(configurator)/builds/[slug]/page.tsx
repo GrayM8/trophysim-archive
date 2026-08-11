@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Pencil, Star } from "lucide-react";
-import { canonical } from "@/lib/seo";
+import { canonical, ogImage } from "@/lib/seo";
 import { formatPrice } from "@/lib/configurator/format";
 import {
   getActiveProducts,
@@ -76,7 +76,7 @@ export async function generateMetadata({
       title,
       description,
       url,
-      ...(cover ? { images: [cover] } : {}),
+      ...(cover ? { images: [cover] } : ogImage),
     },
     // Published community builds are indexable; private share links are not.
     robots: { index: published, follow: true },
