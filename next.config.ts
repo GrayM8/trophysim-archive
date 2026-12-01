@@ -1,13 +1,5 @@
 import type { NextConfig } from "next";
 
-const posthogAssetHost =
-  process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com";
-// PostHog ingestion endpoints differ from the asset host for cloud — use the assets endpoint pattern.
-const posthogAssetsEndpoint = posthogAssetHost.replace(
-  "us.i.posthog.com",
-  "us-assets.i.posthog.com",
-);
-
 /**
  * Image-host allowlist for /_next/image. A wildcard here would make the
  * optimizer an open proxy anyone can bill against, so hosts are explicit.
@@ -18,6 +10,10 @@ const posthogAssetsEndpoint = posthogAssetHost.replace(
  * images are mirrored onto our Blob store instead (npm run images:mirror-tail,
  * scripts/mirror-tail-images.ts), which also immunizes them against vendor CDN
  * outages. When a new vendor's images 400, add its apex here or mirror them.
+ *
+ * ARCHIVE: product + category images were mirrored into public/archive/
+ * (scripts/archive/mirror-images.mjs). The list stays for the dozen whose
+ * vendor URL already 404'd at archive time and so kept their remote URL.
  */
 const imageHosts = [
   "**.advancedsimracing.com",
@@ -77,13 +73,9 @@ const nextConfig: NextConfig = {
       hostname,
     })),
   },
-  async rewrites() {
-    return [
-      { source: "/ingest/static/:path*", destination: `${posthogAssetsEndpoint}/static/:path*` },
-      { source: "/ingest/:path*", destination: `${posthogAssetHost}/:path*` },
-      { source: "/ingest/decide", destination: `${posthogAssetHost}/decide` },
-    ];
-  },
+  // ARCHIVE: the PostHog /ingest proxy rewrites were removed — analytics are
+  // hard-disabled, and nothing should be forwarded even if a stale
+  // NEXT_PUBLIC_POSTHOG_* env var lingers in the deployment environment.
   skipTrailingSlashRedirect: true,
 };
 

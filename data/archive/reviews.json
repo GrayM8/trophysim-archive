@@ -1,0 +1,70 @@
+{
+ "reviews": [
+  {
+   "id": "rev_seed_fanatecgtddpro",
+   "productId": "prod_fanatec-gt-dd-pro",
+   "userId": "user_1",
+   "userName": "TrophySim",
+   "userUsername": "trophysim-team",
+   "rating": 5,
+   "body": "The default base for our PlayStation installs — console licensing sorted, and 8 Nm with the boost kit is plenty for a living-room rig. Years of installs, zero comebacks.",
+   "createdAt": "2026-08-05T02:34:24.246Z",
+   "updatedAt": "2026-08-05T02:34:24.246Z"
+  },
+  {
+   "id": "rev_seed_fanateccslelitepedalsv2",
+   "productId": "prod_fanatec-csl-elite-pedals-v2",
+   "userId": "user_1",
+   "userName": "TrophySim",
+   "userUsername": "trophysim-team",
+   "rating": 4,
+   "body": "Dependable load-cell set we fit on most console builds. The brake wants a firmer elastomer stack for heavier drivers — a five-minute change that makes it punch above its price.",
+   "createdAt": "2026-08-05T02:34:24.246Z",
+   "updatedAt": "2026-08-05T02:34:24.246Z"
+  },
+  {
+   "id": "rev_seed_mozar5",
+   "productId": "prod_moza-r5",
+   "userId": "user_1",
+   "userName": "TrophySim",
+   "userUsername": "trophysim-team",
+   "rating": 5,
+   "body": "Our go-to first direct drive. Compact, quiet, and MOZA's software has matured to the point we no longer keep a workaround list for it.",
+   "createdAt": "2026-08-05T02:34:24.246Z",
+   "updatedAt": "2026-08-05T02:34:24.246Z"
+  },
+  {
+   "id": "rev_seed_mozasrp",
+   "productId": "prod_moza-sr-p",
+   "userId": "user_1",
+   "userName": "TrophySim",
+   "userUsername": "trophysim-team",
+   "rating": 4,
+   "body": "We've fitted these to a dozen starter rigs; the load-cell brake is the real thing at this price. The throttle spring is light out of the box — we usually swap in the firmer one.",
+   "createdAt": "2026-08-05T02:34:24.246Z",
+   "updatedAt": "2026-08-05T02:34:24.246Z"
+  },
+  {
+   "id": "rev_seed_simagicalpha",
+   "productId": "prod_simagic-alpha",
+   "userId": "user_1",
+   "userName": "TrophySim",
+   "userUsername": "trophysim-team",
+   "rating": 5,
+   "body": "Torque delivery is superb and the quick release is the best in its bracket. Alphas we installed two years ago are still on daily duty without a recalibration.",
+   "createdAt": "2026-08-05T02:34:24.246Z",
+   "updatedAt": "2026-08-05T02:34:24.246Z"
+  },
+  {
+   "id": "rev_seed_trakracertr8pro",
+   "productId": "prod_trak-racer-tr8-pro",
+   "userId": "user_1",
+   "userName": "TrophySim",
+   "userUsername": "trophysim-team",
+   "rating": 4,
+   "body": "Stiff enough that a 15 Nm base doesn't flex it, and the finish is excellent. Budget a full afternoon for assembly — the hardware count is no joke.",
+   "createdAt": "2026-08-05T02:34:24.246Z",
+   "updatedAt": "2026-08-05T02:34:24.246Z"
+  }
+ ]
+}

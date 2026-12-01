@@ -1,0 +1,3359 @@
+{
+ "epoch": "2026-08-02",
+ "lastDay": "2026-11-30",
+ "series": {
+  "prod_6-sigma-sim-racing-6s-160-v2-sim-racing-chassis": [
+   [
+    2,
+    119,
+    89900
+   ]
+  ],
+  "prod_6-sigma-sim-racing-6s-80-v2-sim-racing-chassis": [
+   [
+    2,
+    119,
+    59900
+   ]
+  ],
+  "prod_6-sigma-sim-racing-6s-boxman-wheel-stand": [
+   [
+    2,
+    119,
+    14900
+   ]
+  ],
+  "prod_6-sigma-sim-racing-6s-single-gaming-monitor-tv-stand": [
+   [
+    2,
+    119,
+    29900
+   ]
+  ],
+  "prod_6-sigma-sim-racing-6s-slim-v2-sim-racing-chassis": [
+   [
+    2,
+    119,
+    39900
+   ]
+  ],
+  "prod_6-sigma-sim-racing-6s-triple-gaming-monitor-stand": [
+   [
+    2,
+    119,
+    39900
+   ]
+  ],
+  "prod_6-sigma-sim-racing-gtr-large-bucket-seat": [
+   [
+    2,
+    119,
+    37900
+   ]
+  ],
+  "prod_advanced-simracing-advanced-bucket-seat": [
+   [
+    2,
+    119,
+    39999
+   ]
+  ],
+  "prod_advanced-simracing-advanced-formula-seat": [
+   [
+    2,
+    119,
+    59999
+   ]
+  ],
+  "prod_advanced-simracing-advanced-premium-bucket-seat": [
+   [
+    2,
+    119,
+    54999
+   ]
+  ],
+  "prod_advanced-simracing-advanced-premium-recliner-seat-suede": [
+   [
+    2,
+    119,
+    41999
+   ]
+  ],
+  "prod_advanced-simracing-advanced-premium-recliner-seat-vinyl": [
+   [
+    2,
+    119,
+    43499
+   ]
+  ],
+  "prod_advanced-simracing-advanced-recliner-seat": [
+   [
+    2,
+    119,
+    24999
+   ]
+  ],
+  "prod_advanced-simracing-asr-3-chassis": [
+   [
+    2,
+    119,
+    54999
+   ]
+  ],
+  "prod_advanced-simracing-asr-4-chassis-flat-face": [
+   [
+    2,
+    119,
+    84999
+   ]
+  ],
+  "prod_advanced-simracing-asr-k-chassis": [
+   [
+    2,
+    119,
+    61999
+   ]
+  ],
+  "prod_advanced-simracing-asr-pro-chassis": [
+   [
+    2,
+    119,
+    114999
+   ]
+  ],
+  "prod_advanced-simracing-freestanding-single-heavy-duty-tv-and-monitor-stand": [
+   [
+    2,
+    119,
+    30999
+   ]
+  ],
+  "prod_advanced-simracing-freestanding-triple-monitor-stand-up-to-32-monitor": [
+   [
+    2,
+    119,
+    35999
+   ]
+  ],
+  "prod_advanced-simracing-freestanding-triple-monitor-stand-up-to-43-monitor": [
+   [
+    2,
+    119,
+    48999
+   ]
+  ],
+  "prod_advanced-simracing-freestanding-triple-tv-stand-up-to-65-tv": [
+   [
+    2,
+    119,
+    102999
+   ]
+  ],
+  "prod_advanced-simracing-integrated-single-monitor-stand": [
+   [
+    2,
+    119,
+    22499
+   ]
+  ],
+  "prod_aiologs-h-pattern-shifter": [
+   [
+    2,
+    119,
+    49000
+   ]
+  ],
+  "prod_alienware-27-360hz-qd-oled-gaming-monitor-aw2725df": [
+   [
+    2,
+    119,
+    64999
+   ]
+  ],
+  "prod_apex-sim-racing-black-box-mini-sim-racing-button-box": [
+   [
+    2,
+    119,
+    12500
+   ]
+  ],
+  "prod_apex-sim-racing-downforce-sim-racing-button-box": [
+   [
+    2,
+    119,
+    28500
+   ]
+  ],
+  "prod_apex-sim-racing-race-deck": [
+   [
+    2,
+    119,
+    17500
+   ]
+  ],
+  "prod_apex-sim-racing-race-deck-xl-button-box": [
+   [
+    2,
+    119,
+    24000
+   ]
+  ],
+  "prod_asetek-forte": [
+   [
+    0,
+    1,
+    89900
+   ],
+   [
+    2,
+    119,
+    94900
+   ]
+  ],
+  "prod_asetek-initium-direct-drive-wheelbase": [
+   [
+    2,
+    119,
+    34900
+   ]
+  ],
+  "prod_asetek-initium-pedal-set": [
+   [
+    2,
+    119,
+    11900
+   ]
+  ],
+  "prod_asetek-initium-steering-wheel-pc": [
+   [
+    2,
+    119,
+    14900
+   ]
+  ],
+  "prod_asetek-invicta": [
+   [
+    0,
+    1,
+    129900
+   ],
+   [
+    2,
+    119,
+    134900
+   ]
+  ],
+  "prod_asetek-la-prima": [
+   [
+    0,
+    1,
+    59900
+   ],
+   [
+    2,
+    119,
+    67900
+   ]
+  ],
+  "prod_asetek-racing-2-in-1-cockpit": [
+   [
+    2,
+    119,
+    29900
+   ]
+  ],
+  "prod_asus-rog-bezel-free-kit-abf01": [
+   [
+    2,
+    119,
+    10900
+   ]
+  ],
+  "prod_asus-rog-strix-xg49vq": [
+   [
+    2,
+    119,
+    84900
+   ]
+  ],
+  "prod_asus-tuf-gaming-vg32vq1b": [
+   [
+    2,
+    119,
+    28900
+   ]
+  ],
+  "prod_asus-tuf-gaming-vg34vql1b": [
+   [
+    2,
+    119,
+    29900
+   ]
+  ],
+  "prod_bavariansimtec-alpha": [
+   [
+    2,
+    119,
+    108600
+   ]
+  ],
+  "prod_bavariansimtec-delta-pro": [
+   [
+    2,
+    119,
+    154900
+   ]
+  ],
+  "prod_bavariansimtec-delta-pulse": [
+   [
+    2,
+    119,
+    138800
+   ]
+  ],
+  "prod_bavariansimtec-omegapro-v2": [
+   [
+    2,
+    119,
+    217300
+   ]
+  ],
+  "prod_bdh-race-sim-hardware-bdh-h1": [
+   [
+    2,
+    119,
+    73900
+   ]
+  ],
+  "prod_bdh-race-sim-hardware-bdh-h2sq-shifter": [
+   [
+    2,
+    119,
+    121000
+   ]
+  ],
+  "prod_bhaptics-tactsuit-pro": [
+   [
+    2,
+    119,
+    52900
+   ]
+  ],
+  "prod_box-one-racing-x1-evo-simracing-button-box": [
+   [
+    2,
+    119,
+    29400
+   ]
+  ],
+  "prod_buttkicker-gamer-plus": [
+   [
+    2,
+    119,
+    27995
+   ]
+  ],
+  "prod_buttkicker-gamer-pro": [
+   [
+    2,
+    119,
+    34995
+   ]
+  ],
+  "prod_conspit-290-gp": [
+   [
+    2,
+    119,
+    65900
+   ]
+  ],
+  "prod_conspit-300-gt": [
+   [
+    2,
+    119,
+    39900
+   ]
+  ],
+  "prod_conspit-310-apex": [
+   [
+    2,
+    119,
+    34900
+   ]
+  ],
+  "prod_conspit-ares-12-cdr": [
+   [
+    2,
+    119,
+    53900
+   ]
+  ],
+  "prod_conspit-ares-20-platinum-cdr": [
+   [
+    2,
+    119,
+    64900
+   ]
+  ],
+  "prod_conspit-ares-apex": [
+   [
+    2,
+    119,
+    41900
+   ]
+  ],
+  "prod_conspit-cpp-apex-2": [
+   [
+    2,
+    119,
+    31900
+   ]
+  ],
+  "prod_conspit-cpp-evo-3-v2": [
+   [
+    2,
+    119,
+    74900
+   ]
+  ],
+  "prod_conspit-cpp-lite-3": [
+   [
+    2,
+    119,
+    56000
+   ]
+  ],
+  "prod_conspit-csd-dashboard": [
+   [
+    2,
+    119,
+    30900
+   ]
+  ],
+  "prod_conspit-gt-s": [
+   [
+    2,
+    119,
+    39500
+   ]
+  ],
+  "prod_conspit-gt-s-seat": [
+   [
+    2,
+    119,
+    12900
+   ]
+  ],
+  "prod_conspit-h3-handbrake": [
+   [
+    2,
+    119,
+    30900
+   ]
+  ],
+  "prod_conspit-max-01": [
+   [
+    2,
+    119,
+    72900
+   ]
+  ],
+  "prod_conspit-pw1": [
+   [
+    2,
+    119,
+    179900
+   ]
+  ],
+  "prod_corsair-hs80-rgb-wireless-premium-gaming-headset-with-spatial-audio": [
+   [
+    2,
+    119,
+    15999
+   ]
+  ],
+  "prod_d-box-g5-4250i": [
+   [
+    2,
+    119,
+    1490000
+   ]
+  ],
+  "prod_dayton-audio-bst-1": [
+   [
+    0,
+    1,
+    12999
+   ],
+   [
+    2,
+    119,
+    7799
+   ]
+  ],
+  "prod_dell-32-curved-gaming-monitor-s3222dgm": [
+   [
+    2,
+    119,
+    32999
+   ]
+  ],
+  "prod_derek-speare-designs-csw-panels-standard-type": [
+   [
+    2,
+    119,
+    16500
+   ]
+  ],
+  "prod_elgato-facecam-4k": [
+   [
+    2,
+    119,
+    19999
+   ]
+  ],
+  "prod_elgato-facecam-mk-2": [
+   [
+    2,
+    119,
+    13999
+   ]
+  ],
+  "prod_elgato-facecam-pro": [
+   [
+    2,
+    119,
+    29999
+   ]
+  ],
+  "prod_elgato-stream-deck-mk-2": [
+   [
+    2,
+    119,
+    14999
+   ]
+  ],
+  "prod_extreme-simracing-chassis-4-0": [
+   [
+    2,
+    119,
+    79900
+   ]
+  ],
+  "prod_fanatec-clubsport-dd-plus": [
+   [
+    0,
+    1,
+    99995
+   ],
+   [
+    2,
+    119,
+    89999
+   ]
+  ],
+  "prod_fanatec-clubsport-formula-v3": [
+   [
+    2,
+    119,
+    34999
+   ]
+  ],
+  "prod_fanatec-clubsport-gt-cockpit-black": [
+   [
+    2,
+    119,
+    100000
+   ]
+  ],
+  "prod_fanatec-clubsport-gt-cockpit-white": [
+   [
+    2,
+    119,
+    100000
+   ]
+  ],
+  "prod_fanatec-clubsport-handbrake-v1-5": [
+   [
+    0,
+    1,
+    12995
+   ],
+   [
+    2,
+    119,
+    12995
+   ]
+  ],
+  "prod_fanatec-clubsport-pedals-v3": [
+   [
+    0,
+    1,
+    39995
+   ],
+   [
+    2,
+    119,
+    42999
+   ]
+  ],
+  "prod_fanatec-clubsport-shifter-sq-v1-5": [
+   [
+    0,
+    1,
+    25995
+   ],
+   [
+    2,
+    119,
+    29999
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-320-alcantara": [
+   [
+    2,
+    119,
+    51499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-320-for-xbox": [
+   [
+    2,
+    119,
+    53499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-bmw-m3-gt2-v2-qr2-wheel-side": [
+   [
+    2,
+    119,
+    36999
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-classic-2-v2": [
+   [
+    2,
+    119,
+    51499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-drift-v2": [
+   [
+    2,
+    119,
+    51499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-drift-v2-for-xbox": [
+   [
+    2,
+    119,
+    55499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-f1-esports-v2": [
+   [
+    2,
+    119,
+    26999
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-flat-1-v2": [
+   [
+    2,
+    119,
+    51499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-flat-1-v2-for-xbox": [
+   [
+    2,
+    119,
+    53499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-flat-2-v2": [
+   [
+    2,
+    119,
+    51499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-flat-2-v2-for-xbox": [
+   [
+    2,
+    119,
+    54499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-formula-v2-5": [
+   [
+    0,
+    1,
+    39995
+   ],
+   [
+    2,
+    119,
+    39995
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-gt-alcantara-v2": [
+   [
+    2,
+    119,
+    51499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-gt-alcantara-v2-for-xbox": [
+   [
+    2,
+    119,
+    53499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-gt-v2": [
+   [
+    2,
+    119,
+    51499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-gt-v2-for-xbox": [
+   [
+    2,
+    119,
+    53499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-porsche-911-gt3-r-v2-for-xbox-suede": [
+   [
+    2,
+    119,
+    73499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-r300-v2-for-xbox": [
+   [
+    2,
+    119,
+    53499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-r330-v2": [
+   [
+    2,
+    119,
+    51499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-r330-v2-for-xbox": [
+   [
+    2,
+    119,
+    53499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-rally-sweden-for-xbox": [
+   [
+    2,
+    119,
+    68499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-round-1-v2": [
+   [
+    2,
+    119,
+    51499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-round-1-v2-for-xbox": [
+   [
+    2,
+    119,
+    53499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-rs": [
+   [
+    2,
+    119,
+    36999
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-sparco-gt": [
+   [
+    2,
+    119,
+    50499
+   ]
+  ],
+  "prod_fanatec-clubsport-steering-wheel-sparco-gt-for-xbox": [
+   [
+    2,
+    119,
+    53499
+   ]
+  ],
+  "prod_fanatec-clubsport-usb-adapter": [
+   [
+    2,
+    119,
+    2999
+   ]
+  ],
+  "prod_fanatec-clubsport-v3-damper-kit": [
+   [
+    2,
+    119,
+    7995
+   ]
+  ],
+  "prod_fanatec-csl-cockpit-v1-5": [
+   [
+    2,
+    119,
+    29999
+   ]
+  ],
+  "prod_fanatec-csl-dd": [
+   [
+    0,
+    1,
+    34995
+   ],
+   [
+    2,
+    119,
+    34995
+   ]
+  ],
+  "prod_fanatec-csl-elite-pedals-v2": [
+   [
+    0,
+    1,
+    29995
+   ],
+   [
+    2,
+    119,
+    32999
+   ]
+  ],
+  "prod_fanatec-csl-elite-steering-wheel-porsche-vision-gt": [
+   [
+    2,
+    119,
+    34999
+   ]
+  ],
+  "prod_fanatec-csl-elite-steering-wheel-wrc": [
+   [
+    0,
+    1,
+    19995
+   ],
+   [
+    2,
+    119,
+    26999
+   ]
+  ],
+  "prod_fanatec-csl-pedals": [
+   [
+    0,
+    1,
+    7995
+   ],
+   [
+    2,
+    119,
+    7995
+   ]
+  ],
+  "prod_fanatec-csl-pedals-brake-performance-kit": [
+   [
+    2,
+    119,
+    1995
+   ]
+  ],
+  "prod_fanatec-csl-steering-wheel-320-alcantara-v2": [
+   [
+    2,
+    119,
+    26499
+   ]
+  ],
+  "prod_fanatec-csl-steering-wheel-320-v2": [
+   [
+    2,
+    119,
+    26499
+   ]
+  ],
+  "prod_fanatec-csl-steering-wheel-bmw": [
+   [
+    2,
+    119,
+    18999
+   ]
+  ],
+  "prod_fanatec-csl-steering-wheel-flat-1-v2": [
+   [
+    2,
+    119,
+    26499
+   ]
+  ],
+  "prod_fanatec-csl-steering-wheel-flat-2-v2": [
+   [
+    2,
+    119,
+    26499
+   ]
+  ],
+  "prod_fanatec-csl-steering-wheel-gt-alcantara-v2": [
+   [
+    2,
+    119,
+    26499
+   ]
+  ],
+  "prod_fanatec-csl-steering-wheel-gt-v2": [
+   [
+    2,
+    119,
+    26499
+   ]
+  ],
+  "prod_fanatec-csl-steering-wheel-gt3": [
+   [
+    2,
+    119,
+    22999
+   ]
+  ],
+  "prod_fanatec-csl-steering-wheel-r300-v2": [
+   [
+    2,
+    119,
+    26499
+   ]
+  ],
+  "prod_fanatec-csl-steering-wheel-r330-v2": [
+   [
+    2,
+    119,
+    26499
+   ]
+  ],
+  "prod_fanatec-csl-steering-wheel-round-1-v2": [
+   [
+    2,
+    119,
+    26499
+   ]
+  ],
+  "prod_fanatec-csl-steering-wheel-sparco-gt": [
+   [
+    2,
+    119,
+    26499
+   ]
+  ],
+  "prod_fanatec-gt-dd-extreme": [
+   [
+    0,
+    1,
+    119995
+   ],
+   [
+    2,
+    119,
+    121999
+   ]
+  ],
+  "prod_fanatec-gt-dd-pro": [
+   [
+    0,
+    1,
+    59995
+   ],
+   [
+    2,
+    119,
+    59999
+   ]
+  ],
+  "prod_fanatec-podium-dd-25-nm": [
+   [
+    2,
+    119,
+    119999
+   ]
+  ],
+  "prod_fanatec-podium-hub": [
+   [
+    2,
+    119,
+    19995
+   ]
+  ],
+  "prod_fanatec-podium-steering-wheel-bentley-gt3": [
+   [
+    2,
+    119,
+    199995
+   ]
+  ],
+  "prod_fanatec-podium-steering-wheel-bmw-m4-gt3": [
+   [
+    2,
+    119,
+    159999
+   ]
+  ],
+  "prod_fanatec-podium-steering-wheel-porsche-911-gt3-r-suede": [
+   [
+    2,
+    119,
+    77499
+   ]
+  ],
+  "prod_gomez-sim-industries-fpe-v2": [
+   [
+    2,
+    119,
+    125000
+   ]
+  ],
+  "prod_gomez-sim-industries-gt-max32-rev-b": [
+   [
+    2,
+    119,
+    138500
+   ]
+  ],
+  "prod_gomez-sim-industries-gxl-v2": [
+   [
+    2,
+    119,
+    87500
+   ]
+  ],
+  "prod_gomez-sim-industries-hyper-p1": [
+   [
+    2,
+    119,
+    165000
+   ]
+  ],
+  "prod_gomez-sim-industries-hyper-sl": [
+   [
+    2,
+    119,
+    129900
+   ]
+  ],
+  "prod_gomez-sim-industries-interlock-base-module-rim": [
+   [
+    2,
+    119,
+    49500
+   ]
+  ],
+  "prod_gomez-sim-industries-interlock-ultra": [
+   [
+    2,
+    119,
+    69500
+   ]
+  ],
+  "prod_gomez-sim-industries-x-29": [
+   [
+    2,
+    119,
+    65000
+   ]
+  ],
+  "prod_gt-omega-art-cockpit": [
+   [
+    2,
+    119,
+    28268
+   ]
+  ],
+  "prod_gt-omega-hybrid-cockpit": [
+   [
+    2,
+    119,
+    125345
+   ]
+  ],
+  "prod_gt-omega-prime": [
+   [
+    0,
+    1,
+    59999
+   ],
+   [
+    2,
+    119,
+    59999
+   ]
+  ],
+  "prod_gt-omega-rs9": [
+   [
+    0,
+    1,
+    24999
+   ],
+   [
+    2,
+    119,
+    24999
+   ]
+  ],
+  "prod_gtr-simulators-aluminum-freestanding-monitor-stand": [
+   [
+    2,
+    119,
+    59999
+   ]
+  ],
+  "prod_gtr-simulators-gtatm-model-racing-simulator": [
+   [
+    2,
+    119,
+    37999
+   ]
+  ],
+  "prod_gtr-simulators-gtatm-pro-model-racing-simulator": [
+   [
+    2,
+    119,
+    59999
+   ]
+  ],
+  "prod_gtr-simulators-gtatm-revolution-80-120-160": [
+   [
+    2,
+    119,
+    89999
+   ]
+  ],
+  "prod_gtr-simulators-gtatm-triple-monitor-stand": [
+   [
+    2,
+    119,
+    22999
+   ]
+  ],
+  "prod_heusinkveld-sim-pedals-sprint": [
+   [
+    0,
+    1,
+    68900
+   ],
+   [
+    2,
+    119,
+    68900
+   ]
+  ],
+  "prod_heusinkveld-sim-pedals-ultimate-plus": [
+   [
+    0,
+    1,
+    129000
+   ],
+   [
+    2,
+    119,
+    129000
+   ]
+  ],
+  "prod_heusinkveld-sprint-base-plate": [
+   [
+    2,
+    119,
+    9500
+   ]
+  ],
+  "prod_htc-vive-focus-vision": [
+   [
+    2,
+    119,
+    99900
+   ]
+  ],
+  "prod_hyperx-cloud-alpha": [
+   [
+    2,
+    119,
+    9999
+   ]
+  ],
+  "prod_hyperx-quadcast": [
+   [
+    2,
+    119,
+    13999
+   ]
+  ],
+  "prod_hyperx-quadcast-2-s": [
+   [
+    2,
+    119,
+    19999
+   ]
+  ],
+  "prod_insta360-link-2c": [
+   [
+    2,
+    119,
+    14999
+   ]
+  ],
+  "prod_leoxz-xgt-pro": [
+   [
+    2,
+    119,
+    46100
+   ]
+  ],
+  "prod_leoxz-xgt-ultimate": [
+   [
+    2,
+    119,
+    57600
+   ]
+  ],
+  "prod_lg-c3-oled-65": [
+   [
+    0,
+    1,
+    169999
+   ],
+   [
+    2,
+    119,
+    169999
+   ]
+  ],
+  "prod_lg-ultragear-27gp850": [
+   [
+    0,
+    1,
+    39999
+   ],
+   [
+    2,
+    119,
+    39999
+   ]
+  ],
+  "prod_logitech-driving-force-shifter": [
+   [
+    0,
+    1,
+    5999
+   ],
+   [
+    2,
+    119,
+    5999
+   ]
+  ],
+  "prod_logitech-g-pro-pedals": [
+   [
+    0,
+    1,
+    34999
+   ],
+   [
+    2,
+    119,
+    29999
+   ]
+  ],
+  "prod_logitech-g-pro-racing-wheel-ps": [
+   [
+    0,
+    1,
+    99999
+   ],
+   [
+    2,
+    119,
+    119999
+   ]
+  ],
+  "prod_logitech-g-pro-racing-wheel-xbox": [
+   [
+    0,
+    1,
+    99999
+   ],
+   [
+    2,
+    119,
+    119999
+   ]
+  ],
+  "prod_logitech-g29-driving-force-racing-wheel": [
+   [
+    2,
+    119,
+    29999
+   ]
+  ],
+  "prod_logitech-g560-rgb-pc-gaming-speakers": [
+   [
+    2,
+    119,
+    24999
+   ]
+  ],
+  "prod_logitech-g920-driving-force-racing-wheel": [
+   [
+    2,
+    119,
+    29999
+   ]
+  ],
+  "prod_logitech-g923-ps": [
+   [
+    0,
+    1,
+    39999
+   ],
+   [
+    2,
+    119,
+    34999
+   ]
+  ],
+  "prod_logitech-g923-xbox": [
+   [
+    0,
+    1,
+    39999
+   ],
+   [
+    2,
+    119,
+    34999
+   ]
+  ],
+  "prod_logitech-litra-glow": [
+   [
+    2,
+    119,
+    6999
+   ]
+  ],
+  "prod_logitech-playseat-challenge-x-logitech-g-edition": [
+   [
+    2,
+    119,
+    29999
+   ]
+  ],
+  "prod_logitech-playseat-trophy-logitech-g-edition": [
+   [
+    2,
+    119,
+    59999
+   ]
+  ],
+  "prod_logitech-pro-racing-pedals": [
+   [
+    2,
+    119,
+    37999
+   ]
+  ],
+  "prod_logitech-rs-h-shifter": [
+   [
+    2,
+    119,
+    15999
+   ]
+  ],
+  "prod_logitech-rs-shifter-and-handbrake": [
+   [
+    2,
+    119,
+    16999
+   ]
+  ],
+  "prod_logitech-rs50-base-pc": [
+   [
+    2,
+    119,
+    34999
+   ]
+  ],
+  "prod_logitech-rs50-base-playstation-pc": [
+   [
+    2,
+    119,
+    44999
+   ]
+  ],
+  "prod_meta-quest-3": [
+   [
+    2,
+    119,
+    59999
+   ]
+  ],
+  "prod_meta-quest-3s": [
+   [
+    2,
+    119,
+    34999
+   ]
+  ],
+  "prod_microsoft-xbox-series-x": [
+   [
+    0,
+    1,
+    59999
+   ],
+   [
+    2,
+    119,
+    59999
+   ]
+  ],
+  "prod_moddedsim-aluminum-profile-cable-ties-qty-5": [
+   [
+    2,
+    119,
+    499
+   ]
+  ],
+  "prod_moddedsim-sim-racing-cup-holder": [
+   [
+    2,
+    119,
+    1199
+   ]
+  ],
+  "prod_moddedsim-sim-racing-gloves-holder": [
+   [
+    2,
+    119,
+    799
+   ]
+  ],
+  "prod_moddedsim-sim-racing-mouse-plate": [
+   [
+    2,
+    119,
+    1499
+   ]
+  ],
+  "prod_moza-cm2-hd-racing-dash": [
+   [
+    2,
+    119,
+    19900
+   ]
+  ],
+  "prod_moza-crp2": [
+   [
+    0,
+    1,
+    49900
+   ],
+   [
+    2,
+    119,
+    39900
+   ]
+  ],
+  "prod_moza-cs-pro-steering-wheel": [
+   [
+    2,
+    119,
+    32900
+   ]
+  ],
+  "prod_moza-cs-v2p": [
+   [
+    0,
+    1,
+    29900
+   ],
+   [
+    2,
+    119,
+    27900
+   ]
+  ],
+  "prod_moza-es": [
+   [
+    0,
+    1,
+    9900
+   ],
+   [
+    2,
+    119,
+    9900
+   ]
+  ],
+  "prod_moza-essenza-scv12-sim-racing-steering-wheel": [
+   [
+    2,
+    119,
+    129900
+   ]
+  ],
+  "prod_moza-esx-steering-wheel-for-pc-and-xbox": [
+   [
+    2,
+    119,
+    13900
+   ]
+  ],
+  "prod_moza-fsr": [
+   [
+    0,
+    1,
+    59900
+   ],
+   [
+    2,
+    119,
+    59900
+   ]
+  ],
+  "prod_moza-gs-v2p-gt-wheel": [
+   [
+    2,
+    119,
+    39900
+   ]
+  ],
+  "prod_moza-hbp": [
+   [
+    0,
+    1,
+    9900
+   ],
+   [
+    2,
+    119,
+    9900
+   ]
+  ],
+  "prod_moza-hgp": [
+   [
+    0,
+    1,
+    11900
+   ],
+   [
+    2,
+    119,
+    14900
+   ]
+  ],
+  "prod_moza-ks": [
+   [
+    0,
+    1,
+    35900
+   ],
+   [
+    2,
+    119,
+    27900
+   ]
+  ],
+  "prod_moza-ks-pro-steering-wheel": [
+   [
+    2,
+    119,
+    32900
+   ]
+  ],
+  "prod_moza-ks-steering-wheel": [
+   [
+    2,
+    119,
+    27900
+   ]
+  ],
+  "prod_moza-mbooster-active-pedal": [
+   [
+    2,
+    119,
+    79900
+   ]
+  ],
+  "prod_moza-porsche-mission-r-steering-wheel": [
+   [
+    2,
+    119,
+    129900
+   ]
+  ],
+  "prod_moza-r12": [
+   [
+    0,
+    1,
+    54900
+   ],
+   [
+    2,
+    119,
+    54900
+   ]
+  ],
+  "prod_moza-r16": [
+   [
+    0,
+    1,
+    89900
+   ],
+   [
+    2,
+    119,
+    89900
+   ]
+  ],
+  "prod_moza-r21": [
+   [
+    0,
+    1,
+    109900
+   ],
+   [
+    2,
+    119,
+    109900
+   ]
+  ],
+  "prod_moza-r25-ultra-true-torque-direct-drive-wheel-base": [
+   [
+    2,
+    119,
+    89900
+   ]
+  ],
+  "prod_moza-r3": [
+   [
+    0,
+    1,
+    39900
+   ],
+   [
+    2,
+    119,
+    39900
+   ]
+  ],
+  "prod_moza-r5": [
+   [
+    0,
+    1,
+    34900
+   ],
+   [
+    2,
+    119,
+    34900
+   ]
+  ],
+  "prod_moza-r9": [
+   [
+    0,
+    1,
+    43900
+   ],
+   [
+    2,
+    119,
+    43900
+   ]
+  ],
+  "prod_moza-r9-v3-direct-drive-wheel-base": [
+   [
+    2,
+    119,
+    34900
+   ]
+  ],
+  "prod_moza-revuelto-sim-racing-steering-wheel": [
+   [
+    2,
+    119,
+    39900
+   ]
+  ],
+  "prod_moza-rs-v2-steering-wheel": [
+   [
+    2,
+    119,
+    36900
+   ]
+  ],
+  "prod_moza-sgp-sequential-shifter": [
+   [
+    2,
+    119,
+    12900
+   ]
+  ],
+  "prod_moza-sr-p": [
+   [
+    0,
+    1,
+    19900
+   ],
+   [
+    2,
+    119,
+    19900
+   ]
+  ],
+  "prod_moza-tsw-truck-wheel": [
+   [
+    2,
+    119,
+    29900
+   ]
+  ],
+  "prod_moza-universal-hub": [
+   [
+    2,
+    119,
+    5900
+   ]
+  ],
+  "prod_moza-vision-gs-wheel": [
+   [
+    2,
+    119,
+    69900
+   ]
+  ],
+  "prod_next-level-racing-elite-es1-sim-racing-seat": [
+   [
+    2,
+    119,
+    39900
+   ]
+  ],
+  "prod_next-level-racing-elite-freestanding-single-monitor-stand-black-edition": [
+   [
+    2,
+    119,
+    29900
+   ]
+  ],
+  "prod_next-level-racing-elite-freestanding-single-monitor-stand-carbon-grey": [
+   [
+    2,
+    119,
+    29900
+   ]
+  ],
+  "prod_next-level-racing-ers3-elite-reclining-seat": [
+   [
+    2,
+    119,
+    24900
+   ]
+  ],
+  "prod_next-level-racing-ers3-hypercool-ventilated-sim-racing-seat": [
+   [
+    2,
+    119,
+    39900
+   ]
+  ],
+  "prod_next-level-racing-ers4-elite-reclining-seat": [
+   [
+    2,
+    119,
+    29900
+   ]
+  ],
+  "prod_next-level-racing-ers5-elite-reclining-seat": [
+   [
+    2,
+    119,
+    27900
+   ]
+  ],
+  "prod_next-level-racing-f-gt": [
+   [
+    0,
+    1,
+    54999
+   ],
+   [
+    2,
+    119,
+    59900
+   ]
+  ],
+  "prod_next-level-racing-f-gt-elite": [
+   [
+    0,
+    1,
+    89999
+   ],
+   [
+    2,
+    119,
+    99900
+   ]
+  ],
+  "prod_next-level-racing-free-standing-monitor-stand": [
+   [
+    0,
+    1,
+    24999
+   ],
+   [
+    2,
+    119,
+    19900
+   ]
+  ],
+  "prod_next-level-racing-free-standing-single-monitor-stand": [
+   [
+    2,
+    119,
+    19900
+   ]
+  ],
+  "prod_next-level-racing-free-standing-triple-monitor-stand": [
+   [
+    2,
+    119,
+    39999
+   ]
+  ],
+  "prod_next-level-racing-go-kart-plus": [
+   [
+    2,
+    119,
+    49900
+   ]
+  ],
+  "prod_next-level-racing-gtelite-lite-wheel-plate-edition": [
+   [
+    2,
+    119,
+    59900
+   ]
+  ],
+  "prod_next-level-racing-gtelite-wheel-plate-edition": [
+   [
+    2,
+    119,
+    69900
+   ]
+  ],
+  "prod_next-level-racing-gtlite": [
+   [
+    2,
+    119,
+    19900
+   ]
+  ],
+  "prod_next-level-racing-gtlite-playstation-edition": [
+   [
+    2,
+    119,
+    24900
+   ]
+  ],
+  "prod_next-level-racing-gtlite-pro": [
+   [
+    2,
+    119,
+    29900
+   ]
+  ],
+  "prod_next-level-racing-gttrack": [
+   [
+    0,
+    1,
+    79999
+   ],
+   [
+    2,
+    119,
+    79999
+   ]
+  ],
+  "prod_next-level-racing-motion-platform-v3": [
+   [
+    2,
+    119,
+    299900
+   ]
+  ],
+  "prod_next-level-racing-motion-plus-platform": [
+   [
+    2,
+    119,
+    299900
+   ]
+  ],
+  "prod_next-level-racing-traction-plus": [
+   [
+    2,
+    119,
+    299900
+   ]
+  ],
+  "prod_next-level-racing-wheel-stand-dd": [
+   [
+    0,
+    1,
+    24999
+   ],
+   [
+    2,
+    119,
+    24999
+   ]
+  ],
+  "prod_nrg-innovations-fiber-glass-bucket-seat": [
+   [
+    2,
+    119,
+    35800
+   ]
+  ],
+  "prod_omp-racing-seat-hte-xl-fia-8855-1999": [
+   [
+    2,
+    119,
+    119900
+   ]
+  ],
+  "prod_pimax-crystal-light": [
+   [
+    2,
+    119,
+    69900
+   ]
+  ],
+  "prod_pixio-px273-gaming-monitor": [
+   [
+    2,
+    119,
+    19999
+   ]
+  ],
+  "prod_playseat-challenge-x-logitech-g-edition": [
+   [
+    2,
+    119,
+    29900
+   ]
+  ],
+  "prod_playseat-formula-intelligence-black": [
+   [
+    2,
+    119,
+    249900
+   ]
+  ],
+  "prod_playseat-trophy": [
+   [
+    0,
+    1,
+    59900
+   ],
+   [
+    2,
+    119,
+    59900
+   ]
+  ],
+  "prod_playseat-tv-stand-pro": [
+   [
+    2,
+    119,
+    19900
+   ]
+  ],
+  "prod_playseat-tv-stand-triple": [
+   [
+    2,
+    119,
+    27900
+   ]
+  ],
+  "prod_playseat-tv-stand-xl-multi": [
+   [
+    2,
+    119,
+    49900
+   ]
+  ],
+  "prod_playseat-tv-stand-xl-single": [
+   [
+    2,
+    119,
+    29900
+   ]
+  ],
+  "prod_pt-actuator-pt-active-belt-tensioner-pro-tower": [
+   [
+    2,
+    119,
+    149900
+   ]
+  ],
+  "prod_pxn-cb1": [
+   [
+    2,
+    119,
+    9999
+   ]
+  ],
+  "prod_pxn-cb1-button-box": [
+   [
+    2,
+    119,
+    12999
+   ]
+  ],
+  "prod_pxn-gt-one-steering-wheel": [
+   [
+    2,
+    119,
+    21900
+   ]
+  ],
+  "prod_pxn-pd-hm-pedals": [
+   [
+    2,
+    119,
+    8999
+   ]
+  ],
+  "prod_racing-cockpits-rcp-cockpit-pro": [
+   [
+    2,
+    119,
+    102900
+   ]
+  ],
+  "prod_racing-cockpits-rcp-cockpit-pro-racing-seat-bundle": [
+   [
+    2,
+    119,
+    142900
+   ]
+  ],
+  "prod_ricmotech-slimbox-button-box": [
+   [
+    2,
+    119,
+    12950
+   ]
+  ],
+  "prod_samsung-27-odyssey-g5-g55c-qhd-165hz-curved-gaming-monitor": [
+   [
+    2,
+    119,
+    22999
+   ]
+  ],
+  "prod_samsung-32-odyssey-g6-g65b-qhd-240hz-curved-gaming-monitor": [
+   [
+    2,
+    119,
+    49999
+   ]
+  ],
+  "prod_samsung-49-odyssey-g9-g95c-dqhd-240hz-curved-gaming-monitor": [
+   [
+    2,
+    119,
+    129999
+   ]
+  ],
+  "prod_samsung-49-odyssey-oled-g9-g95sd-dqhd-240hz-smart-gaming-monitor": [
+   [
+    2,
+    119,
+    139999
+   ]
+  ],
+  "prod_samsung-57-odyssey-neo-g9-g95nc-dual-4k-240hz-mini-led-gaming-monitor": [
+   [
+    2,
+    119,
+    149999
+   ]
+  ],
+  "prod_samsung-odyssey-g7-32": [
+   [
+    0,
+    1,
+    69999
+   ],
+   [
+    2,
+    119,
+    69999
+   ]
+  ],
+  "prod_samsung-odyssey-g9-49": [
+   [
+    0,
+    1,
+    129999
+   ],
+   [
+    2,
+    119,
+    129999
+   ]
+  ],
+  "prod_sensit-haptics-mtc-p-extreme-gen2-seat-haptics-insert": [
+   [
+    2,
+    119,
+    64900
+   ]
+  ],
+  "prod_sensit-haptics-mtc-s1-simracing-seat-m-mtc-p-extreme-gen2-seat-haptics": [
+   [
+    2,
+    119,
+    102900
+   ]
+  ],
+  "prod_sensit-haptics-recaro-pole-position-mtc-p-extreme-gen2-seat-haptics": [
+   [
+    2,
+    119,
+    214900
+   ]
+  ],
+  "prod_sensit-haptics-sabelt-gt-pad-fia-mtc-p-extreme-gen2-seat-haptics": [
+   [
+    2,
+    119,
+    162700
+   ]
+  ],
+  "prod_sensit-haptics-sparco-evo-qrt-fia-mtc-p-extreme-gen2-seat-haptics": [
+   [
+    2,
+    119,
+    179900
+   ]
+  ],
+  "prod_sigma-integrale-dk2-motion-system": [
+   [
+    2,
+    119,
+    746000
+   ]
+  ],
+  "prod_sigma-integrale-dk6-motion-system": [
+   [
+    2,
+    119,
+    990000
+   ]
+  ],
+  "prod_sim-lab-dds26-torquesynctm-direct-drive-wheelbase": [
+   [
+    2,
+    119,
+    149900
+   ]
+  ],
+  "prod_sim-lab-dds39-torquesynctm-direct-drive-wheelbase": [
+   [
+    2,
+    119,
+    199900
+   ]
+  ],
+  "prod_sim-lab-freestanding-variotm-monitor-mount": [
+   [
+    2,
+    119,
+    25901
+   ]
+  ],
+  "prod_sim-lab-gt1-evo": [
+   [
+    0,
+    1,
+    54900
+   ],
+   [
+    2,
+    119,
+    48800
+   ]
+  ],
+  "prod_sim-lab-gt1-pro-simracing-cockpit": [
+   [
+    2,
+    119,
+    64900
+   ]
+  ],
+  "prod_sim-lab-keyboard-tray": [
+   [
+    0,
+    1,
+    7900
+   ],
+   [
+    2,
+    119,
+    7900
+   ]
+  ],
+  "prod_sim-lab-p1-x-pro": [
+   [
+    0,
+    1,
+    84900
+   ],
+   [
+    2,
+    119,
+    84900
+   ]
+  ],
+  "prod_sim-lab-p1x-ultimate-simracing-cockpit": [
+   [
+    2,
+    119,
+    99900
+   ]
+  ],
+  "prod_sim-lab-pedal-set-xp1-loadcell-throttle-brake": [
+   [
+    2,
+    119,
+    49900
+   ]
+  ],
+  "prod_sim-lab-pedal-set-xp1-loadcell-throttle-brake-clutch": [
+   [
+    2,
+    119,
+    59900
+   ]
+  ],
+  "prod_sim-lab-speed-1": [
+   [
+    0,
+    1,
+    29900
+   ],
+   [
+    2,
+    119,
+    29900
+   ]
+  ],
+  "prod_sim-lab-triple-monitor-mount": [
+   [
+    2,
+    119,
+    23900
+   ]
+  ],
+  "prod_sim-lab-x1-pro": [
+   [
+    0,
+    1,
+    69900
+   ],
+   [
+    2,
+    119,
+    69900
+   ]
+  ],
+  "prod_simagic-alpha": [
+   [
+    0,
+    1,
+    69900
+   ],
+   [
+    2,
+    119,
+    64900
+   ]
+  ],
+  "prod_simagic-alpha-mini": [
+   [
+    0,
+    1,
+    49900
+   ],
+   [
+    2,
+    119,
+    39900
+   ]
+  ],
+  "prod_simagic-alpha-u": [
+   [
+    0,
+    1,
+    109900
+   ],
+   [
+    2,
+    119,
+    89900
+   ]
+  ],
+  "prod_simagic-ds-8x-shifter": [
+   [
+    2,
+    119,
+    29900
+   ]
+  ],
+  "prod_simagic-fx-formula-steering-wheel": [
+   [
+    2,
+    119,
+    23900
+   ]
+  ],
+  "prod_simagic-fx-pro": [
+   [
+    0,
+    1,
+    54900
+   ],
+   [
+    2,
+    119,
+    54900
+   ]
+  ],
+  "prod_simagic-gt-neo": [
+   [
+    0,
+    1,
+    32900
+   ],
+   [
+    2,
+    119,
+    28900
+   ]
+  ],
+  "prod_simagic-gt1": [
+   [
+    0,
+    1,
+    49900
+   ],
+   [
+    2,
+    119,
+    30900
+   ]
+  ],
+  "prod_simagic-gts-steering-wheel": [
+   [
+    2,
+    119,
+    23900
+   ]
+  ],
+  "prod_simagic-p1000": [
+   [
+    0,
+    1,
+    59900
+   ],
+   [
+    2,
+    119,
+    46900
+   ]
+  ],
+  "prod_simagic-p2000-pedal-p2000-l100r": [
+   [
+    2,
+    119,
+    82900
+   ]
+  ],
+  "prod_simagic-p2000-pedal-p2000-l200rf": [
+   [
+    2,
+    119,
+    63900
+   ]
+  ],
+  "prod_simagic-p2000-pedal-p2000-s100r": [
+   [
+    2,
+    119,
+    67900
+   ]
+  ],
+  "prod_simagic-p500-pedal": [
+   [
+    2,
+    119,
+    14900
+   ]
+  ],
+  "prod_simagic-p700-pedals": [
+   [
+    2,
+    119,
+    18900
+   ]
+  ],
+  "prod_simagic-q1-sequential-shifter": [
+   [
+    2,
+    119,
+    23900
+   ]
+  ],
+  "prod_simagic-q1-sequential-shifter-q1-p": [
+   [
+    2,
+    119,
+    24900
+   ]
+  ],
+  "prod_simagic-q1s-sequential-shifter": [
+   [
+    2,
+    119,
+    23900
+   ]
+  ],
+  "prod_simagic-tb-1-handbrake": [
+   [
+    2,
+    119,
+    13900
+   ]
+  ],
+  "prod_simjack-ut-pedals-ut-p3-h1": [
+   [
+    2,
+    119,
+    18000
+   ]
+  ],
+  "prod_simline-720s-gt3": [
+   [
+    2,
+    119,
+    64587
+   ]
+  ],
+  "prod_simline-gt3-cup": [
+   [
+    2,
+    119,
+    38992
+   ]
+  ],
+  "prod_simline-gt3-r": [
+   [
+    2,
+    119,
+    44196
+   ]
+  ],
+  "prod_simline-wrc-tcr-wheel": [
+   [
+    2,
+    119,
+    54045
+   ]
+  ],
+  "prod_sims-by-racers-sbr165-chassis-kit": [
+   [
+    2,
+    119,
+    316650
+   ]
+  ],
+  "prod_simshield-v3-formula-edition": [
+   [
+    2,
+    119,
+    2699
+   ]
+  ],
+  "prod_simsonn-newest-simsonn-pedal-pro-x-ultra-with-haptics-and-rgb-feedback": [
+   [
+    2,
+    119,
+    47900
+   ]
+  ],
+  "prod_simsonn-newest-simsonn-plus-x-simracing-load-cell-pedal-with-haptics": [
+   [
+    2,
+    119,
+    41900
+   ]
+  ],
+  "prod_simsonn-plus-x-racing-simulation-pedal-with-haptic-reactor-optional": [
+   [
+    2,
+    119,
+    25700
+   ]
+  ],
+  "prod_simsonn-pro-x-ultra-sim-racing-pedal-with-haptic-reactor-optional": [
+   [
+    2,
+    119,
+    31790
+   ]
+  ],
+  "prod_simucube-2-pro": [
+   [
+    2,
+    119,
+    129900
+   ]
+  ],
+  "prod_simucube-3-pro": [
+   [
+    2,
+    119,
+    159900
+   ]
+  ],
+  "prod_simucube-3-sport": [
+   [
+    2,
+    119,
+    139900
+   ]
+  ],
+  "prod_simucube-3-ultimate": [
+   [
+    2,
+    119,
+    329900
+   ]
+  ],
+  "prod_simucube-activepedal-pro": [
+   [
+    2,
+    119,
+    184900
+   ]
+  ],
+  "prod_simucube-activepedal-pro-co-pedal": [
+   [
+    2,
+    119,
+    244800
+   ]
+  ],
+  "prod_simucube-activepedal-ultimate": [
+   [
+    2,
+    119,
+    249900
+   ]
+  ],
+  "prod_simucube-pedals-activepedal-ultimate-co-pedal": [
+   [
+    2,
+    119,
+    299800
+   ]
+  ],
+  "prod_simucube-pedals-co-pedal-activepedal-ultimate-co-pedal-baseplate": [
+   [
+    2,
+    119,
+    378600
+   ]
+  ],
+  "prod_simxpro-fr-dd-formula-sim-racing-cockpit": [
+   [
+    2,
+    119,
+    70882
+   ]
+  ],
+  "prod_simxpro-gt-pro-sim-racing-cockpit": [
+   [
+    2,
+    119,
+    128983
+   ]
+  ],
+  "prod_simxpro-gt-rs-sim-racing-cockpit": [
+   [
+    2,
+    119,
+    48933
+   ]
+  ],
+  "prod_simxpro-gt-sim-racing-cockpit": [
+   [
+    2,
+    119,
+    36022
+   ]
+  ],
+  "prod_simxpro-r80-gt-sim-racing-cockpit": [
+   [
+    2,
+    119,
+    45060
+   ]
+  ],
+  "prod_simxpro-x80-gt-sim-racing-cockpit": [
+   [
+    2,
+    119,
+    48933
+   ]
+  ],
+  "prod_simxpro-xfr-formula-racing-cockpit": [
+   [
+    2,
+    119,
+    107034
+   ]
+  ],
+  "prod_simxpro-xt120-gt-sim-racing-cockpit": [
+   [
+    2,
+    119,
+    86376
+   ]
+  ],
+  "prod_simxpro-xt160-gt-sim-racing-cockpit": [
+   [
+    2,
+    119,
+    101869
+   ]
+  ],
+  "prod_sony-playstation-5": [
+   [
+    0,
+    1,
+    49999
+   ],
+   [
+    2,
+    119,
+    64900
+   ]
+  ],
+  "prod_sony-playstation-vr2": [
+   [
+    2,
+    119,
+    39900
+   ]
+  ],
+  "prod_sparco-circuit-gaming": [
+   [
+    2,
+    119,
+    105000
+   ]
+  ],
+  "prod_sparco-circuit-ii-gaming": [
+   [
+    2,
+    119,
+    105000
+   ]
+  ],
+  "prod_sparco-evo-gaming": [
+   [
+    2,
+    119,
+    85000
+   ]
+  ],
+  "prod_sparco-evo-l-gaming": [
+   [
+    2,
+    119,
+    85000
+   ]
+  ],
+  "prod_sparco-evo-xl-gaming": [
+   [
+    2,
+    119,
+    85000
+   ]
+  ],
+  "prod_sparco-gp-seat-gaming": [
+   [
+    2,
+    119,
+    85000
+   ]
+  ],
+  "prod_sparco-pro-adv-gaming": [
+   [
+    2,
+    119,
+    105000
+   ]
+  ],
+  "prod_sparco-qrt-r-gaming": [
+   [
+    2,
+    119,
+    85000
+   ]
+  ],
+  "prod_sparco-r100": [
+   [
+    2,
+    119,
+    42500
+   ]
+  ],
+  "prod_thrustmaster-evo-racing-32r-leather": [
+   [
+    2,
+    119,
+    34999
+   ]
+  ],
+  "prod_thrustmaster-ferrari-488-gt3-wheel-add-on": [
+   [
+    2,
+    119,
+    27999
+   ]
+  ],
+  "prod_thrustmaster-t-lcm": [
+   [
+    0,
+    1,
+    22999
+   ],
+   [
+    2,
+    119,
+    22999
+   ]
+  ],
+  "prod_thrustmaster-t300rs-gt": [
+   [
+    0,
+    1,
+    44999
+   ],
+   [
+    2,
+    119,
+    44999
+   ]
+  ],
+  "prod_thrustmaster-t3pm": [
+   [
+    2,
+    119,
+    14999
+   ]
+  ],
+  "prod_thrustmaster-t818": [
+   [
+    0,
+    1,
+    64999
+   ],
+   [
+    2,
+    119,
+    64999
+   ]
+  ],
+  "prod_thrustmaster-th8a-shifter-add-on": [
+   [
+    2,
+    119,
+    19999
+   ]
+  ],
+  "prod_thrustmaster-th8s": [
+   [
+    0,
+    1,
+    6999
+   ],
+   [
+    2,
+    119,
+    7999
+   ]
+  ],
+  "prod_thrustmaster-tss-handbrake-sparco-mod": [
+   [
+    2,
+    119,
+    29999
+   ]
+  ],
+  "prod_thrustmaster-tx": [
+   [
+    0,
+    1,
+    39999
+   ],
+   [
+    2,
+    119,
+    39999
+   ]
+  ],
+  "prod_trak-racer-32-qhd-180hz-ips-gaming-monitor-sim-racing-and-flight-sim": [
+   [
+    2,
+    119,
+    29900
+   ]
+  ],
+  "prod_trak-racer-34-ultrawide-uwqhd-165hz-1ms-qled-3440x1440-21-9-curved": [
+   [
+    2,
+    119,
+    39900
+   ]
+  ],
+  "prod_trak-racer-43-4k-uhd-120hz-ips-gaming-monitor-sim-racing-and-flight-sim": [
+   [
+    2,
+    119,
+    79900
+   ]
+  ],
+  "prod_trak-racer-49-curved-super-ultrawide-gaming-monitor-165hz-5120x1440-dqhd": [
+   [
+    2,
+    119,
+    69900
+   ]
+  ],
+  "prod_trak-racer-alpine-racing-trx-v2-racing-simulator": [
+   [
+    2,
+    119,
+    99900
+   ]
+  ],
+  "prod_trak-racer-aston-martin-aramco-amr26-racing-simulator": [
+   [
+    2,
+    119,
+    99900
+   ]
+  ],
+  "prod_trak-racer-bwt-alpine-formula-onetm-team-a525-replica-sim-racing": [
+   [
+    2,
+    119,
+    199900
+   ]
+  ],
+  "prod_trak-racer-bwt-alpine-formula-onetm-team-tra-hybrid-racing-simulator": [
+   [
+    2,
+    119,
+    139900
+   ]
+  ],
+  "prod_trak-racer-cockpit-mounted-dual-2-monitor-stand-up-to-80-display-for": [
+   [
+    2,
+    119,
+    37900
+   ]
+  ],
+  "prod_trak-racer-cockpit-mounted-quad-4-monitor-stand-up-to-45-displays-for": [
+   [
+    2,
+    119,
+    52900
+   ]
+  ],
+  "prod_trak-racer-cockpit-mounted-single-monitor-stand-for-sim-racing-and": [
+   [
+    2,
+    119,
+    22900
+   ]
+  ],
+  "prod_trak-racer-cockpit-mounted-single-monitor-stand-lite-compact-monitor": [
+   [
+    2,
+    119,
+    13900
+   ]
+  ],
+  "prod_trak-racer-cockpit-mounted-triple-3-monitor-stand-up-to-45-displays-for": [
+   [
+    2,
+    119,
+    38500
+   ]
+  ],
+  "prod_trak-racer-freestanding-dual-2-monitor-stand-upgradeable-to-triple-up": [
+   [
+    2,
+    119,
+    41900
+   ]
+  ],
+  "prod_trak-racer-freestanding-quad-4-monitor-stand-up-to-45-displays-for-sim": [
+   [
+    2,
+    119,
+    57900
+   ]
+  ],
+  "prod_trak-racer-freestanding-quad-4-monitor-stand-up-to-80-display-for-sim": [
+   [
+    2,
+    119,
+    49900
+   ]
+  ],
+  "prod_trak-racer-freestanding-quad-4-monitor-stand-with-extra-leg-supports-up": [
+   [
+    2,
+    119,
+    74900
+   ]
+  ],
+  "prod_trak-racer-freestanding-single-monitor-stand-supports-up-to-80-display": [
+   [
+    2,
+    119,
+    27900
+   ]
+  ],
+  "prod_trak-racer-freestanding-triple-3-monitor-stand-22-to-32-displays-for": [
+   [
+    2,
+    119,
+    35900
+   ]
+  ],
+  "prod_trak-racer-freestanding-triple-3-monitor-stand-32-to-45-displays-for": [
+   [
+    2,
+    119,
+    35900
+   ]
+  ],
+  "prod_trak-racer-freestanding-triple-3-monitor-stand-with-extra-leg-supports": [
+   [
+    2,
+    119,
+    59900
+   ]
+  ],
+  "prod_trak-racer-fs3-v2-wheel-stand": [
+   [
+    2,
+    119,
+    22900
+   ]
+  ],
+  "prod_trak-racer-gt-pro-racing-bucket-seat-carbon-fiber-finish": [
+   [
+    2,
+    119,
+    54900
+   ]
+  ],
+  "prod_trak-racer-gt-pro-racing-bucket-seat-fiberglass": [
+   [
+    2,
+    119,
+    34900
+   ]
+  ],
+  "prod_trak-racer-hcf-hybrid-formula-pro-racing-bucket-seat-full-dry-carbon": [
+   [
+    2,
+    119,
+    89900
+   ]
+  ],
+  "prod_trak-racer-heavy-duty-sim-floor-3mm-diamond-plate-cockpit-footrest-for": [
+   [
+    2,
+    119,
+    9900
+   ]
+  ],
+  "prod_trak-racer-hot-wheels-hw2-racing-simulator-wheel-stand": [
+   [
+    2,
+    119,
+    19900
+   ]
+  ],
+  "prod_trak-racer-hot-wheels-hw3-compact-racing-simulator-cockpit": [
+   [
+    2,
+    119,
+    39900
+   ]
+  ],
+  "prod_trak-racer-hot-wheels-hw5-racing-simulator-cockpit": [
+   [
+    2,
+    119,
+    69900
+   ]
+  ],
+  "prod_trak-racer-hsx-hybrid-formula-pro-racing-bucket-seat-bwt-alpine-formula": [
+   [
+    2,
+    119,
+    44900
+   ]
+  ],
+  "prod_trak-racer-hsx-hybrid-formula-pro-racing-bucket-seat-fiberglass-black": [
+   [
+    2,
+    119,
+    39900
+   ]
+  ],
+  "prod_trak-racer-porsche-91xtr-hybrid-racing-simulator": [
+   [
+    2,
+    119,
+    199999
+   ]
+  ],
+  "prod_trak-racer-rs-gt-rally-pro-racing-bucket-seat-carbon-fiber-finish": [
+   [
+    2,
+    119,
+    54900
+   ]
+  ],
+  "prod_trak-racer-rs-gt-rally-pro-racing-bucket-seat-fiberglass": [
+   [
+    2,
+    119,
+    34900
+   ]
+  ],
+  "prod_trak-racer-tr120s-v2-racing-simulator-with-seat-slider-kit": [
+   [
+    2,
+    119,
+    57000
+   ]
+  ],
+  "prod_trak-racer-tr160": [
+   [
+    0,
+    1,
+    99999
+   ],
+   [
+    2,
+    119,
+    99999
+   ]
+  ],
+  "prod_trak-racer-tr200-pro-tank-racing-simulator": [
+   [
+    2,
+    119,
+    110000
+   ]
+  ],
+  "prod_trak-racer-tr40s-racing-simulator": [
+   [
+    2,
+    119,
+    34900
+   ]
+  ],
+  "prod_trak-racer-tr5-racing-simulator-cockpit": [
+   [
+    2,
+    119,
+    59900
+   ]
+  ],
+  "prod_trak-racer-tr8-pro": [
+   [
+    0,
+    1,
+    59999
+   ],
+   [
+    2,
+    119,
+    59999
+   ]
+  ],
+  "prod_trak-racer-tr80s-racing-simulator": [
+   [
+    2,
+    119,
+    49900
+   ]
+  ],
+  "prod_trak-racer-trak-drift-deep-dish-350mm-steering-wheel": [
+   [
+    2,
+    119,
+    9900
+   ]
+  ],
+  "prod_trak-racer-trak-tour-steering-wheel": [
+   [
+    2,
+    119,
+    8900
+   ]
+  ],
+  "prod_trak-racer-trk-truck-driving-simulator": [
+   [
+    2,
+    119,
+    99800
+   ]
+  ],
+  "prod_trak-racer-trs-tr-series-gt-pro-racing-bucket-seat-fiberglass-black": [
+   [
+    2,
+    119,
+    41900
+   ]
+  ],
+  "prod_trak-racer-trs-tr-series-gt-pro-racing-bucket-seat-fiberglass-grey": [
+   [
+    2,
+    119,
+    41900
+   ]
+  ],
+  "prod_trak-racer-trs-tr-series-gt-pro-racing-bucket-seat-full-dry-carbon-fiber": [
+   [
+    2,
+    119,
+    89900
+   ]
+  ],
+  "prod_trak-racer-trx-v2-racing-simulator-black": [
+   [
+    2,
+    119,
+    99900
+   ]
+  ],
+  "prod_trak-racer-trx-v2-racing-simulator-bull-blue": [
+   [
+    2,
+    119,
+    99900
+   ]
+  ],
+  "prod_trak-racer-trx-v2-racing-simulator-silver-arrow": [
+   [
+    2,
+    119,
+    99900
+   ]
+  ],
+  "prod_trak-racer-trx-v2-racing-simulator-sunset-orange": [
+   [
+    2,
+    119,
+    99900
+   ]
+  ],
+  "prod_trak-racer-trx-v2-racing-simulator-tifosi-red": [
+   [
+    2,
+    119,
+    99900
+   ]
+  ],
+  "prod_trak-racer-ts1-truck-simulator-seat-suspension-and-height-adjustable": [
+   [
+    2,
+    119,
+    49900
+   ]
+  ],
+  "prod_trak-racer-v2-pro-2ch-200w-low-frequency-class-d-amplifier-and-bass": [
+   [
+    2,
+    119,
+    28900
+   ]
+  ],
+  "prod_valve-index-vr-kit": [
+   [
+    2,
+    119,
+    99900
+   ]
+  ],
+  "prod_vnm-simulation-vnm-button-box": [
+   [
+    2,
+    119,
+    10000
+   ]
+  ],
+  "prod_vnm-simulation-vnm-handbrake-v1-5": [
+   [
+    2,
+    119,
+    23900
+   ]
+  ],
+  "prod_vnm-simulation-vnm-lite-pedal": [
+   [
+    2,
+    119,
+    37000
+   ]
+  ],
+  "prod_vnm-simulation-vnm-pedal": [
+   [
+    2,
+    119,
+    55000
+   ]
+  ],
+  "prod_vnm-simulation-vnm-seq-shifter-v2": [
+   [
+    2,
+    119,
+    29900
+   ]
+  ],
+  "prod_vnm-simulation-vnm-shifter-v1": [
+   [
+    2,
+    119,
+    24900
+   ]
+  ],
+  "prod_vpg-sim-mustang-gt3": [
+   [
+    2,
+    119,
+    181811
+   ]
+  ],
+  "prod_vpg-sim-porsche-911-cup": [
+   [
+    2,
+    119,
+    167814
+   ]
+  ],
+  "prod_vrs-dfp15-wheel-base": [
+   [
+    2,
+    119,
+    69900
+   ]
+  ],
+  "prod_vrs-dfp20-wheel-base-20nm": [
+   [
+    2,
+    119,
+    79900
+   ]
+  ],
+  "prod_vrs-directforce-pro-pedals-3-pedal-set-bundle": [
+   [
+    2,
+    119,
+    84800
+   ]
+  ],
+  "prod_vrs-directforce-pro-pedals-throttle-and-brake": [
+   [
+    2,
+    119,
+    64900
+   ]
+  ],
+  "prod_vrs-r295-g2-gt-and-formula-steering-wheel": [
+   [
+    2,
+    119,
+    39900
+   ]
+  ],
+  "prod_vrs-r295-gt-and-formula-steering-wheel": [
+   [
+    2,
+    119,
+    34900
+   ]
+  ],
+  "prod_vrs-upgradable-torque-udfp20-wheel-base-6nm": [
+   [
+    2,
+    119,
+    44900
+   ]
+  ],
+  "prod_vrs-upgradable-torque-udfp20-wheel-base-9nm": [
+   [
+    2,
+    119,
+    54900
+   ]
+  ],
+  "prod_vsdinside-stream-dock-m18": [
+   [
+    2,
+    119,
+    5499
+   ]
+  ]
+ }
+}

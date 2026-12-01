@@ -55,7 +55,8 @@ export function organizationJsonLd() {
     image: `${siteUrl}/opengraph-image.jpg`,
     slogan: site.tagline,
     description: site.description,
-    email: site.email.contact,
+    // ARCHIVE: no `email` and no social `sameAs` — the @trophysim.com
+    // addresses and company profiles must not be published (lib/site.ts).
     address: {
       "@type": "PostalAddress",
       addressLocality: "Austin",
@@ -81,7 +82,6 @@ export function organizationJsonLd() {
       description:
         "Direct service across Texas. Travel-on-request for commercial multi-rig and enterprise installs nationwide.",
     },
-    sameAs: site.social.map((s) => s.href),
     priceRange: "$$$",
   };
 }
@@ -195,7 +195,14 @@ export function productJsonLd(
     "@type": "Product",
     name: product.name,
     ...(product.description ? { description: product.description } : {}),
-    ...(product.imageUrl ? { image: product.imageUrl } : {}),
+    // Mirrored archive images are site-relative; schema wants absolute URLs.
+    ...(product.imageUrl
+      ? {
+          image: product.imageUrl.startsWith("/")
+            ? canonical(product.imageUrl)
+            : product.imageUrl,
+        }
+      : {}),
     brand: { "@type": "Brand", name: product.brand.name },
     category: product.category.name,
     url,

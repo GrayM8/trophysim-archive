@@ -2,15 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowRight,
   Check,
   History,
   PackageCheck,
   RotateCcw,
-  Save,
   ChevronDown,
   Copy,
   Download,
@@ -40,7 +37,6 @@ const menuMotion = {
 } as const;
 
 import { formatPrice } from "@/lib/configurator/format";
-import { saveBuild } from "@/lib/configurator/actions";
 import { track } from "@/lib/analytics";
 import {
   readBuildHistory,
@@ -71,7 +67,6 @@ export function Builder({
   initialProductIds,
   addProductId,
 }: Props) {
-  const router = useRouter();
   const productById = useMemo(
     () => new Map(products.map((p) => [p.id, p])),
     [products],
@@ -84,17 +79,9 @@ export function Builder({
 
   const [ids, setIds] = useState<string[]>(() => initialProductIds ?? []);
   const [hydrated, setHydrated] = useState(false);
-  // A saved permalink is only valid for the exact list it captured — editing
-  // the list derives savedSlug back to null so Share can't copy a stale URL.
-  const [saved, setSaved] = useState<{ slug: string; forIds: string } | null>(
-    null,
-  );
-  const savedSlug =
-    saved && saved.forIds === ids.join(",") ? saved.slug : null;
-  const [saving, setSaving] = useState(false);
+  // ARCHIVE: Save / "Get this built" were removed (no database, no quotes).
+  // The deterministic /list/<code> permalink is the share + export link.
   const [copied, setCopied] = useState(false);
-  const [saveError, setSaveError] = useState<string | null>(null);
-  const [saveFeedback, setSaveFeedback] = useState<string | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
   const [exportFeedback, setExportFeedback] = useState<string | null>(null);
   const [confirmNew, setConfirmNew] = useState(false);
@@ -319,29 +306,6 @@ export function Builder({
     }
   }, [complete, totalCents, platforms, selected.length]);
 
-  const ensureSaved = useCallback(async (): Promise<string | null> => {
-    if (savedSlug) return savedSlug;
-    if (ids.length === 0) return null;
-    setSaving(true);
-    setSaveError(null);
-    const result = await saveBuild({ productIds: ids, source: "configurator" });
-    setSaving(false);
-    if (!result.ok) {
-      setSaveError(result.error);
-      return null;
-    }
-    setSaved({ slug: result.slug, forIds: ids.join(",") });
-    return result.slug;
-  }, [ids, savedSlug]);
-
-  async function handleSave() {
-    const slug = await ensureSaved();
-    if (!slug) return;
-    track("build_saved", { slug, item_count: ids.length });
-    setSaveFeedback("Saved — permalink below");
-    setTimeout(() => setSaveFeedback(null), 2500);
-  }
-
   async function handleShare() {
     track("build_shared", { list: listCode, item_count: ids.length });
     try {
@@ -364,19 +328,7 @@ export function Builder({
     // Labeled write first — the persist effect's follow-up write is a no-op diff.
     writeBuildIds([], "clear");
     setIds([]);
-    setSaved(null);
-    setSaveError(null);
     if (historyOpen) setHistoryEntries(readBuildHistory());
-  }
-
-  function handleQuote() {
-    track("quote_requested", { list: listCode, total_cents: totalCents });
-    const params = new URLSearchParams({
-      source: "configurator",
-      list: listCode,
-    });
-    if (savedSlug) params.set("build", savedSlug);
-    router.push(`/contact?${params.toString()}`);
   }
 
   async function handleExport(
@@ -384,8 +336,9 @@ export function Builder({
   ) {
     setExportOpen(false);
     if (selected.length === 0) return;
-    const slug = await ensureSaved();
-    const link = slug ? `${window.location.origin}/builds/${slug}` : "";
+    // ARCHIVE: the deterministic list permalink replaces the saved-build URL.
+    const slug = listCode;
+    const link = `${window.location.origin}/list/${listCode}`;
     const rows = selected.map((p) => ({
       component: categoryById.get(p.categoryId)?.singular ?? p.categoryId,
       name: p.name,
@@ -472,30 +425,8 @@ export function Builder({
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
-          onClick={handleQuote}
-          disabled={selected.length === 0 || saving}
-          className="group inline-flex h-11 items-center gap-2 rounded-sm border border-gold bg-gold px-6 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold disabled:opacity-50"
-        >
-          Get this built
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-        </button>
-        <button
-          type="button"
-          onClick={handleSave}
-          disabled={selected.length === 0 || saving || Boolean(savedSlug)}
-          className="inline-flex h-11 items-center gap-2 rounded-sm border border-border px-6 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground disabled:opacity-50"
-        >
-          {savedSlug ? (
-            <Check className="size-4 text-gold" />
-          ) : (
-            <Save className="size-4" />
-          )}
-          {saving ? "Saving…" : savedSlug ? "Saved" : "Save"}
-        </button>
-        <button
-          type="button"
           onClick={handleShare}
-          disabled={selected.length === 0 || saving}
+          disabled={selected.length === 0}
           className="inline-flex h-11 items-center gap-2 rounded-sm border border-border px-6 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground disabled:opacity-50"
         >
           {copied ? <Check className="size-4 text-gold" /> : <Link2 className="size-4" />}
@@ -505,7 +436,7 @@ export function Builder({
           <button
             type="button"
             onClick={() => setExportOpen((v) => !v)}
-            disabled={selected.length === 0 || saving}
+            disabled={selected.length === 0}
             aria-expanded={exportOpen}
             className="inline-flex h-11 items-center gap-2 rounded-sm border border-border px-5 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground disabled:opacity-50"
           >
@@ -618,11 +549,9 @@ export function Builder({
           <RotateCcw className="size-4" />
           {confirmNew ? "Confirm — clear list" : "Start new"}
         </button>
-        {saveFeedback && <span className="text-xs text-gold">{saveFeedback}</span>}
         {exportFeedback && (
           <span className="text-xs text-gold">{exportFeedback}</span>
         )}
-        {saveError && <p className="text-xs text-destructive">{saveError}</p>}
       </div>
 
       {/* Permalink bar — the deterministic list URL, spelled out live. */}
@@ -643,14 +572,6 @@ export function Builder({
             {copied ? <Check className="size-3 text-gold" /> : <Copy className="size-3" />}
             {copied ? "Copied" : "Copy"}
           </button>
-          {savedSlug && (
-            <Link
-              href={`/builds/${savedSlug}`}
-              className="text-xs text-muted-foreground underline-offset-4 hover:text-gold hover:underline"
-            >
-              saved: /builds/{savedSlug}
-            </Link>
-          )}
         </div>
       </Expand>
 
@@ -718,8 +639,7 @@ export function Builder({
 
       <p className="text-xs text-muted-foreground/70">
         Prices show the best listed vendor price, falling back to manufacturer
-        MSRP. Some vendor links may be affiliate links — TrophySim may earn a
-        commission. Installation is quoted separately.
+        MSRP — frozen as of Nov 30, 2026 (archived demo).
       </p>
     </div>
   );

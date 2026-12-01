@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Pencil, Star } from "lucide-react";
+import { Pencil, Star } from "lucide-react";
 import { canonical, ogImage } from "@/lib/seo";
 import { formatPrice } from "@/lib/configurator/format";
 import {
@@ -15,19 +15,16 @@ import { encodeListCode } from "@/lib/configurator/list-code";
 import { evaluateBuild } from "@/lib/configurator/rules";
 import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import type { Platform } from "@/lib/configurator/types";
-import { PublishBuild } from "@/components/configurator/publish-build";
 import { CompatPanel } from "@/components/configurator/compat-panel";
-import { BuildComments } from "@/components/configurator/comments";
-import {
-  BuildPhotoGallery,
-  BuildPhotosManager,
-} from "@/components/configurator/build-photos";
-import { VoteButton } from "@/components/configurator/vote-button";
-import { ReportButton } from "@/components/configurator/report-button";
+import { BuildPhotoGallery } from "@/components/configurator/build-photos";
 import { PriceHistoryChart } from "@/components/configurator/price-history-chart";
-import { getBuildComments } from "@/lib/configurator/queries";
 
-export const revalidate = 3600;
+// ARCHIVE: static JSON snapshot — no revalidation needed. Every archived
+// build (published + guide-backed) is prerendered at build time.
+export async function generateStaticParams() {
+  const { builds } = await import("@/lib/archive/snapshot");
+  return builds.map((b) => ({ slug: b.slug }));
+}
 
 /** Static gold star row — mirrors the Stars pattern in components/configurator/reviews.tsx. */
 function BuilderStars({ value }: { value: number }) {
@@ -78,8 +75,9 @@ export async function generateMetadata({
       url,
       ...(cover ? { images: [cover] } : ogImage),
     },
-    // Published community builds are indexable; private share links are not.
-    robots: { index: published, follow: true },
+    // ARCHIVE: nothing is indexable (root layout sets noindex; Next replaces
+    // rather than merges a page-level robots object, so restate it).
+    robots: { index: false, follow: false },
   };
 }
 
@@ -95,7 +93,6 @@ export default async function BuildPage({
   ]);
   if (!shared) notFound();
   const { build, products, userName, userUsername, photos } = shared;
-  const comments = build.publishedAt ? await getBuildComments(build.id) : [];
   const [builderReviews, combinedHistory, activeCatalog] = await Promise.all([
     getBuilderReviews(
       build.userId,
@@ -134,17 +131,8 @@ export default async function BuildPage({
         {build.publishedAt && (
           <div className="mt-2 flex flex-wrap items-center gap-3">
             <p className="text-sm text-muted-foreground">
-              by{" "}
-              {userUsername ? (
-                <Link
-                  href={`/u/${userUsername}`}
-                  className="font-medium text-gold underline-offset-4 hover:underline"
-                >
-                  {userName ?? userUsername}
-                </Link>
-              ) : (
-                (userName ?? "anonymous")
-              )}{" "}
+              {/* ARCHIVE: profiles are gone — plain author name, no /u/ link. */}
+              by {userName ?? userUsername ?? "anonymous"}{" "}
               ·{" "}
               {build.publishedAt.toLocaleDateString("en-US", {
                 month: "long",
@@ -152,8 +140,6 @@ export default async function BuildPage({
                 year: "numeric",
               })}
             </p>
-            <VoteButton buildSlug={build.slug} />
-            <ReportButton targetType="build" targetId={build.id} />
           </div>
         )}
         {build.description && (
@@ -255,13 +241,7 @@ export default async function BuildPage({
       )}
 
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link
-          href={`/contact?source=configurator&build=${build.slug}`}
-          className="group inline-flex h-12 items-center gap-2 rounded-sm border border-gold bg-gold px-8 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold"
-        >
-          Get this built
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-        </Link>
+        {/* ARCHIVE: "Get this built" removed — TrophySim no longer takes projects. */}
         <Link
           href={`/builder?load=${build.slug}`}
           className="inline-flex h-12 items-center gap-2 rounded-sm border border-border px-8 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground"
@@ -271,33 +251,9 @@ export default async function BuildPage({
         </Link>
       </div>
 
-      <BuildPhotosManager
-        slug={build.slug}
-        buildId={build.id}
-        ownerId={build.userId}
-        photos={photos}
-      />
-
-      <PublishBuild
-        slug={build.slug}
-        ownerId={build.userId}
-        initialTitle={build.name}
-        initialDescription={build.description}
-        isPublished={Boolean(build.publishedAt)}
-      />
-
-      {build.publishedAt && (
-        <BuildComments
-          buildSlug={build.slug}
-          buildOwnerId={build.userId}
-          buildPath={`/builds/${build.slug}`}
-          comments={comments}
-        />
-      )}
-
       <p className="mt-6 text-xs text-muted-foreground/70">
-        Prices are manufacturer MSRPs for planning. TrophySim sources, installs,
-        and calibrates — installation quoted separately.
+        Prices are manufacturer MSRPs, frozen as of Nov 30, 2026 (archived
+        demo).
       </p>
     </main>
   );

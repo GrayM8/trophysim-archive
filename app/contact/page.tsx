@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
-import { Mail, Clock, MapPin } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/sections/page-header";
-import { ContactForm } from "@/components/contact/contact-form";
-import { Reveal } from "@/components/motion/reveal";
 import { canonical } from "@/lib/seo";
 import { site } from "@/lib/site";
 
+/**
+ * ARCHIVE: the quote form is gone. TrophySim closed in November 2026 and the
+ * site is a frozen demo, so /contact is a short closure note — deliberately
+ * with no email address, form, or phone number (see lib/site.ts).
+ */
 export const metadata: Metadata = {
-  title: "Get a quote",
-  description:
-    "Tell us about the build. We'll come back with a clear recommendation within 24 hours.",
+  title: "Contact",
+  description: `${site.name} closed in ${site.archive.closedLabel} and is no longer taking projects.`,
   alternates: { canonical: canonical("/contact") },
   openGraph: {
-    title: "Get a quote",
-    description:
-      "Tell us about the build. We'll come back with a clear recommendation within 24 hours.",
+    title: "Contact",
+    description: `${site.name} closed in ${site.archive.closedLabel} and is no longer taking projects.`,
     url: canonical("/contact"),
   },
 };
@@ -23,66 +25,45 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Get a quote"
-        title="Tell us what you want to drive."
-        intro="Share a few details and we'll come back with a clear recommendation — typically within 24 hours."
+        eyebrow="Contact"
+        title="We've closed our doors."
+        intro={`${site.name} closed in ${site.archive.closedLabel} and is no longer taking projects or inquiries.`}
         backgroundImage="/lsr-hero2.webp"
       />
 
       <section className="border-b border-border/60">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 lg:grid-cols-[1.4fr_1fr]">
-          <Reveal>
-            <ContactForm />
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <aside className="space-y-8 rounded-sm border border-border/70 bg-card p-8">
-              <div>
-                <span className="label-spaced text-gold">Direct contact</span>
-                <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight">
-                  Skip the form.
-                </h2>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  If you&rsquo;d rather just write us, we read everything that
-                  lands in the inbox.
-                </p>
-              </div>
-
-              <ul className="space-y-5 text-sm">
-                <li className="flex items-start gap-3">
-                  <Mail className="mt-0.5 size-5 shrink-0 text-gold" />
-                  <div>
-                    <p className="font-medium">Email</p>
-                    <a
-                      href={`mailto:${site.email.contact}`}
-                      className="text-muted-foreground hover:text-foreground"
-                    >
-                      {site.email.contact}
-                    </a>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Clock className="mt-0.5 size-5 shrink-0 text-gold" />
-                  <div>
-                    <p className="font-medium">Response time</p>
-                    <p className="text-muted-foreground">
-                      Within 24 hours, every business day.
-                    </p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 size-5 shrink-0 text-gold" />
-                  <div>
-                    <p className="font-medium">Based in</p>
-                    <p className="text-muted-foreground">
-                      Texas — serving Texas markets directly. Travel for
-                      enterprise installs.
-                    </p>
-                  </div>
-                </li>
-              </ul>
-            </aside>
-          </Reveal>
+        <div className="mx-auto max-w-3xl px-6 py-20">
+          <div className="space-y-5 rounded-sm border border-border/70 bg-card p-8">
+            <span className="label-spaced text-gold">Thank you</span>
+            <h2 className="font-display text-2xl font-semibold tracking-tight">
+              This site is an archived demo.
+            </h2>
+            <p className="leading-relaxed text-muted-foreground">
+              Thank you to everyone who raced with us, specced a rig, or sent
+              us a build. We&rsquo;re not accepting quotes, installs, or
+              support requests, and there is no longer a way to reach the team
+              through this site.
+            </p>
+            <p className="leading-relaxed text-muted-foreground">
+              The rig configurator still works as a demo — parts, compatibility
+              checks, and prices are frozen as of {site.archive.frozenAsOf}.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link
+                href="/builder"
+                className="group inline-flex h-11 items-center gap-2 rounded-sm border border-gold bg-gold px-6 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold"
+              >
+                Try the configurator
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/"
+                className="inline-flex h-11 items-center gap-2 rounded-sm border border-border px-6 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground"
+              >
+                Back to home
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </>

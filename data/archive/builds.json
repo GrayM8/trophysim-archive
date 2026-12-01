@@ -1,0 +1,293 @@
+{
+ "builds": [
+  {
+   "id": "build_guidepremium",
+   "slug": "guidepremium",
+   "name": "The Trophy Premium Build",
+   "items": [
+    {
+     "quantity": 1,
+     "productId": "prod_fanatec-csl-dd"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_fanatec-csl-elite-steering-wheel-wrc"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_fanatec-csl-elite-pedals-v2"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_playseat-trophy"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_samsung-odyssey-g9-49"
+    }
+   ],
+   "source": "seed-examples",
+   "userId": null,
+   "userName": null,
+   "userUsername": null,
+   "description": null,
+   "publishedAt": null,
+   "createdAt": "2026-08-04T11:15:14.560Z",
+   "voteCount": 0
+  },
+  {
+   "id": "build_guidemax",
+   "slug": "guidemax",
+   "name": "The Trophy Max Build",
+   "items": [
+    {
+     "quantity": 1,
+     "productId": "prod_moza-r9"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_moza-cs-v2p"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_moza-crp2"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_sim-lab-gt1-evo"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_sim-lab-speed-1"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_samsung-odyssey-g7-32"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_sim-lab-triple-monitor-mount"
+    }
+   ],
+   "source": "seed-examples",
+   "userId": null,
+   "userName": null,
+   "userUsername": null,
+   "description": null,
+   "publishedAt": null,
+   "createdAt": "2026-08-04T11:15:14.560Z",
+   "voteCount": 0
+  },
+  {
+   "id": "build_gt7livingroom",
+   "slug": "gt7livingroom",
+   "name": "GT7 Living-Room Rig",
+   "items": [
+    {
+     "quantity": 1,
+     "productId": "prod_fanatec-gt-dd-pro"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_fanatec-clubsport-steering-wheel-formula-v2-5"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_fanatec-csl-elite-pedals-v2"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_playseat-trophy"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_lg-c3-oled-65"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_sony-playstation-5"
+    }
+   ],
+   "source": "seed-examples",
+   "userId": "user_1",
+   "userName": "TrophySim",
+   "userUsername": "trophysim-team",
+   "description": "GT DD Pro with the Formula V2.5 and load-cell pedals, wired to a PS5 and a 65-inch OLED. Console sim racing that doesn't take over the house.",
+   "publishedAt": "2026-08-04T11:15:14.692Z",
+   "createdAt": "2026-08-04T11:15:14.560Z",
+   "voteCount": 0
+  },
+  {
+   "id": "build_guideultra",
+   "slug": "guideultra",
+   "name": "The Trophy Ultra Build",
+   "items": [
+    {
+     "quantity": 1,
+     "productId": "prod_simagic-alpha-u"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_simagic-fx-pro"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_heusinkveld-sim-pedals-ultimate-plus"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_sim-lab-p1-x-pro"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_sim-lab-speed-1"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_samsung-odyssey-g7-32"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_sim-lab-triple-monitor-mount"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_moza-hgp"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_moza-hbp"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_buttkicker-gamer-plus"
+    }
+   ],
+   "source": "seed-examples",
+   "userId": null,
+   "userName": null,
+   "userUsername": null,
+   "description": null,
+   "publishedAt": null,
+   "createdAt": "2026-08-04T11:15:14.560Z",
+   "voteCount": 0
+  },
+  {
+   "id": "build_mozastarter",
+   "slug": "mozastarter",
+   "name": "First Direct Drive",
+   "items": [
+    {
+     "quantity": 1,
+     "productId": "prod_moza-r5"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_moza-es"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_moza-sr-p"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_next-level-racing-f-gt"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_lg-ultragear-27gp850"
+    }
+   ],
+   "source": "seed-examples",
+   "userId": "user_1",
+   "userName": "TrophySim",
+   "userUsername": "trophysim-team",
+   "description": "MOZA R5 with SR-P load-cell pedals and a 1440p IPS on an F-GT frame. Everything a first direct-drive rig needs, nothing it doesn't.",
+   "publishedAt": "2026-08-04T11:15:14.692Z",
+   "createdAt": "2026-08-04T11:15:14.560Z",
+   "voteCount": 0
+  },
+  {
+   "id": "build_alphairacing",
+   "slug": "alphairacing",
+   "name": "Alpha iRacing Ultrawide",
+   "items": [
+    {
+     "quantity": 1,
+     "productId": "prod_simagic-alpha"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_simagic-gt1"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_simagic-p1000"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_trak-racer-tr8-pro"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_gt-omega-rs9"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_samsung-odyssey-g9-49"
+    },
+    {
+     "quantity": 1,
+     "productId": "prod_thrustmaster-th8s"
+    }
+   ],
+   "source": "seed-examples",
+   "userId": "user_1",
+   "userName": "TrophySim",
+   "userUsername": "trophysim-team",
+   "description": "Simagic Alpha and GT1 wheel on a Trak Racer TR8 Pro, with P1000 pedals, an H-pattern for the road cars, and a 49-inch G9 up front. Built for long iRacing stints.",
+   "publishedAt": "2026-08-04T11:15:14.692Z",
+   "createdAt": "2026-08-04T11:15:14.560Z",
+   "voteCount": 0
+  }
+ ],
+ "guides": [
+  {
+   "id": "guide_trophy-premium-build",
+   "slug": "trophy-premium-build",
+   "title": "The Trophy Premium Build",
+   "tier": "Trophy Premium",
+   "blurb": "Direct drive without the flagship price. A Fanatec CSL DD with load-cell braking and a 49-inch ultrawide on Playseat's Trophy cockpit — recognizable hardware that feels a class above its cost. The same spec we install for gyms, offices, and first serious rigs.",
+   "buildId": "build_guidepremium",
+   "sortOrder": 0,
+   "published": true,
+   "createdAt": "2026-08-04T11:15:14.642Z",
+   "updatedAt": "2026-08-04T11:15:21.628Z"
+  },
+  {
+   "id": "guide_trophy-max-build",
+   "slug": "trophy-max-build",
+   "title": "The Trophy Max Build",
+   "tier": "Trophy Max",
+   "blurb": "The commercial standard. MOZA's R9 and CRP2 pedals on a Sim-Lab GT1 Evo with triple-ready mounting — strong, consistent hardware everywhere it counts. Premium to anyone who sits in it.",
+   "buildId": "build_guidemax",
+   "sortOrder": 1,
+   "published": true,
+   "createdAt": "2026-08-04T11:15:14.642Z",
+   "updatedAt": "2026-08-04T11:15:21.628Z"
+  },
+  {
+   "id": "guide_trophy-ultra-build",
+   "slug": "trophy-ultra-build",
+   "title": "The Trophy Ultra Build",
+   "tier": "Trophy Ultra",
+   "blurb": "No compromises. Simagic's 23 Nm Alpha U, Heusinkveld Ultimate+ hydraulic braking, and a P1-X Pro chassis with tactile feedback built in — best-in-class in every slot. The centrepiece spec for flagship venues and showrooms.",
+   "buildId": "build_guideultra",
+   "sortOrder": 2,
+   "published": true,
+   "createdAt": "2026-08-04T11:15:14.642Z",
+   "updatedAt": "2026-08-04T11:15:21.628Z"
+  }
+ ],
+ "buildPhotos": []
+}

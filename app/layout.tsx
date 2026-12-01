@@ -7,7 +7,7 @@ import { Grain } from "@/components/effects/grain";
 import { LayoutChrome } from "@/components/layout-chrome";
 import { ThemeProvider } from "@/components/theme-provider";
 import { PostHogProvider } from "@/components/analytics/posthog-provider";
-import { Analytics } from "@vercel/analytics/next";
+import { ArchiveBanner } from "@/components/archive-banner";
 import {
   jsonLdScript,
   organizationJsonLd,
@@ -40,6 +40,10 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
+  // ARCHIVE: a frozen demo — keep every page out of search indexes. Pages
+  // that declare their own `robots` must also say index: false (Next
+  // replaces this object per page; it does not merge).
+  robots: { index: false, follow: false },
   keywords: [
     "sim racing",
     "sim racing installation",
@@ -97,6 +101,7 @@ export default function RootLayout({
             __html: `(function(){try{var t=localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme:dark)").matches;var c=t==="dark"||(t!=="light"&&d)?"dark":"light";document.documentElement.classList.add(c)}catch(e){}})()`,
           }}
         />
+        <ArchiveBanner />
         <ThemeProvider>
           <PostHogProvider>
             <LayoutChrome
@@ -112,7 +117,7 @@ export default function RootLayout({
             </LayoutChrome>
           </PostHogProvider>
         </ThemeProvider>
-        <Analytics />
+        {/* ARCHIVE: Vercel Web Analytics removed with PostHog — no tracking. */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={jsonLdScript(organizationJsonLd())}

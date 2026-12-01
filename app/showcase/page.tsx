@@ -4,7 +4,6 @@ import QRCode from "qrcode";
 import { siteUrl } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { USFlag } from "@/components/footer";
-import { InstagramIcon, LinkedInIcon } from "@/components/icons/social";
 
 export const metadata: Metadata = {
   // Absolute: the title already leads with the brand — skip the root template.
@@ -78,7 +77,7 @@ export default async function ShowcasePage() {
               <CornerBrackets />
               <div
                 className="absolute inset-[14px] grid place-items-center rounded-sm bg-white p-5 [&_svg]:h-full [&_svg]:w-full"
-                aria-label="QR code linking to trophysim.com"
+                aria-label="QR code linking to the archived TrophySim site"
                 dangerouslySetInnerHTML={{ __html: qrSvg }}
               />
             </div>
@@ -111,15 +110,10 @@ export default async function ShowcasePage() {
         <footer className="border-t border-border/40 pt-5 text-sm">
           <div className="grid gap-5 sm:grid-cols-2 sm:items-start">
             <div>
-              <p className="label-spaced text-gold">Contact</p>
-              <p className="mt-2 leading-snug">
-                <a
-                  href={`mailto:${site.email.contact}`}
-                  className="font-medium text-foreground underline decoration-gold/50 underline-offset-4 transition-colors hover:text-gold hover:decoration-gold"
-                >
-                  {site.email.contact}
-                </a>
-                <span className="text-muted-foreground"> · By appointment</span>
+              {/* ARCHIVE: contact email removed (lib/site.ts). */}
+              <p className="label-spaced text-gold">Archive</p>
+              <p className="mt-2 leading-snug text-muted-foreground">
+                {site.name} closed in {site.archive.closedLabel}.
               </p>
               <p className="mt-3 font-display text-base font-semibold tracking-tight">
                 Championship standard,{" "}
@@ -145,29 +139,18 @@ export default async function ShowcasePage() {
             </div>
 
             <div className="flex flex-col gap-2 text-left sm:items-end sm:text-right">
-              <p className="label-spaced text-gold">Find us</p>
+              {/* ARCHIVE: old domain + social handles removed. */}
+              <p className="label-spaced text-gold">Archived demo</p>
               <p className="font-display text-base font-semibold tracking-tight">
-                trophysim<span className="text-gold">.com</span>
+                Prices frozen as of {site.archive.frozenAsOf}
               </p>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground sm:justify-end">
-                <span className="inline-flex items-center gap-1.5">
-                  <InstagramIcon className="size-3.5" />
-                  @trophysim
-                </span>
-                <span aria-hidden className="text-border">·</span>
-                <span className="inline-flex items-center gap-1.5">
-                  <LinkedInIcon className="size-3.5" />
-                  TrophySim Solutions
-                </span>
-              </div>
             </div>
           </div>
 
           {/* Legal row */}
           <div className="mt-5 flex flex-col items-start justify-between gap-3 border-t border-border/40 pt-4 text-xs text-muted-foreground sm:flex-row sm:items-center">
             <span>
-              © {new Date().getFullYear()} {site.legalName}. All rights
-              reserved.
+              © 2026 {site.legalName}. All rights reserved.
             </span>
             <div className="flex items-center gap-5">
               <Link

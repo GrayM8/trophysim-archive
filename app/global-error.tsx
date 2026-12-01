@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import posthog from "posthog-js";
 
 /**
  * Last-resort boundary: catches failures in the root layout itself, so it
@@ -17,10 +16,8 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    posthog.captureException(error, {
-      scope: "global-boundary",
-      ...(error.digest ? { digest: error.digest } : {}),
-    });
+    // Archive: analytics are disabled — log locally only.
+    console.error(error);
   }, [error]);
 
   return (

@@ -27,7 +27,7 @@ import { CATEGORY_DEFS } from "@/lib/configurator/specs";
 import { ChooseClient } from "@/components/configurator/choose-client";
 import { CtaBand } from "@/components/sections/cta-band";
 
-export const revalidate = 300;
+// ARCHIVE: static JSON snapshot — no revalidation needed.
 
 // Rows the choose table server-renders: the Suspense fallback shows page 1
 // with defaults (price-asc, DEFAULT_PER rows). Mirrors DEFAULT_PER in

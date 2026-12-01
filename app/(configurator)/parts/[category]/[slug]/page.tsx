@@ -26,7 +26,6 @@ import { OfferLink } from "@/components/configurator/offer-link";
 import { ProductThumb } from "@/components/configurator/product-thumb";
 import { BuildFit } from "@/components/configurator/build-fit";
 import { CtaBand } from "@/components/sections/cta-band";
-import { PriceAlert } from "@/components/configurator/price-alert";
 import { PriceHistoryChart } from "@/components/configurator/price-history-chart";
 import { ReviewsSection, Stars } from "@/components/configurator/reviews";
 import { getProductReviews } from "@/lib/configurator/queries";
@@ -39,7 +38,7 @@ import {
   productCategoryPhrase,
 } from "@/lib/configurator/category-copy";
 
-export const revalidate = 300;
+// ARCHIVE: static JSON snapshot — no revalidation needed.
 
 // Dedupe the product + offer fetches between generateMetadata and the page
 // render — both run in the same request, so each hits the DB once.
@@ -313,12 +312,7 @@ export default async function ProductPage({
             <div className="mt-5">
               <BuildFit product={product} multi={category.multi} />
             </div>
-            <PriceAlert
-              productId={product.id}
-              productSlug={product.slug}
-              categoryId={product.categoryId}
-              defaultDollars={currentCents !== null ? currentCents / 100 : null}
-            />
+            {/* ARCHIVE: the price-drop alert form was removed (accounts + email are gone). */}
           </div>
 
           <div className="rounded-sm border border-border/70 bg-card p-5">

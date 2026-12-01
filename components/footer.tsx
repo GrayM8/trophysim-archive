@@ -1,7 +1,5 @@
 import Link from "next/link";
-import { Mail } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
-import { InstagramIcon, LinkedInIcon } from "@/components/icons/social";
 import { site } from "@/lib/site";
 import { CATEGORY_DEFS } from "@/lib/configurator/specs";
 
@@ -65,38 +63,15 @@ export function Footer() {
             </div>
           ))}
 
+          {/* ARCHIVE: the contact column (founder emails + social icons) was
+              removed — see lib/site.ts for why no address may appear. */}
           <div className="flex flex-col gap-3">
-            <span className="label-spaced text-muted-foreground">Contact</span>
-            {site.email.footerContacts.map((address) => (
-              <a
-                key={address}
-                href={`mailto:${address}`}
-                className="inline-flex items-center gap-2 text-sm text-foreground/80 hover:text-foreground"
-              >
-                <Mail className="size-4" />
-                {address}
-              </a>
-            ))}
-            {site.social.length > 0 && (
-              <div className="mt-2 flex items-center gap-3">
-                {site.social.map((s) => (
-                  <a
-                    key={s.href}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.label}
-                    className="inline-flex size-9 items-center justify-center rounded-sm border border-border/60 text-foreground/70 transition-colors hover:border-gold hover:text-gold"
-                  >
-                    {s.icon === "instagram" ? (
-                      <InstagramIcon className="size-4" />
-                    ) : (
-                      <LinkedInIcon className="size-4" />
-                    )}
-                  </a>
-                ))}
-              </div>
-            )}
+            <span className="label-spaced text-muted-foreground">Archive</span>
+            <p className="text-sm text-foreground/80">
+              {site.name} closed in {site.archive.closedLabel}. This site is
+              an archived demo; prices and availability are frozen as of{" "}
+              {site.archive.frozenAsOf}.
+            </p>
           </div>
         </div>
 
@@ -122,7 +97,7 @@ export function Footer() {
       <div className="border-t border-border/60">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-6 text-center text-xs text-muted-foreground md:flex-row md:items-center md:text-left">
           <span>
-            © {new Date().getFullYear()} {site.legalName}. All rights reserved.
+            © 2026 {site.legalName}. All rights reserved.
           </span>
           <span className="label-spaced inline-flex items-center gap-2">
             Austin, Texas

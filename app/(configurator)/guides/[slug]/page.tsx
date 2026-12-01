@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Pencil, Wrench } from "lucide-react";
+import { Pencil, Wrench } from "lucide-react";
 import { breadcrumbJsonLd, canonical, jsonLdScript, ogImage } from "@/lib/seo";
 import { formatPrice } from "@/lib/configurator/format";
 import {
@@ -14,7 +14,7 @@ import { resolvePlatforms } from "@/lib/configurator/rules";
 import { PLATFORM_LABELS } from "@/lib/configurator/types";
 import type { Platform } from "@/lib/configurator/types";
 
-export const revalidate = 300;
+// ARCHIVE: static JSON snapshot — no revalidation needed.
 
 export async function generateStaticParams() {
   const guides = await getPublishedGuides();
@@ -140,13 +140,7 @@ export default async function GuidePage({
       </div>
 
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link
-          href={`/contact?source=guide-${guide.slug}&build=${guide.build.slug}`}
-          className="group inline-flex h-12 items-center gap-2 rounded-sm border border-gold bg-gold px-8 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold"
-        >
-          Get this built
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-        </Link>
+        {/* ARCHIVE: "Get this built" removed — TrophySim no longer takes projects. */}
         <Link
           href={`/builder?load=${guide.build.slug}`}
           className="inline-flex h-12 items-center gap-2 rounded-sm border border-border px-8 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground"
@@ -170,7 +164,8 @@ export default async function GuidePage({
       )}
 
       <p className="mt-6 text-xs text-muted-foreground/70">
-        Prices are manufacturer MSRPs for planning. Curated by TrophySim.
+        Prices are manufacturer MSRPs, frozen as of Nov 30, 2026. Curated by
+        TrophySim.
       </p>
     </main>
   );

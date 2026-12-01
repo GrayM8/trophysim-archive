@@ -1,0 +1,3936 @@
+{
+ "summary": {
+  "mirrored": 424,
+  "mirroredBlob": 17,
+  "failed": 12,
+  "failedBlob": 0,
+  "skippedBudget": 0,
+  "totalMB": 12.66
+ },
+ "entries": [
+  {
+   "kind": "category",
+   "key": "accessory",
+   "url": "https://sim-lab.us/cdn/shop/files/SLA038_Keyboardtray_f9cd146c-2edd-4dd8-8be4-ade0d3eb598e.jpg?v=1752672826",
+   "local": "/archive/categories/accessory.webp",
+   "status": "mirrored",
+   "bytes": 6542,
+   "blob": false
+  },
+  {
+   "kind": "category",
+   "key": "adapter",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1333,w_2000/products/Accessories/Wheel-Hubs/P_HUB_PURE/p_hub_pure-01.webp",
+   "local": "/archive/categories/adapter.webp",
+   "status": "mirrored",
+   "bytes": 22724,
+   "blob": false
+  },
+  {
+   "kind": "category",
+   "key": "button-box",
+   "url": "https://cdn.shopify.com/s/files/1/0557/3332/1935/files/cb1_racing_simulator_button_box_sim_racing_button_box_pxn_2.png?v=1784885090",
+   "local": "/archive/categories/button-box.webp",
+   "status": "mirrored",
+   "bytes": 42134,
+   "blob": false
+  },
+  {
+   "kind": "category",
+   "key": "cockpit",
+   "url": "https://sim-lab.us/cdn/shop/files/GT1_Evo.jpg?v=1763040475",
+   "local": "/archive/categories/cockpit.webp",
+   "status": "mirrored",
+   "bytes": 8480,
+   "blob": false
+  },
+  {
+   "kind": "category",
+   "key": "compute",
+   "url": "https://media.direct.playstation.com/is/image/sierialto/2025-PS5-Disc-Hero1",
+   "local": "/archive/categories/compute.webp",
+   "status": "mirrored",
+   "bytes": 3166,
+   "blob": false
+  },
+  {
+   "kind": "category",
+   "key": "display",
+   "url": "https://images.samsung.com/is/image/samsung/p6pim/us/ls49cg954enxza/gallery/us-gaming-ls49cg954enxza----inch-odyssey-g--g--c-black-552032404?$product-details-jpg$",
+   "local": "/archive/categories/display.webp",
+   "status": "mirrored",
+   "bytes": 30190,
+   "blob": false
+  },
+  {
+   "kind": "category",
+   "key": "handbrake",
+   "url": "https://us.mozaracing.com/cdn/shop/files/MOZA-HBP-Handbrake-1.webp?v=1767606020&width=1000",
+   "local": "/archive/categories/handbrake.webp",
+   "status": "mirrored",
+   "bytes": 9328,
+   "blob": false
+  },
+  {
+   "kind": "category",
+   "key": "haptics",
+   "url": "https://thebuttkicker.com/cdn/shop/products/gamer-plus-2000x2000-1_1024x.jpg?v=1654195556",
+   "local": "/archive/categories/haptics.webp",
+   "status": "mirrored",
+   "bytes": 20514,
+   "blob": false
+  },
+  {
+   "kind": "category",
+   "key": "monitor-mount",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2019/12/Free-Standing-Triple-Monitor-Stand-5.png",
+   "local": "/archive/categories/monitor-mount.webp",
+   "status": "mirrored",
+   "bytes": 5788,
+   "blob": false
+  },
+  {
+   "kind": "category",
+   "key": "motion",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2019/12/motion_v3_gallery_1-1.png",
+   "local": "/archive/categories/motion.webp",
+   "status": "mirrored",
+   "bytes": 32932,
+   "blob": false
+  },
+  {
+   "kind": "category",
+   "key": "pedal-addon",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1333,w_2000/products/Accessories/Pedal-Accessories/CSP_V3_DK/CSP_V3_DK-01.webp",
+   "local": "/archive/categories/pedal-addon.webp",
+   "status": "mirrored",
+   "bytes": 15408,
+   "blob": false
+  },
+  {
+   "kind": "category",
+   "key": "pedals",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1333,w_2000/products/Pedals/CSP_V3/CSP_V3-01.webp",
+   "local": "/archive/categories/pedals.webp",
+   "status": "mirrored",
+   "bytes": 24714,
+   "blob": false
+  },
+  {
+   "kind": "category",
+   "key": "seat",
+   "url": "https://sim-lab.us/cdn/shop/files/SPEED1BlackWS-1_1_2b3622b9-037f-4b05-8acd-6f3230e8c95e.jpg?v=1762810869",
+   "local": "/archive/categories/seat.webp",
+   "status": "mirrored",
+   "bytes": 28696,
+   "blob": false
+  },
+  {
+   "kind": "category",
+   "key": "shifter",
+   "url": "https://eshop.thrustmaster.com/media/catalog/product/t/h/th8s_1000x1000.png",
+   "local": "/archive/categories/shifter.webp",
+   "status": "mirrored",
+   "bytes": 22392,
+   "blob": false
+  },
+  {
+   "kind": "category",
+   "key": "vr",
+   "url": "https://cdn.shopify.com/s/files/1/0127/3767/5323/files/product_pimaxcrystallight_headsetwithcontrollers_2405_00537d9f-5f8a-4ca0-ba20-07de3b678991.webp?v=1754989215",
+   "local": "/archive/categories/vr.webp",
+   "status": "mirrored",
+   "bytes": 11036,
+   "blob": false
+  },
+  {
+   "kind": "category",
+   "key": "wheel",
+   "url": "https://simagic.com/cdn/shop/files/GT_Neo-transparent_base.png?v=1766651757",
+   "local": "/archive/categories/wheel.webp",
+   "status": "mirrored",
+   "bytes": 11764,
+   "blob": false
+  },
+  {
+   "kind": "category",
+   "key": "wheelbase",
+   "url": "https://us.mozaracing.com/cdn/shop/files/R12_V2-1.webp?v=1767606148&width=1000",
+   "local": "/archive/categories/wheelbase.webp",
+   "status": "mirrored",
+   "bytes": 13450,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "6-sigma-sim-racing-6s-160-v2-sim-racing-chassis",
+   "url": "https://6sigmasimracing.com/cdn/shop/files/6S-160-SHIFTERMOUNT-CNCDECKMOUNT.jpg?v=1772549663&width=2048",
+   "local": "/archive/products/6-sigma-sim-racing-6s-160-v2-sim-racing-chassis.webp",
+   "status": "mirrored",
+   "bytes": 18338,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "6-sigma-sim-racing-6s-80-v2-sim-racing-chassis",
+   "url": "https://6sigmasimracing.com/cdn/shop/files/6S-802025-STANDARDMOUNT-1-WHITEBG_4af90621-eb3c-4fda-9a80-0bb2935d49c8.jpg?v=1772549675&width=2048",
+   "local": "/archive/products/6-sigma-sim-racing-6s-80-v2-sim-racing-chassis.webp",
+   "status": "mirrored",
+   "bytes": 17074,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "6-sigma-sim-racing-6s-boxman-wheel-stand",
+   "url": "https://6sigmasimracing.com/cdn/shop/files/6S-boxman_-_w_shadow-Photoroom.jpg?v=1758223429&width=2048",
+   "local": "/archive/products/6-sigma-sim-racing-6s-boxman-wheel-stand.webp",
+   "status": "mirrored",
+   "bytes": 17492,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "6-sigma-sim-racing-6s-single-gaming-monitor-tv-stand",
+   "url": "https://6sigmasimracing.com/cdn/shop/files/SingleMonitorStand_SINGLE-MONITOR-STAND-WITH-ULTRAWIDE_1.jpg?v=1761074832&width=2048",
+   "local": "/archive/products/6-sigma-sim-racing-6s-single-gaming-monitor-tv-stand.webp",
+   "status": "mirrored",
+   "bytes": 19926,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "6-sigma-sim-racing-6s-slim-v2-sim-racing-chassis",
+   "url": "https://6sigmasimracing.com/cdn/shop/files/6S-SLIM2025-1-WHITEBG_8c853f57-7c71-4d25-8ae8-0f558978afb3.jpg?v=1772549716&width=2048",
+   "local": "/archive/products/6-sigma-sim-racing-6s-slim-v2-sim-racing-chassis.webp",
+   "status": "mirrored",
+   "bytes": 15982,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "6-sigma-sim-racing-6s-triple-gaming-monitor-stand",
+   "url": "https://6sigmasimracing.com/cdn/shop/files/TripleMonitorStand_triple_20monitor_20stand_5_b9d7b8a0-9621-4153-bbdb-12fcba97e5ea.jpg?v=1761074660&width=2048",
+   "local": "/archive/products/6-sigma-sim-racing-6s-triple-gaming-monitor-stand.webp",
+   "status": "mirrored",
+   "bytes": 10620,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "6-sigma-sim-racing-gtr-large-bucket-seat",
+   "url": "https://6sigmasimracing.com/cdn/shop/files/GTRSeat_2-FRONT-RIGHT-GTR-BUCKET-SEAT.png?v=1761058908&width=2048",
+   "local": "/archive/products/6-sigma-sim-racing-gtr-large-bucket-seat.webp",
+   "status": "mirrored",
+   "bytes": 13610,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "advanced-simracing-advanced-bucket-seat",
+   "url": "https://www.advancedsimracing.com/cdn/shop/files/AdvancedSimRacing-ASRBucketSeat_1_dc5633dd-6a68-476d-901a-152a9fc4518b.jpg",
+   "local": "/archive/products/advanced-simracing-advanced-bucket-seat.webp",
+   "status": "mirrored",
+   "bytes": 14956,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "advanced-simracing-advanced-formula-seat",
+   "url": "https://www.advancedsimracing.com/cdn/shop/files/formulaseat-1_23031ed2-7bbe-4cf7-b500-6dfa3436cd66.jpg?v=1754501226",
+   "local": "/archive/products/advanced-simracing-advanced-formula-seat.webp",
+   "status": "mirrored",
+   "bytes": 22202,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "advanced-simracing-advanced-premium-bucket-seat",
+   "url": "https://www.advancedsimracing.com/cdn/shop/files/AdvancedSimRacing-ASRPremiumBucketSeat_1_104f6dae-9aa8-4711-8955-31f2b567a289.jpg?v=1745926242",
+   "local": "/archive/products/advanced-simracing-advanced-premium-bucket-seat.webp",
+   "status": "mirrored",
+   "bytes": 23280,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "advanced-simracing-advanced-premium-recliner-seat-suede",
+   "url": "https://www.advancedsimracing.com/cdn/shop/files/AdvancedSimRacing-ASRReclinerSeatSuede_1_11a37162-a48a-437f-9d7a-ade8c9aa5090.jpg",
+   "local": "/archive/products/advanced-simracing-advanced-premium-recliner-seat-suede.webp",
+   "status": "mirrored",
+   "bytes": 27186,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "advanced-simracing-advanced-premium-recliner-seat-vinyl",
+   "url": "https://www.advancedsimracing.com/cdn/shop/files/Advanced_SimRacing_-_ASR_Recliner_Seat_Vinyl_1.png",
+   "local": "/archive/products/advanced-simracing-advanced-premium-recliner-seat-vinyl.webp",
+   "status": "mirrored",
+   "bytes": 29766,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "advanced-simracing-advanced-recliner-seat",
+   "url": "https://www.advancedsimracing.com/cdn/shop/files/AdvancedReclinerSeatVinyl-Front_ff9a3af9-bf5e-4e44-98b5-8c22ff68e302.jpg?v=1751980454",
+   "local": "/archive/products/advanced-simracing-advanced-recliner-seat.webp",
+   "status": "mirrored",
+   "bytes": 21756,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "advanced-simracing-asr-3-chassis",
+   "url": "https://www.advancedsimracing.com/cdn/shop/files/ASR_3_Transparent_no_shadow.4_23dbe397-0569-4a82-9151-372345f1b10a.png?v=1750944143",
+   "local": "/archive/products/advanced-simracing-asr-3-chassis.webp",
+   "status": "mirrored",
+   "bytes": 32798,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "advanced-simracing-asr-4-chassis-flat-face",
+   "url": "https://www.advancedsimracing.com/cdn/shop/files/ASR_4_Transparent_no_shadow.Main34FrontView_ed5ca6b9-045d-4d42-80b5-316774418af1.png",
+   "local": "/archive/products/advanced-simracing-asr-4-chassis-flat-face.webp",
+   "status": "mirrored",
+   "bytes": 33954,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "advanced-simracing-asr-k-chassis",
+   "url": "https://cdn.shopify.com/s/files/1/0457/1987/9831/files/ASR_K_no_shadow.Main34FrontView_0f230961-56e0-447c-a674-3441b709b873.png?v=1750944132",
+   "local": "/archive/products/advanced-simracing-asr-k-chassis.webp",
+   "status": "mirrored",
+   "bytes": 25848,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "advanced-simracing-asr-pro-chassis",
+   "url": "https://www.advancedsimracing.com/cdn/shop/files/ASR_PRO_Transparent_No_shadow.Main34FrontView_7e586e55-7ba8-4ea3-b341-76bad42c30f5.png?v=1750944136",
+   "local": "/archive/products/advanced-simracing-asr-pro-chassis.webp",
+   "status": "mirrored",
+   "bytes": 37700,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "advanced-simracing-freestanding-single-heavy-duty-tv-and-monitor-stand",
+   "url": "https://www.advancedsimracing.com/cdn/shop/files/ASR_Single_65_mount.StraightFrontView_24bf8754-d04d-4137-b8a7-15aea355a6e3.jpg",
+   "local": "/archive/products/advanced-simracing-freestanding-single-heavy-duty-tv-and-monitor-stand.webp",
+   "status": "mirrored",
+   "bytes": 8488,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "advanced-simracing-freestanding-triple-monitor-stand-up-to-32-monitor",
+   "url": "https://www.advancedsimracing.com/cdn/shop/files/ASR_Triple_32.Main34FrontView_bb22999b-3dac-4a46-9813-6fbe995447ff.jpg",
+   "local": "/archive/products/advanced-simracing-freestanding-triple-monitor-stand-up-to-32-monitor.webp",
+   "status": "mirrored",
+   "bytes": 11022,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "advanced-simracing-freestanding-triple-monitor-stand-up-to-43-monitor",
+   "url": "https://www.advancedsimracing.com/cdn/shop/files/ASR_Triple_43_ADV_VESA.Main34FrontView_a671a7bc-6f88-4923-86b9-65c78a109466.jpg",
+   "local": "/archive/products/advanced-simracing-freestanding-triple-monitor-stand-up-to-43-monitor.webp",
+   "status": "mirrored",
+   "bytes": 13430,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "advanced-simracing-freestanding-triple-tv-stand-up-to-65-tv",
+   "url": "https://www.advancedsimracing.com/cdn/shop/files/ASR_Triple_65_frontview_e60e827f-1f1d-4fe4-8842-e769af3ce042.jpg?v=1745927374",
+   "local": "/archive/products/advanced-simracing-freestanding-triple-tv-stand-up-to-65-tv.webp",
+   "status": "mirrored",
+   "bytes": 14584,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "advanced-simracing-integrated-single-monitor-stand",
+   "url": "https://www.advancedsimracing.com/cdn/shop/files/ASR_integrated_single_Front_a9d10010-de4b-40d8-a91d-cbd467c595cd.jpg?v=1745927864",
+   "local": "/archive/products/advanced-simracing-integrated-single-monitor-stand.webp",
+   "status": "mirrored",
+   "bytes": 14950,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "aiologs-h-pattern-shifter",
+   "url": "https://ozjbg5jmu3ja40aj.public.blob.vercel-storage.com/products/mirrored/aiologs-h-pattern-shifter-kwhaYwxF6yKRGUdsKBSora6jfEPNak.jpg",
+   "local": "/archive/products/aiologs-h-pattern-shifter.webp",
+   "status": "mirrored",
+   "bytes": 15512,
+   "blob": true
+  },
+  {
+   "kind": "product",
+   "key": "alienware-27-360hz-qd-oled-gaming-monitor-aw2725df",
+   "url": "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/peripherals/monitors/alienware/aw2725df/pdp/monitor-alienware-aw2725df-pdp-hero.psd?fmt=png-alpha&wid=3000&hei=2198",
+   "local": "/archive/products/alienware-27-360hz-qd-oled-gaming-monitor-aw2725df.webp",
+   "status": "mirrored",
+   "bytes": 38172,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "apex-sim-racing-black-box-mini-sim-racing-button-box",
+   "url": "https://www.apexsimracing.com/cdn/shop/files/Bundle_Transparent_Product_Images_33_80c630fe-42c7-4297-9c03-0df9eea8471d.png?v=1750963506",
+   "local": "/archive/products/apex-sim-racing-black-box-mini-sim-racing-button-box.webp",
+   "status": "mirrored",
+   "bytes": 15452,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "apex-sim-racing-downforce-sim-racing-button-box",
+   "url": "https://www.apexsimracing.com/cdn/shop/files/31009335312493.jpg?v=1757361935",
+   "local": "/archive/products/apex-sim-racing-downforce-sim-racing-button-box.webp",
+   "status": "mirrored",
+   "bytes": 30600,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "apex-sim-racing-race-deck",
+   "url": "https://www.apexsimracing.com/cdn/shop/files/31009271349357.jpg?v=1750963958",
+   "local": "/archive/products/apex-sim-racing-race-deck.webp",
+   "status": "mirrored",
+   "bytes": 20960,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "apex-sim-racing-race-deck-xl-button-box",
+   "url": "https://www.apexsimracing.com/cdn/shop/files/P-HYSi_10.png?v=1730750576",
+   "local": "/archive/products/apex-sim-racing-race-deck-xl-button-box.webp",
+   "status": "mirrored",
+   "bytes": 43656,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "asetek-forte",
+   "url": "https://www.asetek.com/simsports/us/wp-content/uploads/sites/2/2024/01/RS169_A1_Hero_40-020-0020003_09.png",
+   "local": "/archive/products/asetek-forte.webp",
+   "status": "mirrored",
+   "bytes": 37466,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "asetek-initium-direct-drive-wheelbase",
+   "url": "https://www.asetek.com/simsports/us/wp-content/uploads/sites/2/2025/06/initium-direct-drive-wheelbase-600x600-1.png",
+   "local": "/archive/products/asetek-initium-direct-drive-wheelbase.webp",
+   "status": "mirrored",
+   "bytes": 40270,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "asetek-initium-pedal-set",
+   "url": "https://www.asetek.com/simsports/us/wp-content/uploads/sites/2/2025/06/Initium_Brake-Throttle-Pedal-Set_45-Hero_40-010-0010010-600x600-1.png",
+   "local": "/archive/products/asetek-initium-pedal-set.webp",
+   "status": "mirrored",
+   "bytes": 31928,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "asetek-initium-steering-wheel-pc",
+   "url": "https://www.asetek.com/simsports/us/wp-content/uploads/sites/2/2025/06/Initium_Steering-Wheel-PC_45-Hero-LED_40-036-0036001-1024x1024.png",
+   "local": "/archive/products/asetek-initium-steering-wheel-pc.webp",
+   "status": "mirrored",
+   "bytes": 58614,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "asetek-invicta",
+   "url": "https://www.asetek.com/simsports/us/wp-content/uploads/sites/2/2026/05/RS203_A1_Hero_40-020-0020002_08.png",
+   "local": "/archive/products/asetek-invicta.webp",
+   "status": "mirrored",
+   "bytes": 40726,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "asetek-la-prima",
+   "url": "https://www.asetek.com/simsports/us/wp-content/uploads/sites/2/2025/06/La-Prima-Wheelbase-Front-Right-Raised_NoBG-1.png",
+   "local": "/archive/products/asetek-la-prima.webp",
+   "status": "failed",
+   "error": "HTTP 404",
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "asetek-racing-2-in-1-cockpit",
+   "url": "https://www.asetek.com/simsports/us/wp-content/uploads/sites/2/2025/06/RS983_A1_Hero_40-060-0060001.png",
+   "local": "/archive/products/asetek-racing-2-in-1-cockpit.webp",
+   "status": "mirrored",
+   "bytes": 26012,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "asus-rog-bezel-free-kit-abf01",
+   "url": "https://dlcdnwebimgs.asus.com/gain/D319D772-EDC3-45C9-A2F6-11C89E7D402A",
+   "local": "/archive/products/asus-rog-bezel-free-kit-abf01.webp",
+   "status": "mirrored",
+   "bytes": 30926,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "asus-rog-strix-xg49vq",
+   "url": "https://eshop.asus.com/media/catalog/product/p/i/picture2.png?format=auto&optimize=medium&bg-color=255%2C255%2C255&fit=bounds&height=1000&width=1000&canvas=1000%3A1000",
+   "local": "/archive/products/asus-rog-strix-xg49vq.webp",
+   "status": "mirrored",
+   "bytes": 24692,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "asus-tuf-gaming-vg32vq1b",
+   "url": "https://www.asus.com/media/global/gallery/3kwniwkh9dcjf51k_setting_xxx_0_90_end_2000.png",
+   "local": "/archive/products/asus-tuf-gaming-vg32vq1b.webp",
+   "status": "mirrored",
+   "bytes": 59046,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "asus-tuf-gaming-vg34vql1b",
+   "url": "https://dlcdnwebimgs.asus.com/gain/90102e86-2f0b-4b0f-aba3-fe826b2401d6/",
+   "local": "/archive/products/asus-tuf-gaming-vg34vql1b.webp",
+   "status": "mirrored",
+   "bytes": 41646,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "bavariansimtec-alpha",
+   "url": "https://www.bavariansimtec.com/cdn/shop/files/Alpha_Front_Standard_133a479a-35eb-4c53-a668-4a7e416add73.png?v=1782461761",
+   "local": "/archive/products/bavariansimtec-alpha.webp",
+   "status": "mirrored",
+   "bytes": 40882,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "bavariansimtec-delta-pro",
+   "url": "https://www.bavariansimtec.com/cdn/shop/files/DeltaPROFront.png?v=1760023190",
+   "local": "/archive/products/bavariansimtec-delta-pro.webp",
+   "status": "mirrored",
+   "bytes": 56476,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "bavariansimtec-delta-pulse",
+   "url": "https://www.bavariansimtec.com/cdn/shop/files/Delta_PULSE_Front.png?v=1759917622",
+   "local": "/archive/products/bavariansimtec-delta-pulse.webp",
+   "status": "mirrored",
+   "bytes": 55728,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "bavariansimtec-omegapro-v2",
+   "url": "https://www.bavariansimtec.com/cdn/shop/files/OmegaPROv2_Front_37da968b-4cb2-44f1-a621-e81ec51e20ce.png?v=1731420526",
+   "local": "/archive/products/bavariansimtec-omegapro-v2.webp",
+   "status": "mirrored",
+   "bytes": 50410,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "bdh-race-sim-hardware-bdh-h1",
+   "url": "https://bdh-assets.lon1.cdn.digitaloceanspaces.com/images/h1-carousel/h1_black_v3/h1-black--1.jpg",
+   "local": "/archive/products/bdh-race-sim-hardware-bdh-h1.webp",
+   "status": "mirrored",
+   "bytes": 7604,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "bdh-race-sim-hardware-bdh-h2sq-shifter",
+   "url": "https://bdh-assets.lon1.cdn.digitaloceanspaces.com/images/h2sq-carousel/h2sq--black-red_v2/h2sq-black-red--1.jpg",
+   "local": "/archive/products/bdh-race-sim-hardware-bdh-h2sq-shifter.webp",
+   "status": "mirrored",
+   "bytes": 9232,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "bhaptics-tactsuit-pro",
+   "url": "https://ozjbg5jmu3ja40aj.public.blob.vercel-storage.com/products/mirrored/bhaptics-tactsuit-pro-I2pTRE7RWr7OKf8fDOPVLfqXPGqDHu.jpg",
+   "local": "/archive/products/bhaptics-tactsuit-pro.webp",
+   "status": "mirrored",
+   "bytes": 7118,
+   "blob": true
+  },
+  {
+   "kind": "product",
+   "key": "box-one-racing-x1-evo-simracing-button-box",
+   "url": "https://ozjbg5jmu3ja40aj.public.blob.vercel-storage.com/products/mirrored/box-one-racing-x1-evo-simracing-button-box-7rAfS9oZMIbyfx9Sa6JuxgZwg8S7M1.png",
+   "local": "/archive/products/box-one-racing-x1-evo-simracing-button-box.webp",
+   "status": "mirrored",
+   "bytes": 50300,
+   "blob": true
+  },
+  {
+   "kind": "product",
+   "key": "buttkicker-gamer-plus",
+   "url": "https://thebuttkicker.com/cdn/shop/products/gamer-plus-2000x2000-1_1024x.jpg?v=1654195556",
+   "local": "/archive/products/buttkicker-gamer-plus.webp",
+   "status": "mirrored",
+   "bytes": 20514,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "buttkicker-gamer-pro",
+   "url": "https://thebuttkicker.com/cdn/shop/products/bk-gamer-pro-2000x2000-1_1024x.jpg?v=1654195555",
+   "local": "/archive/products/buttkicker-gamer-pro.webp",
+   "status": "mirrored",
+   "bytes": 20146,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "conspit-290-gp",
+   "url": "https://oss.conspit.com/image/3/5/9c/1751000577919.png",
+   "local": "/archive/products/conspit-290-gp.webp",
+   "status": "mirrored",
+   "bytes": 45062,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "conspit-300-gt",
+   "url": "https://oss.conspit.com/image/f/9/b2/1751002315253.png",
+   "local": "/archive/products/conspit-300-gt.webp",
+   "status": "mirrored",
+   "bytes": 47640,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "conspit-310-apex",
+   "url": "https://oss.conspit.com/image/2/e/86/1755679592262.png",
+   "local": "/archive/products/conspit-310-apex.webp",
+   "status": "mirrored",
+   "bytes": 41050,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "conspit-ares-12-cdr",
+   "url": "https://oss.conspit.com/image/5/c/de/1760156667322.png",
+   "local": "/archive/products/conspit-ares-12-cdr.webp",
+   "status": "mirrored",
+   "bytes": 58344,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "conspit-ares-20-platinum-cdr",
+   "url": "https://oss.conspit.com/image/b/9/9a/1784523808386.webp",
+   "local": "/archive/products/conspit-ares-20-platinum-cdr.webp",
+   "status": "mirrored",
+   "bytes": 63424,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "conspit-ares-apex",
+   "url": "https://oss.conspit.com/image/8/f/32/1761547512699.png",
+   "local": "/archive/products/conspit-ares-apex.webp",
+   "status": "mirrored",
+   "bytes": 15840,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "conspit-cpp-apex-2",
+   "url": "https://oss.conspit.com/image/e/1/fa/1757476704942.png",
+   "local": "/archive/products/conspit-cpp-apex-2.webp",
+   "status": "mirrored",
+   "bytes": 33454,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "conspit-cpp-evo-3-v2",
+   "url": "https://oss.conspit.com/image/a/8/74/1784524003110.webp",
+   "local": "/archive/products/conspit-cpp-evo-3-v2.webp",
+   "status": "mirrored",
+   "bytes": 50102,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "conspit-cpp-lite-3",
+   "url": "https://oss.conspit.com/image/3/4/12/1784523918803.webp",
+   "local": "/archive/products/conspit-cpp-lite-3.webp",
+   "status": "mirrored",
+   "bytes": 54798,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "conspit-csd-dashboard",
+   "url": "https://oss.conspit.com/image/6/f/bb/1763534591083.webp",
+   "local": "/archive/products/conspit-csd-dashboard.webp",
+   "status": "mirrored",
+   "bytes": 21660,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "conspit-gt-s",
+   "url": "https://oss.conspit.com/image/6/2/d0/1751013015269.png",
+   "local": "/archive/products/conspit-gt-s.webp",
+   "status": "mirrored",
+   "bytes": 38928,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "conspit-gt-s-seat",
+   "url": "https://oss.conspit.com/image/d/6/6c/Seat.png",
+   "local": "/archive/products/conspit-gt-s-seat.webp",
+   "status": "mirrored",
+   "bytes": 19036,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "conspit-h3-handbrake",
+   "url": "https://oss.conspit.com/files/3/4/88/2.png",
+   "local": "/archive/products/conspit-h3-handbrake.webp",
+   "status": "mirrored",
+   "bytes": 14912,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "conspit-max-01",
+   "url": "https://oss.conspit.com/image/4/7/9e/1751001390576.png",
+   "local": "/archive/products/conspit-max-01.webp",
+   "status": "mirrored",
+   "bytes": 46710,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "conspit-pw1",
+   "url": "https://oss.conspit.com/image/a/f/e9/1750997871455.png?imageView2/2/format/webp",
+   "local": "/archive/products/conspit-pw1.webp",
+   "status": "mirrored",
+   "bytes": 54700,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "corsair-hs80-rgb-wireless-premium-gaming-headset-with-spatial-audio",
+   "url": "https://ozjbg5jmu3ja40aj.public.blob.vercel-storage.com/products/mirrored/corsair-hs80-rgb-wireless-premium-gaming-headset-with-spatial-audio-J56D4pWo7nBKYtPXjFCCe5ZrJOVQSF.webp",
+   "local": "/archive/products/corsair-hs80-rgb-wireless-premium-gaming-headset-with-spatial-audio.webp",
+   "status": "mirrored",
+   "bytes": 41278,
+   "blob": true
+  },
+  {
+   "kind": "product",
+   "key": "d-box-g5-4250i",
+   "url": "https://ozjbg5jmu3ja40aj.public.blob.vercel-storage.com/products/mirrored/d-box-g5-4250i-7ZqcTUcXTprHw1PpjzfMZAoohFxOs4.jpg",
+   "local": "/archive/products/d-box-g5-4250i.webp",
+   "status": "mirrored",
+   "bytes": 13098,
+   "blob": true
+  },
+  {
+   "kind": "product",
+   "key": "dayton-audio-bst-1",
+   "url": "https://ozjbg5jmu3ja40aj.public.blob.vercel-storage.com/products/mirrored/dayton-audio-bst-1-GaTxpBdHXwfM4xNUuLH14eXcrJcd1j.jpg",
+   "local": "/archive/products/dayton-audio-bst-1.webp",
+   "status": "mirrored",
+   "bytes": 17212,
+   "blob": true
+  },
+  {
+   "kind": "product",
+   "key": "dell-32-curved-gaming-monitor-s3222dgm",
+   "url": "https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/peripherals/monitors/s-series/s3222dgm/pdp/monitors-dell-gaming-32-s3222dgm-pdp-design-gallery504x350.jpg?fmt=jpg&wid=504&hei=350",
+   "local": "/archive/products/dell-32-curved-gaming-monitor-s3222dgm.webp",
+   "status": "failed",
+   "error": "HTTP 404",
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "derek-speare-designs-csw-panels-standard-type",
+   "url": "https://ozjbg5jmu3ja40aj.public.blob.vercel-storage.com/products/mirrored/derek-speare-designs-csw-panels-standard-type-ktg4mf298WQM9uXV1tqRo7qraHslLb.jpg",
+   "local": "/archive/products/derek-speare-designs-csw-panels-standard-type.webp",
+   "status": "mirrored",
+   "bytes": 8632,
+   "blob": true
+  },
+  {
+   "kind": "product",
+   "key": "elgato-facecam-4k",
+   "url": "https://images.ctfassets.net/h50kqpe25yx1/23VWaoowVpxy8TtIDGC1zR/dd18168f86415304a7673a2ba265e5ad/Facecam_4K_Open_Graph.jpg",
+   "local": "/archive/products/elgato-facecam-4k.webp",
+   "status": "mirrored",
+   "bytes": 13804,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "elgato-facecam-mk-2",
+   "url": "https://images.ctfassets.net/h50kqpe25yx1/1kVWitZu78LIOZLKNqVZwu/e945a20ac7946a195a3224647c24f325/Facecam-Social-Graph.jpg",
+   "local": "/archive/products/elgato-facecam-mk-2.webp",
+   "status": "mirrored",
+   "bytes": 19966,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "elgato-facecam-pro",
+   "url": "https://images.ctfassets.net/h50kqpe25yx1/6c9X3K1j89Jfs4ifY5g5IS/4e92d99af2eead834e07bce77e820a1d/facecam-pro.jpg",
+   "local": "/archive/products/elgato-facecam-pro.webp",
+   "status": "mirrored",
+   "bytes": 29414,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "elgato-stream-deck-mk-2",
+   "url": "https://images.ctfassets.net/h50kqpe25yx1/7Cwo01eNtXbhr1fsum2248/28c5f862966fa0c48353d3a80ff33c99/Stream-Deck-Social-Graph.jpg",
+   "local": "/archive/products/elgato-stream-deck-mk-2.webp",
+   "status": "mirrored",
+   "bytes": 19028,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "extreme-simracing-chassis-4-0",
+   "url": "https://ozjbg5jmu3ja40aj.public.blob.vercel-storage.com/products/mirrored/extreme-simracing-chassis-4-0-MsnHSmwUIX26kPZK1hhc5ZybQP1p3O.png",
+   "local": "/archive/products/extreme-simracing-chassis-4-0.webp",
+   "status": "mirrored",
+   "bytes": 25950,
+   "blob": true
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-dd-plus",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1333,w_2000/products/Wheel-Bases/CS_DD-P/CS_DD-P-01.webp",
+   "local": "/archive/products/fanatec-clubsport-dd-plus.webp",
+   "status": "mirrored",
+   "bytes": 23668,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-formula-v3",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/CRD-9020019-WW/CRD-9020019-WW-01.webp",
+   "local": "/archive/products/fanatec-clubsport-formula-v3.webp",
+   "status": "mirrored",
+   "bytes": 47286,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-gt-cockpit-black",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Cockpits/CS_GT_C_BLK/CS_GT_C_BLK-01.webp",
+   "local": "/archive/products/fanatec-clubsport-gt-cockpit-black.webp",
+   "status": "mirrored",
+   "bytes": 48486,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-gt-cockpit-white",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Cockpits/CS_GT_C_W/CS_GT_C_W-01.webp",
+   "local": "/archive/products/fanatec-clubsport-gt-cockpit-white.webp",
+   "status": "mirrored",
+   "bytes": 49154,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-handbrake-v1-5",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1333,w_2000/products/Add-ons/CS_HB_V15/CS_HB_V15-01.webp",
+   "local": "/archive/products/fanatec-clubsport-handbrake-v1-5.webp",
+   "status": "mirrored",
+   "bytes": 12970,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-pedals-v3",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1333,w_2000/products/Pedals/CSP_V3/CSP_V3-01.webp",
+   "local": "/archive/products/fanatec-clubsport-pedals-v3.webp",
+   "status": "mirrored",
+   "bytes": 24714,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-shifter-sq-v1-5",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1333,w_2000/products/Add-ons/CSS_SQ/CSS_SQ-01.webp",
+   "local": "/archive/products/fanatec-clubsport-shifter-sq-v1-5.webp",
+   "status": "mirrored",
+   "bytes": 9822,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-320-alcantara",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_320_AL/SW_CS_320_AL-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-320-alcantara.webp",
+   "status": "mirrored",
+   "bytes": 59222,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-320-for-xbox",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_320_X/SW_CS_320_X-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-320-for-xbox.webp",
+   "status": "mirrored",
+   "bytes": 63840,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-bmw-m3-gt2-v2-qr2-wheel-side",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/CS_SW_BMW_V2/cs_sw_bmw_v2-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-bmw-m3-gt2-v2-qr2-wheel-side.webp",
+   "status": "mirrored",
+   "bytes": 62938,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-classic-2-v2",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_C2_V2/SW_CS_C2_V2-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-classic-2-v2.webp",
+   "status": "mirrored",
+   "bytes": 65834,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-drift-v2",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_%20DRIFT_V2/SW_CS__DRIFT_V2-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-drift-v2.webp",
+   "status": "mirrored",
+   "bytes": 60088,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-drift-v2-for-xbox",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_%20DRIFT_V2_X/SW_CS__DRIFT_V2_X-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-drift-v2-for-xbox.webp",
+   "status": "mirrored",
+   "bytes": 58802,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-f1-esports-v2",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/CS_SW_F1_ESPORT_V2/CS_SW_F1_ESPORT_V2-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-f1-esports-v2.webp",
+   "status": "mirrored",
+   "bytes": 45094,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-flat-1-v2",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_FL1_V2/SW_CS_FL1_V2-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-flat-1-v2.webp",
+   "status": "mirrored",
+   "bytes": 62948,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-flat-1-v2-for-xbox",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_FL1_V2_X/SW_CS_FL1_V2_X-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-flat-1-v2-for-xbox.webp",
+   "status": "mirrored",
+   "bytes": 68334,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-flat-2-v2",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_FL2_V2/SW_CS_FL2_V2-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-flat-2-v2.webp",
+   "status": "mirrored",
+   "bytes": 60332,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-flat-2-v2-for-xbox",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_FL2_V2_X/SW_CS_FL2_V2_X-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-flat-2-v2-for-xbox.webp",
+   "status": "mirrored",
+   "bytes": 59720,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-formula-v2-5",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1333,w_2000/products/Steering-Wheels/CS_SWFORM_V25/CS_SWFORM_V25-01A.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-formula-v2-5.webp",
+   "status": "mirrored",
+   "bytes": 37002,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-gt-alcantara-v2",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_GTAL_V2/SW_CS_GTAL_V2-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-gt-alcantara-v2.webp",
+   "status": "mirrored",
+   "bytes": 53180,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-gt-alcantara-v2-for-xbox",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_GTAL_V2_X/SW_CS_GTAL_V2_X-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-gt-alcantara-v2-for-xbox.webp",
+   "status": "mirrored",
+   "bytes": 53310,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-gt-v2",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_GT_V2/SW_CS_GT_V2-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-gt-v2.webp",
+   "status": "mirrored",
+   "bytes": 60110,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-gt-v2-for-xbox",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_GT_V2_X/SW_CS_GT_V2_X-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-gt-v2-for-xbox.webp",
+   "status": "mirrored",
+   "bytes": 59632,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-porsche-911-gt3-r-v2-for-xbox-suede",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_P911_GT3R_S_X/SW_CS_P911_GT3R_S_X-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-porsche-911-gt3-r-v2-for-xbox-suede.webp",
+   "status": "mirrored",
+   "bytes": 60474,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-r300-v2-for-xbox",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_R300_V2_X/SW_CS_R300_V2_X-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-r300-v2-for-xbox.webp",
+   "status": "mirrored",
+   "bytes": 75516,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-r330-v2",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_R330_V2/SW_CS_R330_V2-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-r330-v2.webp",
+   "status": "mirrored",
+   "bytes": 71560,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-r330-v2-for-xbox",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_R330_V2_X/SW_CS_R330_V2_X-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-r330-v2-for-xbox.webp",
+   "status": "mirrored",
+   "bytes": 68250,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-rally-sweden-for-xbox",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_RSW_X/SW_CS_RSW_X-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-rally-sweden-for-xbox.webp",
+   "status": "mirrored",
+   "bytes": 62384,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-round-1-v2",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_R1_V2/SW_CS_R1_V2-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-round-1-v2.webp",
+   "status": "mirrored",
+   "bytes": 77502,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-round-1-v2-for-xbox",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_R1_V2_X/SW_CS_R1_V2_X-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-round-1-v2-for-xbox.webp",
+   "status": "mirrored",
+   "bytes": 68872,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-rs",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/CS_SW_RS/cs_sw_rs-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-rs.webp",
+   "status": "mirrored",
+   "bytes": 57852,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-sparco-gt",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_SP_GT/SW_CS_SP_GT-01B.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-sparco-gt.webp",
+   "status": "mirrored",
+   "bytes": 54590,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-steering-wheel-sparco-gt-for-xbox",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CS_SP_GT_X/SW_CS_SP_GT_X-01.webp",
+   "local": "/archive/products/fanatec-clubsport-steering-wheel-sparco-gt-for-xbox.webp",
+   "status": "mirrored",
+   "bytes": 54508,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-usb-adapter",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1333,w_2000/products/Accessories/Shifter-Accessories/CS_USB/CS_USB-01.webp",
+   "local": "/archive/products/fanatec-clubsport-usb-adapter.webp",
+   "status": "mirrored",
+   "bytes": 16400,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-clubsport-v3-damper-kit",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1333,w_2000/products/Accessories/Pedal-Accessories/CSP_V3_DK/CSP_V3_DK-01.webp",
+   "local": "/archive/products/fanatec-clubsport-v3-damper-kit.webp",
+   "status": "mirrored",
+   "bytes": 15408,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-csl-cockpit-v1-5",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Cockpits/CRD-9010009-WW/CRD-9010009-WW-01.webp",
+   "local": "/archive/products/fanatec-csl-cockpit-v1-5.webp",
+   "status": "mirrored",
+   "bytes": 56666,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-csl-dd",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1333,w_2000/products/Wheel-Bases/CSL_DD_QR2L_90/CSL_DD_QR2L_90-01.webp",
+   "local": "/archive/products/fanatec-csl-dd.webp",
+   "status": "mirrored",
+   "bytes": 28064,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-csl-elite-pedals-v2",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1333,w_2000/products/Pedals/CSL_EP_V2/CSL_EP_V2-01.webp",
+   "local": "/archive/products/fanatec-csl-elite-pedals-v2.webp",
+   "status": "mirrored",
+   "bytes": 23216,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-csl-elite-steering-wheel-porsche-vision-gt",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/CSL_E_SW_PVGT/CSL_E_SW_PVGT-01.webp",
+   "local": "/archive/products/fanatec-csl-elite-steering-wheel-porsche-vision-gt.webp",
+   "status": "mirrored",
+   "bytes": 45476,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-csl-elite-steering-wheel-wrc",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1333,w_2000/products/Steering-Wheels/CSL_E_SW_WRC_PURE/CSL_E_SW_WRC_PURE-01.webp",
+   "local": "/archive/products/fanatec-csl-elite-steering-wheel-wrc.webp",
+   "status": "mirrored",
+   "bytes": 34114,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-csl-pedals",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1333,w_2000/products/Pedals/CSL_P/csl_p-01.webp",
+   "local": "/archive/products/fanatec-csl-pedals.webp",
+   "status": "mirrored",
+   "bytes": 22010,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-csl-steering-wheel-320-alcantara-v2",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_320_AL_V2/SW_CSL_320_AL_V2-01.webp",
+   "local": "/archive/products/fanatec-csl-steering-wheel-320-alcantara-v2.webp",
+   "status": "mirrored",
+   "bytes": 56656,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-csl-steering-wheel-320-v2",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_320_V2/SW_CSL_320_V2-01.webp",
+   "local": "/archive/products/fanatec-csl-steering-wheel-320-v2.webp",
+   "status": "mirrored",
+   "bytes": 61946,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-csl-steering-wheel-bmw",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/CSL_SW_BMW/CSL_SW_BMW-01.webp",
+   "local": "/archive/products/fanatec-csl-steering-wheel-bmw.webp",
+   "status": "mirrored",
+   "bytes": 55342,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-csl-steering-wheel-flat-1-v2",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_FL1_V2/SW_CSL_FL1_V2-01.webp",
+   "local": "/archive/products/fanatec-csl-steering-wheel-flat-1-v2.webp",
+   "status": "mirrored",
+   "bytes": 66884,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-csl-steering-wheel-flat-2-v2",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_FL2_V2/SW_CSL_FL2_V2-01.webp",
+   "local": "/archive/products/fanatec-csl-steering-wheel-flat-2-v2.webp",
+   "status": "mirrored",
+   "bytes": 59994,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-csl-steering-wheel-gt-alcantara-v2",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_GTAL_V2/SW_CSL_GTAL_V2-01.webp",
+   "local": "/archive/products/fanatec-csl-steering-wheel-gt-alcantara-v2.webp",
+   "status": "mirrored",
+   "bytes": 65240,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-csl-steering-wheel-gt-v2",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_GT_V2/SW_CSL_GT_V2-01.webp",
+   "local": "/archive/products/fanatec-csl-steering-wheel-gt-v2.webp",
+   "status": "mirrored",
+   "bytes": 59994,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-csl-steering-wheel-gt3",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/CRD-9020021-WW/CRD-9020021-WW-01.webp",
+   "local": "/archive/products/fanatec-csl-steering-wheel-gt3.webp",
+   "status": "mirrored",
+   "bytes": 42054,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-csl-steering-wheel-r300-v2",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_R300_V2/SW_CSL_R300_V2-01.webp",
+   "local": "/archive/products/fanatec-csl-steering-wheel-r300-v2.webp",
+   "status": "mirrored",
+   "bytes": 70968,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-csl-steering-wheel-r330-v2",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_R330_V2/SW_CSL_R330_V2-01.webp",
+   "local": "/archive/products/fanatec-csl-steering-wheel-r330-v2.webp",
+   "status": "mirrored",
+   "bytes": 58666,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-csl-steering-wheel-round-1-v2",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_R1_V2/SW_CSL_R1_V2-01.webp",
+   "local": "/archive/products/fanatec-csl-steering-wheel-round-1-v2.webp",
+   "status": "mirrored",
+   "bytes": 65010,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-csl-steering-wheel-sparco-gt",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_CSL_SP_GT/SW_CSL_SP_GT-01B.webp",
+   "local": "/archive/products/fanatec-csl-steering-wheel-sparco-gt.webp",
+   "status": "mirrored",
+   "bytes": 48778,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-gt-dd-extreme",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1333,w_2000/products/Bundles/Racing-Wheels/GT_DD_RW_X/GT_DD_RW_X-01.webp",
+   "local": "/archive/products/fanatec-gt-dd-extreme.webp",
+   "status": "mirrored",
+   "bytes": 30816,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-gt-dd-pro",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1333,w_2000/products/Wheel-Bases/CRD-9020006/CRD-9020006_01.webp",
+   "local": "/archive/products/fanatec-gt-dd-pro.webp",
+   "status": "mirrored",
+   "bytes": 23334,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-podium-dd-25-nm",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Wheel-Bases/CRD-9020022/CRD-9020022-05.webp",
+   "local": "/archive/products/fanatec-podium-dd-25-nm.webp",
+   "status": "mirrored",
+   "bytes": 41932,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-podium-hub",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1333,w_2000/products/Accessories/Wheel-Hubs/P_HUB_PURE/p_hub_pure-01.webp",
+   "local": "/archive/products/fanatec-podium-hub.webp",
+   "status": "mirrored",
+   "bytes": 22724,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-podium-steering-wheel-bentley-gt3",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/P_SW_BENT/P_SW_BENT-01.webp",
+   "local": "/archive/products/fanatec-podium-steering-wheel-bentley-gt3.webp",
+   "status": "mirrored",
+   "bytes": 51656,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-podium-steering-wheel-bmw-m4-gt3",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/P_SW_BMW_GT3_H/P_SW_BMW_GT3_H-01.webp",
+   "local": "/archive/products/fanatec-podium-steering-wheel-bmw-m4-gt3.webp",
+   "status": "mirrored",
+   "bytes": 49824,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "fanatec-podium-steering-wheel-porsche-911-gt3-r-suede",
+   "url": "https://assets.fanatec.com/image/upload/c_fill,q_auto,h_1024,w_1024,f_auto/products/Steering-Wheels/SW_P_P911_GT3R_S/SW_P_P911_GT3R_S-01.webp",
+   "local": "/archive/products/fanatec-podium-steering-wheel-porsche-911-gt3-r-suede.webp",
+   "status": "mirrored",
+   "bytes": 70414,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "gomez-sim-industries-fpe-v2",
+   "url": "https://gomezsimindustries.com/cdn/shop/files/FPEV2_FRONT_TILT_Phantom.png?v=1707512125&width=1024",
+   "local": "/archive/products/gomez-sim-industries-fpe-v2.webp",
+   "status": "mirrored",
+   "bytes": 50474,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "gomez-sim-industries-gt-max32-rev-b",
+   "url": "https://gomezsimindustries.com/cdn/shop/files/2026GTMAXBLACKOUT_TILT_70fbebc1-8deb-4333-8972-e1460a697208.png?v=1782493864&width=1024",
+   "local": "/archive/products/gomez-sim-industries-gt-max32-rev-b.webp",
+   "status": "mirrored",
+   "bytes": 39578,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "gomez-sim-industries-gxl-v2",
+   "url": "https://gomezsimindustries.com/cdn/shop/files/GXLV2_PANDA_TILT.png?v=1726787228&width=1024",
+   "local": "/archive/products/gomez-sim-industries-gxl-v2.webp",
+   "status": "mirrored",
+   "bytes": 49730,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "gomez-sim-industries-hyper-p1",
+   "url": "https://gomezsimindustries.com/cdn/shop/files/HYPER_Ascent_Front_Tilt_NEW_DARK.png?v=1784921433&width=1024",
+   "local": "/archive/products/gomez-sim-industries-hyper-p1.webp",
+   "status": "mirrored",
+   "bytes": 59304,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "gomez-sim-industries-hyper-sl",
+   "url": "https://gomezsimindustries.com/cdn/shop/files/HSL_TILT_1B-AscentDark.png?v=1784923473&width=1024",
+   "local": "/archive/products/gomez-sim-industries-hyper-sl.webp",
+   "status": "mirrored",
+   "bytes": 55294,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "gomez-sim-industries-interlock-base-module-rim",
+   "url": "https://gomezsimindustries.com/cdn/shop/files/300GT_INTERLOCKL_TILT_BLACKOUT_e85cef74-ceb8-4d9c-9356-04e3c3688569.png?v=1756843290&width=1024",
+   "local": "/archive/products/gomez-sim-industries-interlock-base-module-rim.webp",
+   "status": "mirrored",
+   "bytes": 46220,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "gomez-sim-industries-interlock-ultra",
+   "url": "https://gomezsimindustries.com/cdn/shop/files/INTER_ULTRA_FRONT_TILT_d19c46a2-f598-4d4c-af26-77725212a73e.png?v=1756840099&width=1024",
+   "local": "/archive/products/gomez-sim-industries-interlock-ultra.webp",
+   "status": "mirrored",
+   "bytes": 46738,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "gomez-sim-industries-x-29",
+   "url": "https://gomezsimindustries.com/cdn/shop/files/X29_front_tilt_NEW.png?v=1694700702&width=1024",
+   "local": "/archive/products/gomez-sim-industries-x-29.webp",
+   "status": "mirrored",
+   "bytes": 44106,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "gt-omega-art-cockpit",
+   "url": "https://www.gtomega.com/cdn/shop/files/art-elec.png?v=1784809585",
+   "local": "/archive/products/gt-omega-art-cockpit.webp",
+   "status": "mirrored",
+   "bytes": 21650,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "gt-omega-hybrid-cockpit",
+   "url": "https://www.gtomega.com/cdn/shop/files/Cockpit_Hybrid_F_hc-1_8e69d572-e7d5-4387-878a-0e45e24876fa.webp?v=1784878751",
+   "local": "/archive/products/gt-omega-hybrid-cockpit.webp",
+   "status": "mirrored",
+   "bytes": 29562,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "gt-omega-prime",
+   "url": "https://www.gtomega.com/cdn/shop/files/prime-cockpit-elec.png?v=1783331317",
+   "local": "/archive/products/gt-omega-prime.webp",
+   "status": "mirrored",
+   "bytes": 23920,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "gtr-simulators-aluminum-freestanding-monitor-stand",
+   "url": "https://gtrsimulator.com/cdn/shop/files/FR-TV-QUAD-BLK.jpg?v=1684885613",
+   "local": "/archive/products/gtr-simulators-aluminum-freestanding-monitor-stand.webp",
+   "status": "mirrored",
+   "bytes": 10004,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "gtr-simulators-gtatm-model-racing-simulator",
+   "url": "https://gtrsimulator.com/cdn/shop/files/GTA-BLK-S105LBK.jpg?v=1751568647",
+   "local": "/archive/products/gtr-simulators-gtatm-model-racing-simulator.webp",
+   "status": "mirrored",
+   "bytes": 19778,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "gtr-simulators-gtatm-pro-model-racing-simulator",
+   "url": "https://gtrsimulator.com/cdn/shop/products/GTAP-BLK-S105LBKRD.jpg?v=1677182411",
+   "local": "/archive/products/gtr-simulators-gtatm-pro-model-racing-simulator.webp",
+   "status": "mirrored",
+   "bytes": 25516,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "gtr-simulators-gtatm-revolution-80-120-160",
+   "url": "https://gtrsimulator.com/cdn/shop/files/GTAR80Bk.34Front.png?v=1775257095",
+   "local": "/archive/products/gtr-simulators-gtatm-revolution-80-120-160.webp",
+   "status": "mirrored",
+   "bytes": 27898,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "gtr-simulators-gtatm-triple-monitor-stand",
+   "url": "https://gtrsimulator.com/cdn/shop/products/GTA-TV-TRI-BLK.jpg?v=1677174903",
+   "local": "/archive/products/gtr-simulators-gtatm-triple-monitor-stand.webp",
+   "status": "mirrored",
+   "bytes": 12754,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "heusinkveld-sim-pedals-sprint",
+   "url": "https://cdn.heusinkveld.com/wp-content/uploads/2025/02/8719689204341-1-Sprint-3-pedal-set_1024x768.png",
+   "local": "/archive/products/heusinkveld-sim-pedals-sprint.webp",
+   "status": "mirrored",
+   "bytes": 58770,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "heusinkveld-sim-pedals-ultimate-plus",
+   "url": "https://cdn.heusinkveld.com/wp-content/uploads/2025/02/8719689204372-1-Ultimate-BLACK-3-pedal-set-1024x768-1-1.png",
+   "local": "/archive/products/heusinkveld-sim-pedals-ultimate-plus.webp",
+   "status": "mirrored",
+   "bytes": 73500,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "heusinkveld-sprint-base-plate",
+   "url": "https://cdn.heusinkveld.com/wp-content/uploads/2025/04/8719689204389-1-Baseplate-Sprint-Black_1024x768.png",
+   "local": "/archive/products/heusinkveld-sprint-base-plate.webp",
+   "status": "mirrored",
+   "bytes": 24448,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "htc-vive-focus-vision",
+   "url": "https://ozjbg5jmu3ja40aj.public.blob.vercel-storage.com/products/mirrored/htc-vive-focus-vision-Dwf0zzEbt3s0V9IvZbrOrRZB3OQx2b.jpg",
+   "local": "/archive/products/htc-vive-focus-vision.webp",
+   "status": "mirrored",
+   "bytes": 14412,
+   "blob": true
+  },
+  {
+   "kind": "product",
+   "key": "hyperx-cloud-alpha",
+   "url": "https://hyperx.com/cdn/shop/files/hyperx_cloud_alpha_blackred_1_main.jpg?v=1763563198",
+   "local": "/archive/products/hyperx-cloud-alpha.webp",
+   "status": "mirrored",
+   "bytes": 22160,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "hyperx-quadcast",
+   "url": "https://hyperx.com/cdn/shop/files/hyperx_quadcast_01_main_9ef081ae-4cc5-402b-93f8-d442e34edc6d.jpg?v=1763563139",
+   "local": "/archive/products/hyperx-quadcast.webp",
+   "status": "mirrored",
+   "bytes": 20224,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "hyperx-quadcast-2-s",
+   "url": "https://hyperx.com/cdn/shop/files/hyperx_quadcast_2_s_9a273aa_main_1.jpg?v=1784821570",
+   "local": "/archive/products/hyperx-quadcast-2-s.webp",
+   "status": "mirrored",
+   "bytes": 22702,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "insta360-link-2c",
+   "url": "https://ozjbg5jmu3ja40aj.public.blob.vercel-storage.com/products/mirrored/insta360-link-2c-0QM8ojqng3yoFVqgFcU3QzlmHhCu3k.png",
+   "local": "/archive/products/insta360-link-2c.webp",
+   "status": "mirrored",
+   "bytes": 15520,
+   "blob": true
+  },
+  {
+   "kind": "product",
+   "key": "leoxz-xgt-pro",
+   "url": "https://img.staticdj.com/e27249c076879923028811a514962aa4.png",
+   "local": "/archive/products/leoxz-xgt-pro.webp",
+   "status": "mirrored",
+   "bytes": 34700,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "leoxz-xgt-ultimate",
+   "url": "https://img.staticdj.com/9daa81967ee8d06449798e61ebca722c.png",
+   "local": "/archive/products/leoxz-xgt-ultimate.webp",
+   "status": "mirrored",
+   "bytes": 34524,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "lg-c3-oled-65",
+   "url": "https://media.us.lg.com/transform/ecomm-PDPGallery-1100x730/b7a77420-3fb6-4ca9-9b00-552b20956548/Tvs_OLED65C3PUA_gallery-01_5000x5000?io=transform:fill,width:1536",
+   "local": "/archive/products/lg-c3-oled-65.webp",
+   "status": "mirrored",
+   "bytes": 20014,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "lg-ultragear-27gp850",
+   "url": "https://media.us.lg.com/transform/ecomm-PDPGallery-1100x730/0d1e62da-95ec-40e6-b2a3-0ef94b03aea3/md08000370-Z-01-jpg?io=transform:fill,width:1536",
+   "local": "/archive/products/lg-ultragear-27gp850.webp",
+   "status": "mirrored",
+   "bytes": 12754,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "logitech-driving-force-shifter",
+   "url": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/driving-force-shifter/shifter-gallery-1.png",
+   "local": "/archive/products/logitech-driving-force-shifter.webp",
+   "status": "mirrored",
+   "bytes": 42712,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "logitech-g-pro-pedals",
+   "url": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/pro-racing/pro-racing-pedals/gallery/gallery-1-pedals.png",
+   "local": "/archive/products/logitech-g-pro-pedals.webp",
+   "status": "mirrored",
+   "bytes": 24182,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "logitech-g-pro-racing-wheel-ps",
+   "url": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/pro-racing/pro-racing-wheel/2025-updates/gallery/for-playstation/pro-racing-wheel-playstation-front-angle-gallery-1.png",
+   "local": "/archive/products/logitech-g-pro-racing-wheel-ps.webp",
+   "status": "mirrored",
+   "bytes": 26692,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "logitech-g-pro-racing-wheel-xbox",
+   "url": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/pro-racing/pro-racing-wheel/2025-updates/gallery/for-xbox/pro-racing-wheel-xbox-front-angle-gallery-1.png",
+   "local": "/archive/products/logitech-g-pro-racing-wheel-xbox.webp",
+   "status": "mirrored",
+   "bytes": 28014,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "logitech-g29-driving-force-racing-wheel",
+   "url": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/drivingforce/2025/gallery/g29-playstation-3qtr-angle-gallery-1.png",
+   "local": "/archive/products/logitech-g29-driving-force-racing-wheel.webp",
+   "status": "mirrored",
+   "bytes": 27658,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "logitech-g560-rgb-pc-gaming-speakers",
+   "url": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g560/2025-update/g560-3qtr-angle-gallery-1.png",
+   "local": "/archive/products/logitech-g560-rgb-pc-gaming-speakers.webp",
+   "status": "mirrored",
+   "bytes": 9842,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "logitech-g920-driving-force-racing-wheel",
+   "url": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/drivingforce/2025/gallery/g920-xbox-3qtr-angle-gallery-1.png",
+   "local": "/archive/products/logitech-g920-driving-force-racing-wheel.webp",
+   "status": "mirrored",
+   "bytes": 25704,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "logitech-g923-ps",
+   "url": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g923-and-trueforce/g923-gallery/g923-ps4-gallery-1-new-image.png",
+   "local": "/archive/products/logitech-g923-ps.webp",
+   "status": "mirrored",
+   "bytes": 27162,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "logitech-g923-xbox",
+   "url": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g923-and-trueforce/g923-gallery/g923-xbox-gallery-1.png",
+   "local": "/archive/products/logitech-g923-xbox.webp",
+   "status": "mirrored",
+   "bytes": 27482,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "logitech-litra-glow",
+   "url": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/lighting/litra-glow/gallery/litra-glow-streaming-light-front-view-graphite.png",
+   "local": "/archive/products/logitech-litra-glow.webp",
+   "status": "mirrored",
+   "bytes": 5606,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "logitech-playseat-challenge-x-logitech-g-edition",
+   "url": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/playseat-challenge-x-sim-racing-seat/gallery/playseat-challenge-x-gallery-1.png",
+   "local": "/archive/products/logitech-playseat-challenge-x-logitech-g-edition.webp",
+   "status": "mirrored",
+   "bytes": 20648,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "logitech-playseat-trophy-logitech-g-edition",
+   "url": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/trophy/playseat-gaming-chair/2025/gallery/playseat-trophy-3qtr-right-angle-gallery-1.png",
+   "local": "/archive/products/logitech-playseat-trophy-logitech-g-edition.webp",
+   "status": "mirrored",
+   "bytes": 29518,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "logitech-pro-racing-pedals",
+   "url": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/pro-racing/pro-racing-pedals/gallery/gallery-1-pedals.png",
+   "local": "/archive/products/logitech-pro-racing-pedals.webp",
+   "status": "mirrored",
+   "bytes": 24182,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "logitech-rs-h-shifter",
+   "url": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/rs-h-shifter-pdp/gallery/rs-h-shifter-3qtr-front-right-angle-gallery-4.png",
+   "local": "/archive/products/logitech-rs-h-shifter.webp",
+   "status": "mirrored",
+   "bytes": 14128,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "logitech-rs-shifter-and-handbrake",
+   "url": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/rs-shifter-handbrake/gallery/rs-shifter-handbrake-gallery1.png",
+   "local": "/archive/products/logitech-rs-shifter-and-handbrake.webp",
+   "status": "mirrored",
+   "bytes": 5596,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "logitech-rs50-base-pc",
+   "url": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/rs50-base-pdp/gallery/rs50-base-wheel-hub-front-angle-gallery-1.png",
+   "local": "/archive/products/logitech-rs50-base-pc.webp",
+   "status": "mirrored",
+   "bytes": 13046,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "logitech-rs50-base-playstation-pc",
+   "url": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/rs50-base-pdp/gallery/rs50-base-wheel-hub-front-angle-gallery-1.png",
+   "local": "/archive/products/logitech-rs50-base-playstation-pc.webp",
+   "status": "mirrored",
+   "bytes": 13046,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "microsoft-xbox-series-x",
+   "url": "https://ozjbg5jmu3ja40aj.public.blob.vercel-storage.com/products/mirrored/microsoft-xbox-series-x-FwxoX5TtmPggOOGqZXoUE4QPIDHsLF.png",
+   "local": "/archive/products/microsoft-xbox-series-x.webp",
+   "status": "mirrored",
+   "bytes": 32350,
+   "blob": true
+  },
+  {
+   "kind": "product",
+   "key": "moddedsim-aluminum-profile-cable-ties-qty-5",
+   "url": "https://www.moddedsim.com/cdn/shop/files/6_0e99bb6b-0f91-437a-bb31-2ffded008d65.png?v=1740351351",
+   "local": "/archive/products/moddedsim-aluminum-profile-cable-ties-qty-5.webp",
+   "status": "mirrored",
+   "bytes": 23890,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moddedsim-sim-racing-cup-holder",
+   "url": "https://www.moddedsim.com/cdn/shop/files/9.png?v=1740351375",
+   "local": "/archive/products/moddedsim-sim-racing-cup-holder.webp",
+   "status": "mirrored",
+   "bytes": 6300,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moddedsim-sim-racing-gloves-holder",
+   "url": "https://www.moddedsim.com/cdn/shop/files/3_05fb8d7b-172b-4a46-8380-5f2e8a2759a4.png?v=1740351357",
+   "local": "/archive/products/moddedsim-sim-racing-gloves-holder.webp",
+   "status": "mirrored",
+   "bytes": 47808,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moddedsim-sim-racing-mouse-plate",
+   "url": "https://www.moddedsim.com/cdn/shop/files/3_fef9b3f9-21f2-49d5-9a66-d74554430dd5.png?v=1740351330",
+   "local": "/archive/products/moddedsim-sim-racing-mouse-plate.webp",
+   "status": "mirrored",
+   "bytes": 23928,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-cm2-hd-racing-dash",
+   "url": "https://us.mozaracing.com/cdn/shop/files/CM2-1.webp?v=1751281052",
+   "local": "/archive/products/moza-cm2-hd-racing-dash.webp",
+   "status": "mirrored",
+   "bytes": 14842,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-crp2",
+   "url": "https://us.mozaracing.com/cdn/shop/files/MOZA_CRP2_Load_Cell_Pedals.webp?v=1767606090&width=1000",
+   "local": "/archive/products/moza-crp2.webp",
+   "status": "mirrored",
+   "bytes": 16696,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-cs-pro-steering-wheel",
+   "url": "https://us.mozaracing.com/cdn/shop/files/moza-cs-pro-steering-wheel-front.jpg?v=1767606212",
+   "local": "/archive/products/moza-cs-pro-steering-wheel.webp",
+   "status": "mirrored",
+   "bytes": 27890,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-cs-v2p",
+   "url": "https://us.mozaracing.com/cdn/shop/files/CS_V2P_Steering_Wheel-1_8a28a300-f281-4bac-8c74-c18faa17155d.webp?v=1752745277&width=1031",
+   "local": "/archive/products/moza-cs-v2p.webp",
+   "status": "mirrored",
+   "bytes": 16730,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-essenza-scv12-sim-racing-steering-wheel",
+   "url": "https://us.mozaracing.com/cdn/shop/files/Essenza_SCV12_Sim-Racing_Steering_Wheel-1_cb5c20b6-8a8b-4f43-b363-f4bf53418def.webp?v=1767606091",
+   "local": "/archive/products/moza-essenza-scv12-sim-racing-steering-wheel.webp",
+   "status": "mirrored",
+   "bytes": 23318,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-esx-steering-wheel-for-pc-and-xbox",
+   "url": "https://us.mozaracing.com/cdn/shop/files/ESX_Steering_Wheel_for_PC_Xbox-1_a0365edb-9801-490e-a0c3-0c8f5d7ef2ae.webp?v=1752745274",
+   "local": "/archive/products/moza-esx-steering-wheel-for-pc-and-xbox.webp",
+   "status": "mirrored",
+   "bytes": 18244,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-gs-v2p-gt-wheel",
+   "url": "https://us.mozaracing.com/cdn/shop/files/GS_V2P_GT_Wheel-1_9656c251-d9d9-48e3-8b24-099b8d128ca1.webp?v=1752745276",
+   "local": "/archive/products/moza-gs-v2p-gt-wheel.webp",
+   "status": "mirrored",
+   "bytes": 23712,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-hbp",
+   "url": "https://us.mozaracing.com/cdn/shop/files/MOZA-HBP-Handbrake-1.webp?v=1767606020&width=1000",
+   "local": "/archive/products/moza-hbp.webp",
+   "status": "mirrored",
+   "bytes": 9328,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-hgp",
+   "url": "https://us.mozaracing.com/cdn/shop/files/MOZA-HGP-Shifter-1-update_f0b2312d-685e-40d4-a483-2d63358141fc.webp?v=1752745275&width=1000",
+   "local": "/archive/products/moza-hgp.webp",
+   "status": "mirrored",
+   "bytes": 7010,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-ks",
+   "url": "https://us.mozaracing.com/cdn/shop/files/KS_Steering_Wheel-1_23c60008-75ed-4be7-8dfd-f0f6396b1696.webp?v=1752745275&width=1031",
+   "local": "/archive/products/moza-ks.webp",
+   "status": "mirrored",
+   "bytes": 21032,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-ks-pro-steering-wheel",
+   "url": "https://us.mozaracing.com/cdn/shop/files/moza-ks-pro-gt-wheel-main.jpg?v=1767606202",
+   "local": "/archive/products/moza-ks-pro-steering-wheel.webp",
+   "status": "mirrored",
+   "bytes": 22522,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-ks-steering-wheel",
+   "url": "https://us.mozaracing.com/cdn/shop/files/KS_Steering_Wheel-1_23c60008-75ed-4be7-8dfd-f0f6396b1696.webp?v=1752745275",
+   "local": "/archive/products/moza-ks-steering-wheel.webp",
+   "status": "mirrored",
+   "bytes": 21032,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-mbooster-active-pedal",
+   "url": "https://us.mozaracing.com/cdn/shop/files/MOZA_mBooster_Active_Pedal_-_1_1007.png?v=1759992399",
+   "local": "/archive/products/moza-mbooster-active-pedal.webp",
+   "status": "mirrored",
+   "bytes": 13514,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-porsche-mission-r-steering-wheel",
+   "url": "https://us.mozaracing.com/cdn/shop/files/moza-porsche-mission-r-steering-wheel-main.jpg?v=1767606157",
+   "local": "/archive/products/moza-porsche-mission-r-steering-wheel.webp",
+   "status": "mirrored",
+   "bytes": 14608,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-r12",
+   "url": "https://us.mozaracing.com/cdn/shop/files/R12_V2-1.webp?v=1767606148&width=1000",
+   "local": "/archive/products/moza-r12.webp",
+   "status": "mirrored",
+   "bytes": 13450,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-r16",
+   "url": "https://us.mozaracing.com/cdn/shop/files/R16Ultra-1.png?v=1785207972&width=2000",
+   "local": "/archive/products/moza-r16.webp",
+   "status": "mirrored",
+   "bytes": 17040,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-r21",
+   "url": "https://us.mozaracing.com/cdn/shop/files/R21U-Z.png?v=1755745886&width=1000",
+   "local": "/archive/products/moza-r21.webp",
+   "status": "mirrored",
+   "bytes": 23150,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-r25-ultra-true-torque-direct-drive-wheel-base",
+   "url": "https://us.mozaracing.com/cdn/shop/files/R25U-Z.png?v=1767606212",
+   "local": "/archive/products/moza-r25-ultra-true-torque-direct-drive-wheel-base.webp",
+   "status": "mirrored",
+   "bytes": 23096,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-r3",
+   "url": "https://us.mozaracing.com/cdn/shop/files/R3_Xbox_PC-1_0803.png?v=1785733115&width=1000",
+   "local": "/archive/products/moza-r3.webp",
+   "status": "mirrored",
+   "bytes": 18148,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-r5",
+   "url": "https://us.mozaracing.com/cdn/shop/files/r5_racing_bundle_pc_0803.png?v=1785733065&width=1000",
+   "local": "/archive/products/moza-r5.webp",
+   "status": "mirrored",
+   "bytes": 18038,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-r9",
+   "url": "https://us.mozaracing.com/cdn/shop/files/R9_V3-1.webp?v=1767606124&width=1000",
+   "local": "/archive/products/moza-r9.webp",
+   "status": "mirrored",
+   "bytes": 13240,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-r9-v3-direct-drive-wheel-base",
+   "url": "https://us.mozaracing.com/cdn/shop/files/R9_V3-1.webp?v=1767606124",
+   "local": "/archive/products/moza-r9-v3-direct-drive-wheel-base.webp",
+   "status": "mirrored",
+   "bytes": 13240,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-revuelto-sim-racing-steering-wheel",
+   "url": "https://us.mozaracing.com/cdn/shop/files/W11-Z.png?v=1774429001",
+   "local": "/archive/products/moza-revuelto-sim-racing-steering-wheel.webp",
+   "status": "mirrored",
+   "bytes": 23298,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-rs-v2-steering-wheel",
+   "url": "https://us.mozaracing.com/cdn/shop/files/RS_V2_Steering_Wheel-1_38297113-b77e-4179-b35b-18ff772a98f9.webp?v=1752745275",
+   "local": "/archive/products/moza-rs-v2-steering-wheel.webp",
+   "status": "mirrored",
+   "bytes": 19118,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-sgp-sequential-shifter",
+   "url": "https://us.mozaracing.com/cdn/shop/files/SGP_Sequential_Shifter-1.png?v=1767606044",
+   "local": "/archive/products/moza-sgp-sequential-shifter.webp",
+   "status": "mirrored",
+   "bytes": 8196,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-tsw-truck-wheel",
+   "url": "https://us.mozaracing.com/cdn/shop/files/MOZA_TSW_Truck_Wheel-1_1634cfdc-564c-498b-b9d7-15cd51b465e5.webp?v=1767606054",
+   "local": "/archive/products/moza-tsw-truck-wheel.webp",
+   "status": "mirrored",
+   "bytes": 20740,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-universal-hub",
+   "url": "https://us.mozaracing.com/cdn/shop/files/MOZA-Universal-Hub-Kit-4.webp?v=1751281052&width=1000",
+   "local": "/archive/products/moza-universal-hub.webp",
+   "status": "mirrored",
+   "bytes": 11876,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "moza-vision-gs-wheel",
+   "url": "https://us.mozaracing.com/cdn/shop/files/MOZA_Vision_GS_Wheel-1_01656252-f534-4832-8b84-e1a3a3af7f89.webp?v=1767606124",
+   "local": "/archive/products/moza-vision-gs-wheel.webp",
+   "status": "mirrored",
+   "bytes": 19708,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-elite-es1-sim-racing-seat",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2021/09/Elite-ES1-Sim-Racing-Seat.webp",
+   "local": "/archive/products/next-level-racing-elite-es1-sim-racing-seat.webp",
+   "status": "mirrored",
+   "bytes": 8298,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-elite-freestanding-single-monitor-stand-black-edition",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2023/02/Elite-Freestanding-Single-Monitor-Stand-Black-Edition.webp",
+   "local": "/archive/products/next-level-racing-elite-freestanding-single-monitor-stand-black-edition.webp",
+   "status": "mirrored",
+   "bytes": 12316,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-elite-freestanding-single-monitor-stand-carbon-grey",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2021/09/Elite-Freestanding-Single-Monitor-Stand-Carbon-Grey.webp",
+   "local": "/archive/products/next-level-racing-elite-freestanding-single-monitor-stand-carbon-grey.webp",
+   "status": "mirrored",
+   "bytes": 10210,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-ers3-elite-reclining-seat",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2024/03/ERS3-Elite-Reclining-Seat.webp",
+   "local": "/archive/products/next-level-racing-ers3-elite-reclining-seat.webp",
+   "status": "mirrored",
+   "bytes": 8374,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-ers3-hypercool-ventilated-sim-racing-seat",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2025/07/ers3_hypercool_web_1.png",
+   "local": "/archive/products/next-level-racing-ers3-hypercool-ventilated-sim-racing-seat.webp",
+   "status": "mirrored",
+   "bytes": 32230,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-ers4-elite-reclining-seat",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2024/12/ers4_pu_leather_suede_web_1.webp",
+   "local": "/archive/products/next-level-racing-ers4-elite-reclining-seat.webp",
+   "status": "mirrored",
+   "bytes": 19704,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-ers5-elite-reclining-seat",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2025/01/ers5_leather_suede_1.webp",
+   "local": "/archive/products/next-level-racing-ers5-elite-reclining-seat.webp",
+   "status": "mirrored",
+   "bytes": 19904,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-f-gt",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2019/12/f-gt_2022_1-1.webp",
+   "local": "/archive/products/next-level-racing-f-gt.webp",
+   "status": "mirrored",
+   "bytes": 37690,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-f-gt-elite",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2021/09/F-GT-Elite-WP-Edition.webp",
+   "local": "/archive/products/next-level-racing-f-gt-elite.webp",
+   "status": "mirrored",
+   "bytes": 10378,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-free-standing-monitor-stand",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2019/12/Free-Standing-Single-Monitor-Stand-11.png",
+   "local": "/archive/products/next-level-racing-free-standing-monitor-stand.webp",
+   "status": "mirrored",
+   "bytes": 8982,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-free-standing-single-monitor-stand",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2019/12/Freestanding-Single-Monitor-Stand.webp",
+   "local": "/archive/products/next-level-racing-free-standing-single-monitor-stand.webp",
+   "status": "mirrored",
+   "bytes": 9784,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-free-standing-triple-monitor-stand",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2019/12/Free-Standing-Triple-Monitor-Stand-5.png",
+   "local": "/archive/products/next-level-racing-free-standing-triple-monitor-stand.webp",
+   "status": "mirrored",
+   "bytes": 5788,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-go-kart-plus",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2023/09/Go-Kart-Plus.webp",
+   "local": "/archive/products/next-level-racing-go-kart-plus.webp",
+   "status": "mirrored",
+   "bytes": 16080,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-gtelite-lite-wheel-plate-edition",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2022/11/GTElite-Lite-Wheelplate-Edition-1.webp",
+   "local": "/archive/products/next-level-racing-gtelite-lite-wheel-plate-edition.webp",
+   "status": "mirrored",
+   "bytes": 15096,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-gtelite-wheel-plate-edition",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2022/04/GTElite-Wheelplate-Edition.webp",
+   "local": "/archive/products/next-level-racing-gtelite-wheel-plate-edition.webp",
+   "status": "mirrored",
+   "bytes": 19498,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-gtlite",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2020/11/GTLite.webp",
+   "local": "/archive/products/next-level-racing-gtlite.webp",
+   "status": "mirrored",
+   "bytes": 15776,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-gtlite-playstation-edition",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2023/02/GTLite-Playstation-Edition.webp",
+   "local": "/archive/products/next-level-racing-gtlite-playstation-edition.webp",
+   "status": "mirrored",
+   "bytes": 18938,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-gtlite-pro",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2023/07/GTLite-Pro.webp",
+   "local": "/archive/products/next-level-racing-gtlite-pro.webp",
+   "status": "mirrored",
+   "bytes": 18706,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-gttrack",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2016/01/gt_track_gallery_1.png",
+   "local": "/archive/products/next-level-racing-gttrack.webp",
+   "status": "mirrored",
+   "bytes": 32550,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-motion-platform-v3",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2019/12/motion_v3_gallery_1-1.png",
+   "local": "/archive/products/next-level-racing-motion-platform-v3.webp",
+   "status": "mirrored",
+   "bytes": 32932,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "next-level-racing-motion-plus-platform",
+   "url": "https://cdn.nlr.sh/wp-content/uploads/2022/03/Motion-Plus-Platform.webp",
+   "local": "/archive/products/next-level-racing-motion-plus-platform.webp",
+   "status": "mirrored",
+   "bytes": 14708,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "nrg-innovations-fiber-glass-bucket-seat",
+   "url": "https://ozjbg5jmu3ja40aj.public.blob.vercel-storage.com/products/mirrored/nrg-innovations-fiber-glass-bucket-seat-CcguUVAn0PcqFL9hs4vuGquWOFusMl.jpg",
+   "local": "/archive/products/nrg-innovations-fiber-glass-bucket-seat.webp",
+   "status": "mirrored",
+   "bytes": 13104,
+   "blob": true
+  },
+  {
+   "kind": "product",
+   "key": "omp-racing-seat-hte-xl-fia-8855-1999",
+   "url": "https://www.us.ompracing.com/wp-content/uploads/sites/6/2024/03/L_hte_53_1.jpg",
+   "local": "/archive/products/omp-racing-seat-hte-xl-fia-8855-1999.webp",
+   "status": "mirrored",
+   "bytes": 43022,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "pimax-crystal-light",
+   "url": "https://cdn.shopify.com/s/files/1/0127/3767/5323/files/product_pimaxcrystallight_headsetwithcontrollers_2405_00537d9f-5f8a-4ca0-ba20-07de3b678991.webp?v=1754989215",
+   "local": "/archive/products/pimax-crystal-light.webp",
+   "status": "mirrored",
+   "bytes": 11036,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "pixio-px273-gaming-monitor",
+   "url": "https://ozjbg5jmu3ja40aj.public.blob.vercel-storage.com/products/mirrored/pixio-px273-gaming-monitor-1loTEF8jjBDH5mKPQ12AyEWLyzDoXY.png",
+   "local": "/archive/products/pixio-px273-gaming-monitor.webp",
+   "status": "mirrored",
+   "bytes": 43490,
+   "blob": true
+  },
+  {
+   "kind": "product",
+   "key": "playseat-challenge-x-logitech-g-edition",
+   "url": "https://www.playseat.com/cdn/shop/files/ChallengeX-1.png?v=1778136625&width=1200",
+   "local": "/archive/products/playseat-challenge-x-logitech-g-edition.webp",
+   "status": "mirrored",
+   "bytes": 24718,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "playseat-formula-intelligence-black",
+   "url": "https://www.playseat.com/cdn/shop/files/IntelligenceBlack-1.png?v=1778138341&width=1200",
+   "local": "/archive/products/playseat-formula-intelligence-black.webp",
+   "status": "mirrored",
+   "bytes": 37040,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "playseat-trophy",
+   "url": "https://www.playseat.com/cdn/shop/files/TrophyBlack-1.png?v=1778138466",
+   "local": "/archive/products/playseat-trophy.webp",
+   "status": "mirrored",
+   "bytes": 27506,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "playseat-tv-stand-pro",
+   "url": "https://www.playseat.com/cdn/shop/files/playseat-tv-stand-procopy.png?v=1751528455&width=1200",
+   "local": "/archive/products/playseat-tv-stand-pro.webp",
+   "status": "mirrored",
+   "bytes": 18068,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "playseat-tv-stand-triple",
+   "url": "https://www.playseat.com/cdn/shop/files/playseat-tv-stand-triple-package.png?v=1764746742&width=1200",
+   "local": "/archive/products/playseat-tv-stand-triple.webp",
+   "status": "mirrored",
+   "bytes": 35684,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "playseat-tv-stand-xl-multi",
+   "url": "https://www.playseat.com/cdn/shop/files/playseat-tv-stand-xl-triple-01.png?v=1749711094&width=1200",
+   "local": "/archive/products/playseat-tv-stand-xl-multi.webp",
+   "status": "mirrored",
+   "bytes": 20660,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "playseat-tv-stand-xl-single",
+   "url": "https://www.playseat.com/cdn/shop/files/playseat-tv-stand-xl-single-04.png?v=1749724339&width=1200",
+   "local": "/archive/products/playseat-tv-stand-xl-single.webp",
+   "status": "mirrored",
+   "bytes": 18714,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "pt-actuator-pt-active-belt-tensioner-pro-tower",
+   "url": "https://www.pt-actuator.com/wp-content/uploads/2023/09/%E7%BB%84%E5%90%88-380x380-1.jpg",
+   "local": "/archive/products/pt-actuator-pt-active-belt-tensioner-pro-tower.webp",
+   "status": "mirrored",
+   "bytes": 14824,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "pxn-cb1",
+   "url": "https://cdn.shopify.com/s/files/1/0557/3332/1935/files/cb1_racing_simulator_button_box_sim_racing_button_box_pxn_2.png?v=1784885090",
+   "local": "/archive/products/pxn-cb1.webp",
+   "status": "mirrored",
+   "bytes": 42134,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "pxn-cb1-button-box",
+   "url": "https://us.e-pxn.com/cdn/shop/files/cb1_racing_simulator_button_box_sim_racing_button_box_pxn_2.png?v=1784885090",
+   "local": "/archive/products/pxn-cb1-button-box.webp",
+   "status": "mirrored",
+   "bytes": 42134,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "pxn-gt-one-steering-wheel",
+   "url": "https://us.e-pxn.com/cdn/shop/files/bae35e32a2a2bfd6714a4894a4e7dfb5.png?v=1775725515",
+   "local": "/archive/products/pxn-gt-one-steering-wheel.webp",
+   "status": "mirrored",
+   "bytes": 44842,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "pxn-pd-hm-pedals",
+   "url": "https://us.e-pxn.com/cdn/shop/files/PDHM--1.png?v=1784716016",
+   "local": "/archive/products/pxn-pd-hm-pedals.webp",
+   "status": "mirrored",
+   "bytes": 35138,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "racing-cockpits-rcp-cockpit-pro",
+   "url": "https://cdn.shopify.com/s/files/1/0536/3548/1798/products/RCP-Cockpit-PRO-wheel-deck-side-shifter-back-right.jpg?v=1628654587",
+   "local": "/archive/products/racing-cockpits-rcp-cockpit-pro.webp",
+   "status": "mirrored",
+   "bytes": 22286,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "racing-cockpits-rcp-cockpit-pro-racing-seat-bundle",
+   "url": "https://cdn.shopify.com/s/files/1/0536/3548/1798/products/RCP-Cockpit-PRO-NRG-seat-DD1-wheel-deck2_8a9be76b-77e1-49e1-81e8-a9cd2f32607d.jpg?v=1617400123",
+   "local": "/archive/products/racing-cockpits-rcp-cockpit-pro-racing-seat-bundle.webp",
+   "status": "mirrored",
+   "bytes": 30018,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "ricmotech-slimbox-button-box",
+   "url": "https://ozjbg5jmu3ja40aj.public.blob.vercel-storage.com/products/mirrored/ricmotech-slimbox-button-box-Ad7NPkVDGhQgbezPKuDD1k2lqJJYUu.jpg",
+   "local": "/archive/products/ricmotech-slimbox-button-box.webp",
+   "status": "mirrored",
+   "bytes": 56596,
+   "blob": true
+  },
+  {
+   "kind": "product",
+   "key": "samsung-27-odyssey-g5-g55c-qhd-165hz-curved-gaming-monitor",
+   "url": "https://images.samsung.com/is/image/samsung/p6pim/us/ls27cg552enxza/gallery/us-gaming-ls27cg552enxza-odyssey-g--g--c-qhd----hz-curved-gaming-monitor-black-552003942",
+   "local": "/archive/products/samsung-27-odyssey-g5-g55c-qhd-165hz-curved-gaming-monitor.webp",
+   "status": "mirrored",
+   "bytes": 40134,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "samsung-32-odyssey-g6-g65b-qhd-240hz-curved-gaming-monitor",
+   "url": "https://images.samsung.com/is/image/samsung/p6pim/us/ls32bg652enxgo/gallery/us-gaming-ls32bg652enxgo----inch-odyssey-g--g--b-black-552146234",
+   "local": "/archive/products/samsung-32-odyssey-g6-g65b-qhd-240hz-curved-gaming-monitor.webp",
+   "status": "mirrored",
+   "bytes": 34188,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "samsung-49-odyssey-g9-g95c-dqhd-240hz-curved-gaming-monitor",
+   "url": "https://images.samsung.com/is/image/samsung/p6pim/us/ls49cg954enxza/gallery/us-gaming-ls49cg954enxza----inch-odyssey-g--g--c-black-552032404",
+   "local": "/archive/products/samsung-49-odyssey-g9-g95c-dqhd-240hz-curved-gaming-monitor.webp",
+   "status": "mirrored",
+   "bytes": 30190,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "samsung-49-odyssey-oled-g9-g95sd-dqhd-240hz-smart-gaming-monitor",
+   "url": "https://images.samsung.com/is/image/samsung/p6pim/us/ls49dg956snxgo/gallery/us-gaming-ls49dg956snxgo-odyssey-oled-g--g--sd-dqhd-silver-552034452",
+   "local": "/archive/products/samsung-49-odyssey-oled-g9-g95sd-dqhd-240hz-smart-gaming-monitor.webp",
+   "status": "mirrored",
+   "bytes": 32178,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "samsung-57-odyssey-neo-g9-g95nc-dual-4k-240hz-mini-led-gaming-monitor",
+   "url": "https://images.samsung.com/is/image/samsung/p6pim/us/ls57cg952nnxza/gallery/us-gaming-ls57cg952nnxza-odyssey-neo-g--g--nc-white-552023677",
+   "local": "/archive/products/samsung-57-odyssey-neo-g9-g95nc-dual-4k-240hz-mini-led-gaming-monitor.webp",
+   "status": "mirrored",
+   "bytes": 33272,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "samsung-odyssey-g7-32",
+   "url": "https://images.samsung.com/is/image/samsung/p6pim/us/ls32dg702enxza/gallery/us-gaming-ls32dg702enxza----inch-odyssey-g--g--d-black-552007733?$product-details-jpg$",
+   "local": "/archive/products/samsung-odyssey-g7-32.webp",
+   "status": "mirrored",
+   "bytes": 49474,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "samsung-odyssey-g9-49",
+   "url": "https://images.samsung.com/is/image/samsung/p6pim/us/ls49cg954enxza/gallery/us-gaming-ls49cg954enxza----inch-odyssey-g--g--c-black-552032404?$product-details-jpg$",
+   "local": "/archive/products/samsung-odyssey-g9-49.webp",
+   "status": "mirrored",
+   "bytes": 30190,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sensit-haptics-mtc-p-extreme-gen2-seat-haptics-insert",
+   "url": "https://sensithaptics.com/cdn/shop/files/mtc-p-v2_a8967643-d863-47c6-b67b-cbd23aaa1194.webp?v=1763644515",
+   "local": "/archive/products/sensit-haptics-mtc-p-extreme-gen2-seat-haptics-insert.webp",
+   "status": "mirrored",
+   "bytes": 11544,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sensit-haptics-mtc-s1-simracing-seat-m-mtc-p-extreme-gen2-seat-haptics",
+   "url": "https://sensithaptics.com/cdn/shop/files/mtc-s-1-1_4be34c93-1442-4409-b77a-8f41f65dcf77.webp?v=1763559745",
+   "local": "/archive/products/sensit-haptics-mtc-s1-simracing-seat-m-mtc-p-extreme-gen2-seat-haptics.webp",
+   "status": "mirrored",
+   "bytes": 12762,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sensit-haptics-recaro-pole-position-mtc-p-extreme-gen2-seat-haptics",
+   "url": "https://sensithaptics.com/cdn/shop/files/Recaro-Seat-1.webp?v=1773833626",
+   "local": "/archive/products/sensit-haptics-recaro-pole-position-mtc-p-extreme-gen2-seat-haptics.webp",
+   "status": "mirrored",
+   "bytes": 13468,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sensit-haptics-sabelt-gt-pad-fia-mtc-p-extreme-gen2-seat-haptics",
+   "url": "https://sensithaptics.com/cdn/shop/files/sabelt-gt-pad-2_1.webp?v=1766075474",
+   "local": "/archive/products/sensit-haptics-sabelt-gt-pad-fia-mtc-p-extreme-gen2-seat-haptics.webp",
+   "status": "mirrored",
+   "bytes": 18446,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sensit-haptics-sparco-evo-qrt-fia-mtc-p-extreme-gen2-seat-haptics",
+   "url": "https://sensithaptics.com/cdn/shop/files/sparco-2-L_2.webp?v=1773915010",
+   "local": "/archive/products/sensit-haptics-sparco-evo-qrt-fia-mtc-p-extreme-gen2-seat-haptics.webp",
+   "status": "mirrored",
+   "bytes": 17164,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sigma-integrale-dk2-motion-system",
+   "url": "https://www.sigmaintegrale.com/cdn/shop/files/DSC00134_584e67ab-b596-4bb5-8f6d-eb9ab11dde7a.jpg?v=1768934504&width=2048",
+   "local": "/archive/products/sigma-integrale-dk2-motion-system.webp",
+   "status": "mirrored",
+   "bytes": 31766,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sigma-integrale-dk6-motion-system",
+   "url": "https://www.sigmaintegrale.com/cdn/shop/files/DK6_4_Actuator_Motion_System_2_-_explained.jpg?v=1758315535&width=2048",
+   "local": "/archive/products/sigma-integrale-dk6-motion-system.webp",
+   "status": "mirrored",
+   "bytes": 33388,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sim-lab-dds26-torquesynctm-direct-drive-wheelbase",
+   "url": "https://cdn.shopify.com/s/files/1/0747/8657/0464/files/DDS1.png?v=1785498692",
+   "local": "/archive/products/sim-lab-dds26-torquesynctm-direct-drive-wheelbase.webp",
+   "status": "mirrored",
+   "bytes": 29592,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sim-lab-dds39-torquesynctm-direct-drive-wheelbase",
+   "url": "https://cdn.shopify.com/s/files/1/0747/8657/0464/files/DDS1.png?v=1785498692",
+   "local": "/archive/products/sim-lab-dds39-torquesynctm-direct-drive-wheelbase.webp",
+   "status": "mirrored",
+   "bytes": 29592,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sim-lab-freestanding-variotm-monitor-mount",
+   "url": "https://cdn.shopify.com/s/files/1/0747/8657/0464/files/TriplestandVARIO2_5fc4c950-909c-4842-a258-fa32afe0edec.jpg?v=1752590761",
+   "local": "/archive/products/sim-lab-freestanding-variotm-monitor-mount.webp",
+   "status": "mirrored",
+   "bytes": 5472,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sim-lab-gt1-evo",
+   "url": "https://sim-lab.us/cdn/shop/files/GT1_Evo.jpg?v=1763040475",
+   "local": "/archive/products/sim-lab-gt1-evo.webp",
+   "status": "mirrored",
+   "bytes": 8480,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sim-lab-gt1-pro-simracing-cockpit",
+   "url": "https://cdn.shopify.com/s/files/1/0747/8657/0464/files/GT1_Pro_Sim-LabBlue_VarioSingle_0302e4d8-a467-4f63-b370-aa2dbe2a029c.jpg?v=1763040644",
+   "local": "/archive/products/sim-lab-gt1-pro-simracing-cockpit.webp",
+   "status": "mirrored",
+   "bytes": 20382,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sim-lab-keyboard-tray",
+   "url": "https://sim-lab.us/cdn/shop/files/SLA038_Keyboardtray_f9cd146c-2edd-4dd8-8be4-ade0d3eb598e.jpg?v=1752672826",
+   "local": "/archive/products/sim-lab-keyboard-tray.webp",
+   "status": "mirrored",
+   "bytes": 6542,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sim-lab-p1-x-pro",
+   "url": "https://sim-lab.us/cdn/shop/files/PX1_Pro_FrontMount.jpg?v=1763040733",
+   "local": "/archive/products/sim-lab-p1-x-pro.webp",
+   "status": "mirrored",
+   "bytes": 14164,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sim-lab-p1x-ultimate-simracing-cockpit",
+   "url": "https://cdn.shopify.com/s/files/1/0747/8657/0464/files/PX1_Ultimate_FrontMount_Sim-LabBlue_VarioSingle.jpg?v=1763040390",
+   "local": "/archive/products/sim-lab-p1x-ultimate-simracing-cockpit.webp",
+   "status": "mirrored",
+   "bytes": 27374,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sim-lab-pedal-set-xp1-loadcell-throttle-brake",
+   "url": "https://cdn.shopify.com/s/files/1/0747/8657/0464/files/xp1_2_ebee5fb1-a0cf-42db-b3f9-f66f32b619b2.jpg?v=1766601854",
+   "local": "/archive/products/sim-lab-pedal-set-xp1-loadcell-throttle-brake.webp",
+   "status": "mirrored",
+   "bytes": 19610,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sim-lab-pedal-set-xp1-loadcell-throttle-brake-clutch",
+   "url": "https://cdn.shopify.com/s/files/1/0747/8657/0464/files/xp1_2_ebee5fb1-a0cf-42db-b3f9-f66f32b619b2.jpg?v=1766601854",
+   "local": "/archive/products/sim-lab-pedal-set-xp1-loadcell-throttle-brake-clutch.webp",
+   "status": "mirrored",
+   "bytes": 19610,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sim-lab-speed-1",
+   "url": "https://sim-lab.us/cdn/shop/files/SPEED1BlackWS-1_1_2b3622b9-037f-4b05-8acd-6f3230e8c95e.jpg?v=1762810869",
+   "local": "/archive/products/sim-lab-speed-1.webp",
+   "status": "mirrored",
+   "bytes": 28696,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sim-lab-triple-monitor-mount",
+   "url": "https://sim-lab.us/cdn/shop/files/TriplestandVARIO2_0d506fc5-c1ee-4cda-8340-1d3f9e202170.jpg?v=1752590761",
+   "local": "/archive/products/sim-lab-triple-monitor-mount.webp",
+   "status": "mirrored",
+   "bytes": 5472,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simagic-alpha",
+   "url": "https://simagic.com/cdn/shop/files/Alpha_transparent_base.png?v=1766651649",
+   "local": "/archive/products/simagic-alpha.webp",
+   "status": "mirrored",
+   "bytes": 6210,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simagic-alpha-mini",
+   "url": "https://simagic.com/cdn/shop/files/Alpha_Mini_transparent_base.png?v=1766649121",
+   "local": "/archive/products/simagic-alpha-mini.webp",
+   "status": "mirrored",
+   "bytes": 13056,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simagic-alpha-u",
+   "url": "https://simagic.com/cdn/shop/files/Alpha_U_transparent_base.png?v=1766651871",
+   "local": "/archive/products/simagic-alpha-u.webp",
+   "status": "mirrored",
+   "bytes": 7332,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simagic-ds-8x-shifter",
+   "url": "https://simagic.com/cdn/shop/files/DS-8X_transparent_base.png?v=1766649384&width=2048",
+   "local": "/archive/products/simagic-ds-8x-shifter.webp",
+   "status": "mirrored",
+   "bytes": 8900,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simagic-fx-formula-steering-wheel",
+   "url": "https://simagic.com/cdn/shop/files/FX-transparent_base.png?v=1766651541&width=2048",
+   "local": "/archive/products/simagic-fx-formula-steering-wheel.webp",
+   "status": "mirrored",
+   "bytes": 13428,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simagic-fx-pro",
+   "url": "https://simagic.com/cdn/shop/files/FX_Pro-transparent_base.png?v=1766645403",
+   "local": "/archive/products/simagic-fx-pro.webp",
+   "status": "mirrored",
+   "bytes": 35724,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simagic-gt-neo",
+   "url": "https://simagic.com/cdn/shop/files/GT_Neo-transparent_base.png?v=1766651757",
+   "local": "/archive/products/simagic-gt-neo.webp",
+   "status": "mirrored",
+   "bytes": 11764,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simagic-gt1",
+   "url": "https://simagic.com/cdn/shop/files/GT1-SR_Leather.png?v=1781598844",
+   "local": "/archive/products/simagic-gt1.webp",
+   "status": "mirrored",
+   "bytes": 75158,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simagic-gts-steering-wheel",
+   "url": "https://simagic.com/cdn/shop/files/GTS-transparent_base.png?v=1766651306&width=2048",
+   "local": "/archive/products/simagic-gts-steering-wheel.webp",
+   "status": "mirrored",
+   "bytes": 27068,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simagic-p1000",
+   "url": "https://simagic.com/cdn/shop/files/P1000_d9647408-9528-46d7-a7bf-b6b6cb110b20.png?v=1784530486",
+   "local": "/archive/products/simagic-p1000.webp",
+   "status": "mirrored",
+   "bytes": 32056,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simagic-p2000-pedal-p2000-l100r",
+   "url": "https://cdn.shopify.com/s/files/1/0764/6756/8943/files/P2000-L200R-2026-1-15.png?v=1768457980",
+   "local": "/archive/products/simagic-p2000-pedal-p2000-l100r.webp",
+   "status": "mirrored",
+   "bytes": 32188,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simagic-p2000-pedal-p2000-l200rf",
+   "url": "https://cdn.shopify.com/s/files/1/0764/6756/8943/files/P2000-L_series-11-12.png?v=1768457980",
+   "local": "/archive/products/simagic-p2000-pedal-p2000-l200rf.webp",
+   "status": "mirrored",
+   "bytes": 24142,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simagic-p2000-pedal-p2000-s100r",
+   "url": "https://cdn.shopify.com/s/files/1/0764/6756/8943/files/P2000-R.png?v=1784530567",
+   "local": "/archive/products/simagic-p2000-pedal-p2000-s100r.webp",
+   "status": "mirrored",
+   "bytes": 32846,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simagic-p500-pedal",
+   "url": "https://simagic.com/cdn/shop/files/P500.png?v=1784530814&width=2048",
+   "local": "/archive/products/simagic-p500-pedal.webp",
+   "status": "mirrored",
+   "bytes": 15580,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simagic-p700-pedals",
+   "url": "https://simagic.com/cdn/shop/files/P700.png?v=1784530760&width=2048",
+   "local": "/archive/products/simagic-p700-pedals.webp",
+   "status": "failed",
+   "error": "HTTP 404",
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simagic-q1-sequential-shifter",
+   "url": "https://simagic.com/cdn/shop/files/Q1_transparent_base.png?v=1766649236&width=2048",
+   "local": "/archive/products/simagic-q1-sequential-shifter.webp",
+   "status": "mirrored",
+   "bytes": 10536,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simagic-q1-sequential-shifter-q1-p",
+   "url": "https://simagic.com/cdn/shop/files/Q1_transparent_base.png?v=1766649236&width=2048",
+   "local": "/archive/products/simagic-q1-sequential-shifter-q1-p.webp",
+   "status": "mirrored",
+   "bytes": 10536,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simagic-q1s-sequential-shifter",
+   "url": "https://simagic.com/cdn/shop/files/Q1S_transparent_base.png?v=1766649338&width=2048",
+   "local": "/archive/products/simagic-q1s-sequential-shifter.webp",
+   "status": "mirrored",
+   "bytes": 9496,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simagic-tb-1-handbrake",
+   "url": "https://simagic.com/cdn/shop/files/TB-1_transparent_base.png?v=1766649428&width=2048",
+   "local": "/archive/products/simagic-tb-1-handbrake.webp",
+   "status": "mirrored",
+   "bytes": 7426,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simjack-ut-pedals-ut-p3-h1",
+   "url": "https://ozjbg5jmu3ja40aj.public.blob.vercel-storage.com/products/mirrored/simjack-ut-pedals-ut-p3-h1-tACPpwzKmj3cDaSn5wdIXfncFNei0P.jpg",
+   "local": "/archive/products/simjack-ut-pedals-ut-p3-h1.webp",
+   "status": "mirrored",
+   "bytes": 44784,
+   "blob": true
+  },
+  {
+   "kind": "product",
+   "key": "simline-720s-gt3",
+   "url": "https://cdn.simline.eu/1195-thickbox_default/simline-720s-gt3.jpg",
+   "local": "/archive/products/simline-720s-gt3.webp",
+   "status": "mirrored",
+   "bytes": 29160,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simline-gt3-cup",
+   "url": "https://cdn.simline.eu/2389-thickbox_default/simline-gt3-cup.jpg",
+   "local": "/archive/products/simline-gt3-cup.webp",
+   "status": "mirrored",
+   "bytes": 29056,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simline-gt3-r",
+   "url": "https://cdn.simline.eu/2411-thickbox_default/simline-gt3-r.jpg",
+   "local": "/archive/products/simline-gt3-r.webp",
+   "status": "mirrored",
+   "bytes": 36918,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simline-wrc-tcr-wheel",
+   "url": "https://cdn.simline.eu/4604-large_default/simline-wrctcr-wheel.jpg",
+   "local": "/archive/products/simline-wrc-tcr-wheel.webp",
+   "status": "mirrored",
+   "bytes": 15666,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sims-by-racers-sbr165-chassis-kit",
+   "url": "https://cdn.shopify.com/s/files/1/0846/4036/6881/files/sbr165-chassis-kit-5478568.jpg?v=1778087121",
+   "local": "/archive/products/sims-by-racers-sbr165-chassis-kit.webp",
+   "status": "mirrored",
+   "bytes": 76964,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simshield-v3-formula-edition",
+   "url": "https://cdn.shopify.com/s/files/1/0698/1196/2091/files/1_b39eb2d3-1c2a-4272-85d7-12ea1c911623.png?v=1743731405",
+   "local": "/archive/products/simshield-v3-formula-edition.webp",
+   "status": "mirrored",
+   "bytes": 27264,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simsonn-newest-simsonn-pedal-pro-x-ultra-with-haptics-and-rgb-feedback",
+   "url": "https://cdn.shopify.com/s/files/1/0770/0008/1722/files/newest-simsonn-pedal-pro-x-ultra-with-haptics-and-rgb-feedback-4295662.png?v=1770382693",
+   "local": "/archive/products/simsonn-newest-simsonn-pedal-pro-x-ultra-with-haptics-and-rgb-feedback.webp",
+   "status": "mirrored",
+   "bytes": 34980,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simsonn-newest-simsonn-plus-x-simracing-load-cell-pedal-with-haptics",
+   "url": "https://cdn.shopify.com/s/files/1/0770/0008/1722/files/simsonn-plus-x-hydraulic-pedal-black-set-7404690.png?v=1770382696",
+   "local": "/archive/products/simsonn-newest-simsonn-plus-x-simracing-load-cell-pedal-with-haptics.webp",
+   "status": "mirrored",
+   "bytes": 46906,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simsonn-plus-x-racing-simulation-pedal-with-haptic-reactor-optional",
+   "url": "https://cdn.shopify.com/s/files/1/0770/0008/1722/files/simsonn-plus-x-hydraulic-pedal-black-set-3384727.png?v=1770382695",
+   "local": "/archive/products/simsonn-plus-x-racing-simulation-pedal-with-haptic-reactor-optional.webp",
+   "status": "mirrored",
+   "bytes": 35076,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simsonn-pro-x-ultra-sim-racing-pedal-with-haptic-reactor-optional",
+   "url": "https://cdn.shopify.com/s/files/1/0770/0008/1722/files/simsonn-pro-x-ultra-sim-racing-pedal-with-haptic-reactor-optional-2055748.png?v=1770382701",
+   "local": "/archive/products/simsonn-pro-x-ultra-sim-racing-pedal-with-haptic-reactor-optional.webp",
+   "status": "mirrored",
+   "bytes": 40092,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simucube-2-pro",
+   "url": "https://simucube.com/app/uploads/sites/5/2023/09/WB-PRO-1-FRONTRIGHT.webp",
+   "local": "/archive/products/simucube-2-pro.webp",
+   "status": "failed",
+   "error": "HTTP 404",
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simucube-3-pro",
+   "url": "https://simucube.com/app/uploads/sites/5/2025/10/SC3PRO-1-1.webp",
+   "local": "/archive/products/simucube-3-pro.webp",
+   "status": "failed",
+   "error": "HTTP 404",
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simucube-3-sport",
+   "url": "https://simucube.com/app/uploads/sites/5/2025/10/SC3SPORT-1-1.webp",
+   "local": "/archive/products/simucube-3-sport.webp",
+   "status": "failed",
+   "error": "HTTP 404",
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simucube-3-ultimate",
+   "url": "https://simucube.com/app/uploads/sites/5/2025/10/SC3ULT-1-1.webp",
+   "local": "/archive/products/simucube-3-ultimate.webp",
+   "status": "failed",
+   "error": "HTTP 404",
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simucube-activepedal-pro",
+   "url": "https://simucube.com/app/uploads/sites/5/2024/10/APP-THROTTLE-BASEPLATE-LINK.webp",
+   "local": "/archive/products/simucube-activepedal-pro.webp",
+   "status": "failed",
+   "error": "HTTP 404",
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simucube-activepedal-pro-co-pedal",
+   "url": "https://simucube.com/app/uploads/sites/5/2024/10/APP-THROTTLE-BASEPLATE-LINK.webp",
+   "local": "/archive/products/simucube-activepedal-pro-co-pedal.webp",
+   "status": "failed",
+   "error": "HTTP 404",
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simucube-activepedal-ultimate",
+   "url": "https://simucube.com/app/uploads/sites/5/2023/05/APU-1.webp",
+   "local": "/archive/products/simucube-activepedal-ultimate.webp",
+   "status": "failed",
+   "error": "HTTP 404",
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simucube-pedals-activepedal-ultimate-co-pedal",
+   "url": "https://simucube.com/app/uploads/sites/5/2023/05/CoPedal_Bundle_03.webp",
+   "local": "/archive/products/simucube-pedals-activepedal-ultimate-co-pedal.webp",
+   "status": "failed",
+   "error": "HTTP 404",
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simucube-pedals-co-pedal-activepedal-ultimate-co-pedal-baseplate",
+   "url": "https://simucube.com/app/uploads/sites/5/2023/05/CoPedal_Bundle_03.webp",
+   "local": "/archive/products/simucube-pedals-co-pedal-activepedal-ultimate-co-pedal-baseplate.webp",
+   "status": "failed",
+   "error": "HTTP 404",
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simxpro-fr-dd-formula-sim-racing-cockpit",
+   "url": "https://simxpro.com/cdn/shop/files/SimXPro_FR_DD_Formula_Simrig.png?v=1770056533",
+   "local": "/archive/products/simxpro-fr-dd-formula-sim-racing-cockpit.webp",
+   "status": "mirrored",
+   "bytes": 30846,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simxpro-gt-pro-sim-racing-cockpit",
+   "url": "https://simxpro.com/cdn/shop/files/SimXPro_GT-PRO.png?v=1784551699",
+   "local": "/archive/products/simxpro-gt-pro-sim-racing-cockpit.webp",
+   "status": "mirrored",
+   "bytes": 39708,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simxpro-gt-rs-sim-racing-cockpit",
+   "url": "https://simxpro.com/cdn/shop/files/SIMXPRO_GT_RS.png?v=1784548077",
+   "local": "/archive/products/simxpro-gt-rs-sim-racing-cockpit.webp",
+   "status": "mirrored",
+   "bytes": 38270,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simxpro-gt-sim-racing-cockpit",
+   "url": "https://simxpro.com/cdn/shop/files/SimXPro_GT.png?v=1784551617",
+   "local": "/archive/products/simxpro-gt-sim-racing-cockpit.webp",
+   "status": "mirrored",
+   "bytes": 31190,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simxpro-r80-gt-sim-racing-cockpit",
+   "url": "https://simxpro.com/cdn/shop/files/R80.png?v=1785069362",
+   "local": "/archive/products/simxpro-r80-gt-sim-racing-cockpit.webp",
+   "status": "mirrored",
+   "bytes": 29662,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simxpro-x80-gt-sim-racing-cockpit",
+   "url": "https://simxpro.com/cdn/shop/files/SimXPro_X80_2.png?v=1785066684",
+   "local": "/archive/products/simxpro-x80-gt-sim-racing-cockpit.webp",
+   "status": "mirrored",
+   "bytes": 30548,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simxpro-xfr-formula-racing-cockpit",
+   "url": "https://simxpro.com/cdn/shop/files/SimXPro_XFR_Formula_Simrig.png?v=1770056346",
+   "local": "/archive/products/simxpro-xfr-formula-racing-cockpit.webp",
+   "status": "mirrored",
+   "bytes": 30244,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simxpro-xt120-gt-sim-racing-cockpit",
+   "url": "https://simxpro.com/cdn/shop/files/XT120_SimXPro.png?v=1785066774",
+   "local": "/archive/products/simxpro-xt120-gt-sim-racing-cockpit.webp",
+   "status": "mirrored",
+   "bytes": 38110,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "simxpro-xt160-gt-sim-racing-cockpit",
+   "url": "https://simxpro.com/cdn/shop/files/XT160.png?v=1785066845",
+   "local": "/archive/products/simxpro-xt160-gt-sim-racing-cockpit.webp",
+   "status": "mirrored",
+   "bytes": 38806,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sony-playstation-5",
+   "url": "https://media.direct.playstation.com/is/image/sierialto/2025-PS5-Disc-Hero1",
+   "local": "/archive/products/sony-playstation-5.webp",
+   "status": "mirrored",
+   "bytes": 3166,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sony-playstation-vr2",
+   "url": "https://media.direct.playstation.com/is/image/sierialto/PS-VR2-Hero",
+   "local": "/archive/products/sony-playstation-vr2.webp",
+   "status": "mirrored",
+   "bytes": 4422,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sparco-circuit-gaming",
+   "url": "https://www.sparcousa.com/content/images/thumbs/0004488_circuit-gaming_550.jpeg",
+   "local": "/archive/products/sparco-circuit-gaming.webp",
+   "status": "mirrored",
+   "bytes": 14874,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sparco-circuit-ii-gaming",
+   "url": "https://www.sparcousa.com/content/images/thumbs/0002841_circuit-ii-gaming_550.jpeg",
+   "local": "/archive/products/sparco-circuit-ii-gaming.webp",
+   "status": "mirrored",
+   "bytes": 7998,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sparco-evo-gaming",
+   "url": "https://www.sparcousa.com/content/images/thumbs/0004487_evo-gaming_550.jpeg",
+   "local": "/archive/products/sparco-evo-gaming.webp",
+   "status": "mirrored",
+   "bytes": 10150,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sparco-evo-l-gaming",
+   "url": "https://www.sparcousa.com/content/images/thumbs/0002837_evo-l-gaming_550.jpeg",
+   "local": "/archive/products/sparco-evo-l-gaming.webp",
+   "status": "mirrored",
+   "bytes": 9530,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sparco-evo-xl-gaming",
+   "url": "https://www.sparcousa.com/content/images/thumbs/0002838_evo-xl-gaming_550.jpeg",
+   "local": "/archive/products/sparco-evo-xl-gaming.webp",
+   "status": "mirrored",
+   "bytes": 8354,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sparco-gp-seat-gaming",
+   "url": "https://www.sparcousa.com/content/images/thumbs/0002861_gp-seat-gaming_550.png",
+   "local": "/archive/products/sparco-gp-seat-gaming.webp",
+   "status": "mirrored",
+   "bytes": 14362,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sparco-pro-adv-gaming",
+   "url": "https://www.sparcousa.com/content/images/thumbs/0004489_pro-adv-gaming_550.jpeg",
+   "local": "/archive/products/sparco-pro-adv-gaming.webp",
+   "status": "mirrored",
+   "bytes": 16588,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sparco-qrt-r-gaming",
+   "url": "https://www.sparcousa.com/content/images/thumbs/0002840_qrt-r-gaming_550.jpeg",
+   "local": "/archive/products/sparco-qrt-r-gaming.webp",
+   "status": "mirrored",
+   "bytes": 9664,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "sparco-r100",
+   "url": "https://www.sparcousa.com/content/images/thumbs/0003169_r100_550.jpeg",
+   "local": "/archive/products/sparco-r100.webp",
+   "status": "mirrored",
+   "bytes": 7284,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "thrustmaster-evo-racing-32r-leather",
+   "url": "https://www.thrustmaster.com/wp-content/uploads/2024/03/EVORacingHub32RLeather_ProductPageGallery-ProductListing_800x800_2-pichi.webp",
+   "local": "/archive/products/thrustmaster-evo-racing-32r-leather.webp",
+   "status": "mirrored",
+   "bytes": 72834,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "thrustmaster-ferrari-488-gt3-wheel-add-on",
+   "url": "https://www.thrustmaster.com/wp-content/uploads/2023/09/Ferrari488GT3_WheelAddOn-3.webp",
+   "local": "/archive/products/thrustmaster-ferrari-488-gt3-wheel-add-on.webp",
+   "status": "mirrored",
+   "bytes": 25198,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "thrustmaster-t-lcm",
+   "url": "https://www.thrustmaster.com/wp-content/uploads/2023/03/P_List-t-lcm-pedals-1.webp",
+   "local": "/archive/products/thrustmaster-t-lcm.webp",
+   "status": "mirrored",
+   "bytes": 55778,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "thrustmaster-t300rs-gt",
+   "url": "https://eshop.thrustmaster.com/media/catalog/product/t/3/t300rsgt_1000x1000_1.jpg",
+   "local": "/archive/products/thrustmaster-t300rs-gt.webp",
+   "status": "mirrored",
+   "bytes": 29202,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "thrustmaster-t3pm",
+   "url": "https://www.thrustmaster.com/wp-content/uploads/2021/10/t3pm.png",
+   "local": "/archive/products/thrustmaster-t3pm.webp",
+   "status": "mirrored",
+   "bytes": 40980,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "thrustmaster-t818",
+   "url": "https://eshop.thrustmaster.com/media/catalog/product/t/8/t818blackediton_1_1000x1000.jpg",
+   "local": "/archive/products/thrustmaster-t818.webp",
+   "status": "mirrored",
+   "bytes": 46040,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "thrustmaster-th8a-shifter-add-on",
+   "url": "https://www.thrustmaster.com/wp-content/uploads/2023/03/P_List-TH8A-SHIFTER-add-on-1-1.webp",
+   "local": "/archive/products/thrustmaster-th8a-shifter-add-on.webp",
+   "status": "mirrored",
+   "bytes": 28136,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "thrustmaster-th8s",
+   "url": "https://eshop.thrustmaster.com/media/catalog/product/t/h/th8s_1000x1000.png",
+   "local": "/archive/products/thrustmaster-th8s.webp",
+   "status": "mirrored",
+   "bytes": 26370,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "thrustmaster-tss-handbrake-sparco-mod",
+   "url": "https://www.thrustmaster.com/wp-content/uploads/2023/03/TSS-Handbrake-Sparco-Mod-768x768-1.webp",
+   "local": "/archive/products/thrustmaster-tss-handbrake-sparco-mod.webp",
+   "status": "mirrored",
+   "bytes": 31566,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "thrustmaster-tx",
+   "url": "https://www.thrustmaster.com/wp-content/uploads/2021/09/TXRacingWheel-800x800-1-768x768-1.webp",
+   "local": "/archive/products/thrustmaster-tx.webp",
+   "status": "mirrored",
+   "bytes": 45696,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-32-qhd-180hz-ips-gaming-monitor-sim-racing-and-flight-sim",
+   "url": "https://trakracer.com/cdn/shop/files/MONITOR32_Front_1_1200x1200.webp?v=1781677097",
+   "local": "/archive/products/trak-racer-32-qhd-180hz-ips-gaming-monitor-sim-racing-and-flight-sim.webp",
+   "status": "mirrored",
+   "bytes": 46416,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-34-ultrawide-uwqhd-165hz-1ms-qled-3440x1440-21-9-curved",
+   "url": "https://trakracer.com/cdn/shop/files/TR-M34A-1_1200x1200.webp?v=1752105275",
+   "local": "/archive/products/trak-racer-34-ultrawide-uwqhd-165hz-1ms-qled-3440x1440-21-9-curved.webp",
+   "status": "mirrored",
+   "bytes": 35082,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-43-4k-uhd-120hz-ips-gaming-monitor-sim-racing-and-flight-sim",
+   "url": "https://trakracer.com/cdn/shop/files/MONITOR43_Front_1_1200x1200.webp?v=1781676823",
+   "local": "/archive/products/trak-racer-43-4k-uhd-120hz-ips-gaming-monitor-sim-racing-and-flight-sim.webp",
+   "status": "mirrored",
+   "bytes": 33222,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-49-curved-super-ultrawide-gaming-monitor-165hz-5120x1440-dqhd",
+   "url": "https://trakracer.com/cdn/shop/files/TR-M49B_Logo_1200x1200.png?v=1783300581",
+   "local": "/archive/products/trak-racer-49-curved-super-ultrawide-gaming-monitor-165hz-5120x1440-dqhd.webp",
+   "status": "mirrored",
+   "bytes": 39148,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-alpine-racing-trx-v2-racing-simulator",
+   "url": "https://trakracer.com/cdn/shop/files/TRX-V2-ALP24_eHero_6f515fc4-ae08-459c-b043-199ec1250111_1200x1200.webp?v=1763514318",
+   "local": "/archive/products/trak-racer-alpine-racing-trx-v2-racing-simulator.webp",
+   "status": "mirrored",
+   "bytes": 64166,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-aston-martin-aramco-amr26-racing-simulator",
+   "url": "https://trakracer.com/cdn/shop/files/AMR26-FrontRightElectronics-Web_1200x1200.webp?v=1779942973",
+   "local": "/archive/products/trak-racer-aston-martin-aramco-amr26-racing-simulator.webp",
+   "status": "mirrored",
+   "bytes": 43770,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-bwt-alpine-formula-onetm-team-a525-replica-sim-racing",
+   "url": "https://trakracer.com/cdn/shop/files/ALP-REP1_04_1200x1200.webp?v=1760495900",
+   "local": "/archive/products/trak-racer-bwt-alpine-formula-onetm-team-a525-replica-sim-racing.webp",
+   "status": "mirrored",
+   "bytes": 58108,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-bwt-alpine-formula-onetm-team-tra-hybrid-racing-simulator",
+   "url": "https://trakracer.com/cdn/shop/files/TRAPDPHero_3000x2000_91f89d40-1c33-4753-8fcb-2c59e17c0990_1200x1200.webp?v=1773898509",
+   "local": "/archive/products/trak-racer-bwt-alpine-formula-onetm-team-tra-hybrid-racing-simulator.webp",
+   "status": "mirrored",
+   "bytes": 45756,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-cockpit-mounted-dual-2-monitor-stand-up-to-80-display-for",
+   "url": "https://trakracer.com/cdn/shop/files/MS-CM-DL2_eTR120S_1200x1200.png?v=1764196321",
+   "local": "/archive/products/trak-racer-cockpit-mounted-dual-2-monitor-stand-up-to-80-display-for.webp",
+   "status": "mirrored",
+   "bytes": 40694,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-cockpit-mounted-quad-4-monitor-stand-up-to-45-displays-for",
+   "url": "https://trakracer.com/cdn/shop/files/MS-CM-QD2_06_6e70184c-30ae-413f-b6d8-fc80dc173a29_1200x1200.png?v=1760640933",
+   "local": "/archive/products/trak-racer-cockpit-mounted-quad-4-monitor-stand-up-to-45-displays-for.webp",
+   "status": "mirrored",
+   "bytes": 49052,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-cockpit-mounted-single-monitor-stand-for-sim-racing-and",
+   "url": "https://trakracer.com/cdn/shop/files/MS-CM-SIN2_05-min_1_1200x1200.png?v=1764196220",
+   "local": "/archive/products/trak-racer-cockpit-mounted-single-monitor-stand-for-sim-racing-and.webp",
+   "status": "mirrored",
+   "bytes": 47744,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-cockpit-mounted-single-monitor-stand-lite-compact-monitor",
+   "url": "https://trakracer.com/cdn/shop/files/MS-CM-SML2-5_351df759-9aac-4cc4-a071-6f31a88a032d_1200x1200.png?v=1730355367",
+   "local": "/archive/products/trak-racer-cockpit-mounted-single-monitor-stand-lite-compact-monitor.webp",
+   "status": "mirrored",
+   "bytes": 53558,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-cockpit-mounted-triple-3-monitor-stand-up-to-45-displays-for",
+   "url": "https://trakracer.com/cdn/shop/files/MS-CM-SIN-TR2_06_4052240d-b251-4723-b467-25b5f7ed7632_1200x1200.png?v=1760640983",
+   "local": "/archive/products/trak-racer-cockpit-mounted-triple-3-monitor-stand-up-to-45-displays-for.webp",
+   "status": "mirrored",
+   "bytes": 46208,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-freestanding-dual-2-monitor-stand-upgradeable-to-triple-up",
+   "url": "https://trakracer.com/cdn/shop/products/MS-BDL.6_1200x1200.png?v=1700827901",
+   "local": "/archive/products/trak-racer-freestanding-dual-2-monitor-stand-upgradeable-to-triple-up.webp",
+   "status": "mirrored",
+   "bytes": 56294,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-freestanding-quad-4-monitor-stand-up-to-45-displays-for-sim",
+   "url": "https://trakracer.com/cdn/shop/files/MS-FM-QD2_06_f0452cc7-9d47-4585-9a81-822303de7a80_1200x1200.png?v=1746416559",
+   "local": "/archive/products/trak-racer-freestanding-quad-4-monitor-stand-up-to-45-displays-for-sim.webp",
+   "status": "mirrored",
+   "bytes": 46730,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-freestanding-quad-4-monitor-stand-up-to-80-display-for-sim",
+   "url": "https://trakracer.com/cdn/shop/products/MS-B34.1_1200x1200.png?v=1700832014",
+   "local": "/archive/products/trak-racer-freestanding-quad-4-monitor-stand-up-to-80-display-for-sim.webp",
+   "status": "mirrored",
+   "bytes": 59290,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-freestanding-quad-4-monitor-stand-with-extra-leg-supports-up",
+   "url": "https://trakracer.com/cdn/shop/files/MS-FM-QD2-FM_06-min_1200x1200.png?v=1730338213",
+   "local": "/archive/products/trak-racer-freestanding-quad-4-monitor-stand-with-extra-leg-supports-up.webp",
+   "status": "mirrored",
+   "bytes": 53648,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-freestanding-single-monitor-stand-supports-up-to-80-display",
+   "url": "https://trakracer.com/cdn/shop/files/1_54ffbf55-56a9-47a7-be66-1dd37b9bfff0_1200x1200.png?v=1706846420",
+   "local": "/archive/products/trak-racer-freestanding-single-monitor-stand-supports-up-to-80-display.webp",
+   "status": "mirrored",
+   "bytes": 47630,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-freestanding-triple-3-monitor-stand-22-to-32-displays-for",
+   "url": "https://trakracer.com/cdn/shop/products/TM-B5-37-KIT.1_5791be70-2e87-4940-8a77-43ddd6f4484e_1200x1200.png?v=1700836936",
+   "local": "/archive/products/trak-racer-freestanding-triple-3-monitor-stand-22-to-32-displays-for.webp",
+   "status": "mirrored",
+   "bytes": 56602,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-freestanding-triple-3-monitor-stand-32-to-45-displays-for",
+   "url": "https://trakracer.com/cdn/shop/products/TM-B5-37-KIT.1_1200x1200.png?v=1701083403",
+   "local": "/archive/products/trak-racer-freestanding-triple-3-monitor-stand-32-to-45-displays-for.webp",
+   "status": "mirrored",
+   "bytes": 56602,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-freestanding-triple-3-monitor-stand-with-extra-leg-supports",
+   "url": "https://trakracer.com/cdn/shop/files/MS-FM-SIN-TR2-FM_06-min_1200x1200.png?v=1730338188",
+   "local": "/archive/products/trak-racer-freestanding-triple-3-monitor-stand-with-extra-leg-supports.webp",
+   "status": "mirrored",
+   "bytes": 46356,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-fs3-v2-wheel-stand",
+   "url": "https://trakracer.com/cdn/shop/files/FS3-03_s03-min_1200x1200.png?v=1736474426",
+   "local": "/archive/products/trak-racer-fs3-v2-wheel-stand.webp",
+   "status": "mirrored",
+   "bytes": 53560,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-gt-pro-racing-bucket-seat-carbon-fiber-finish",
+   "url": "https://trakracer.com/cdn/shop/files/SA-15_Hero_0_1200x1200.webp?v=1776135045",
+   "local": "/archive/products/trak-racer-gt-pro-racing-bucket-seat-carbon-fiber-finish.webp",
+   "status": "mirrored",
+   "bytes": 17298,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-gt-pro-racing-bucket-seat-fiberglass",
+   "url": "https://trakracer.com/cdn/shop/files/SA-15-B_Hero_1_1200x1200.webp?v=1780371125",
+   "local": "/archive/products/trak-racer-gt-pro-racing-bucket-seat-fiberglass.webp",
+   "status": "mirrored",
+   "bytes": 16710,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-hcf-hybrid-formula-pro-racing-bucket-seat-full-dry-carbon",
+   "url": "https://trakracer.com/cdn/shop/files/TRX-SCF_HCF_Hero_1200x1200.webp?v=1776327195",
+   "local": "/archive/products/trak-racer-hcf-hybrid-formula-pro-racing-bucket-seat-full-dry-carbon.webp",
+   "status": "mirrored",
+   "bytes": 36696,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-heavy-duty-sim-floor-3mm-diamond-plate-cockpit-footrest-for",
+   "url": "https://trakracer.com/cdn/shop/files/TRR112_TR80-FSUPPORT3_Dynamic_0_1200x1200.webp?v=1773096969",
+   "local": "/archive/products/trak-racer-heavy-duty-sim-floor-3mm-diamond-plate-cockpit-footrest-for.webp",
+   "status": "mirrored",
+   "bytes": 25104,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-hot-wheels-hw2-racing-simulator-wheel-stand",
+   "url": "https://trakracer.com/cdn/shop/files/HW2-FrontRight-Web_1200x1200.webp?v=1779344303",
+   "local": "/archive/products/trak-racer-hot-wheels-hw2-racing-simulator-wheel-stand.webp",
+   "status": "mirrored",
+   "bytes": 34614,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-hot-wheels-hw3-compact-racing-simulator-cockpit",
+   "url": "https://trakracer.com/cdn/shop/files/HW3-FrontRight-Web_1200x1200.webp?v=1779344140",
+   "local": "/archive/products/trak-racer-hot-wheels-hw3-compact-racing-simulator-cockpit.webp",
+   "status": "mirrored",
+   "bytes": 40534,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-hot-wheels-hw5-racing-simulator-cockpit",
+   "url": "https://trakracer.com/cdn/shop/files/HW5OrangeAccessories_1200x1200.png?v=1776652652",
+   "local": "/archive/products/trak-racer-hot-wheels-hw5-racing-simulator-cockpit.webp",
+   "status": "mirrored",
+   "bytes": 45610,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-hsx-hybrid-formula-pro-racing-bucket-seat-bwt-alpine-formula",
+   "url": "https://trakracer.com/cdn/shop/files/SA-HSX_Alpine_Tilted_Hero_21_1_1200x1200.webp?v=1777863999",
+   "local": "/archive/products/trak-racer-hsx-hybrid-formula-pro-racing-bucket-seat-bwt-alpine-formula.webp",
+   "status": "mirrored",
+   "bytes": 29614,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-hsx-hybrid-formula-pro-racing-bucket-seat-fiberglass-black",
+   "url": "https://trakracer.com/cdn/shop/files/image_17_1200x1200.png?v=1695994283",
+   "local": "/archive/products/trak-racer-hsx-hybrid-formula-pro-racing-bucket-seat-fiberglass-black.webp",
+   "status": "mirrored",
+   "bytes": 26030,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-porsche-91xtr-hybrid-racing-simulator",
+   "url": "https://trakracer.com/cdn/shop/files/91XTR-White-FrontRight-Web_1200x1200.webp?v=1778550960",
+   "local": "/archive/products/trak-racer-porsche-91xtr-hybrid-racing-simulator.webp",
+   "status": "mirrored",
+   "bytes": 36144,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-rs-gt-rally-pro-racing-bucket-seat-carbon-fiber-finish",
+   "url": "https://trakracer.com/cdn/shop/files/SA-14_Hero_0_1200x1200.webp?v=1776134702",
+   "local": "/archive/products/trak-racer-rs-gt-rally-pro-racing-bucket-seat-carbon-fiber-finish.webp",
+   "status": "mirrored",
+   "bytes": 15230,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-rs-gt-rally-pro-racing-bucket-seat-fiberglass",
+   "url": "https://trakracer.com/cdn/shop/files/SA-09-MC_Hero_2_1200x1200.webp?v=1781692046",
+   "local": "/archive/products/trak-racer-rs-gt-rally-pro-racing-bucket-seat-fiberglass.webp",
+   "status": "mirrored",
+   "bytes": 14512,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-tr120s-v2-racing-simulator-with-seat-slider-kit",
+   "url": "https://trakracer.com/cdn/shop/files/TR120S-BLKe02-min_1200x1200.png?v=1735332033",
+   "local": "/archive/products/trak-racer-tr120s-v2-racing-simulator-with-seat-slider-kit.webp",
+   "status": "mirrored",
+   "bytes": 50204,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-tr160",
+   "url": "https://trakracer.com/cdn/shop/files/TR1605Blacke-cm05-min_e3389b9b-4b36-4993-aaee-45bda39ac449.png?v=1778591699",
+   "local": "/archive/products/trak-racer-tr160.webp",
+   "status": "mirrored",
+   "bytes": 45470,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-tr200-pro-tank-racing-simulator",
+   "url": "https://trakracer.com/cdn/shop/files/TR200-PRO_HeroAngle_2_34dc6d2b-d067-4a86-961d-f2009ea97f55_1200x1200.webp?v=1781695617",
+   "local": "/archive/products/trak-racer-tr200-pro-tank-racing-simulator.webp",
+   "status": "mirrored",
+   "bytes": 46338,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-tr40s-racing-simulator",
+   "url": "https://trakracer.com/cdn/shop/files/TR40S_e01-min_60bd3152-e101-4518-9ac7-5b0de933aff4_1200x1200.png?v=1736301057",
+   "local": "/archive/products/trak-racer-tr40s-racing-simulator.webp",
+   "status": "mirrored",
+   "bytes": 47332,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-tr5-racing-simulator-cockpit",
+   "url": "https://trakracer.com/cdn/shop/files/TR5-White_e01_1_1200x1200.png?v=1759295535",
+   "local": "/archive/products/trak-racer-tr5-racing-simulator-cockpit.webp",
+   "status": "mirrored",
+   "bytes": 59466,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-tr8-pro",
+   "url": "https://trakracer.com/cdn/shop/files/TR8ProV2Blacksb01-INCLUDES_1800x1800.webp?v=1758687555",
+   "local": "/archive/products/trak-racer-tr8-pro.webp",
+   "status": "mirrored",
+   "bytes": 49336,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-tr80s-racing-simulator",
+   "url": "https://trakracer.com/cdn/shop/files/TR80S_eNoMonitor01-min_912d07bc-22b0-4f8b-9790-40c093816d14_1200x1200.png?v=1764113221",
+   "local": "/archive/products/trak-racer-tr80s-racing-simulator.webp",
+   "status": "mirrored",
+   "bytes": 54674,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-trak-drift-deep-dish-350mm-steering-wheel",
+   "url": "https://trakracer.com/cdn/shop/files/Frontonwithplate_1200x1200.png?v=1742172784",
+   "local": "/archive/products/trak-racer-trak-drift-deep-dish-350mm-steering-wheel.webp",
+   "status": "mirrored",
+   "bytes": 28638,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-trak-tour-steering-wheel",
+   "url": "https://trakracer.com/cdn/shop/files/TrakRacerGTwheel_2_1200x1200.png?v=1710791264",
+   "local": "/archive/products/trak-racer-trak-tour-steering-wheel.webp",
+   "status": "mirrored",
+   "bytes": 21788,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-trk-truck-driving-simulator",
+   "url": "https://trakracer.com/cdn/shop/files/TR80_TruckSeat_BackRight_2_208173da-6842-4fe0-b418-c13190127441_1200x1200.webp?v=1782173437",
+   "local": "/archive/products/trak-racer-trk-truck-driving-simulator.webp",
+   "status": "mirrored",
+   "bytes": 31104,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-trs-tr-series-gt-pro-racing-bucket-seat-fiberglass-black",
+   "url": "https://trakracer.com/cdn/shop/files/SA-11-UPDATE_02_1200x1200.png?v=1737422000",
+   "local": "/archive/products/trak-racer-trs-tr-series-gt-pro-racing-bucket-seat-fiberglass-black.webp",
+   "status": "mirrored",
+   "bytes": 25336,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-trs-tr-series-gt-pro-racing-bucket-seat-fiberglass-grey",
+   "url": "https://trakracer.com/cdn/shop/files/SA-12_02_93692c59-9771-4d10-919d-c0f301393f60_1200x1200.png?v=1780660217",
+   "local": "/archive/products/trak-racer-trs-tr-series-gt-pro-racing-bucket-seat-fiberglass-grey.webp",
+   "status": "mirrored",
+   "bytes": 23284,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-trs-tr-series-gt-pro-racing-bucket-seat-full-dry-carbon-fiber",
+   "url": "https://trakracer.com/cdn/shop/files/SA-16_Hero_0_1200x1200.webp?v=1776135406",
+   "local": "/archive/products/trak-racer-trs-tr-series-gt-pro-racing-bucket-seat-full-dry-carbon-fiber.webp",
+   "status": "mirrored",
+   "bytes": 24378,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-trx-v2-racing-simulator-black",
+   "url": "https://trakracer.com/cdn/shop/files/TRXNew-Black_01-min_1200x1200.webp?v=1748998851",
+   "local": "/archive/products/trak-racer-trx-v2-racing-simulator-black.webp",
+   "status": "mirrored",
+   "bytes": 58698,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-trx-v2-racing-simulator-bull-blue",
+   "url": "https://trakracer.com/cdn/shop/files/TRX-V2-BullBlue_eHero_1200x1200.webp?v=1759351960",
+   "local": "/archive/products/trak-racer-trx-v2-racing-simulator-bull-blue.webp",
+   "status": "mirrored",
+   "bytes": 59738,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-trx-v2-racing-simulator-silver-arrow",
+   "url": "https://trakracer.com/cdn/shop/files/TRX-V2-Silver_eHero_1200x1200.webp?v=1759351903",
+   "local": "/archive/products/trak-racer-trx-v2-racing-simulator-silver-arrow.webp",
+   "status": "mirrored",
+   "bytes": 60054,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-trx-v2-racing-simulator-sunset-orange",
+   "url": "https://trakracer.com/cdn/shop/files/TRX-New-Orange-e_01-min_1200x1200.webp?v=1748999987",
+   "local": "/archive/products/trak-racer-trx-v2-racing-simulator-sunset-orange.webp",
+   "status": "mirrored",
+   "bytes": 71712,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-trx-v2-racing-simulator-tifosi-red",
+   "url": "https://trakracer.com/cdn/shop/files/TRX-V2-Red_eHero_1200x1200.webp?v=1759351929",
+   "local": "/archive/products/trak-racer-trx-v2-racing-simulator-tifosi-red.webp",
+   "status": "mirrored",
+   "bytes": 66792,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-ts1-truck-simulator-seat-suspension-and-height-adjustable",
+   "url": "https://trakracer.com/cdn/shop/files/SA-TS1_Hero_1_04db2d3d-853a-4657-822a-954aec9dacd0_1200x1200.webp?v=1781771934",
+   "local": "/archive/products/trak-racer-ts1-truck-simulator-seat-suspension-and-height-adjustable.webp",
+   "status": "mirrored",
+   "bytes": 20790,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "trak-racer-v2-pro-2ch-200w-low-frequency-class-d-amplifier-and-bass",
+   "url": "https://trakracer.com/cdn/shop/files/tr-bsa200kit_1_1200x1200.webp?v=1733459623",
+   "local": "/archive/products/trak-racer-v2-pro-2ch-200w-low-frequency-class-d-amplifier-and-bass.webp",
+   "status": "mirrored",
+   "bytes": 47780,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "valve-index-vr-kit",
+   "url": "https://ozjbg5jmu3ja40aj.public.blob.vercel-storage.com/products/mirrored/valve-index-vr-kit-O1osMt2If7GyO7aw6oWcG3kZpZBDO9.jpg",
+   "local": "/archive/products/valve-index-vr-kit.webp",
+   "status": "mirrored",
+   "bytes": 11738,
+   "blob": true
+  },
+  {
+   "kind": "product",
+   "key": "vnm-simulation-vnm-button-box",
+   "url": "https://vnmsimulation.com/wp-content/uploads/2026/05/1-11-1024x666.png",
+   "local": "/archive/products/vnm-simulation-vnm-button-box.webp",
+   "status": "mirrored",
+   "bytes": 11792,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "vnm-simulation-vnm-handbrake-v1-5",
+   "url": "https://vnmsimulation.com/wp-content/uploads/2026/05/4-5-1024x666.png",
+   "local": "/archive/products/vnm-simulation-vnm-handbrake-v1-5.webp",
+   "status": "mirrored",
+   "bytes": 7964,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "vnm-simulation-vnm-lite-pedal",
+   "url": "https://vnmsimulation.com/wp-content/uploads/2026/05/1-13-1024x666.png",
+   "local": "/archive/products/vnm-simulation-vnm-lite-pedal.webp",
+   "status": "mirrored",
+   "bytes": 28340,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "vnm-simulation-vnm-pedal",
+   "url": "https://vnmsimulation.com/wp-content/uploads/2026/05/11-1024x666.png",
+   "local": "/archive/products/vnm-simulation-vnm-pedal.webp",
+   "status": "mirrored",
+   "bytes": 25818,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "vnm-simulation-vnm-seq-shifter-v2",
+   "url": "https://vnmsimulation.com/wp-content/uploads/2026/05/1-8-1024x666.png",
+   "local": "/archive/products/vnm-simulation-vnm-seq-shifter-v2.webp",
+   "status": "mirrored",
+   "bytes": 8444,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "vnm-simulation-vnm-shifter-v1",
+   "url": "https://vnmsimulation.com/wp-content/uploads/2026/05/2-14-1024x666.png",
+   "local": "/archive/products/vnm-simulation-vnm-shifter-v1.webp",
+   "status": "mirrored",
+   "bytes": 8840,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "vpg-sim-mustang-gt3",
+   "url": "https://vpgsim.co.uk/image/cache/catalog/gt3%20mustang/gt3-glow-1920x1080.jpg",
+   "local": "/archive/products/vpg-sim-mustang-gt3.webp",
+   "status": "mirrored",
+   "bytes": 15480,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "vpg-sim-porsche-911-cup",
+   "url": "https://vpgsim.co.uk/image/cache/catalog/Porsche/VPGSim73953-1600x1800.png",
+   "local": "/archive/products/vpg-sim-porsche-911-cup.webp",
+   "status": "mirrored",
+   "bytes": 50604,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "vrs-dfp15-wheel-base",
+   "url": "https://storage.googleapis.com/vrs-media/assets/images/variants/bdabb2e7d7951df1ef5287f9bfe75e28bfba41f5-1920.webp",
+   "local": "/archive/products/vrs-dfp15-wheel-base.webp",
+   "status": "mirrored",
+   "bytes": 21298,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "vrs-dfp20-wheel-base-20nm",
+   "url": "https://storage.googleapis.com/vrs-media/assets/images/variants/b7dfa1391767257dfa171887fade300d1b04a6b2-1920.webp",
+   "local": "/archive/products/vrs-dfp20-wheel-base-20nm.webp",
+   "status": "mirrored",
+   "bytes": 21774,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "vrs-directforce-pro-pedals-3-pedal-set-bundle",
+   "url": "https://storage.googleapis.com/vrs-media/assets/images/variants/40e9f46624cca70a8a328d603696af6e1ac3dec2-1920.webp",
+   "local": "/archive/products/vrs-directforce-pro-pedals-3-pedal-set-bundle.webp",
+   "status": "mirrored",
+   "bytes": 38230,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "vrs-directforce-pro-pedals-throttle-and-brake",
+   "url": "https://storage.googleapis.com/vrs-media/assets/images/variants/bb4c38104f0d9e22f5664698f0c64e8c56271936-1920.webp",
+   "local": "/archive/products/vrs-directforce-pro-pedals-throttle-and-brake.webp",
+   "status": "mirrored",
+   "bytes": 38646,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "vrs-r295-g2-gt-and-formula-steering-wheel",
+   "url": "https://storage.googleapis.com/vrs-media/assets/images/variants/831ead76b10339b72d05500c7ec9d708a4e628e9-1920.webp",
+   "local": "/archive/products/vrs-r295-g2-gt-and-formula-steering-wheel.webp",
+   "status": "mirrored",
+   "bytes": 34996,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "vrs-r295-gt-and-formula-steering-wheel",
+   "url": "https://storage.googleapis.com/vrs-media/assets/images/variants/644218caf08913477d387c6f3a1486863550eaa1-1920.webp",
+   "local": "/archive/products/vrs-r295-gt-and-formula-steering-wheel.webp",
+   "status": "mirrored",
+   "bytes": 27388,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "vrs-upgradable-torque-udfp20-wheel-base-6nm",
+   "url": "https://storage.googleapis.com/vrs-media/assets/images/variants/b7dfa1391767257dfa171887fade300d1b04a6b2-1920.webp",
+   "local": "/archive/products/vrs-upgradable-torque-udfp20-wheel-base-6nm.webp",
+   "status": "mirrored",
+   "bytes": 21774,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "vrs-upgradable-torque-udfp20-wheel-base-9nm",
+   "url": "https://storage.googleapis.com/vrs-media/assets/images/variants/b7dfa1391767257dfa171887fade300d1b04a6b2-1920.webp",
+   "local": "/archive/products/vrs-upgradable-torque-udfp20-wheel-base-9nm.webp",
+   "status": "mirrored",
+   "bytes": 21774,
+   "blob": false
+  },
+  {
+   "kind": "product",
+   "key": "vsdinside-stream-dock-m18",
+   "url": "https://ozjbg5jmu3ja40aj.public.blob.vercel-storage.com/products/mirrored/vsdinside-stream-dock-m18-25z0FNWL2RJLSAXyYyx4vqD2puX3bN.jpg",
+   "local": "/archive/products/vsdinside-stream-dock-m18.webp",
+   "status": "mirrored",
+   "bytes": 36448,
+   "blob": true
+  }
+ ]
+}

@@ -14,7 +14,7 @@ import { Stars } from "@/components/configurator/reviews";
 
 export const metadata: Metadata = {
   title: "Compare Parts",
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: false },
 };
 
 function displayPriceOf(p: ProductWithOffers): number | null {

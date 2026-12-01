@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "The terms that govern your use of the TrophySim website, configurator, and community features.",
   alternates: { canonical: canonical("/terms") },
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: false },
   openGraph: {
     ...ogImage,
     title: "Terms of Service",
@@ -34,6 +34,14 @@ export default function TermsPage() {
         <div className="mx-auto max-w-3xl px-6 py-20">
           <Reveal>
             <div className="prose-trophysim space-y-12">
+              {/* ARCHIVE notice — see lib/site.ts for why no address appears. */}
+              <p className="rounded-sm border border-gold/40 bg-gold/5 px-5 py-4 text-sm">
+                <strong>Archived terms.</strong> {site.name} closed in{" "}
+                {site.archive.closedLabel}. This is the terms that applied
+                while the site was live, kept for the record. The archived demo
+                has no forms, accounts, or analytics, and the contact inbox
+                originally listed here has been retired.
+              </p>
               <Section title="1. Agreement to these terms">
                 <p>
                   This site (<code>{site.domains.primary}</code>) is operated
@@ -209,13 +217,7 @@ export default function TermsPage() {
               </Section>
 
               <Section title="14. Contact">
-                <p>
-                  Questions about these terms? Email{" "}
-                  <a href={`mailto:${site.email.contact}`} className="link">
-                    {site.email.contact}
-                  </a>
-                  .
-                </p>
+                <p>These terms were issued by:</p>
                 <address className="not-italic">
                   {site.legalName}
                   <br />

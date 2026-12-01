@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "How TrophySim collects, uses, and protects your information when you visit our website or contact us through our quote form.",
   alternates: { canonical: canonical("/privacy") },
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: false },
   openGraph: {
     ...ogImage,
     title: "Privacy Policy",
@@ -35,6 +35,14 @@ export default function PrivacyPage() {
         <div className="mx-auto max-w-3xl px-6 py-20">
           <Reveal>
             <div className="prose-trophysim space-y-12">
+              {/* ARCHIVE notice — see lib/site.ts for why no address appears. */}
+              <p className="rounded-sm border border-gold/40 bg-gold/5 px-5 py-4 text-sm">
+                <strong>Archived policy.</strong> {site.name} closed in{" "}
+                {site.archive.closedLabel}. This is the policy that applied
+                while the site was live, kept for the record. The archived demo
+                has no forms, accounts, or analytics, and the contact inbox
+                originally listed here has been retired.
+              </p>
               <Section title="1. Who we are">
                 <p>
                   This site (<code>{site.domains.primary}</code>) is operated
@@ -44,12 +52,8 @@ export default function PrivacyPage() {
                   refer to {site.legalName}.
                 </p>
                 <p>
-                  If you have questions about this policy or how your data is
-                  handled, contact us at{" "}
-                  <a href={`mailto:${site.email.contact}`} className="link">
-                    {site.email.contact}
-                  </a>
-                  .
+                  {site.name} closed in {site.archive.closedLabel}; the contact
+                  inbox this policy originally listed has been retired.
                 </p>
               </Section>
 
@@ -90,11 +94,8 @@ export default function PrivacyPage() {
                   any time.
                 </p>
                 <p>
-                  If you email us directly at{" "}
-                  <a href={`mailto:${site.email.contact}`} className="link">
-                    {site.email.contact}
-                  </a>
-                  , we receive whatever information you choose to include.
+                  If you emailed us directly, we received whatever information
+                  you chose to include.
                 </p>
 
                 <h3>b. Information collected automatically</h3>
@@ -334,12 +335,9 @@ export default function PrivacyPage() {
                   </li>
                 </ul>
                 <p>
-                  To exercise any of these rights, email us at{" "}
-                  <a href={`mailto:${site.email.contact}`} className="link">
-                    {site.email.contact}
-                  </a>
-                  . We&rsquo;ll respond within 30 days. We will never charge
-                  you for exercising these rights.
+                  While {site.name} operated, these rights were exercised by
+                  email. Following the closure in {site.archive.closedLabel},
+                  that inbox has been retired.
                 </p>
 
                 <h3>If you live in California (CCPA / CPRA)</h3>
@@ -419,13 +417,7 @@ export default function PrivacyPage() {
               </Section>
 
               <Section title="12. Contact">
-                <p>
-                  Questions, requests, or concerns? Email{" "}
-                  <a href={`mailto:${site.email.contact}`} className="link">
-                    {site.email.contact}
-                  </a>{" "}
-                  or write to us at:
-                </p>
+                <p>This policy was issued by:</p>
                 <address className="not-italic">
                   {site.legalName}
                   <br />

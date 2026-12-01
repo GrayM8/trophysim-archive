@@ -1,14 +1,9 @@
-"use client";
-
-import posthog from "posthog-js";
-
 /**
- * Thin capture wrapper: no-ops when PostHog is disabled (no key) or during
- * SSR, so components can call it unconditionally.
+ * ARCHIVE EDITION: analytics are hard-disabled — this is a no-op kept so
+ * components can still call track() unconditionally. It never reads
+ * NEXT_PUBLIC_POSTHOG_KEY, so a leftover env var cannot re-enable capture.
  */
 export function track(event: string, props?: Record<string, unknown>) {
-  if (!process.env.NEXT_PUBLIC_POSTHOG_KEY || typeof window === "undefined") {
-    return;
-  }
-  posthog.capture(event, props);
+  void event;
+  void props;
 }

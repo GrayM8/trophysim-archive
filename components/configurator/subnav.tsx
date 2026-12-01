@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
-  Bell,
   BookOpen,
   ChevronDown,
   LayoutGrid,
@@ -48,7 +47,6 @@ export function ConfiguratorSubnav({
   const productsActive = pathname.startsWith("/parts");
   const guidesActive = pathname.startsWith("/guides");
   const buildsActive = pathname.startsWith("/builds");
-  const watchlistActive = pathname.startsWith("/watchlist");
   const tabClass = (active: boolean) =>
     `inline-flex h-full items-center border-b-2 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
       active
@@ -105,14 +103,7 @@ export function ConfiguratorSubnav({
           <Trophy className="size-5 md:size-3.5" />
           <span className="hidden md:inline">Completed Builds</span>
         </Link>
-        <Link
-          href="/watchlist"
-          aria-label="Watchlist"
-          className={`${tabClass(watchlistActive)} gap-1.5`}
-        >
-          <Bell className="size-5 md:size-3.5" />
-          <span className="hidden md:inline">Watchlist</span>
-        </Link>
+        {/* ARCHIVE: Watchlist tab removed (price alerts needed accounts). */}
       </div>
 
       <AnimatePresence>

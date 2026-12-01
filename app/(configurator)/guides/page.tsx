@@ -12,7 +12,7 @@ import {
 } from "@/lib/configurator/queries";
 import { CtaBand } from "@/components/sections/cta-band";
 
-export const revalidate = 300;
+// ARCHIVE: static JSON snapshot — no revalidation needed.
 
 // Root layout template appends "| TrophySim".
 const title = "Sim Racing Build Guides";

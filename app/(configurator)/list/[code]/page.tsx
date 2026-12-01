@@ -85,7 +85,7 @@ export async function generateMetadata({
     description,
     // The code space is infinite (every parts combination is a URL) — keep
     // it out of the index; links out are still worth following.
-    robots: { index: false, follow: true },
+    robots: { index: false, follow: false },
   };
 }
 
@@ -237,13 +237,7 @@ export default async function ListPage({
       </div>
 
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link
-          href={`/contact?source=configurator&list=${code}`}
-          className="group inline-flex h-12 items-center gap-2 rounded-sm border border-gold bg-gold px-8 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-transparent hover:text-gold"
-        >
-          Get this built
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-        </Link>
+        {/* ARCHIVE: "Get this built" removed — TrophySim no longer takes projects. */}
         <Link
           href={`/builder?list=${code}`}
           className="inline-flex h-12 items-center gap-2 rounded-sm border border-border px-8 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:border-gold hover:text-foreground"
@@ -254,8 +248,8 @@ export default async function ListPage({
       </div>
 
       <p className="mt-6 text-xs text-muted-foreground/70">
-        Prices are manufacturer MSRPs for planning. TrophySim sources, installs,
-        and calibrates — installation quoted separately.
+        Prices are manufacturer MSRPs, frozen as of Nov 30, 2026 (archived
+        demo).
       </p>
     </main>
   );

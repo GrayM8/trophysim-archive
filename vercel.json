@@ -6,7 +6,50 @@
     }
   },
   "ignoreCommand": "if [ \"$VERCEL_GIT_COMMIT_REF\" = \"main\" ]; then exit 1; else exit 0; fi",
-  "crons": [
-    { "path": "/api/cron/price-sync", "schedule": "0 9 * * *" }
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "trophysim.com"
+        }
+      ],
+      "destination": "https://trophysim.graymarshall.dev/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.trophysim.com"
+        }
+      ],
+      "destination": "https://trophysim.graymarshall.dev/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "trophysimsolutions.com"
+        }
+      ],
+      "destination": "https://trophysim.graymarshall.dev/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.trophysimsolutions.com"
+        }
+      ],
+      "destination": "https://trophysim.graymarshall.dev/:path*",
+      "statusCode": 301
+    }
   ]
 }

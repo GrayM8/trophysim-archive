@@ -1,8 +1,15 @@
 # TrophySim — Public Site
 
+> **Archived.** TrophySim closed in November 2026. This repo is frozen. The
+> live demo at [trophysim.graymarshall.dev](https://trophysim.graymarshall.dev)
+> is a static snapshot: the catalog, guides, builds and price history are
+> frozen as of Nov 30, 2026 in `data/archive/`, and are served with no
+> database, auth, email or analytics. The sections below describe the site as
+> it ran in production (Neon, better-auth, Resend, PostHog). Most of that
+> plumbing is still in the code but no longer wired up.
+
 Marketing site **and parts configurator** for **Trophy Sim Solutions LLC**
-(operating as TrophySim). Deployed at
-[www.trophysim.com](https://www.trophysim.com).
+(operating as TrophySim), originally deployed at www.trophysim.com.
 
 ## Stack
 

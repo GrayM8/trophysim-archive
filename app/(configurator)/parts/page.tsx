@@ -16,7 +16,7 @@ import { ALL_PARTS_INTRO } from "@/lib/configurator/category-copy";
 import { AllPartsClient } from "@/components/configurator/all-parts-client";
 import { CtaBand } from "@/components/sections/cta-band";
 
-export const revalidate = 300;
+// ARCHIVE: static JSON snapshot — no revalidation needed.
 
 // Shared between generateMetadata and the page render — one DB round trip.
 const getCatalogCached = cache(() => getActiveProductsWithOffers());

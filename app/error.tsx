@@ -2,14 +2,13 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import posthog from "posthog-js";
 import { AlertTriangle, RotateCcw } from "lucide-react";
 
 /**
  * Route-level error boundary. Renders in place of the page's content (the
- * nav and footer survive), reports to PostHog, and offers a retry —
+ * nav and footer survive), logs to the console, and offers a retry —
  * `reset()` re-renders the segment, which recovers transient failures like
- * a dropped database connection.
+ * a dropped connection.
  */
 export default function ErrorPage({
   error,
@@ -19,10 +18,8 @@ export default function ErrorPage({
   reset: () => void;
 }) {
   useEffect(() => {
-    posthog.captureException(error, {
-      scope: "route-boundary",
-      ...(error.digest ? { digest: error.digest } : {}),
-    });
+    // Archive: analytics are disabled — log locally only.
+    console.error(error);
   }, [error]);
 
   return (
@@ -35,8 +32,7 @@ export default function ErrorPage({
         That page didn&rsquo;t load.
       </h1>
       <p className="mt-4 text-lg text-muted-foreground">
-        The error has been logged and we&rsquo;ll look at it. Try again — most
-        of these are momentary.
+        Try again — most of these are momentary.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <button

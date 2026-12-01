@@ -1,0 +1,17 @@
+{
+ "snapshotAt": "2026-11-30T15:00:25.086Z",
+ "snapshotDay": "2026-11-30",
+ "exportedAt": "2026-11-30T23:42:51.715Z",
+ "counts": {
+  "categories": 17,
+  "brands": 66,
+  "products": 429,
+  "offers": 0,
+  "builds": 6,
+  "guides": 3,
+  "buildPhotos": 0,
+  "reviews": 6,
+  "priceDays": 51121,
+  "priceRuns": 499
+ }
+}
