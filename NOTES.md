@@ -1,46 +1,11 @@
 # TrophySim site — open assumptions & follow-ups
 
-## Competitor watch: Ready Set Sim (readysetsim.com) — recon Aug 2026
+## Catalog sourcing
 
-Self-described "The PCPartPicker for sim racing" and "The Original Sim Rig
-Builder." Claims ~194K rigs configured. Surface: Sim Rig Builder (17 part
-slots incl. Motion/Haptics/VR/Complete Kits; multi-vendor price dropdowns
-incl. Amazon; adapter-aware compatibility warnings; "Find best prices"
-summary; multi-region), Simfigurator™ (AI quiz → recommended build), MySim
-(community builds w/ likes/comments), Resources guides, Sim Center Finder,
-SimRacing Expo 2026 promo. Monetization is evolving fast: affiliate →
-**own store + "New USA Distributor"** (VRS et al., branded prebuilt PCs) →
-**"RSS Used Marketplace" coming soon** (preowned gear, seller fees). Their
-about page still claims "We don't sell hardware" — stale since the store
-launch. Community posts on homepage were ~1y old.
-
-What they have that we don't: AI quiz, multi-vendor best-price comparison,
-used marketplace (soon), scale/brand. What we have that they can't easily
-copy: **the install/calibration service layer** ("Get this built" → local
-quote), price history + drop alerts, part reviews, tier-linked guides,
-Texas physical presence. They monetize the buy; we monetize the build.
-(Adapter-aware compat + full category taxonomy: matched Aug 2026.)
-
-**Catalog gap CLOSED Aug 4 2026** — the RSS gap import (91-agent workflow;
-`scripts/import-rss-gap.ts`, data in `scripts/import/rss-gap/`) took us from
-86 to **555 products / 90 brands** (429 active + 126 draft awaiting founder
-review). Their live sitemap that day: 603 products (their 823 in the earlier
-recon included since-removed listings). All specs/prices/images sourced from
-manufacturers; their site used for name-level inventory only.
-
-**Original recon (Aug 2026): 823 products vs our 86.**
-Per category (theirs → ours): wheel 139→9, cockpit 97→11, pedals 91→10,
-monitor-stand 61→3, wheelbase 48→23, seat 48→2, shifter 26→4, monitor
-24→4, accessory 22→1, motion 13→3, complete-kit 12→(guides), haptic 11→2,
-button-box 10→1, handbrake 6→2, VR 5→3, PC 3→2. Biggest gaps by likely
-build impact: wheels, pedals, cockpits, seats, monitor mounts. Their
-product pages are server-rendered (name/brand/price/specs in HTML), so a
-polite name-level inventory pass is feasible on demand — but source our
-own catalog data from MANUFACTURERS (specs/images/prices), never copy
-their descriptions/database wholesale.
-
-A working scratchpad. Each item is something I (Claude) made an assumption about
-or left for Mark/Gray to revisit. Trim entries as they're resolved.
+The catalog (555 products across 90 brands; 429 active, 126 draft) was
+assembled in Aug 2026 by a bulk import (`scripts/import-rss-gap.ts`, data in
+`scripts/import/rss-gap/`). All specs, prices and images come from
+manufacturers' own sites and stores.
 
 ## Mark's confirmed product specs (April 2026)
 

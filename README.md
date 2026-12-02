@@ -137,5 +137,5 @@ spread it; the file wins there.
 - [`CLAUDE.md`](./CLAUDE.md) — architecture and house rules (the deep reference)
 - [`CONFIGURATOR.md`](./CONFIGURATOR.md) — configurator spec, as built
 - [`TODO.md`](./TODO.md) — task board and SEO roadmap
-- [`NOTES.md`](./NOTES.md) — open assumptions, competitor watch
+- [`NOTES.md`](./NOTES.md) — open assumptions, catalog sourcing
 - [`IMPROVEMENTS.md`](./IMPROVEMENTS.md) — design elevation ideas

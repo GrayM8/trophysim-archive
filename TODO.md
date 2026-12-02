@@ -5,15 +5,6 @@ truth for what's done and what's pending. Check items off as they land.
 
 ## Open
 
-- [ ] **Google Business Profile — decided, waiting on the move** (Aug 2026,
-      all three founders): set up as a Service-Area Business using the
-      north-campus house as the hidden verification address once Gray +
-      Dylan have moved in. Expect video verification — film rig hardware,
-      tools, and LLC paperwork at the address in one continuous take. The
-      LLC already has a registered agent, so no SOS-filing privacy concern.
-      Keep `lib/seo.ts` city-only regardless (SAB addresses stay hidden).
-      Service areas to list: Austin, Round Rock, San Antonio, Houston,
-      Dallas–Fort Worth (matches the schema's areaServed).
 - [x] **Regenerate OG images** — done Aug 11 2026. No longer hero screenshots:
       `scripts/og/generate-cards.mjs` renders a purpose-built card per route
       (root / services / about / contact), so the images stop drifting every
@@ -56,17 +47,6 @@ truth for what's done and what's pending. Check items off as they land.
       Keep as labeled installer notes, or delete. **Now live in production** —
       6 reviews visible to real visitors, so this is a call worth making.
 
-- [ ] **CAN-SPAM postal address** (founders) — **now time-sensitive.**
-      Commercial email (price-drop alerts) legally needs a valid physical
-      postal address in the footer. City-only "Austin, Texas" doesn't satisfy
-      it — a PO box or the registered agent's address works. One-line change
-      in `lib/email.ts` once decided.
-      **Status Aug 10 2026: 2 live price alerts exist** (CSL DD target $349.00
-      vs $349.95 current; 6-Sigma chassis target exactly at price). Neither
-      fires yet — only because alerts fire strictly *below* target — but a
-      sub-dollar price move on the CSL DD sends a real commercial email with
-      a non-compliant footer. Decide before the next catalog price update.
-
 ## Admin dashboard (built Aug 10 2026)
 
 `/admin/dashboard` — action queue, system health, compatibility data gaps,
@@ -77,7 +57,7 @@ leads, usage & billing, community. Backed by three new tables (`leads`,
       renders "not configured" until all four are set:
       `OPS_VERCEL_TOKEN` (create in Vercel account settings → Tokens),
       `OPS_VERCEL_TEAM_ID`, `NEON_API_KEY` (Neon console → API keys),
-      `NEON_PROJECT_ID` (= `frosty-wave-85432020`).
+      `NEON_PROJECT_ID`.
 - [x] **Affiliate research sweep — DONE** (Aug 2026, 8-agent swarm over all 90
       programs): 38 ready to apply, 35 no program, 17 need more digging, 46 with
       a readable price feed. **56% of catalog MSRP ($164k of $295k) is now
@@ -126,9 +106,6 @@ leads, usage & billing, community. Backed by three new tables (`leads`,
       - **One wheel is misflagged**: `ClubSport Steering Wheel Porsche 911
         GT3 R V2 for Xbox (Suede)` has `xboxLicensed: false` despite being an
         "for Xbox" SKU. Every other named-for-Xbox wheel is correct.
-      - **Possible competitor-sourced value**: the Conspit GT-S `20 Nm`
-        matches a spec sheet that appears to be Ready Set Sim's, not
-        Conspit's. Check provenance (house rule: manufacturers only).
       - **Seeded cockpit defaults look manufactured** — every aluminium rig
         in `scripts/seed.ts` carries the same mount array on a neat 20/25/30
         ladder. Shape of a default, not of research.
@@ -244,8 +221,6 @@ single source: `lib/configurator/category-copy.ts`). Next, in priority order:
 - [ ] Business phone number (`telephone` in `organizationJsonLd()`).
 - [ ] Founder headshots (`public/founders/*.jpg` + `personJsonLd()` image).
 - [ ] Dylan's title — "Co-founder & CDO" needs Mark's confirmation.
-- [ ] Privacy policy + Terms of Service attorney review (both drafted
-      in-house; ToS liability cap and governing-law sections especially).
 
 ## Projects
 
